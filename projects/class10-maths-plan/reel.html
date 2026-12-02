@@ -98,13 +98,16 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#2a1b12;font-fam
 
 <!-- S7 formula sheet + DM -->
 <div class="L" id="s7">
-  <img id="sheet" class="abs" src="kit/sheet_p1.png" style="left:170px;top:360px;width:740px;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform-origin:50% 0">
+  <img id="pg3" class="abs" src="kit/suraj-03.png" style="left:330px;top:400px;width:560px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:rotate(8deg)">
+  <img id="pg2" class="abs" src="kit/suraj-02.png" style="left:190px;top:400px;width:560px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:rotate(-7deg)">
+  <img id="sheet" class="abs" src="kit/suraj_p1.png" style="left:220px;top:360px;width:640px;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform-origin:50% 0">
+  <div class="abs" id="pgn" style="left:0;right:0;top:1260px;text-align:center;font:800 44px P;color:#fff">13 pages · har chapter</div>
   <div id="dm" style="top:450px"><div class="top"><div class="av"></div>momentix</div>
     <div class="bub" id="u1" style="right:30px;top:150px;background:#3797f0;color:#fff">MATHS</div>
     <div class="bub" id="r1" style="left:30px;top:260px;background:#efefef;color:#111;font-size:34px">Ye lo formula sheet 📄</div>
-    <div class="abs" id="pdf" style="left:30px;top:360px;width:560px;border-radius:24px;background:#efefef;padding:16px">
-      <img src="kit/sheet_p1.png" style="width:100%;border-radius:12px;display:block">
-      <div style="font:700 30px P;color:#111;margin-top:12px">Class10_Maths_Formula_Sheet.pdf</div></div>
+    <div class="abs" id="pdf" style="left:30px;top:350px;width:340px;border-radius:24px;background:#efefef;padding:16px">
+      <img src="kit/suraj_p1.png" style="width:100%;border-radius:12px;display:block">
+      <div style="font:700 26px P;color:#111;margin-top:10px">📄 Formula_Sheet.pdf</div></div>
   </div>
   <div class="big" id="cm" style="top:300px;font-size:110px;color:#ffd166">COMMENT “MATHS”</div>
 </div>
@@ -166,7 +169,7 @@ window.renderAt=t=>{
     $('hand').setAttribute('x2',x);$('hand').setAttribute('y2',y);
     $('wedge').setAttribute('d',k>=.999?'M250 250 m-200 0 a200 200 0 1 0 400 0 a200 200 0 1 0 -400 0':`M250 250 L250 50 A200 200 0 ${a>Math.PI?1:0} 1 ${250+200*Math.sin(a)} ${250-200*Math.cos(a)} Z`);}
   if(on('s7')){const lt=t-win.s7[0];const go=eo(P(t,T.nahi-.2,T.comment));
-    $('sheet').style.opacity=P(lt,0,.2)*(1-go);$('sheet').style.transform=`translateY(${(1-eo(P(lt,0,.5)))*400}px) scale(${1-.3*go}) rotate(${-2+2*go}deg)`;
+    $('sheet').style.opacity=P(lt,0,.2)*(1-go);['pg2','pg3'].forEach((id,i)=>{const k=eo(P(lt,.25+i*.12,.6+i*.12));$(id).style.opacity=k*(1-go);$(id).style.transform=`translateX(${(i?1:-1)*k*160}px) rotate(${(i?8:-7)*k}deg)`});$('pgn').style.opacity=P(lt,.6,.8)*(1-go);$('sheet').style.transform=`translateY(${(1-eo(P(lt,0,.5)))*400}px) scale(${1-.3*go}) rotate(${-2+2*go}deg)`;
     $('dm').style.opacity=go;$('dm').style.transform=`translateY(${(1-go)*120}px)`;
     $('u1').style.opacity=P(t,T.comment,T.comment+.15);$('r1').style.opacity=P(t,T.comment+.7,T.comment+.85);
     $('pdf').style.opacity=P(t,T.dm-.5,T.dm-.3);$('pdf').style.transform=`scale(${lerp(.7,1,back(P(t,T.dm-.5,T.dm-.1)))})`;$('pdf').style.transformOrigin='0 0';
