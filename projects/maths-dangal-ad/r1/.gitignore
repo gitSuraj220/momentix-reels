@@ -1,0 +1,7 @@
+vo/*.mp3
+vo/*.wav
+build/
+build45/
+final/*.mp4
+final/stems/
+*.log

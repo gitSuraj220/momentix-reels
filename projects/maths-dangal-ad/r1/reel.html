@@ -1,0 +1,147 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:HD;font-weight:700;src:url(fonts/hind-dev-700.woff2)}
+@font-face{font-family:HD;font-weight:800;src:url(fonts/hind-dev-700.woff2)}
+*{margin:0;box-sizing:border-box}
+:root{--mg:#D81B6E;--nv:#16286B;--yl:#FBE24E;--rd:#ff3b4f}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--nv);font-family:P,HD;color:#fff}
+body.feed{height:1350px}
+#root{position:absolute;left:0;top:0;width:1080px;height:1920px}
+body.feed #root{top:-245px}
+.abs{position:absolute}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(120,160,255,.10) 2px,transparent 2px),linear-gradient(90deg,rgba(120,160,255,.10) 2px,transparent 2px),
+  linear-gradient(rgba(120,160,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,30px 30px,30px 30px}
+.scene{position:absolute;inset:0;overflow:hidden}
+.hl{position:absolute;left:40px;right:40px;text-align:center;font:800 104px/1.12 HD,P;letter-spacing:-1px;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.hl .y{display:inline-block;background:var(--yl);color:var(--nv);padding:0 24px;border-radius:18px;transform:rotate(-2deg)}
+.tag{position:absolute;left:0;right:0;top:300px;text-align:center}
+.tag span{display:inline-block;font:700 34px P;letter-spacing:2px;padding:12px 28px;border-radius:40px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25)}
+#clk{position:absolute;left:0;top:-6px;width:1080px;height:1932px;-webkit-mask-image:radial-gradient(ellipse 55% 36% at 52% 47%,#000 78%,transparent 100%)}
+.hl{-webkit-text-stroke:0;text-shadow:0 0 18px rgba(10,20,60,.9),0 6px 0 rgba(10,20,60,.6)}
+#hands{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.page{position:absolute;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.5);background:#fff;overflow:hidden;transform-origin:50% 50%}
+.page img{display:block;width:100%;height:100%;object-fit:cover}
+#timer{position:absolute;right:50px;top:520px;font:800 72px P;color:#fff;background:var(--rd);border-radius:24px;padding:10px 30px;box-shadow:0 14px 40px rgba(255,59,79,.55)}
+.chip{display:inline-block;font:800 42px P,HD;padding:14px 26px;border-radius:22px;background:#fff;color:var(--nv);margin:8px;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+.chip b{color:var(--mg)}
+#price{position:absolute;left:0;right:0;top:420px;text-align:center}
+#price span{display:inline-block;font:800 200px/1 P,HD;color:var(--nv);background:var(--yl);border-radius:36px;padding:10px 46px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+#btn{position:absolute;left:0;right:0;top:1450px;text-align:center}
+#btn span{display:inline-block;font:800 62px P;color:#fff;background:var(--nv);border:5px solid #fff;border-radius:60px;padding:18px 60px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+#cap{position:absolute;left:0;right:0;top:1470px;text-align:center}
+#cap span{display:inline-block;font:800 62px/1.15 P,HD;color:#fff;-webkit-text-stroke:11px var(--nv);paint-order:stroke fill;letter-spacing:3px;word-spacing:10px}
+#cap .k{color:var(--yl)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+</style></head><body>
+<div id="root">
+<!-- S1 hook -->
+<div class="scene" id="s1" style="background:radial-gradient(ellipse 70% 50% at 52% 52%,#13277a 0%,#0a1c52 75%)"><div class="grid" style="opacity:.5"></div>
+  <img id="clk" src="img/clock.png">
+  <svg id="hands" viewBox="0 0 1080 1920"><defs><filter id="sh"><feDropShadow dx="4" dy="8" stdDeviation="6" flood-opacity=".35"/></filter></defs>
+    <g filter="url(#sh)"><g id="hh"><rect x="-12" y="-170" width="24" height="200" rx="12" fill="#16286B"/></g>
+    <g id="mh"><rect x="-9" y="-250" width="18" height="285" rx="9" fill="#16286B"/></g>
+    <g id="sh2"><rect x="-3.5" y="-280" width="7" height="340" rx="3.5" fill="#ff3b4f"/><circle r="20" fill="#ff3b4f"/></g></g></svg>
+  <div class="tag"><span>SSC · Banking · Railway · Police</span></div>
+  <div class="hl" id="h1a" style="top:380px;font-size:96px">Exam में सवाल नहीं,</div>
+  <div class="hl" id="h1b" style="top:1400px"><span class="y">Time</span> हारता है।</div>
+</div>
+<!-- S2 problem -->
+<div class="scene" id="s2"><div class="grid"></div>
+  <div class="page" id="tw" style="left:150px;top:470px;width:780px;height:1107px"><img src="img/3_time_and_work.jpg"></div>
+  <div id="timer">00:45</div>
+  <div class="hl" id="h2" style="top:315px;font-size:70px;white-space:nowrap;left:0;right:0">आता है, पर <span class="y">Time</span> नहीं बचता।</div>
+</div>
+<!-- S3 solution -->
+<div class="scene" id="s3"><div class="grid"></div>
+  <div class="page" id="pl" style="left:150px;top:470px;width:780px;height:1107px"><img src="img/4_profit_and_loss.jpg"></div>
+  <div class="page" id="pl2" style="left:150px;top:470px;width:780px;height:1107px"><img src="img/3_time_and_work.jpg"></div>
+  <div class="page" id="pst" style="left:60px;top:640px;width:960px;height:678px"><img src="img/2_poster_page1.jpg"></div>
+  <div class="hl" id="h3a" style="top:300px;font-size:88px">रोज़ 1 Day · <span class="y">60 दिन</span></div>
+  <div class="hl" id="h3b" style="top:300px;font-size:96px">Speed + Accuracy</div>
+</div>
+<!-- S4 offer -->
+<div class="scene" id="s4" style="background:var(--mg)"><div class="grid" style="opacity:.7"></div>
+  <div class="page" id="opst" style="left:330px;top:680px;width:680px;height:481px"><img src="img/2_poster_page1.jpg"></div>
+  <div class="page" id="ocov" style="left:110px;top:620px;width:400px;height:568px"><img src="img/1_cover.jpg"></div>
+  <div class="hl" id="h4" style="top:290px;font-size:92px">Maths दंगल Bundle</div>
+  <div id="price"><span>₹99</span></div>
+  <div class="abs" id="chips" style="left:30px;right:30px;top:1215px;text-align:center">
+    <span class="chip" id="c1">Hindi + English PDFs</span><span class="chip" id="c2"><b>3,378</b> MCQs</span><span class="chip" id="c3">Poster <b>FREE</b></span></div>
+  <div id="btn"><span>primepicker.in</span></div>
+</div>
+<div id="cap"><span></span></div>
+<div id="cvb" style="display:none;position:absolute;left:0;right:0;top:1490px;text-align:center"><span style="display:inline-block;font:800 54px P,HD;background:#D81B6E;color:#fff;border-radius:22px;padding:14px 34px;box-shadow:0 14px 36px rgba(0,0,0,.4)">Maths दंगल Bundle · <span style="color:#FBE24E">₹99</span></span></div>
+<div id="flash"></div>
+</div>
+<script>
+let T,CAPS;const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lin=(t,a,b)=>cl((t-a)/(b-a)),
+eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,back=x=>{const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)},lerp=(a,b,x)=>a+(b-a)*x;
+const CX=561,CY=912,DY=110,BS=.9; // clock centre in frame
+const TICKS=[0.18,0.6,0.76,1.06,1.64,1.92,2.24];
+function pop(el,t,a,dur=.28,from=.5){const k=lin(t,a,a+dur);el.style.opacity=k;el.style.transform=`scale(${from+(1-from)*back(k)})`;return k}
+window.renderAt=t=>{
+  const S1=T.sawaal2-.08,S2=T.roz-.12,S3=T.maths-.12;
+  // scene visibility with quick whip
+  const vis=(id,a,b)=>{const e=$(id);const on=t>=a&&t<b;e.style.display=on?'block':'none';return on};
+  // S1
+  if(vis('#s1',0,S1+.15)){
+    let tk=0;TICKS.forEach(x=>{if(t>=x)tk++});const lastT=TICKS.filter(x=>t>=x).pop()||0,snap=t>=lastT?eo(lin(t,lastT,lastT+.08)):0;
+    const sec=(tk-1+snap)*6+(t>=T.time1?(t-T.time1)*260:0);
+    const mins=10+t*(t>=T.time1?16:2), hrs=10+mins/60;
+    $('#sh2').setAttribute('transform',`translate(${CX},${CY}) rotate(${sec})`);
+    $('#mh').setAttribute('transform',`translate(${CX},${CY}) rotate(${mins*6})`);
+    $('#hh').setAttribute('transform',`translate(${CX},${CY}) rotate(${hrs*30})`);
+    const z=BS*(1+.025*t+(t>=T.time1?.04*eo(lin(t,T.time1,T.time1+.3)):0)),sh=t>=T.time1&&t<T.time1+.25?Math.sin(t*90)*6:0;
+    $('#clk').style.transform=`translate(${sh}px,${DY}px) scale(${z})`;$('#hands').style.transform=`translate(${sh}px,${DY}px) scale(${z})`;
+    $('#clk').style.transformOrigin=$('#hands').style.transformOrigin=`${CX}px ${CY}px`;
+    pop($('#h1a'),t,0.05,.3,.6);pop($('#h1b'),t,T.time1-.04,.3,.4);
+    $('#h1b').querySelector('.y').style.transform=`rotate(-2deg) scale(${1+.08*Math.max(0,Math.sin((t-T.time1)*9))*(t>T.time1?1:0)})`;
+    $('.tag').style.opacity=lin(t,.1,.4);
+    const o=lin(t,S1,S1+.15);$('#s1').style.opacity=1-o;$('#s1').style.transform=`translateX(${-200*eo(o)}px)`}
+  // S2
+  if(vis('#s2',S1,S2+.15)){
+    const k=lin(t,S1,S1+.3);const tw=$('#tw');tw.style.transform=`translateX(${(1-eo(k))*700}px) rotate(${lerp(8,-2,eo(k))}deg) scale(${1+.08*lin(t,S1,S2)})`;
+    const prog=lin(t,S1+.2,T.nikal+.3);const s=Math.max(0,Math.round(45*(1-prog)));const tm=$('#timer');tm.textContent=`00:${String(s).padStart(2,'0')}`;
+    tm.style.opacity=lin(t,S1+.15,S1+.3);tm.style.transform=`scale(${1+(s===0?.12*Math.abs(Math.sin(t*12)):.04*Math.abs(Math.sin(t*Math.PI*2)))})`;
+    tm.style.background=s===0?'#ff1430':'#ff3b4f';
+    pop($('#h2'),t,S1+.12,.3,.6);
+    const o=lin(t,S2,S2+.15);$('#s2').style.opacity=1-o;$('#s2').style.transform=`translateX(${-200*eo(o)}px)`;
+    if(s===0)tw.style.filter=`saturate(${.6}) brightness(.9)`;else tw.style.filter='none'}
+  // S3 — page flips then poster
+  if(vis('#s3',S2,S3+.15)){
+    const fl1=lin(t,S2,S2+.3),pl2=$('#pl2'),pl=$('#pl');
+    pl2.style.transform=`perspective(1600px) rotateY(${-100*eio(lin(t,S2+.05,S2+.45))}deg)`;pl2.style.transformOrigin='0% 50%';pl2.style.opacity=t<S2+.45?1:0;
+    pl.style.transform=`perspective(1600px) rotateY(${lerp(0,-6,lin(t,S2,S3))}deg) scale(${lerp(1,1.05,lin(t,S2,T.speed))})`;
+    const pk=lin(t,T.speed-.2,T.speed+.25);const pst=$('#pst');pst.style.opacity=pk>0?1:0;
+    pst.style.transform=`translateY(${(1-eo(pk))*900}px) rotate(${lerp(10,-3,eo(pk))}deg) scale(${1+.03*Math.sin(t*3)})`;
+    pl.style.filter=pk>0?`brightness(${1-.35*pk})`:'none';
+    const a=pop($('#h3a'),t,T.roz,.3,.6);if(t>=T.speed-.1)$('#h3a').style.opacity=1-lin(t,T.speed-.1,T.speed);
+    pop($('#h3b'),t,T.speed,.3,.5);if(t<T.speed)$('#h3b').style.opacity=0;
+    $('#s3').style.opacity=1;$('#s3').style.transform=`translateX(${(1-eo(fl1))*200}px)`}
+  // S4 offer
+  if(vis('#s4',S3,99)){
+    const k=lin(t,S3,S3+.35);$('#s4').style.clipPath=`circle(${eo(k)*1600}px at 540px 960px)`;
+    const c=$('#ocov'),p=$('#opst');const kc=lin(t,S3+.1,S3+.5),kp=lin(t,S3+.25,S3+.65);
+    c.style.transform=`translateY(${(1-eo(kc))*700}px) rotate(${lerp(-12,-5,eo(kc))+Math.sin(t*1.6)}deg)`;
+    p.style.transform=`translateX(${(1-eo(kp))*700}px) rotate(${lerp(10,6,eo(kp))+Math.sin(t*1.3+1)*.8}deg)`;
+    pop($('#h4'),t,S3+.05,.3,.6);
+    const pk=pop($('#price'),t,T.n99-.04,.35,1.8);$('#price').style.transform=`scale(${pk<1?1.8-.8*back(pk):1+.03*Math.sin(t*5)}) rotate(-3deg)`;
+    [['#c1',T.hindi],['#c2',T.teen],['#c3',T.poster]].forEach(([id,a])=>{const e=$(id);const kk=lin(t,a-.05,a+.25);e.style.opacity=kk;e.style.transform=`translateY(${(1-eo(kk))*40}px) scale(${.7+.3*back(kk)})`});
+    const bk=lin(t,T.teen+.4,T.teen+.7);$('#btn').style.opacity=bk;$('#btn').style.transform=`scale(${(.7+.3*back(bk))*(1+.05*Math.max(0,Math.sin(t*6)))})`}
+  // captions (hidden during hook headline + end-card chips)
+  const cp=CAPS.find(c=>t>=c.s-.04&&t<c.e);const cap=$('#cap');
+  if(cp&&t>=T.sawaal2-.08&&t<T.hindi-.05){cap.style.display='block';
+    cap.querySelector('span').innerHTML=cp.txt.replace(/(Time|₹99)/g,'<span class="k">$1</span>');
+    const kk=lin(t,cp.s-.04,cp.s+.08);cap.style.opacity=kk;cap.style.transform=`translateY(${(1-kk)*16}px)`;
+    cap.style.top=t>=T.maths-.12?'1240px':'1470px'}
+  else cap.style.display='none';
+  // flash on cuts
+  let fl=0;[T.sawaal2-.08,T.roz-.12,T.maths-.12].forEach(a=>{const k=lin(t,a,a+.12);if(k>0&&k<1)fl=Math.max(fl,.25*(1-k))});
+  {const k=lin(t,T.n99,T.n99+.15);if(k>0&&k<1)fl=Math.max(fl,.18*(1-k))}$('#flash').style.opacity=fl;
+};
+(async()=>{if(location.search.includes('feed'))document.body.classList.add('feed');if(location.search.includes('cover'))document.getElementById('cvb').style.display='block';
+  const TL=await (await fetch('timeline.json')).json();T=TL.T;CAPS=TL.caps;
+  await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode?i.decode().catch(()=>{}):0));renderAt(0);window.READY=true})();
+</script></body></html>
