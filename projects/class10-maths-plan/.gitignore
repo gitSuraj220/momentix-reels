@@ -1,0 +1,5 @@
+build/
+final/*.mp4
+final/stems/
+vo/*.wav
+vo/*.mp3
