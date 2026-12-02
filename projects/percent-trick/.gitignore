@@ -3,3 +3,4 @@ vo/*.wav
 build/
 final/*.mp4
 final/stems/
+final/*.zip

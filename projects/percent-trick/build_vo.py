@@ -1,6 +1,6 @@
 """One take -> squeeze long gaps, 1.15x -> vo/vo_full.wav.  usage: python3 build_vo.py take1"""
 import subprocess, numpy as np, sys
-SR = 48000; SPEED = 1.25; MAXGAP = 0.14
+SR = 48000; SPEED = 1.3; MAXGAP = 0.16
 L = lambda f: np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).copy()
 def squeeze(x):
     hop = 480; e = np.array([np.sqrt((x[i:i + hop] ** 2).mean()) for i in range(0, len(x), hop)]); quiet = e < 10 ** (-42 / 20); out = []; i = 0; n = len(e)
