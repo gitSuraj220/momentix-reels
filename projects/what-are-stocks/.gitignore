@@ -3,3 +3,8 @@ preview/final/*.mp4
 preview/vo/*.mp3
 preview/vo/*.wav
 preview/*.log
+full/build/
+full/final/*.mp4
+full/vo/*.mp3
+full/vo/*.wav
+full/*.log

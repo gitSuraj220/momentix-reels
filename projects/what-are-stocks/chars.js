@@ -34,16 +34,16 @@ function person(o = {}) {
   const phone = arm === 'phone' ? `<rect x="140" y="128" width="34" height="56" rx="6" fill="#222" stroke="${INK}" stroke-width="4"/><rect x="145" y="134" width="24" height="42" rx="3" fill="#7fd3ff"/>` : '';
   return `<svg viewBox="-20 0 250 430" width="${o.w || 250}" height="${(o.w || 250) * 430 / 250}" style="overflow:visible">
   <ellipse cx="105" cy="420" rx="70" ry="10" fill="rgba(0,0,0,.12)"/>
-  <path d="M85 340 l-6 74 M125 340 l6 74" stroke="${INK}" stroke-width="12" stroke-linecap="round"/>
-  <path d="M85 340 l-6 74 M125 340 l6 74" stroke="${legs}" stroke-width="5" stroke-linecap="round"/>
+  <g class="legL" style="transform-origin:85px 340px"><path d="M85 340 l-6 74" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M85 340 l-6 74" stroke="${legs}" stroke-width="5" stroke-linecap="round"/></g>
+  <g class="legR" style="transform-origin:125px 340px"><path d="M125 340 l6 74" stroke="${INK}" stroke-width="12" stroke-linecap="round"/><path d="M125 340 l6 74" stroke="${legs}" stroke-width="5" stroke-linecap="round"/></g>
   <path d="${A[0]}" stroke="${INK}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="${A[0]}" stroke="${top}" stroke-width="5" fill="none" stroke-linecap="round"/>
   <path d="M60 230 q-4 -48 45 -48 q49 0 45 48 l-6 104 q-39 14 -78 0z" fill="${top}" stroke="${INK}" stroke-width="6"/>
   ${o.extra || ''}
-  <path d="${A[1]}" stroke="${INK}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="${A[1]}" stroke="${top}" stroke-width="5" fill="none" stroke-linecap="round"/>
-  ${hand(A[0])}${hand(A[1])}${phone}
+  ${hand(A[0])}<g class="armR" data-arm="${arm}" style="transform-origin:138px 196px"><path d="${A[1]}" stroke="${INK}" stroke-width="12" fill="none" stroke-linecap="round"/><path d="${A[1]}" stroke="${top}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  ${hand(A[1])}${phone}</g>
   ${o.hair === 'long' ? hairs.long : ''}
   <circle cx="105" cy="96" r="62" fill="${skin}" stroke="${INK}" stroke-width="6"/>
-  ${o.hair && o.hair !== 'long' ? hairs[o.hair] : ''}${brows}${eyes}${glasses}${mouth}
+  ${o.hair && o.hair !== 'long' ? hairs[o.hair] : ''}${brows}<g class="eyes" style="transform-box:fill-box;transform-origin:center">${eyes}</g>${glasses}<g class="mouth" style="transform-box:fill-box;transform-origin:center">${mouth}</g>
   </svg>`;
 }
 // Flat Momo: glowing bulb head, navy hoodie
@@ -72,3 +72,6 @@ function momo(o = {}) {
   ${mood === 'happy' ? `<path d="M94 120 q12 14 24 0" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>` : ''}
   </svg>`;
 }
+
+// Real 3D Momo art (cutouts). pose: front|wave|walk|pointing|happy|thinking|shocked|laugh|facepalm|phone
+function momoImg(pose='front',h=460){return `<img class="momoimg" src="art/momo_${pose}.png" style="height:${h}px;display:block;transform-origin:50% 100%;filter:drop-shadow(0 14px 18px rgba(0,0,0,.18))">`}
