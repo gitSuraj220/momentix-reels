@@ -1,29 +1,31 @@
-# Wi-Fi Detective — script v1 (Hinglish, ~38 s, Momo detective, Suraj clone voice)
-[X] / [Y] = Suraj's own before/after speed test numbers (Mbps).
+# Wi-Fi Detective — script v2 (Suraj's flow, GenZ polish, 2 voices)
+BUNTY = friend with slow Wi-Fi · MOMO = detective with magnifying glass (Suraj clone)
 
 HOOK
-Meri Wi-Fi [X] Mbps pe atki thi. Ek prompt ke baad: [Y].
-Na naya router, na mehenga plan.
+BUNTY: Bhai, mera Wi-Fi literally dead hai. Reel tak buffer hoti hai!
+MOMO: Chill. Aaj tera Wi-Fi fix karte hain. Na naya router, na naya plan.
 
 SETUP
-Claude kholo, Claude Code mein jao, aur bas ek prompt paste karo.
-Ye Claude ko bana deta hai Wi-Fi ka jasoos. Aur iske paas hain teen suspects.
+MOMO: Claude kholo, Claude Code mein jao, aur bas ek prompt paste karo.
+Claude ban jaata hai Wi-Fi ka jasoos. Aur uske paas hain teen suspects.
 
 SUSPECT 1
-Suspect number 1: tumhara laptop.
-Background mein chhupe apps, auto-update, cloud sync. Chupchaap tumhara internet kha rahe hain.
+MOMO: Suspect number 1: tera laptop.
+Background mein chhupe apps, auto-update, cloud sync. Chupchaap tera data kha rahe hain.
+BUNTY: Bro, ye toh red flag hai!
 
 SUSPECT 2
-Suspect number 2: hawa.
-Padosiyon ke saare router, ek hi channel pe chilla rahe hain. Tumhare wale pe bhi.
+MOMO: Suspect number 2: hawa.
+Padosiyon ke saare router ek hi channel pe chilla rahe hain. Tere wale pe bhi.
 
 SUSPECT 3
-Suspect number 3: tumhara router.
+MOMO: Suspect number 3: tera router.
 Bas uske sticker ki photo bhejo. Claude model pehchaan leta hai, aur batata hai kaunsi setting badalni hai.
 
 FIX
-Phir woh laptop ki settings theek karta hai, purani settings ka backup rakhta hai,
+MOMO: Phir woh laptop ki settings theek karta hai, purani settings ka backup rakhta hai,
 aur router mein exactly kya click karna hai, woh bhi batata hai.
+BUNTY: Bhai, ab toh full speed! Ye toh OP nikla.
 
 CTA
-Poora prompt aur step-by-step guide chahiye? Comment karo WIFI.
+MOMO: Poora prompt aur step-by-step guide chahiye? Comment karo WIFI.
