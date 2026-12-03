@@ -1,0 +1,108 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;src:url(../../percent-trick/fonts/p500.woff2);font-weight:500}
+@font-face{font-family:P;src:url(../../percent-trick/fonts/p700.woff2);font-weight:700}
+@font-face{font-family:P;src:url(../../percent-trick/fonts/p800.woff2);font-weight:800}
+@font-face{font-family:HD;src:url(../../percent-trick/fonts/hind-dev-700.woff2);font-weight:500 800}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:P,HD;color:#1d1a16;background:#fffdf7;font-size:9.8pt;line-height:1.42}
+.pg{width:210mm;height:297mm;padding:11mm 12mm 12mm;position:relative;overflow:hidden;page-break-after:always}
+.pg:last-child{page-break-after:auto}
+.hd{background:#101b37;color:#fff;border-radius:4mm;padding:6mm 7mm;margin-bottom:5mm;display:flex;justify-content:space-between;align-items:center}
+h1{font-weight:800;font-size:24pt;line-height:1.05}
+h1 span{color:#ffd166}
+.hd p{font-size:9pt;color:#b9c6ea;text-align:right;max-width:66mm}
+h2{font-weight:800;font-size:12pt;margin:3mm 0 1.6mm;color:#101b37}
+h2 i{font-style:normal;display:inline-block;background:#ffd166;color:#101b37;border-radius:2mm;padding:0 2.2mm;margin-right:2mm}
+ol,ul{padding-left:5.5mm}
+li{margin-bottom:1.4mm}
+.box{border:1.5px solid #e6dccb;border-radius:3mm;padding:3mm 4mm;background:#fff;margin-bottom:3.5mm}
+.sus{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.sus .box{margin:0}
+.sus b{display:block;font-size:10.5pt;color:#101b37;margin-bottom:1mm}
+.prompt{background:#0d1530;color:#e8eeff;border-radius:3mm;padding:4mm 5mm;font:500 8.9pt/1.5 P;white-space:pre-wrap}
+.prompt b{color:#ffd166}
+.warn{background:#fff4e5;border-color:#ffd8a8}
+.tip{background:#eef8ff;border-color:#cfe6ff}
+.foot{position:absolute;left:12mm;right:12mm;bottom:6mm;font-size:7.6pt;color:#8a8073;display:flex;justify-content:space-between}
+.k{font-weight:800;color:#e0533c}
+</style></head><body>
+<div class="pg">
+<div class="hd"><h1>Wi-Fi <span>Detective</span><br>Prompt Guide</h1><p>Slow Wi-Fi ka asli culprit dhoondo, Claude Code ke saath. Windows + Mac · Jio / Airtel / koi bhi router</p></div>
+
+<h2><i>0</i>Shuru karne se pehle</h2>
+<div class="box"><ul>
+<li><b>Claude Code chahiye:</b> Claude ka desktop app ya terminal version. Ye Claude ke paid plan mein milta hai.</li>
+<li><b>Laptop/computer ko router ke paas rakho</b> aur usi Wi-Fi se connected raho jise fix karna hai.</li>
+<li><b>Pehle speed test karo:</b> fast.com ya speedtest.net kholo, number note karo (aur screenshot le lo). Ye tumhara "before" hai.</li>
+</ul></div>
+
+<h2><i>1</i>Teen suspects (inhi ko pakadna hai)</h2>
+<div class="sus">
+<div class="box"><b>Suspect 1: Tumhara computer</b>Background apps, auto-updates, cloud sync jo chupchaap internet kha rahe hain. Purana Wi-Fi driver ya galat power setting.</div>
+<div class="box"><b>Suspect 2: Hawa (air)</b>Padosiyon ke router usi channel pe chilla rahe hain jis pe tumhara. 2.4 GHz mein ye sabse common problem hai.</div>
+<div class="box"><b>Suspect 3: Router</b>Galat band (2.4 vs 5 GHz), crowded channel, purana firmware, ya router kone mein chhupa hua.</div>
+</div>
+
+<h2><i>2</i>Step by step</h2>
+<div class="box"><ol>
+<li>Claude app kholo → <b>Claude Code</b> mein jao (ya terminal mein <b>claude</b> chalao).</li>
+<li>Page 2 wala <b>poora prompt copy-paste</b> karo aur Enter dabao.</li>
+<li>Claude har command chalane se pehle permission maangega. <b>Padho, samjho, tab "Allow" karo.</b></li>
+<li>Jab Claude bole, apne <b>router ke neeche/peeche wale sticker ki photo</b> bhejo (model number wala). Sticker pe password bhi likha ho to <b>usse photo mein dhak do</b>.</li>
+<li>Claude computer ki settings fix karega aur router ke liye <b>exact clicks</b> batayega. Router ki settings tum khud badloge.</li>
+<li>Dobara <b>speed test</b> karo, wahi jagah, wahi device. Before vs after compare karo.</li>
+</ol></div>
+
+<h2><i>3</i>Quick wins (bina prompt ke bhi)</h2>
+<div class="box tip"><ul>
+<li><b>5 GHz pe connect karo</b> jab router ke paas ho. Speed zyada, interference kam. Door ho to 2.4 GHz better reach deta hai.</li>
+<li><b>Router ko unchi, beech wali jagah</b> rakho. Almari ke andar, TV ke peeche ya fridge ke paas nahi.</li>
+<li>2.4 GHz mein channel <b>1, 6 ya 11</b> mein se jo sabse khaali ho wahi lo.</li>
+<li>Hafte mein ek baar router <b>restart</b> karo aur <b>firmware update</b> check karo.</li>
+<li>Router ka <b>default admin password</b> badlo. Anjaan devices hatao.</li>
+</ul></div>
+<div class="foot"><span>Momentix · Wi-Fi Detective Guide</span><span>1 / 2</span></div>
+</div>
+
+<div class="pg">
+<h2 style="margin-top:0"><i>4</i>Copy-paste prompt (Claude Code mein)</h2>
+<div class="prompt">You are my <b>Wi-Fi detective</b>. My Wi-Fi feels slow. Investigate three suspects, one by one, and explain every finding in simple Hinglish.
+
+<b>Rules:</b>
+- First detect my operating system (Windows or macOS) and use only built-in commands.
+- Start <b>read-only</b>. Before you change anything, show me the exact command, explain what it does, and wait for my OK.
+- Before any change, <b>save my current settings</b> to a file called wifi_backup on my Desktop, and tell me how to undo each change.
+- Never ask for, read or print my Wi-Fi password or router admin password.
+- Do not install any software without asking me first.
+
+<b>Suspect 1 – my computer:</b>
+Show which apps and background services are using the network right now (uploads, cloud sync, updates). Check my Wi-Fi adapter: current band (2.4 or 5 GHz), channel, signal strength, link speed and driver date. Check power-saving settings that slow the Wi-Fi adapter. Suggest fixes, ranked by impact.
+
+<b>Suspect 2 – the air:</b>
+Scan nearby Wi-Fi networks and list them by band and channel with signal strength. Tell me how crowded my channel is and which channel would be clearest for 2.4 GHz (1, 6 or 11) and for 5 GHz.
+
+<b>Suspect 3 – my router:</b>
+Ask me for a photo of the sticker on my router (I will cover the password). From the model number, tell me how to open its settings page, and give exact step-by-step clicks for: choosing the best channel, separating or naming 2.4 GHz and 5 GHz bands, channel width, and checking for a firmware update. Tell me what NOT to change.
+
+<b>Finish with:</b>
+A short report: the main culprit, what you fixed on my computer, what I should change on the router, and a reminder to run a speed test again from the same spot to compare.</div>
+
+<h2><i>5</i>Safety (zaroor padho)</h2>
+<div class="box warn"><ul>
+<li>Claude ko kabhi <b>Wi-Fi ya router ka password</b> mat do. Sticker ki photo mein password dhak do.</li>
+<li>Koi command samajh na aaye to <b>"Allow" mat karo</b>. Claude se poochho: "isse kya hoga?"</li>
+<li>Router ki setting badalne se pehle uska <b>screenshot</b> le lo, taaki wapas laga sako.</li>
+<li>Agar ek setting se internet band ho jaye, router ko <b>restart</b> karo ya pichhli setting wapas lagao.</li>
+</ul></div>
+
+<h2><i>6</i>Sach ki baat</h2>
+<div class="box"><ul>
+<li>Tumhari speed <b>internet plan se zyada nahi ho sakti</b>. 100 Mbps plan pe 100 hi max hai. Ye guide plan ki poori speed tak pahunchne mein madad karti hai.</li>
+<li>Har ghar alag hai. Kisi ka culprit computer hota hai, kisi ka padosi ka router. Isliye before/after test zaroor karo.</li>
+<li>Problem ISP ki taraf ho (line issue) to Jio/Airtel/apne provider ki complaint hi solution hai.</li>
+</ul></div>
+<div class="foot"><span>Momentix · Wi-Fi Detective Guide</span><span>2 / 2</span></div>
+</div>
+</body></html>
