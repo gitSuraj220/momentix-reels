@@ -1,0 +1,33 @@
+WI-FI DETECTIVE — UPLOAD DETAILS
+Video: WiFi_Detective.mp4 (1080x1920, 30 fps, 10 Mbps, -14.5 LUFS, 40 s). Voices: Momo = harry potter (Suraj clone), Bunty = Guddu. SFX only.
+Guide PDF: https://drive.google.com/file/d/1vg_LTg6gN3U9kIvNihON1EXPq056jyTx/view  (set "Anyone with the link" first)
+Post time: evening 7-9 PM (date: Suraj decides). Auto-DM WIFI: set later.
+
+YOUTUBE TITLE
+How to Fix Slow Wi-Fi with Claude Code: One Prompt, 3 Suspects #shorts
+
+DESCRIPTION
+How to fix slow Wi-Fi with Claude Code? Ek prompt paste karo aur Claude 3 suspects check karta hai:
+1. Tumhara laptop: background apps, auto-update, cloud sync
+2. Hawa: padosiyon ke router same channel pe
+3. Router: sticker ki photo se model, phir exact settings
+Claude har change se pehle permission maangta hai aur purani settings ka backup rakhta hai.
+Free guide + full prompt: https://drive.google.com/file/d/1vg_LTg6gN3U9kIvNihON1EXPq056jyTx/view
+Note: Claude Code ke liye Claude ka paid plan chahiye. Speed tumhare internet plan se zyada nahi ho sakti.
+#wifi #slowwifi #claude #claudecode #ai #aitools #techtips #shorts
+
+TAGS
+how to fix slow wifi, slow wifi fix, wifi speed kaise badhaye, claude code, claude ai, wifi router settings, wifi channel, jio fiber slow, airtel wifi slow, ai tools, tech tips hindi, momentix
+
+YouTube settings: Science & Technology, Hindi, not made for kids. AI disclosure: OFF (cartoon characters).
+
+IG / FB CAPTION
+Wi-Fi slow hai? Culprit tumhare ghar mein hi hai 🕵️
+Suspect 1: laptop 💻 Suspect 2: hawa 📡 Suspect 3: router 📶
+Ek prompt, aur Claude sabko pakad leta hai.
+Poora prompt + step-by-step guide chahiye? Comment karo "WIFI" 👇 seedha DM mein 📩
+#wifi #slowwifi #claudeai #aitools #techtips #reelsindia #techhacks
+Pinned comment: Tumhara culprit kaun nikla? 1, 2 ya 3? 👇
+
+COVER — GPT PROMPT (vertical 1080x1920)
+Vertical 9:16 reel cover, dark navy detective-noir background with a yellow spotlight. Center: a cork evidence board with 3 pinned polaroids (laptop, Wi-Fi waves, router) connected by red string, and a big red stamp "WI-FI DEAD?". Top: bold white text "WI-FI SLOW? 3 SUSPECTS" with "3 SUSPECTS" in yellow. Bottom left: a cute 3D cartoon Indian teen boy with curly hair and a black tee, frustrated, holding a phone. Bottom right: a cute glowing light-bulb-head character in a navy hoodie holding a magnifying glass. No logos, no brand names. Keep the top 15% and bottom 20% free of key text.

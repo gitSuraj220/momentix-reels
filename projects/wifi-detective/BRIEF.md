@@ -1,0 +1,11 @@
+# Wi-Fi Detective reel — decisions (Suraj, 3 Dec 13:00)
+- Script v3 final (script.md). Voices: Momo = harry potter clone take 1 (flow ZtHLC4eZdt7ryzOo82zJ, gen 5HaAqIPjZCxd6OFuFeth); Bunty = Guddu take 1 (flow qvQieMQEWTy3xvh0WP7k, gen QdHJsHLWDi33T8nkGLqm).
+- Open: Bunty's phone, reel frozen + spinning loader + 1-bar Wi-Fi.
+- Suspects: evidence board (cork board, red strings, pinned clues).
+- Claude part: animated mock terminal, prompt typing in (no real logo).
+- Look: dark navy detective noir + yellow spotlight (match Momo art).
+- Proof at "full speed": Bunty's reel now plays smoothly, loader gone. No fake Mbps.
+- Length: under 30 s, fast (voice ~1.3x). Captions: small subtitle line (speaker tag).
+- Audio: SFX only, no music. Post date: decide later. Auto-DM WIFI: set later.
+- Bunty art: Higgsfield sheet job 40d9a42f-9809-447c-96b0-0421cfccbc67 (3 poses). Momo: existing poses + code detective hat/magnifier.
+- Guide PDF on Drive: 1vg_LTg6gN3U9kIvNihON1EXPq056jyTx (Suraj to set public).
