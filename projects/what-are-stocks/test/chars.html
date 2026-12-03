@@ -1,0 +1,9 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;width:1920px;height:1080px;background:#FFF9EE;display:flex;align-items:flex-end;justify-content:space-around;padding-bottom:80px}</style>
+<script src="../chars.js"></script></head><body><div id="r" style="display:contents"></div>
+<script>
+const r=document.getElementById('r');
+r.innerHTML=[momo({mood:'neutral',arm:'point'}),momo({mood:'happy',arm:'wave'}),
+person({hair:'short',top:'#2f9e5b',mood:'neutral',arm:'phone'}),person({hair:'curly',top:'#e0533c',mood:'happy',arm:'up'}),
+person({hair:'long',skin:'#e8b48c',top:'#d23f84',mood:'happy',arm:'wave'}),person({hair:'grey',top:'#8a6d3b',mood:'confused',arm:'chin',glasses:1,skin:'#d9a577'}),
+person({hair:'short',top:'#444',mood:'shock',arm:'shrug'})].map(s=>`<div>${s}</div>`).join('');
+</script></body></html>

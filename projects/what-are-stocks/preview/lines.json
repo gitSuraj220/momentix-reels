@@ -1,0 +1,26 @@
+{
+ "B": [
+  "Bhai, maine Reliance ke shares liye!",
+  "Market gir gaya... dip mein invest kiya kya?!"
+ ],
+ "M": [
+  "Insta kholo, aur koi na koi bol raha hota hai...",
+  "Aur tum soch rahe ho: ye log actually khareed kya rahe hain? Koi cheez toh dikhti nahi.",
+  "Aaj is video mein, ek chhoti si chai ki tapri se, poora share market samajhte hain. Aur end tak tum khud decide kar paoge ki share lena chahiye ya nahi.",
+  "Share kya hota hai?",
+  "Share ka matlab hai: company ka ek chhota sa hissa. Jab tum share khareedte ho, tum literally us company ke chhote se maalik ban jaate ho.",
+  "Ise pizza jaisa socho. Company ek bada pizza hai, aur use 10 slices mein kaat diya. Har slice ek share hai. Tumne ek slice liya, matlab is company ka ye tukda ab tumhara.",
+  "Agar ek company ke sirf 10 shares hon, aur tumhare paas 5 hon, toh tum aadhi company ke maalik ho. Real life mein badi companies ke crore-crore shares hote hain, par concept bilkul same hota hai."
+ ],
+ "order": [
+  "M0",
+  "B0",
+  "B1",
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5",
+  "M6"
+ ]
+}

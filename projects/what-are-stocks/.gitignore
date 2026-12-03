@@ -1,0 +1,5 @@
+preview/build/
+preview/final/*.mp4
+preview/vo/*.mp3
+preview/vo/*.wav
+preview/*.log
