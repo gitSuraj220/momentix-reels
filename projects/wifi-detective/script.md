@@ -1,9 +1,9 @@
-# Wi-Fi Detective — script v2 (Suraj's flow, GenZ polish, 2 voices)
-BUNTY = friend with slow Wi-Fi · MOMO = detective with magnifying glass (Suraj clone)
+# Wi-Fi Detective — script v3 FINAL (Suraj, 3 Dec)
+BUNTY = friend · MOMO = detective (Suraj clone)
 
 HOOK
-BUNTY: Bhai, mera Wi-Fi literally dead hai. Reel tak buffer hoti hai!
-MOMO: Chill. Aaj tera Wi-Fi fix karte hain. Na naya router, na naya plan.
+BUNTY: Bhai, mera Wi-Fi literally dead hai. Reel tak nhi chal rhi hai!
+MOMO: Chill. Aaj tera Wi-Fi fix karte hain.
 
 SETUP
 MOMO: Claude kholo, Claude Code mein jao, aur bas ek prompt paste karo.
