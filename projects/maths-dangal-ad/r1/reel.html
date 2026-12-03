@@ -143,7 +143,7 @@ window.renderAt=t=>{
   let fl=0;[T.sawaal2-.08,T.roz-.12,T.maths-.12].forEach(a=>{const k=lin(t,a,a+.12);if(k>0&&k<1)fl=Math.max(fl,.25*(1-k))});
   {const k=lin(t,T.n99,T.n99+.15);if(k>0&&k<1)fl=Math.max(fl,.18*(1-k))}$('#flash').style.opacity=fl;
 };
-(async()=>{if(location.search.includes('feed'))document.body.classList.add('feed');if(location.search.includes('cover'))document.getElementById('cvb').style.display='block';
+(async()=>{if(location.search.includes('feed'))document.body.classList.add('feed');if(location.search.includes('cover')){document.getElementById('cvb').style.display='block';document.getElementById('cvb').style.top='1515px';document.getElementById('h1b').style.top='1355px';}
   const TL=await (await fetch('timeline.json')).json();T=TL.T;CAPS=TL.caps;
   await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode?i.decode().catch(()=>{}):0));renderAt(0);window.READY=true})();
 </script></body></html>
