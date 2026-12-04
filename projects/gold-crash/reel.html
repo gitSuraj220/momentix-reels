@@ -1,0 +1,192 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070605;font-family:P}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 900px 1000px at 540px 820px,#3a2a0c 0%,#1a1206 40%,#070605 78%)}
+#red{position:absolute;inset:0;background:radial-gradient(ellipse 800px 1100px at 540px 900px,rgba(255,40,40,0) 30%,rgba(200,0,0,.55));opacity:0}
+#grain{position:absolute;inset:0;opacity:.08;mix-blend-mode:overlay}
+#world{position:absolute;inset:0}
+.L{position:absolute;inset:0}
+.ab{position:absolute}
+.gold{background:linear-gradient(180deg,#fff1b8,#f5c451 45%,#b07a14);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h1{font:800 64px P;letter-spacing:1px;text-align:center;left:0;right:0}
+.pill{font:800 36px P;color:#f5c451;border:3px solid rgba(245,196,81,.6);border-radius:60px;padding:8px 28px;background:rgba(245,196,81,.08);white-space:nowrap}
+.stamp{font:800 92px P;color:#ff3b30;border:10px solid #ff3b30;border-radius:18px;padding:4px 30px;white-space:nowrap;text-shadow:0 0 30px rgba(255,59,48,.6);box-shadow:0 0 40px rgba(255,59,48,.4),inset 0 0 30px rgba(255,59,48,.25);background:rgba(0,0,0,.35)}
+#cap{position:absolute;left:60px;right:60px;top:1440px;text-align:center;font:800 54px/1.25 P;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.9)}
+.card{position:absolute;left:70px;right:70px;top:450px;height:820px;border-radius:40px;border:3px solid rgba(245,196,81,.45);background:linear-gradient(160deg,rgba(60,44,14,.55),rgba(15,11,5,.75));box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,200,.25)}
+.ct{position:absolute;left:50px;top:40px;font:800 60px P;color:#fff}
+.num{display:inline-block;width:78px;height:78px;border-radius:50%;background:linear-gradient(#ffe08a,#c8901f);color:#1a1206;text-align:center;font:800 52px/80px P;margin-right:18px;vertical-align:middle}
+.box{position:absolute;border-radius:28px;padding:26px;text-align:center;font:800 44px/1.2 P;color:#fff}
+</style></head><body>
+<div id="bg"></div><canvas id="pt" width="1080" height="1920" style="position:absolute;inset:0"></canvas><div id="red"></div>
+<div id="world">
+ <!-- HOOK -->
+ <div class="L" id="hook">
+  <div class="ab" id="barA" style="left:220px;top:500px;width:640px;height:640px;background:url(art/bar.png) center/contain no-repeat;clip-path:polygon(0 0,100% 0,100% 38%,0 62%)"></div>
+  <div class="ab" id="barB" style="left:220px;top:500px;width:640px;height:640px;background:url(art/bar.png) center/contain no-repeat;clip-path:polygon(0 62%,100% 38%,100% 100%,0 100%)"></div>
+  <svg class="ab" id="crack" style="left:220px;top:500px" width="640" height="640"><path d="M0 397 L120 372 L170 395 L260 340 L330 352 L410 300 L470 312 L640 243" stroke="#fff" stroke-width="6" fill="none" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/></svg>
+  <div class="ab stamp" id="st1" style="left:120px;top:330px">MAT KHAREEDO!</div>
+  <div class="ab stamp" id="st2" style="left:170px;top:1200px">BHAARI LOSS?!</div>
+  <div class="ab h1" id="panic" style="top:760px;font-size:96px;color:#fff;text-shadow:4px 0 #ff3b30,-4px 0 #3bd1ff">FULL PANIC MODE 😱</div>
+ </div>
+ <div class="ab h1" id="chill" style="top:780px;font-size:180px;color:#fff;text-shadow:0 0 60px rgba(245,196,81,.9)">Chill.</div>
+ <!-- S2 numbers -->
+ <div class="L" id="s2">
+  <div class="ab pill" id="s2p" style="left:330px;top:300px">24 CARAT · 10 GRAM</div>
+  <div class="ab" id="colL" style="left:170px;width:300px;bottom:620px;border-radius:24px 24px 8px 8px;background:linear-gradient(90deg,#8a5a0c,#f5c451 35%,#fff0b0 50%,#e0a93a 65%,#7a4f0a);box-shadow:0 0 60px rgba(245,196,81,.35)"></div>
+  <div class="ab" id="colR" style="left:610px;width:300px;bottom:620px;border-radius:24px 24px 8px 8px;background:linear-gradient(90deg,#8a5a0c,#f5c451 35%,#fff0b0 50%,#e0a93a 65%,#7a4f0a);box-shadow:0 0 60px rgba(245,196,81,.35)"></div>
+  <div class="ab" id="barL" style="left:180px;width:280px;height:280px;background:url(art/bar.png) center/contain no-repeat"></div>
+  <div class="ab" id="barR" style="left:620px;width:280px;height:280px;background:url(art/bar.png) center/contain no-repeat"></div>
+  <div class="ab gold" id="vL" style="left:120px;width:400px;text-align:center;font:800 96px P">₹1.65L</div>
+  <div class="ab gold" id="vR" style="left:560px;width:400px;text-align:center;font:800 96px P">₹1.27L</div>
+  <div class="ab" id="lL" style="left:120px;width:400px;top:1320px;text-align:center;font:800 44px P;color:#fff">Jan 2026 <span style="color:#f5c451">PEAK</span></div>
+  <div class="ab" id="lR" style="left:560px;width:400px;top:1320px;text-align:center;font:800 44px P;color:#fff">Aaj · 4 Dec</div>
+  <div class="ab stamp" id="pct" style="left:330px;top:250px;font-size:110px;padding:0 34px">−23%</div>
+ </div>
+ <!-- S3 reasons -->
+ <div class="L" id="s3">
+  <div class="ab h1 gold" id="s3h" style="top:320px">GIRA KYUN? 3 WAJAH</div>
+  <div class="card" id="c1"><div class="ct"><span class="num">1</span>Interest rates ↑</div>
+   <div class="box" id="fdb" style="left:50px;top:200px;width:330px;height:300px;background:linear-gradient(#1c6b3a,#0d3a1f);border:3px solid #2ecc71">FD / Bonds<div style="font-size:110px;color:#7dffb0;margin-top:10px">%</div><div style="font-size:36px;color:#b9ffd2">byaaj milta hai ✓</div></div>
+   <div class="box" id="gdb" style="right:50px;top:200px;width:330px;height:300px;background:linear-gradient(#4a3510,#22180a);border:3px solid #f5c451">Gold<div style="font-size:110px;color:#ffd166;margin-top:10px">0%</div><div style="font-size:36px;color:#ffe7a3">byaaj zero ✗</div></div>
+   <div class="ab" id="inv" style="left:0;right:0;top:600px;text-align:center;font:800 46px P;color:#fff">Bade investors: <span style="color:#f5c451">Gold</span> → <span style="color:#2ecc71">Bonds</span></div>
+   <div id="coins"></div></div>
+  <div class="card" id="c2"><div class="ct"><span class="num">2</span>Dollar strong 💪</div>
+   <div class="ab" id="dol" style="left:90px;bottom:90px;width:230px;border-radius:20px 20px 8px 8px;background:linear-gradient(90deg,#0f6a33,#2ecc71 45%,#9dffc2 55%,#169146);text-align:center;font:800 150px P;color:#fff;overflow:hidden">$</div>
+   <div class="ab" id="glb" style="left:400px;top:190px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4fa3ff,#123e7a 70%);border:4px solid rgba(255,255,255,.5);font:800 56px P;color:#fff;text-align:center;line-height:420px">€ ¥ ₹ £</div>
+   <div class="ab pill" id="meh" style="left:440px;top:640px;font-size:44px;color:#fff;border-color:#ff6b5b;background:rgba(255,80,60,.2)">Gold = mehenga ↑</div>
+   <div class="ab stamp" id="dem" style="left:420px;top:180px;font-size:70px;transform:rotate(-8deg)">DEMAND ↓</div></div>
+  <div class="card" id="c3"><div class="ct"><span class="num">3</span>Rally bahut tez</div>
+   <svg class="ab" style="left:0;top:0" width="940" height="820" id="hill"></svg></div>
+ </div>
+ <div class="ab h1" id="q" style="top:600px;font-size:420px;color:#f5c451;text-shadow:0 0 80px rgba(245,196,81,.7)">?</div>
+ <!-- S5 history -->
+ <div class="L" id="s5">
+  <div class="ab h1" id="koi" style="top:700px;font-size:96px;color:#fff">Koi nahi jaanta 🤷</div>
+  <div class="ab h1 gold" id="s5h" style="top:320px">HISTORY KA PATTERN</div>
+  <svg class="ab" id="ch" style="left:0;top:0" width="1080" height="1920"></svg>
+ </div>
+ <div class="ab h1" id="end" style="top:1250px;font-size:56px;color:#fff">Badi rally <span style="color:#f5c451">→</span> lamba correction</div>
+</div>
+<svg id="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/></filter><rect width="1080" height="1920" filter="url(#n)"/></svg>
+<div id="cap"></div>
+<script>
+let T, CAPS;
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = k => 1 - Math.pow(1 - k, 3), eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2,
+  back = k => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2) }, lerp = (a, b, k) => a + (b - a) * k, $ = id => document.getElementById(id);
+const vis = (id, o, tr = '') => { const e = $(id); e.style.opacity = o; e.style.display = o > 0.001 ? '' : 'none'; if (tr !== null) e.style.transform = tr };
+const pop = (t, a, b, d = .3) => { const k = lin(t, a, a + d) * (b == null ? 1 : 1 - lin(t, b, b + .25)); return [k, `scale(${k > 0 ? back(lin(t, a, a + d)) : .6})`] };
+// data (USD/oz, approx monthly turning points)
+const A = [[1975, 175], [1976.6, 105], [1978, 170], [1979, 225], [1979.75, 400], [1980.05, 850], [1980.3, 520], [1980.75, 660], [1981.5, 410], [1982.5, 300], [1983.1, 500], [1984, 360], [1985.2, 300], [1987.9, 500], [1989, 380], [1990, 400], [1993.5, 400], [1996, 400], [1999.6, 255], [2001.3, 260], [2003, 360], [2005, 430], [2006.4, 700], [2007.5, 670], [2008.05, 880]];
+const Bd = [[2008, 870], [2008.8, 730], [2009.9, 1150], [2010.9, 1400], [2011.67, 1921], [2012.7, 1780], [2013.5, 1230], [2014.5, 1320], [2015.95, 1050], [2016.5, 1360], [2017, 1150], [2018, 1330], [2018.7, 1180], [2019.7, 1520], [2020.2, 1480], [2020.6, 2067], [2021, 1850]];
+const OV = A.concat(Bd.slice(1)).concat([[2022, 1800], [2023, 1950], [2024, 2050], [2024.9, 2650], [2025.3, 3300], [2025.8, 4100], [2026.08, 5589], [2026.5, 4000], [2026.88, 3860]]);
+function chart(data, x0, x1, y0, y1, box, prog, log) {
+  const [L, R, Tp, Bt] = box, X = x => L + (x - x0) / (x1 - x0) * (R - L), Y = y => log ? Bt - (Math.log(y) - Math.log(y0)) / (Math.log(y1) - Math.log(y0)) * (Bt - Tp) : Bt - (y - y0) / (y1 - y0) * (Bt - Tp);
+  const xe = lerp(data[0][0], data[data.length - 1][0], prog); let pts = [];
+  for (let i = 0; i < data.length; i++) { const [x, y] = data[i]; if (x <= xe) pts.push([X(x), Y(y)]); else { const [px, py] = data[i - 1]; const k = (xe - px) / (x - px); pts.push([X(xe), Y(lerp(py, y, k))]); break } }
+  return { X, Y, pts, d: pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ') };
+}
+const line = (c, col = '#f5c451') => c.pts.length > 1 ? `<path d="${c.d} L${c.pts[c.pts.length - 1][0]} ${c.pts[0][1] * 0 + 1150} L${c.pts[0][0]} 1150 Z" fill="url(#ga)" opacity=".5"/><path d="${c.d}" stroke="${col}" stroke-width="16" fill="none" opacity=".35" filter="url(#bl)"/><path d="${c.d}" stroke="${col}" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${c.pts[c.pts.length - 1][0]}" cy="${c.pts[c.pts.length - 1][1]}" r="12" fill="#fff"/>` : '';
+const tag = (x, y, s, col, o, anchor = 'middle', size = 40) => o > 0 ? `<g opacity="${o}"><text x="${x}" y="${y}" font-family="P" font-weight="800" font-size="${size}" fill="${col}" text-anchor="${anchor}" style="filter:drop-shadow(0 2px 10px #000)">${s}</text></g>` : '';
+const axis = (box, ticks, X, Y, yt, fmt) => { const [L, R, Tp, Bt] = box; let s = `<path d="M${L} ${Bt} H${R}" stroke="rgba(255,255,255,.35)" stroke-width="3"/>`;
+  ticks.forEach(x => s += `<text x="${X(x)}" y="${Bt + 50}" font-family="P" font-weight="700" font-size="32" fill="rgba(255,255,255,.6)" text-anchor="middle">${x}</text>`);
+  yt.forEach(y => s += `<path d="M${L} ${Y(y)} H${R}" stroke="rgba(255,255,255,.08)" stroke-width="2"/><text x="${L - 14}" y="${Y(y) + 10}" font-family="P" font-weight="700" font-size="28" fill="rgba(255,255,255,.45)" text-anchor="end">${fmt(y)}</text>`); return s };
+const DEFS = `<defs><filter id="bl"><feGaussianBlur stdDeviation="8"/></filter><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5c451" stop-opacity=".45"/><stop offset="1" stop-color="#f5c451" stop-opacity="0"/></linearGradient></defs>`;
+function history(t) {
+  const k = T; let s = DEFS; const box = [140, 1000, 480, 1150];
+  if (t < k.y2011 - .1) { // chart A
+    const o = lin(t, k.y1980 - .3, k.y1980) * (1 - lin(t, k.y2011 - .4, k.y2011 - .1));
+    const c = chart(A, 1975, 2009, 0, 1000, box, eio(lin(t, k.y1980, k.saal28 + .2)), false);
+    s += `<g opacity="${o}">` + axis(box, [1975, 1985, 1995, 2005], c.X, c.Y, [250, 500, 750, 1000], y => '$' + y) + line(c);
+    const pk = lin(t, k.p850 - .1, k.p850 + .3);
+    if (pk > 0) s += `<path d="M${c.X(1980.05)} ${c.Y(850)} H${c.X(1980.05) + (c.X(2008.05) - c.X(1980.05)) * eo(lin(t, k.p850, k.saal28))}" stroke="#fff" stroke-width="4" stroke-dasharray="14 12" opacity=".8"/><circle cx="${c.X(1980.05)}" cy="${c.Y(850)}" r="${18 * back(pk)}" fill="#ff3b30" stroke="#fff" stroke-width="5"/>` + tag(c.X(1980.05) + 30, c.Y(850) - 30, '$850 · 1980', '#fff', pk, 'start', 46);
+    const sk = eo(lin(t, k.saal28 - .2, k.saal28 + .3));
+    if (sk > 0) { const xa = c.X(1980.05), xb = c.X(2008.05), y = c.Y(850) + 120; s += `<path d="M${xa} ${y} H${xa + (xb - xa) * sk}" stroke="#f5c451" stroke-width="8" stroke-linecap="round"/><path d="M${xa} ${y - 20} v40 M${xa + (xb - xa) * sk} ${y - 20} v40" stroke="#f5c451" stroke-width="8"/>` + tag((xa + xb) / 2 + 40, y + 110, '28 SAAL ⏳', '#f5c451', sk, 'middle', 80) }
+    s += '</g>';
+  } else if (t < k.pattern) { // chart B
+    const o = lin(t, k.y2011 - .1, k.y2011 + .2) * (1 - lin(t, k.pattern - .3, k.pattern));
+    const c = chart(Bd, 2008, 2021.2, 500, 2200, box, eio(lin(t, k.y2011, k.y2020 + .3)), false);
+    s += `<g opacity="${o}">` + axis(box, [2008, 2012, 2016, 2020], c.X, c.Y, [1000, 1500, 2000], y => '$' + y.toLocaleString('en-US')) + line(c);
+    const pk = lin(t, k.p1900 - .2, k.p1900 + .2);
+    if (pk > 0) s += `<circle cx="${c.X(2011.67)}" cy="${c.Y(1921)}" r="${18 * back(pk)}" fill="#ff3b30" stroke="#fff" stroke-width="5"/>` + tag(c.X(2011.67), c.Y(1921) - 40, '$1,900 · 2011', '#fff', pk, 'middle', 46);
+    const dk = eo(lin(t, k.p45 - .2, k.p45 + .4));
+    if (dk > 0) { const xa = c.X(2011.67) + 40, ya = c.Y(1921), yb = c.Y(1050); s += `<path d="M${xa + 60} ${ya + 20} V${ya + 20 + (yb - ya - 20) * dk}" stroke="#ff3b30" stroke-width="12" stroke-linecap="round"/><path d="M${xa + 36} ${ya + (yb - ya) * dk - 10} l24 34 l24 -34" stroke="#ff3b30" stroke-width="12" fill="none" stroke-linejoin="round"/>` + tag(xa + 110, (ya + yb) / 2 + 20, '−45%', '#ff3b30', dk, 'start', 88) }
+    const rk = lin(t, k.record - .1, k.record + .3);
+    if (rk > 0) s += `<circle cx="${c.X(2020.6)}" cy="${c.Y(2067)}" r="${20 * back(rk)}" fill="#2ecc71" stroke="#fff" stroke-width="5"/>` + tag(c.X(2020.6) - 10, c.Y(2067) - 46, 'Naya record · 2020', '#2ecc71', rk, 'end', 44);
+    s += '</g>';
+  } else { // overview, log scale
+    const o = lin(t, k.pattern, k.pattern + .4);
+    const c = chart(OV, 1975, 2027, 90, 7000, box, eio(lin(t, k.pattern, k.pattern + 1.6)), true);
+    s += `<g opacity="${o}">`;
+    const zk = lin(t, k.correction - .4, k.correction + .2);
+    [[1980.05, 2001.3], [2011.67, 2019]].forEach(([a, b], i) => { const kk = lin(t, k.correction - .4 + i * .35, k.correction + i * .35); if (kk > 0) s += `<rect x="${c.X(a)}" y="480" width="${(c.X(b) - c.X(a)) * eo(kk)}" height="670" fill="rgba(255,90,60,.16)" stroke="rgba(255,90,60,.6)" stroke-width="3" stroke-dasharray="10 8"/>` + tag((c.X(a) + c.X(b)) / 2, 540, 'correction', '#ff8a70', kk, 'middle', 34) });
+    const qk = lin(t, k.correction + .6, k.correction + 1); if (qk > 0) s += `<rect x="${c.X(2026.08)}" y="480" width="${c.X(2027) - c.X(2026.08)}" height="670" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.4)" stroke-width="3" stroke-dasharray="10 8" opacity="${qk}"/>` + tag(c.X(2026.5), 620, '?', '#fff', qk, 'middle', 90);
+    s += axis(box, [1980, 1990, 2000, 2010, 2020], c.X, c.Y, [100, 500, 1000, 2000, 5000], y => '$' + y) + line(c);
+    s += tag(c.X(2026.08) - 10, c.Y(5589) - 34, '2026', '#fff', lin(t, k.pattern + 1.5, k.pattern + 1.8), 'end', 40) + '</g>';
+  }
+  return s;
+}
+function hill(t) {
+  const k = T; let s = `<path d="M60 760 C 300 740, 500 500, 880 200" stroke="#f5c451" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M60 760 C 300 740, 500 500, 880 200 L880 780 L60 780Z" fill="rgba(245,196,81,.12)"/>`;
+  const bez = u => { const p0 = [60, 760], p1 = [300, 740], p2 = [500, 500], p3 = [880, 200], m = 1 - u; return [0, 1].map(i => m * m * m * p0[i] + 3 * m * m * u * p1[i] + 3 * m * u * u * p2[i] + u * u * u * p3[i]) };
+  const up = eio(lin(t, k.teen + .3, k.girte - .2)), down = eio(lin(t, k.girte, k.girte + 1.2));
+  for (let i = 0; i < 16; i++) { const base = (i / 16) * .35, u = cl(base + up * .6 - down * (.6 + base) + .02); const p = bez(u), bob = Math.abs(Math.sin(t * 14 + i)) * 10; const col = down > 0 ? '#ff5b4a' : '#fff';
+    s += `<circle cx="${p[0]}" cy="${p[1] - 26 - bob}" r="13" fill="${col}"/><path d="M${p[0]} ${p[1] - 14 - bob} v18" stroke="${col}" stroke-width="7" stroke-linecap="round"/>` }
+  s += tag(470, 330, down > 0 ? 'Sab ek saath ↓' : 'Sab ek taraf ↑', down > 0 ? '#ff5b4a' : '#2ecc71', lin(t, k.taraf - .2, k.taraf + .2), 'middle', 54);
+  return s;
+}
+function renderAt(t) {
+  const k = T;
+  // particles
+  const cx = $('pt').getContext('2d'); cx.clearRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 46; i++) { const x = (i * 197) % 1080 + Math.sin(t * .4 + i) * 30, y = 1920 - ((i * 331 + t * (20 + i % 7 * 6)) % 2100), r = 2 + i % 5 * 1.6; cx.fillStyle = `rgba(245,196,81,${.08 + (i % 4) * .05})`; cx.beginPath(); cx.arc(x, y, r, 0, 7); cx.fill() }
+  // hook
+  const ho = 1 - lin(t, k.chill + .1, k.chill + .6); vis('hook', ho, '');
+  if (ho > 0) {
+    const fl = Math.sin(t * 2) * 10, cr = lin(t, k.loss - .1, k.loss + .3), fall = eio(lin(t, k.loss + .25, k.chill)), frz = t > k.chill ? 1 : 0;
+    const shake = t > k.loss && t < k.chill ? `translate(${Math.sin(t * 70) * 10}px,${Math.cos(t * 55) * 8}px)` : '';
+    $('barA').style.transform = `translate(${-fall * 140}px,${fl - fall * 120 + fall * fall * 900}px) rotate(${-fall * 28}deg)`;
+    $('barB').style.transform = `translate(${fall * 120}px,${fl + fall * fall * 1100}px) rotate(${fall * 22}deg)`;
+    $('hook').style.filter = t > k.chill ? `grayscale(${lin(t, k.chill, k.chill + .3)})` : ''; $('hook').style.transform = shake;
+    const ck = $('crack').firstElementChild; ck.style.strokeDashoffset = 1 - cr; $('crack').style.opacity = cr * (1 - lin(t, k.loss + .25, k.loss + .5)); $('crack').style.transform = `translateY(${fl}px)`;
+    let [o, tr] = pop(t, 1.8, null); vis('st1', o, tr + ' rotate(-6deg)');
+    [o, tr] = pop(t, k.loss, null); vis('st2', o, tr + ' rotate(5deg)');
+    [o, tr] = pop(t, k.panic, null, .2); vis('panic', o, tr + ` translateX(${Math.sin(t * 40) * 6}px)`);
+  }
+  $('red').style.opacity = (lin(t, k.loss, k.loss + .2) * (1 - lin(t, k.chill, k.chill + .3))) * (.7 + .3 * Math.sin(t * 12));
+  { const kk = lin(t, k.chill, k.chill + .25) * (1 - lin(t, k.jan - .5, k.jan - .1)); vis('chill', kk, `scale(${1.3 - .3 * eo(lin(t, k.chill, k.chill + .4))})`) }
+  // S2
+  const s2 = lin(t, k.jan - .3, k.jan) * (1 - lin(t, k.kyun - .2, k.kyun + .1)); vis('s2', s2, '');
+  if (s2 > 0) {
+    vis('s2p', lin(t, k.jan - .3, k.jan) * (1 - lin(t, k.pct - .2, k.pct)), '');
+    const hL = 520 * eo(lin(t, k.jan, k.p165 + .2)), hR = (t < k.aaj ? 0 : 520 * (1 - (38 / 165) * eo(lin(t, k.aaj + .2, k.p127 + .4))));
+    $('colL').style.height = hL + 'px'; $('colR').style.height = hR + 'px';
+    $('barL').style.top = (1300 - hL - 250) + 'px'; $('barR').style.top = (1300 - hR - 250) + 'px'; $('barR').style.opacity = hR > 5 ? 1 : 0;
+    const vL = 1.65 * eo(lin(t, k.jan, k.p165 + .2)), vR = 1.65 - .38 * eo(lin(t, k.aaj + .2, k.p127 + .4));
+    $('vL').textContent = '₹' + vL.toFixed(2) + 'L'; $('vL').style.top = (1300 - hL - 360) + 'px';
+    $('vR').textContent = '₹' + vR.toFixed(2) + 'L'; $('vR').style.top = (1300 - hR - 360) + 'px'; $('vR').style.opacity = hR > 5 ? 1 : 0;
+    $('lR').style.opacity = lin(t, k.aaj, k.aaj + .3);
+    const [o, tr] = pop(t, k.pct, null); vis('pct', o, tr + ' rotate(-6deg)');
+  }
+  // S3
+  const s3 = lin(t, k.kyun - .1, k.kyun + .2) * (1 - lin(t, k.scene - .7, k.scene - .4)); vis('s3', s3, '');
+  if (s3 > 0) {
+    const cards = [['c1', k.ek, k.do], ['c2', k.do, k.teen], ['c3', k.teen, 99]];
+    cards.forEach(([id, a, b]) => { const kin = eo(lin(t, a - .2, a + .2)), kout = eio(lin(t, b - .3, b)); vis(id, kin * (1 - kout), `translateX(${(1 - kin) * 900 - kout * 900}px) rotate(${(1 - kin) * 6 - kout * 6}deg)`) });
+    let [o, tr] = pop(t, k.ek + .5, null); vis('fdb', o, tr); [o, tr] = pop(t, k.ek + .8, null); vis('gdb', o, tr); vis('inv', lin(t, k.shift - .3, k.shift), '');
+    let cs = ''; if (t > k.shift - .3) for (let i = 0; i < 6; i++) { const ph = ((t - k.shift + .3) * 1.3 + i / 6) % 1; const x = lerp(700, 220, eio(ph)), y = 360 - Math.sin(Math.PI * ph) * 200; cs += `<div style="position:absolute;left:${x}px;top:${y}px;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff2b5,#e0a93a 60%,#8a5a0c);border:3px solid #6b4508;font:800 34px/58px P;color:#5a3a06;text-align:center">₹</div>` } $('coins').innerHTML = cs;
+    const dh = 520 * eo(lin(t, k.strong - .3, k.strong + .4)); $('dol').style.height = dh + 'px'; $('dol').style.lineHeight = dh + 'px';
+    [o, tr] = pop(t, k.do + .6, null); vis('glb', o, tr + ` rotate(${Math.sin(t) * 8}deg)`); [o, tr] = pop(t, k.mehenga - .1, null); vis('meh', o, tr); [o, tr] = pop(t, k.demand, null); vis('dem', o, tr + ' rotate(-8deg)');
+    $('hill').innerHTML = hill(t);
+  }
+  { const kk = lin(t, k.scene - .6, k.scene - .3) * (1 - lin(t, k.koi - .1, k.koi + .2)); vis('q', kk, `scale(${.7 + .3 * back(lin(t, k.scene - .6, k.scene))}) rotate(${Math.sin(t * 6) * 6}deg)`) }
+  // S5
+  const s5 = lin(t, k.koi - .1, k.koi + .2); vis('s5', s5, '');
+  if (s5 > 0) { vis('koi', lin(t, k.koi - .1, k.koi + .2) * (1 - lin(t, k.y1980 - .6, k.y1980 - .3)), ''); vis('s5h', lin(t, k.y1980 - .8, k.y1980 - .4), ''); $('ch').innerHTML = history(t) }
+  vis('end', lin(t, k.correction - .2, k.correction + .3), '');
+  const cap = CAPS.find(c => t >= c[0] && t < c[1]); $('cap').innerHTML = cap ? cap[2] : '';
+}
+(async () => { const TL = await (await fetch('timeline.json')).json(); T = TL.T; CAPS = TL.caps;
+  await document.fonts.ready; await new Promise(r => { const i = new Image(); i.onload = r; i.src = 'art/bar.png' }); renderAt(0); window.READY = true })();
+</script></body></html>
