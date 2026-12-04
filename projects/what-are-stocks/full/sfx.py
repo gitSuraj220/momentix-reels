@@ -16,6 +16,9 @@ for t, an in sorted(C['cues']):
     if an == 'pop': add(t, bank('pro_pop_in/round'), .22)
     elif an in ('left', 'right', 'up'): add(t - .1, bank('swish/soft'), .2)
     elif an == 'fade': add(t, bank('ui_pop/step'), .1)
+    elif an == 'drop': add(t + .3, bank('knock/wood'), .3)
+    elif an == 'slam': add(t + .25, bank('impact/punch'), .4)
+for t, sid, g in C.get('extra', []): add(t, bank(sid), g)
 add(0, bank('ui_pop/step'), 0)
 for tt in C['titles']: add(tt - .2, bank('whoosh_fast/tight'), .25); add(tt, bank('impact/punch'), .35)
 L = int(END * SR); sfx = mix[:L]
