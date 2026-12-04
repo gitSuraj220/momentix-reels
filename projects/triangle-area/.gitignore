@@ -1,0 +1,4 @@
+final/
+build/
+vo/*.wav
+vo/*.mp3

@@ -1,0 +1,178 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:CV;font-weight:700;src:url(fonts/caveat-latin-700-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#05060d}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 900px 1100px at 540px 820px,#1d2150 0%,#0d1030 45%,#05060d 80%)}
+#floor{position:absolute;left:0;right:0;top:1218px;height:702px;background:linear-gradient(#0c0f2a,#05060d 70%)}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay}
+svg#S{position:absolute;inset:0}
+#paper{position:absolute;left:110px;top:430px;width:860px;height:980px;background:#fbf8ef;border-radius:10px;box-shadow:0 40px 80px rgba(0,0,0,.6);
+  background-image:repeating-linear-gradient(transparent 0 69px,#c8d6ef 69px 71px);transform-origin:50% 100%}
+#paper .m{position:absolute;left:96px;top:0;bottom:0;width:3px;background:#f08b8b}
+#paper .q{position:absolute;left:130px;top:62px;font:700 58px/70px CV;color:#1d2a6b;width:700px}
+#paper .ans{position:absolute;left:130px;top:690px;font:700 92px CV;color:#1a3fbf}
+#cap{position:absolute;left:60px;right:60px;top:1420px;text-align:center;font:800 54px/1.25 P;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.8)}
+#cap b{color:#ffd166}
+.chip{position:absolute;font:800 46px P;color:#fff;padding:12px 30px;border-radius:60px;border:3px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);backdrop-filter:blur(8px);white-space:nowrap}
+#formula{position:absolute;left:0;right:0;top:590px;text-align:center;font:800 84px P;color:#fff;white-space:nowrap}
+#formula span{display:inline-block;opacity:0}
+#formula .g{color:#ffd166;text-shadow:0 0 24px rgba(255,209,102,.7)}
+#formula .c{color:#7ee3ff;text-shadow:0 0 24px rgba(63,214,255,.7)}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.62em;line-height:1}
+.fr i{font-style:normal}.fr hr{width:100%;border:0;border-top:7px solid currentColor;margin:4px 0}
+</style></head><body>
+<div id="bg"></div><div id="floor"></div>
+<svg id="grain" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/></filter><rect width="1080" height="1920" filter="url(#n)"/></svg>
+<div id="paper"><div class="m"></div><div class="q">Q.3 &nbsp;Find the area of the triangle.<br><span style="font-size:46px;color:#6b6b8f">(2 marks)</span></div>
+ <svg style="position:absolute;left:250px;top:250px" width="380" height="360"><path d="M20 320 L360 320 L230 30 Z" fill="none" stroke="#1d2a6b" stroke-width="6" stroke-linejoin="round"/><path d="M230 30 V320" stroke="#1d2a6b" stroke-width="4" stroke-dasharray="12 10"/>
+  <text x="185" y="356" font-family="CV" font-weight="700" font-size="44" fill="#1d2a6b">b</text><text x="245" y="200" font-family="CV" font-weight="700" font-size="44" fill="#1d2a6b">h</text></svg>
+ <div class="ans">A = <span id="half">½</span> × b × h</div>
+ <svg style="position:absolute;left:0;top:0;overflow:visible" width="860" height="980"><ellipse id="ring" cx="300" cy="755" rx="70" ry="78" fill="none" stroke="#e0332b" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" transform="rotate(-12 300 755)"/>
+  <text id="qm" x="730" y="600" font-family="P" font-weight="800" font-size="240" fill="#e0332b" text-anchor="middle" opacity="0">?</text></svg>
+</div>
+<svg id="S" width="1080" height="1920"><defs>
+ <filter id="blur18"><feGaussianBlur stdDeviation="18"/></filter><filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter><filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+ <linearGradient id="gV" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c3b2ff" stop-opacity=".78"/><stop offset=".45" stop-color="#7c5cf2" stop-opacity=".6"/><stop offset="1" stop-color="#3a2499" stop-opacity=".72"/></linearGradient>
+ <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c8f6ff" stop-opacity=".82"/><stop offset=".45" stop-color="#3fd6ff" stop-opacity=".6"/><stop offset="1" stop-color="#0b7fb3" stop-opacity=".75"/></linearGradient>
+ <linearGradient id="spec" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <linearGradient id="refl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <mask id="rmask" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect x="0" y="1218" width="1080" height="260" fill="url(#refl)"/></mask>
+</defs><g id="world"></g></svg>
+<div id="formula"></div>
+<div class="chip" id="chip1" style="left:250px;top:390px;font-size:54px;opacity:0">1 cut ✂️ · 2 spins ↻</div>
+<div class="chip" id="rat" style="left:190px;top:420px;opacity:0;border-color:#ff6b6b">Ratta <span style="color:#ff6b6b">✗</span></div>
+<div class="chip" id="log" style="left:590px;top:420px;opacity:0;border-color:#2ecc71">Logic <span style="color:#2ecc71">✓</span></div>
+<div class="chip" id="fol" style="left:350px;top:600px;font-size:60px;opacity:0;background:#e0332b;border-color:#fff">FOLLOW +</div>
+<div id="cap"></div>
+<script>
+let T, CAPS;
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = k => 1 - Math.pow(1 - k, 3), eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2,
+  back = k => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2) }, lerp = (a, b, k) => a + (b - a) * k;
+// geometry
+const B1 = [160, 1200], C = [920, 1200], A = [620, 560], H = 880;
+const L = [(A[0] + B1[0]) / 2, H], R = [(A[0] + C[0]) / 2, H], F = [A[0], H];
+const rot = (p, c, a) => { const s = Math.sin(a), co = Math.cos(a), x = p[0] - c[0], y = p[1] - c[1]; return [c[0] + x * co - y * s, c[1] + x * s + y * co] };
+const pts = P => P.map(p => p.map(v => v.toFixed(1)).join(',')).join(' ');
+const D = 20; // glass thickness
+function glass(P, grad, edge, o = {}) {
+  const lift = o.lift || 0, op = o.op == null ? 1 : o.op, glow = o.glow || 0;
+  let s = `<g opacity="${op}">`;
+  s += `<polygon points="${pts(P.map(p => [p[0] + 10 + lift * 30, p[1] + 34 + lift * 60]))}" fill="#000" opacity="${.55 - lift * .2}" filter="url(#blur18)"/>`;
+  // thickness: offset face + side quads
+  const Q = P.map(p => [p[0], p[1] + D]);
+  s += `<polygon points="${pts(Q)}" fill="${edge}" opacity=".55"/>`;
+  for (let i = 0; i < P.length; i++) { const j = (i + 1) % P.length; s += `<polygon points="${pts([P[i], P[j], Q[j], Q[i]])}" fill="${edge}" opacity=".5"/>` }
+  s += `<polygon points="${pts(P)}" fill="url(#${grad})"/>`;
+  // inner glow + specular band
+  const id = 'c' + Math.random().toString(36).slice(2, 8);
+  s += `<clipPath id="${id}"><polygon points="${pts(P)}"/></clipPath><g clip-path="url(#${id})">`;
+  s += `<polygon points="${pts(P)}" fill="none" stroke="${edge}" stroke-width="34" opacity=".55" filter="url(#blur6)"/>`;
+  const sx = o.spec || 0; s += `<rect x="${-300 + sx}" y="0" width="160" height="1920" fill="url(#spec)" transform="rotate(25 540 900)" opacity=".7"/>`;
+  s += `</g>`;
+  s += `<polygon points="${pts(P)}" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="3.5" stroke-linejoin="round"/>`;
+  if (glow) s += `<polygon points="${pts(P)}" fill="#fff" opacity="${glow * .55}"/><polygon points="${pts(P)}" fill="none" stroke="#fff" stroke-width="10" opacity="${glow}" filter="url(#blur6)"/>`;
+  return s + '</g>';
+}
+const lbl = (x, y, s, o = 1, c = '#ffd166', size = 72) => o > 0 ? `<text x="${x}" y="${y}" font-family="P" font-weight="800" font-style="italic" font-size="${size}" fill="${c}" text-anchor="middle" opacity="${o}" style="filter:drop-shadow(0 0 14px ${c})">${s}</text>` : '';
+function dot(p, o, r = 14) { return o > 0 ? `<circle cx="${p[0]}" cy="${p[1]}" r="${r * 2.2}" fill="#ffd166" opacity="${o * .3}" filter="url(#blur6)"/><circle cx="${p[0]}" cy="${p[1]}" r="${r}" fill="#ffd166" stroke="#fff" stroke-width="4" opacity="${o}"/>` : '' }
+function tick(p, q, o) { const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy), nx = -dy / l * 18, ny = dx / l * 18;
+  return `<path d="M${m[0] - nx} ${m[1] - ny} L${m[0] + nx} ${m[1] + ny}" stroke="#ffd166" stroke-width="7" stroke-linecap="round" opacity="${o}"/>` }
+
+function scene(t) {
+  const k = T; let s = '';
+  // triangle drop-in
+  const drop = back(lin(t, k.ek + .15, k.ek + .85)), dy = (1 - drop) * -1100, visT = t >= k.ek + .15;
+  if (!visT) return '';
+  const sh = p => [p[0], p[1] + dy];
+  const sep = eo(lin(t, k.kaat + .3, k.kaat + .8)) * (1 - eo(lin(t, k.beech, k.beech + .5))); // gap after cut
+  const sep2 = eo(lin(t, k.kaato + .2, k.kaato + .7)) * (1 - eo(lin(t, k.beech, k.beech + .5)));
+  const cut1 = t >= k.kaat + .3, cut2 = t >= k.kaato + .2;
+  const a1 = Math.PI * eio(lin(t, k.ghum1, k.fit1)), a2 = -Math.PI * eio(lin(t, k.ghum2, k.fit2));
+  const l1 = Math.sin(Math.PI * lin(t, k.ghum1, k.fit1)), l2 = Math.sin(Math.PI * lin(t, k.ghum2, k.fit2));
+  const f1 = 1 - lin(t, k.fit1, k.fit1 + .45), f2 = 1 - lin(t, k.fit2, k.fit2 + .45);
+  const g1 = t >= k.fit1 ? f1 : 0, g2 = t >= k.fit2 ? f2 : 0;
+  const pulse = t > k.kuch && t < k.kuch + 1.6 ? Math.max(0, Math.sin((t - k.kuch) * 8)) * .35 : 0;
+  const rect = lin(t, k.arre, k.arre + .5);
+  const spec = ((t * 160) % 1700);
+  let pieces = [];
+  if (!cut1) pieces.push([[A, B1, C].map(sh), 'gV', '#5b3fd6', {}]);
+  else {
+    const up = -sep * 26, sx = sep2 * 14;
+    pieces.push([[L, B1, C, R].map(sh), 'gV', '#5b3fd6', { glow: pulse * (t > k.kuch + .8 ? 0 : 1) }]);
+    if (!cut2) pieces.push([[A, L, R].map(p => sh([p[0], p[1] + up])), 'gC', '#0d8fc4', {}]);
+    else {
+      let P1 = [A, L, F].map(p => [p[0] - sx, p[1] + up]).map(p => rot(p, L, a1));
+      let P2 = [A, F, R].map(p => [p[0] + sx, p[1] + up]).map(p => rot(p, R, a2));
+      // lift during spin: scale about pivot
+      const sc = (P, c, l) => P.map(p => [c[0] + (p[0] - c[0]) * (1 + .07 * l), c[1] + (p[1] - c[1]) * (1 + .07 * l) - 26 * l]);
+      P1 = sc(P1, L, l1); P2 = sc(P2, R, l2);
+      pieces.push([P1.map(sh), 'gC', '#0d8fc4', { lift: l1, glow: Math.max(g1, pulse * (t > k.kuch + .3 && t < k.kuch + 1.1 ? 1 : 0)) }]);
+      pieces.push([P2.map(sh), 'gC', '#0d8fc4', { lift: l2, glow: Math.max(g2, pulse * (t > k.kuch + .3 && t < k.kuch + 1.1 ? 1 : 0)) }]);
+    }
+  }
+  // reflection
+  let refl = pieces.map(([P, g, e]) => glass(P.map(p => [p[0], 2 * 1218 - p[1] + 2 * D]), g, e, { op: .9 })).join('');
+  s += `<g mask="url(#rmask)">${refl}</g>`;
+  // rectangle aura
+  if (rect > 0) s += `<rect x="${B1[0] - 14}" y="${H - 14}" width="${C[0] - B1[0] + 28}" height="${1200 - H + 28}" rx="10" fill="none" stroke="#ffd166" stroke-width="10" opacity="${rect * .9}" filter="url(#blur6)"/>`;
+  s += pieces.map(([P, g, e, o]) => glass(P, g, e, Object.assign({ spec }, o))).join('');
+  if (rect > 0) s += `<rect x="${B1[0] - 8}" y="${H - 8}" width="${(C[0] - B1[0] + 16) * eo(rect)}" height="${1200 - H + 16}" rx="8" fill="none" stroke="#ffd166" stroke-width="5" opacity="${rect}"/>`;
+  // labels: base b, height h
+  const lb = eo(lin(t, k.base, k.base + .4)) * (1 - lin(t, k.kaat, k.kaat + .3)) + eo(lin(t, k.bb, k.bb + .4));
+  if (lb > 0) { s += `<path d="M${B1[0]} ${1268 + dy} H${B1[0] + (C[0] - B1[0]) * cl(lb)}" stroke="#ffd166" stroke-width="7" stroke-linecap="round" opacity="${cl(lb)}"/>`; s += lbl(540, 1340 + dy, 'b', cl(lb)) }
+  const hk = lin(t, k.height, k.height + .6), ho = 1 - lin(t, k.ghum1 - .3, k.ghum1);
+  if (hk > 0 && ho > 0) { s += `<path d="M${A[0]} ${A[1] + dy} V${A[1] + dy + 640 * eo(hk)}" stroke="#fff" stroke-width="5" stroke-dasharray="16 12" opacity="${ho * .9}"/>`; s += lbl(A[0] + 56, 760 + dy, 'h', eo(hk) * ho * (1 - lin(t, k.kaat, k.kaat + .3))) }
+  // cut laser
+  const ck = lin(t, k.kaat - .15, k.kaat + .35);
+  if (ck > 0 && ck < 1) { const x = lerp(100, 980, eio(ck)); s += `<path d="M100 ${H} H${x}" stroke="#ff4d8d" stroke-width="7" filter="url(#blur3)"/><path d="M100 ${H} H${x}" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${H}" r="16" fill="#fff" filter="url(#blur6)"/>` }
+  const ck2 = lin(t, k.kaato - .1, k.kaato + .3);
+  if (ck2 > 0 && ck2 < 1) { const y = lerp(A[0] ? 520 : 0, 900, eio(ck2)); s += `<path d="M${F[0]} 520 V${y}" stroke="#ff4d8d" stroke-width="7" filter="url(#blur3)"/><path d="M${F[0]} 520 V${y}" stroke="#fff" stroke-width="3"/><circle cx="${F[0]}" cy="${y}" r="16" fill="#fff" filter="url(#blur6)"/>` }
+  // midpoints + ticks
+  const mk = eo(lin(t, k.beech, k.beech + .4)) * (1 - lin(t, k.arre, k.arre + .4));
+  if (mk > 0) { s += tick(A, L, mk) + tick(L, B1, mk) + tick(A, R, mk) + tick(R, C, mk);
+    const pr = (t - k.beech) % 1; s += `<circle cx="${L[0]}" cy="${H}" r="${20 + pr * 50}" fill="none" stroke="#ffd166" stroke-width="4" opacity="${mk * (1 - pr)}"/><circle cx="${R[0]}" cy="${H}" r="${20 + pr * 50}" fill="none" stroke="#ffd166" stroke-width="4" opacity="${mk * (1 - pr)}"/>`;
+    s += dot(L, mk) + dot(R, mk) }
+  // spin arcs
+  const arc = (c, r, a0, a, dir) => { const p0 = [c[0] + r * Math.cos(a0), c[1] + r * Math.sin(a0)], p1 = [c[0] + r * Math.cos(a0 + a), c[1] + r * Math.sin(a0 + a)]; return `M${p0[0]} ${p0[1]} A${r} ${r} 0 ${Math.abs(a) > Math.PI ? 1 : 0} ${dir} ${p1[0]} ${p1[1]}` };
+  const sk1 = lin(t, k.ghum1, k.fit1), so1 = 1 - lin(t, k.fit1, k.fit1 + .4);
+  if (sk1 > 0 && so1 > 0) { const r = Math.hypot(A[0] - L[0], A[1] - L[1]), a0 = Math.atan2(A[1] - L[1], A[0] - L[0]); s += `<path d="${arc(L, r + 30, a0, Math.PI * eio(sk1) * .999, 1)}" stroke="#ffd166" stroke-width="5" fill="none" stroke-dasharray="14 10" opacity="${so1}"/>` + lbl(L[0] - 40, H - r * .55, '180°', so1 * .95, '#fff', 54) }
+  const sk2 = lin(t, k.ghum2, k.fit2), so2 = 1 - lin(t, k.fit2, k.fit2 + .4);
+  if (sk2 > 0 && so2 > 0) { const r = Math.hypot(A[0] - R[0], A[1] - R[1]), a0 = Math.atan2(A[1] - R[1], A[0] - R[0]); s += `<path d="${arc(R, r + 30, a0, -Math.PI * eio(sk2) * .999, 0)}" stroke="#ffd166" stroke-width="5" fill="none" stroke-dasharray="14 10" opacity="${so2}"/>` + lbl(R[0] + 60, H - r * .5, '180°', so2 * .95, '#fff', 54) }
+  if (t > k.ghum1 - .2 && t < k.fit2 + .5) s += dot(L, 1 - lin(t, k.fit1 + .2, k.fit1 + .5), 11) + dot(R, cl(lin(t, k.ghum2 - .3, k.ghum2)) * (1 - lin(t, k.fit2 + .2, k.fit2 + .5)), 11);
+  // landing sparkles
+  [[k.fit1, B1], [k.fit2, C]].forEach(([ft, p]) => { const q = lin(t, ft, ft + .6); if (q > 0 && q < 1) for (let i = 0; i < 10; i++) { const an = i / 10 * 6.283, r = 20 + q * 110; s += `<circle cx="${p[0] + Math.cos(an) * r}" cy="${p[1] + Math.sin(an) * r * .6}" r="${7 * (1 - q)}" fill="#fff"/>` } });
+  // h/2 bracket
+  const hb = eo(lin(t, k.h2 - .3, k.h2 + .2));
+  if (hb > 0) { const x = C[0] + 40; s += `<path d="M${x - 14} ${H} h14 V${H + (1200 - H) * hb} h-14" stroke="#7ee3ff" stroke-width="7" fill="none" stroke-linejoin="round"/>` + `<text x="${x + 58}" y="${1060}" font-family="P" font-weight="800" font-style="italic" font-size="60" fill="#7ee3ff" text-anchor="middle" opacity="${hb}" style="filter:drop-shadow(0 0 14px #3fd6ff)"><tspan x="${x + 58}" dy="-22">h</tspan><tspan x="${x + 58}" dy="62">2</tspan></text><path d="M${x + 34} ${1064} h48" stroke="#7ee3ff" stroke-width="6" opacity="${hb}"/>` }
+  return s;
+}
+function renderAt(t) {
+  const k = T;
+  document.getElementById('world').innerHTML = scene(t);
+  // paper hook
+  const pp = document.getElementById('paper'), pin = eo(lin(t, 0, .45)), pout = eio(lin(t, k.ek, k.ek + .6));
+  pp.style.opacity = pout >= 1 ? 0 : 1;
+  pp.style.transform = `translateY(${(1 - pin) * 300 + pout * 1300}px) rotate(${-3 + pout * 22}deg) scale(${.96 + .04 * pin})`;
+  document.getElementById('ring').style.strokeDashoffset = 1 - eo(lin(t, k.half, k.half + .5));
+  const q = document.getElementById('qm'); const qk = lin(t, k.kahan, k.kahan + .35); q.setAttribute('opacity', qk > 0 ? 1 : 0); q.setAttribute('transform', `translate(730 520) scale(${qk > 0 ? back(qk) : 0}) rotate(${Math.sin(t * 10) * 6 * qk}) translate(-730 -520)`);
+  const hf = document.getElementById('half'); hf.style.display = 'inline-block'; hf.style.transform = t > k.half ? `rotate(${Math.sin(t * 22) * 7 * (1 - lin(t, k.half + .6, k.half + 1))}deg)` : '';
+  // chips
+  const c1 = document.getElementById('chip1'), c1k = lin(t, k.ek + .1, k.ek + .4) * (1 - lin(t, k.base - .2, k.base));
+  c1.style.opacity = c1k; c1.style.transform = `scale(${.8 + .2 * eo(c1k)})`;
+  const chip = (id, a, b) => { const e = document.getElementById(id), kk = lin(t, a, a + .3) * (b ? 1 - lin(t, b, b + .25) : 1); e.style.opacity = kk; e.style.transform = `scale(${kk > 0 ? back(lin(t, a, a + .3)) : .5})` };
+  chip('rat', k.ratta, k.aise); chip('log', k.logic, k.aise);
+  const fo = document.getElementById('fol'); chip('fol', k.aise + .1); if (t > k.aise + .4) fo.style.transform = `scale(${1 + Math.sin(t * 7) * .05})`;
+  // formula build
+  const fm = document.getElementById('formula');
+  if (!fm.dataset.b) { fm.dataset.b = 1; fm.innerHTML = `<span>Area</span> <span>=</span> <span class="g">b</span> <span>×</span> <span class="c fr"><i>h</i><hr><i>2</i></span> <span>=</span> <span class="g fr"><i>1</i><hr><i>2</i></span><span class="g">bh</span>` }
+  const fs = [...fm.children], at = [k.rect, k.rect + .25, k.rb, k.rb + .2, k.rh2, k.matlab + .3, k.half2, k.half2 + .35];
+  fs.forEach((e, i) => { const kk = lin(t, at[i], at[i] + .3); e.style.opacity = kk; e.style.transform = `translateY(${(1 - eo(kk)) * 40}px)` });
+  const fy = 1 - lin(t, k.aise, k.aise + .4); fm.style.opacity = fy;
+  // captions
+  const cap = CAPS.find(c => t >= c[0] && t < c[1]); document.getElementById('cap').innerHTML = cap ? cap[2] : '';
+}
+(async () => { const TL = await (await fetch('timeline.json')).json(); T = TL.T; CAPS = TL.caps;
+  await document.fonts.ready; renderAt(0); window.READY = true })();
+</script></body></html>

@@ -1,0 +1,20 @@
+{
+ "B": [
+  "Bhai, school mein ratta maara tha: triangle ka area, half into base into height. Par ye aaya kahan se?!",
+  "Arre! Ye toh rectangle ban gaya!"
+ ],
+ "M": [
+  "Ek cut, do ghumaav. Das second mein samajh aa jaayega.",
+  "Ye lo triangle. Neeche base b, aur upar tak seedhi height h.",
+  "Ab ise theek aadhi height pe seedha kaat do.",
+  "Upar wala chhota triangle bacha? Use bhi beech se kaato. Do chhote right angle triangle ban gaye.",
+  "Yahan magic hai: jahan humne kaata, woh har side ka bilkul beech ka point hai.",
+  "Toh left wale tukde ko usi point pe ek sau assi degree ghumao. Aur dekho, uski nok seedha kone pe fit!",
+  "Right wale ke saath bhi same. Ghumao. Fit!",
+  "Haan. Chaudai wahi b. Par lambai? Sirf aadhi height. h by 2.",
+  "Kuch joda nahi, kuch phenka nahi. Same tukde, bas jagah badli.",
+  "Rectangle ka area, b into h by 2. Matlab triangle ka area, half into b into h. Ratta khatam, logic shuru!",
+  "Aise aur kyun wale formulas ke liye, follow karo."
+ ],
+ "order": ["B0","M0","M1","M2","M3","M4","M5","M6","B1","M7","M8","M9","M10"]
+}
