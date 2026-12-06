@@ -23,4 +23,4 @@ for w, tk in zip(W, toks):
 flush()
 for i in range(len(caps) - 1): caps[i][1] = caps[i + 1][0]
 caps[-1][1] = T['end']
-json.dump({'T': T, 'caps': caps, 'boxes': json.load(open('boxes10.json'))}, open('timeline.json', 'w'), ensure_ascii=False); print(T)
+json.dump({'T': T, 'caps': caps, 'boxes': json.load(open('boxes10b.json'))}, open('timeline.json', 'w'), ensure_ascii=False); print(T)

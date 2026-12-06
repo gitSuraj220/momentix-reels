@@ -54,7 +54,7 @@ function build() {
   el(s, burst('BAS EK|SHEET!', '#fff', 620, 300, 104), 60, 160, k.sheet, 99, 'slam');
   // S2 real sheet zooms
   s = scene(k.formulas - .15, k.roz - .1, rays('#5b8ee6', '#4a7fd8'));
-  el(s, `<div id="zoom" style="width:900px;height:1240px;position:relative"><div class="page" id="zp" style="position:absolute;left:0;top:0;width:900px"><img id="zimgA" src="art/s10-1.png"><img id="zimgB" src="art/s10-2.png" style="display:none"></div><div id="hl" style="position:absolute;border:10px solid #ff3b30;border-radius:18px;box-shadow:0 0 0 2000px rgba(0,0,0,.35)"></div></div>`, 90, 110, k.formulas - .2, 99, 'pop');
+  el(s, `<div id="zoom" style="width:900px;height:1240px;position:relative"><div class="page" id="zp" style="position:absolute;left:0;top:0;width:900px"><img id="zimgA" src="art/s10-2.png"><img id="zimgB" src="art/s10-3.png" style="display:none"><img id="zimgC" src="art/s10-6.png" style="display:none"></div><div id="hl" style="position:absolute;border:10px solid #ff3b30;border-radius:18px;box-shadow:0 0 0 2000px rgba(0,0,0,.35)"></div></div>`, 90, 110, k.formulas - .2, 99, 'pop');
   [['FORMULAS ✓', k.formulas, '#2e9e5b'], ['REACTIONS ✓', k.reactions, '#e8453c'], ['DIAGRAMS ✓', k.diagrams, '#7b4fc9']].forEach(([t, a, c], i) => el(s, `<div class="stampx" style="background:${c};transform:rotate(${-8 + i * 7}deg)">${t}</div>`, 150 + i * 40, 1180 - 0, a + .05, i < 2 ? [k.reactions, k.diagrams][i] - .05 : 99, 'slam'));
   // S3 roz subah
   s = scene(k.roz - .1, k.phir - .1, `<div style="position:absolute;inset:0;background:#f4a7a0"></div><div class="dots"></div><div style="position:absolute;left:0;right:0;top:1150px;bottom:0;background:#8a5a3a;border-top:8px solid #1d1a16"></div>
@@ -110,10 +110,10 @@ function renderAt(t) {
   const tm = document.getElementById('timer'); if (tm) { const sec = Math.max(0, 600 - Math.floor(t * 1.6)); tm.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}` }
   // zoom on real sheet
   const zp = document.getElementById('zp'), hl = document.getElementById('hl');
-  if (zp) { const W = 900, H = 900 * 1522 / 1076; let key = '0:TRIGONOMETRY', page = 's10-1';
-    if (t >= k.reactions - .1) { key = '1:TYPES OF CHEMICAL REACTIONS'; page = 's10-2' } if (t >= k.diagrams - .1) { key = '1:DIAGRAMS — PRACTISE THESE'; page = 's10-2' }
-    document.getElementById('zimgA').style.display = page === 's10-1' ? 'block' : 'none'; document.getElementById('zimgB').style.display = page === 's10-2' ? 'block' : 'none';
-    const [bx, by, bw, bh] = BX[key]; const seg = t < k.reactions - .1 ? k.formulas : t < k.diagrams - .1 ? k.reactions : k.diagrams; const z = eio(lin(t, seg, seg + .5));
+  if (zp) { const W = 900, H = 900 * 1522 / 1076; let key = 'Trigonometry', img = 'A';
+    if (t >= k.reactions - .1) { key = 'Decomposition Reactions'; img = 'B' } if (t >= k.diagrams - .1) { key = 'Human Heart (double circulation)'; img = 'C' }
+    ['A', 'B', 'C'].forEach(x => document.getElementById('zimg' + x).style.display = x === img ? 'block' : 'none');
+    const [, bx, by, bw, bh] = BX[key]; const seg = t < k.reactions - .1 ? k.formulas : t < k.diagrams - .1 ? k.reactions : k.diagrams; const z = eio(lin(t, seg, seg + .5));
     const sc = lerp(1, Math.min(1.9, 860 / (bw * W)), z); const cx = (bx + bw / 2) * W, cy = (by + bh / 2) * H;
     const tx = lerp(0, 450 - cx * sc, z), ty = lerp(0, 560 - cy * sc, z);
     zp.style.transformOrigin = '0 0'; zp.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
@@ -127,6 +127,6 @@ function renderAt(t) {
 }
 (async () => { const TL = await (await fetch('timeline.json')).json(); T = TL.T; CAPS = TL.caps; BX = TL.boxes; build(); render();
   await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
-  for (const p of ['s10-2']) await new Promise(r => { const i = new Image(); i.onload = r; i.src = 'art/' + p + '.png' });
+  for (const p of ['s10-3', 's10-6']) await new Promise(r => { const i = new Image(); i.onload = r; i.src = 'art/' + p + '.png' });
   renderAt(0); window.READY = true })();
 </script></body></html>
