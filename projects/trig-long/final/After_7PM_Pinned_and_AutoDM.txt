@@ -1,0 +1,31 @@
+TRIG VIDEO · AFTER 7 PM (live on YouTube + Facebook)
+
+==================== YOUTUBE PINNED COMMENT ====================
+📄 FREE Trig Cheat Sheet (2 pages): https://drive.google.com/file/d/15QuxBNSgWv9df367NNfc3tf-9PqSaoXE/view?usp=drivesdk
+Hexagon trick + hand table + proof steps + 90 − θ + heights shortcut, sab ek jagah. Print karo, exam se pehle 5 minute dekho 💪
+Kaunsi trick sabse best lagi? 1 se 5 likho 👇
+
+==================== FACEBOOK PINNED COMMENT ====================
+📄 FREE Trig Cheat Sheet chahiye? Neeche koi bhi comment karo, PDF seedha Messenger DM mein aa jayega 📩
+Ya direct link: https://drive.google.com/file/d/15QuxBNSgWv9df367NNfc3tf-9PqSaoXE/view?usp=drivesdk
+Kaunsi trick sabse best lagi? 1 se 5 likho 👇
+
+==================== FACEBOOK AUTO-DM (SuperProfile, I set it at 7:10 PM) ====================
+Page: Momentix Tech & Money (Messenger)
+Post: the trig video posted at 7 PM
+Trigger: ANY comment on that post · Delay: 30 s
+DM: "Hi! Comment karne ke liye thanks 🙌
+Ye lo Trig Cheat Sheet (2 pages): hexagon trick, hand table, proof steps, 90 − θ, heights shortcut aur 3 traps ⬇️
+Exam se pehle 5 minute dekh lena 💪"
+Button: "Trig Cheat Sheet PDF" → https://drive.google.com/file/d/15QuxBNSgWv9df367NNfc3tf-9PqSaoXE/view?usp=drivesdk
+(Facebook/Messenger can't do follow gate or public comment replies; that's a Meta limit.)
+
+==================== BACKUP PROMPT FOR CODEX (only if needed) ====================
+Use the SuperProfile tools. Facebook page "Momentix Tech & Money" (Messenger accountId 1394461260417361).
+1. list_content platform=messenger for that page; find the video post published today at about 7 PM IST titled "Complete Trigonometry in 5 Minutes: Board Exam Tricks".
+2. list_automations platform=messenger; if an automation already exists on that post, stop and report it.
+3. prepare_automation → save_auto_dm_automation → activate_automation: post-comment automation on THAT post, keywords ANY (every comment), primary delay 30 seconds, title "Trig Cheat Sheet - FB".
+   DM text: "Hi! Comment karne ke liye thanks 🙌\nYe lo Trig Cheat Sheet (2 pages): hexagon trick, hand table, proof steps, 90 − θ, heights shortcut aur 3 traps ⬇️\nExam se pehle 5 minute dekh lena 💪"
+   One button: "Trig Cheat Sheet PDF" → https://drive.google.com/file/d/15QuxBNSgWv9df367NNfc3tf-9PqSaoXE/view?usp=drivesdk
+4. Do NOT create or change any Instagram automation.
+5. Report the post link, automation ID and state (must be active).
