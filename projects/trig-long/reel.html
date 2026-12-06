@@ -190,7 +190,7 @@ const RULES = [];
   add('6 + 12 + 6 + 3', RX, 740, 64, C.y, w(M2, 'six') - 0.05, {dur: 1.4, t1: HX1, wipe: 3});
   stampE('= 27', RX, 860, 120, C.y, w(M2, 'twenty') - 0.05, {t1: HX1, wipe: 3, punch: 0.05});
   // overlays
-  const g1 = mk(ov, 'g', {}); const diag = [['sin', 'cosec', s2], ['cos', 'sec', w(M2, 'cos', 2)], ['tan', 'cot', w(M2, 'tan', 2)]].map(([a, b, t]) => stroke(`M${P[a].join(' ')} L${P[b].join(' ')}`, C.y, 14, t - 0.1, 0.4, {par: g1, t1: rEnd[0] - 0.05}));
+  const g1 = mk(ov, 'g', {}); const diag = [['sin', 'cosec', s2], ['cos', 'sec', w(M2, 'cos', 2)], ['tan', 'cot', w(M2, 'tan', 2)]].map(([a, b, t]) => { const [x1, y1] = P[a], [x2, y2] = P[b], l = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / l * 74, uy = (y2 - y1) / l * 74; return stroke(`M${x1 + ux} ${y1 + uy} L${x2 - ux} ${y2 - uy}`, C.y, 14, t - 0.1, 0.4, {par: g1, t1: rEnd[0] - 0.05}); });
   const arcPath = (ks, out) => 'M' + ks.map(k => { const [x, y] = P[k]; const dx = x - CX, dy = y - CY, l = Math.hypot(dx, dy); return [x + dx / l * out, y + dy / l * out].join(' '); }).join(' L');
   const g2 = mk(ov, 'g', {});
   const A1 = stroke(arcPath(['tan', 'sin', 'cos'], 92), C.b, 10, w(M2, 'tan', 3) - 0.35, 0.6, {par: g2, t1: rEnd[1] - 0.05, head: 1});
