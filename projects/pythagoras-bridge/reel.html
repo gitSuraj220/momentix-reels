@@ -320,7 +320,7 @@ function renderAt(tIn) {
     man(px, py, p);
   }
   // man pops up after final splash
-  if (t > T.ending && t < T.nextDay) { const k = eo(seg(t, T.ending, T.ending + 0.5)); x.save(); x.beginPath(); x.rect(-2000, -2000, 8000, WATER + 2000 - 4); x.clip(); man(RX1 - 260, WATER + 150 - 130 * k, {arms: 'hold', bag: 3, t, hideLegs: true, dizzy: true}); x.restore(); }
+  if (t > T.ending && t < T.nextDay) { const k = eo(seg(t, T.ending, T.ending + 0.5)); x.save(); x.beginPath(); x.rect(-2000, -2000, 8000, WATER + 2000 - 4); x.clip(); man(RX1 - 260, WATER + 170 - 85 * k + Math.sin(t * 3.2) * 6, {arms: 'hold', bag: 3, t, hideLegs: true, dizzy: true}); x.restore(); for (let r = 0; r < 2; r++) { const ph = ((t * 0.9 + r * 0.5) % 1); x.strokeStyle = `rgba(120,200,255,${0.5 * (1 - ph) * k})`; x.lineWidth = 3; x.beginPath(); x.ellipse(RX1 - 260, WATER + 2, 40 + ph * 70, 6 + ph * 6, 0, 0, Math.PI * 2); x.stroke(); } }
   // confetti at top of ramp
   if (t > T.climb[1] - 0.2 && t < T.climb[1] + 2.4) { const k = t - (T.climb[1] - 0.2); for (let i = 0; i < 40; i++) { const a = (i / 40) * 6.28, v = 300 + (i * 37 % 200); dot(RX0 + 80 + Math.cos(a) * v * k * 0.7, DECK - 150 + Math.sin(a) * v * k * 0.7 + 500 * k * k, 7, ['#ff3b3b', '#ffcf3a', '#5dffb0', '#3fd6ff'][i % 4]); } }
   // ---- journey: next day, car crosses with both ramps ----
