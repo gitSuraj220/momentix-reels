@@ -173,31 +173,31 @@ const RULES = [];
   // rule 1
   const s2 = w(M2, 'sine', 2);
   add('sin × cosec = 1', RX, 360, 70, C.w, s2 - 0.05, {t1: rEnd[0] - 0.05, fadeOut: 1});
-  add('cos × sec = 1', RX, 470, 70, C.w, s2 + 1.05, {t1: rEnd[0] - 0.05, fadeOut: 1});
-  add('tan × cot = 1', RX, 580, 70, C.w, s2 + 1.65, {t1: rEnd[0] - 0.05, fadeOut: 1});
+  add('cos × sec = 1', RX, 470, 70, C.w, w(M2, 'cos', 2) - 0.05, {t1: rEnd[0] - 0.05, fadeOut: 1});
+  add('tan × cot = 1', RX, 580, 70, C.w, w(M2, 'tan', 2) - 0.05, {t1: rEnd[0] - 0.05, fadeOut: 1});
   RULES.push({k: 1, t: s2, e: rEnd[0]});
   // rule 2
-  add('tan = sin ÷ cos', RX, 400, 74, C.w, w(M2, 'tan', 2) - 0.05, {t1: rEnd[1] - 0.05, fadeOut: 1});
-  add('cot = cos ÷ sin', RX, 540, 74, C.w, w(M2, 'cot', 2) - 0.05, {t1: rEnd[1] - 0.05, fadeOut: 1});
+  add('tan = sin ÷ cos', RX, 400, 74, C.w, w(M2, 'tan', 3) - 0.05, {t1: rEnd[1] - 0.05, fadeOut: 1});
+  add('cot = cos ÷ sin', RX, 540, 74, C.w, w(M2, 'cot', 3) - 0.05, {t1: rEnd[1] - 0.05, fadeOut: 1});
   add('(ulta chalo)', RX, 615, 40, C.o, w(M2, 'ulta') - 0.05, {t1: rEnd[1] - 0.05, fadeOut: 1});
   // rule 3
-  add('tan = sin × sec', RX, 420, 74, C.w, w(M2, 'tan', 3) - 0.05, {t1: rEnd[2] - 0.05, fadeOut: 1});
-  add('har kona = 2 padosi ×', RX, 540, 48, C.g, w(M2, 'tan', 3) + 0.9, {t1: rEnd[2] - 0.05, fadeOut: 1});
+  add('tan = sin × sec', RX, 420, 74, C.w, w(M2, 'tan', 4) - 0.05, {t1: rEnd[2] - 0.05, fadeOut: 1});
+  add('har kona = 2 padosi ×', RX, 540, 48, C.g, w(M2, 'tan', 4) + 0.9, {t1: rEnd[2] - 0.05, fadeOut: 1});
   // rule 4
   add('sin² + cos² = 1', RX, 360, 68, C.w, w(M2, 'sine', 6) - 0.05, {t1: HX1, wipe: 3});
-  add('tan² + 1 = sec²', RX, 470, 68, C.w, w(M2, 'tan', 4) - 0.05, {t1: HX1, wipe: 3});
-  add('1 + cot² = cosec²', RX, 580, 68, C.w, w(M2, 'one', 7) - 0.05, {t1: HX1, wipe: 3});
+  add('tan² + 1 = sec²', RX, 470, 68, C.w, w(M2, 'tan', 5) - 0.05, {t1: HX1, wipe: 3});
+  add('1 + cot² = cosec²', RX, 580, 68, C.w, w(M2, 'one', 9) - 0.05, {t1: HX1, wipe: 3});
   add('6 + 12 + 6 + 3', RX, 740, 64, C.y, w(M2, 'six') - 0.05, {dur: 1.4, t1: HX1, wipe: 3});
   stampE('= 27', RX, 860, 120, C.y, w(M2, 'twenty') - 0.05, {t1: HX1, wipe: 3, punch: 0.05});
   // overlays
-  const g1 = mk(ov, 'g', {}); const diag = [['sin', 'cosec', s2], ['cos', 'sec', s2 + 1.05], ['tan', 'cot', s2 + 1.65]].map(([a, b, t]) => stroke(`M${P[a].join(' ')} L${P[b].join(' ')}`, C.y, 14, t - 0.1, 0.4, {par: g1, t1: rEnd[0] - 0.05}));
+  const g1 = mk(ov, 'g', {}); const diag = [['sin', 'cosec', s2], ['cos', 'sec', w(M2, 'cos', 2)], ['tan', 'cot', w(M2, 'tan', 2)]].map(([a, b, t]) => stroke(`M${P[a].join(' ')} L${P[b].join(' ')}`, C.y, 14, t - 0.1, 0.4, {par: g1, t1: rEnd[0] - 0.05}));
   const arcPath = (ks, out) => 'M' + ks.map(k => { const [x, y] = P[k]; const dx = x - CX, dy = y - CY, l = Math.hypot(dx, dy); return [x + dx / l * out, y + dy / l * out].join(' '); }).join(' L');
   const g2 = mk(ov, 'g', {});
-  const A1 = stroke(arcPath(['tan', 'sin', 'cos'], 92), C.b, 10, w(M2, 'tan', 2) - 0.35, 0.6, {par: g2, t1: rEnd[1] - 0.05, head: 1});
+  const A1 = stroke(arcPath(['tan', 'sin', 'cos'], 92), C.b, 10, w(M2, 'tan', 3) - 0.35, 0.6, {par: g2, t1: rEnd[1] - 0.05, head: 1});
   const A2 = stroke(arcPath(['cot', 'cos', 'sin'], 130), C.o, 10, w(M2, 'ulta') - 0.1, 0.6, {par: g2, t1: rEnd[1] - 0.05, head: 1});
   stroke(`M${P.sin.join(' ')} L${P.tan.join(' ')} L${P.sec.join(' ')}`, C.g, 14, w(M2, 'padosi') - 0.2, 0.6, {par: ov, t1: rEnd[2] - 0.05, fill: 'rgba(155,231,176,.12)'});
   const tris = [['sin', 'cos', 'one'], ['tan', 'one', 'sec'], ['one', 'cot', 'cosec']];
-  const tT = [w(M2, 'sine', 6), w(M2, 'tan', 4), w(M2, 'one', 7)];
+  const tT = [w(M2, 'sine', 6), w(M2, 'tan', 5), w(M2, 'one', 9)];
   tris.forEach((ks, i) => { const el = mk(hexU, 'path', {d: 'M' + ks.map(k => P[k].join(' ')).join(' L') + ' Z', fill: 'url(#hatch)', stroke: C.p, 'stroke-width': 6, 'stroke-linejoin': 'round', opacity: 0}); RULES.push({k: 4, el, t: w(M2, 'triangles') + i * 0.25, hi: tT[i], hiE: tT[i + 1] ?? w(M2, 'six')}); });
 }
 // ===================== SCENE 2: HAND =====================
@@ -207,8 +207,8 @@ const TIP = {0: [959, 380], 30: [1138, 234], 45: [1257, 182], 60: [1417, 243], 9
   // empty table on board (F3)
   const TX = 560, TY = 300, CW = 190, RH = 110;
   const tg = mk(ov, 'g', {}); const tE = HPH;
-  for (let i = 0; i <= 4; i++) stroke(`M${TX - 40} ${TY + 60 + i * RH - 55} L${TX + CW * 5 + 160} ${TY + 60 + i * RH - 55}`, 'rgba(245,243,236,.55)', 4, w(F3, 'table') + i * 0.08, 0.3, {par: tg, t1: tE});
-  stroke(`M${TX + 120} ${TY - 50} L${TX + 120} ${TY + 4 * RH + 5}`, 'rgba(245,243,236,.55)', 4, w(F3, 'table') + 0.3, 0.3, {par: tg, t1: tE});
+  for (let i = 0; i <= 4; i++) stroke(`M${TX - 40} ${TY - 55 + i * RH} L${TX + CW * 5 + 160} ${TY - 55 + i * RH}`, 'rgba(245,243,236,.55)', 4, w(F3, 'table') + i * 0.08, 0.3, {par: tg, t1: tE});
+  stroke(`M${TX + 120} ${TY - 55} L${TX + 120} ${TY - 55 + 4 * RH}`, 'rgba(245,243,236,.55)', 4, w(F3, 'table') + 0.3, 0.3, {par: tg, t1: tE});
   ['θ', 'sin', 'cos', 'tan'].forEach((h, i) => add(h, TX + 40, TY + i * RH, 54, [C.w, C.y, C.b, C.g][i], w(F3, 'table') + 0.2 + i * 0.1, {dur: 0.2, t1: tE, fadeOut: 1}));
   ['zero', 'thirty', 'forty', 'sixty', 'ninety'].forEach((wd, j) => { const tt = w(F3, wd);
     add(['0°', '30°', '45°', '60°', '90°'][j], TX + 220 + j * CW, TY, 56, C.w, tt - 0.05, {dur: 0.25, t1: tE, fadeOut: 1});
@@ -247,7 +247,7 @@ const HANDS = [HPH, HD1]; const TMONT = w('M4', 'exactly') + 0.35;
   const tM = w('M4', 'exactly') + 0.35;
   const VAL = {sin: ['0', '1/2', `1/${r('2')}`, `${r('3')}/2`, '1'], cos: ['1', `${r('3')}/2`, `1/${r('2')}`, '1/2', '0'], tan: ['0', `1/${r('3')}`, '1', r('3'), '∞ ✗']};
   const BX = 90, BY = 260;
-  cardE('', 470, 520, 820, C.w, tM - 0.2, {hgt: 470, t1: HD1 - 0.4, fadeOut: 1, blank: 1});
+  cardE('', 470, 460, 820, C.w, tM - 0.2, {hgt: 440, t1: HD1 - 0.4, fadeOut: 1, blank: 1});
   ['θ', 'sin', 'cos', 'tan'].forEach((h, i) => add(h, BX + 60, BY + 50 + i * 100, 48, [C.w, C.y, C.b, C.g][i], tM - 0.1, {dur: 0.15, t1: HD1 - 0.4, fadeOut: 1, nohand: 1}));
   [0, 30, 45, 60, 90].forEach((a, j) => { const tt = tM + j * 0.55;
     add(a + '°', BX + 200 + j * 128, BY + 50, 44, C.w, tt, {dur: 0.12, t1: HD1 - 0.4, fadeOut: 1, nohand: 1});

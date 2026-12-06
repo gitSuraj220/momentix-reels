@@ -33,14 +33,14 @@ E = CU['E']
 # ---------- writes / strokes ----------
 for e in E:
     k = e['kind']; t = e['t']; pan = (e['x'] - 960) / 1400
-    if k == 'write': add(t, chalk(e['dur']), 0.09 if e['nohand'] else 0.24, pan)
+    if k == 'write': add(t, lp(chalk(e['dur']), 5000), 0.06 if e['nohand'] else 0.17, pan)
     elif k == 'chip': add(t, bank('ui_pop/soft'), 0.30, pan)
     elif k == 'card': add(t - 0.04, bank('swish/soft'), 0.16, pan); add(t + 0.05, bank('pro_pop_in/round'), 0.26, pan)
     elif k == 'stamp':
         add(t, bank('impact/punch'), 0.42, pan * 0.5); add(t + 0.01, bank('cut_hit/sub'), 0.22)
         if any(w in e['txt'] for w in ('ANSWER', 'PROVED', '27', '34.6', '= 1')): add(t + 0.28, bank('pro_notify/ding_2045'), 0.22)
     if e.get('strike'): add(e['strike'], bank('swish/soft'), 0.25); add(e['strike'] + 0.05, buzz(), 0.12)
-for s in CU['S']: add(s['t'], chalk(s['dur']), 0.22 if s['pen'] else 0.14)
+for s in CU['S']: add(s['t'], lp(chalk(s['dur']), 5000), 0.16 if s['pen'] else 0.10)
 # ---------- wipes, chapters, photos ----------
 for w0, w1 in CU['WIPES']: add(w0, rub(w1 - w0), 0.22)
 for c in CU['CH'][1:]:
@@ -75,7 +75,7 @@ def bed():
             if k in (0, 2): put(t + k * beat, kick(), 0.35)
             put(t + k * beat + beat / 2 + 0.03 * (k % 2), hat(), 0.05)
         b += 1; t += bar
-    y = lp(y, 3200); crack = (R.random(N) > 0.9993) * R.standard_normal(N) * 0.25; y += hp(crack, 1500) + lp(R.standard_normal(N), 900) * 0.004
+    y = lp(y, 3200)  # clean bed: no vinyl crackle / hiss (Suraj: 'kr kr' sound annoying)
     return y / (np.abs(y).max() + 1e-9)
 music = bed()[:n]
 os.makedirs('final/stems', exist_ok=True); L = int(END * SR)
