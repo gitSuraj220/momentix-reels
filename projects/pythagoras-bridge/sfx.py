@@ -73,6 +73,14 @@ add(T['fall'][0], whistle(T['fall'][1] - T['fall'][0] + 0.1), 0.2); add(T['fall'
 add(T['splash2'], splash(1.8), 0.75)
 add(T['ending'], tone(700, 0.25), 0.15); add(T['ending'] + 0.2, bank('ui_pop/soft'), 0.2); add(T['ending'] + 0.8, bank('ui_pop/soft'), 0.2); add(T['ending'] + 1.4, bank('ui_pop/soft'), 0.2)
 add(T['endQ'], bank('mallet/marimba', pitch='G5'), 0.25)
+for k in range(3): add(T['think'][0] + k * (T['think'][1] - T['think'][0]) / 3, tone(880, 0.12), 0.15)
+for k, t0 in enumerate((T['eq5'], T['eq6'])): add(t0, bank('mallet/marimba', pitch=['C5', 'E5'][k]), 0.22)
+add(T['eq7'], bank('pro_notify/ding_2045'), 0.3); add(T['eq7'] + 0.4, bank('pro_pop/thup'), 0.25)
+add(T['ramp2'], bank('pro_shimmer/m2'), 0.3); add(T['ramp2'] + 0.85, bank('cut_hit/sub'), 0.35)
+add(T['nextDay'], bank('ui_pop/soft'), 0.25); add(T['nextDay'] + 0.2, engine(T['j4'][1] - T['nextDay'] - 0.2, 50, 75), 0.3)
+add(T['j4'][1] - 0.2, skid(0.3), 0.08); add(T['outCar'], bank('ui_pop/step'), 0.2)
+add(T['finale'], bank('pro_notify/ding_2296'), 0.3)
+for i in range(12): add(T['finale'] + i * 0.05, bank('ui_pop/soft'), 0.06, (i % 2) * 0.6 - 0.3)
 # ---------------- playful music (C major, 112 bpm) ----------------
 bpm = 112; beat = 60 / bpm; f = lambda m: 440 * 2 ** ((m - 69) / 12)
 prog = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]
@@ -97,7 +105,9 @@ section(T['buildCam'], T['eq1'], mel_on=False)       # building: lighter
 section(T['eq1'], T['musicCut'])                     # maths + climb: full
 # tiny ending sting after the final splash
 for k, m in enumerate([67, 72, 76]): put(T['endQ'] - 0.3 + k * 0.12, pluck(f(m), 0.6, 0.35), 1)
-section(T['endQ'] + 0.4, END, mel_on=False)
+section(T['eq5'], T['nextDay'], mel_on=False)
+section(T['nextDay'], END)
+for k, m in enumerate([72, 76, 79, 84]): put(T['finale'] + k * 0.1, pluck(f(m), 0.7, 0.35), 1)
 fade = np.ones(N); i0 = int(T['musicCut'] * SR); fade[i0:i0 + 2400] = np.linspace(1, 0, 2400)
 mus = lp(mus, 5000) * np.where(np.arange(N) < i0 + 2400, fade, np.where(np.arange(N) > (T['endQ'] - 0.4) * SR, 1, 0))
 mus *= np.minimum(1, (END - np.arange(N) / SR) / 1.5).clip(0)
