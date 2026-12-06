@@ -250,8 +250,8 @@ const HANDS = [HPH, HD1]; const TMONT = w('M4', 'exactly') + 0.35;
   cardE('', 470, 520, 820, C.w, tM - 0.2, {hgt: 470, t1: HD1 - 0.4, fadeOut: 1, blank: 1});
   ['θ', 'sin', 'cos', 'tan'].forEach((h, i) => add(h, BX + 60, BY + 50 + i * 100, 48, [C.w, C.y, C.b, C.g][i], tM - 0.1, {dur: 0.15, t1: HD1 - 0.4, fadeOut: 1, nohand: 1}));
   [0, 30, 45, 60, 90].forEach((a, j) => { const tt = tM + j * 0.55;
-    add(a + '°', BX + 210 + j * 140, BY + 50, 44, C.w, tt, {dur: 0.12, t1: HD1 - 0.4, fadeOut: 1, nohand: 1});
-    ['sin', 'cos', 'tan'].forEach((k, i) => add(VAL[k][j].replace('∞ ✗', 'ND'), BX + 210 + j * 140, BY + 150 + i * 100, 40, [C.y, C.b, C.g][i], tt + 0.1 + i * 0.06, {dur: 0.15, t1: HD1 - 0.4, fadeOut: 1, nohand: 1})); });
+    add(a + '°', BX + 200 + j * 128, BY + 50, 44, C.w, tt, {dur: 0.12, t1: HD1 - 0.4, fadeOut: 1, nohand: 1});
+    ['sin', 'cos', 'tan'].forEach((k, i) => add(VAL[k][j].replace('∞ ✗', 'ND'), BX + 200 + j * 128, BY + 150 + i * 100, 40, [C.y, C.b, C.g][i], tt + 0.1 + i * 0.06, {dur: 0.15, t1: HD1 - 0.4, fadeOut: 1, nohand: 1})); });
   stampE('POORI TABLE HAATH MEIN', 470, 900, 60, C.y, w('M4', 'literally') - 0.05, {t1: HD1 - 0.4, fadeOut: 1, punch: 0.04, rot: -3});
 }
 // ===================== SCENE 3: PROOFS =====================
