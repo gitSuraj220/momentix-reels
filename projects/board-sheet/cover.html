@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:P}
+.rays{position:absolute;left:-600px;top:-300px;width:2280px;height:2520px;background:repeating-conic-gradient(from 4deg at 50% 50%,#ffd166 0deg 9deg,#ffc23a 9deg 18deg)}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.12) 2.2px,transparent 2.6px);background-size:22px 22px;mix-blend-mode:multiply;opacity:.5}
+.ab{position:absolute}
+.page{background:#fff;border:7px solid #1d1a16;box-shadow:12px 12px 0 #1d1a16;overflow:hidden}
+.page img{display:block;width:100%}
+.title{font:400 150px/0.95 A;color:#fff;-webkit-text-stroke:12px #1d1a16;paint-order:stroke fill;letter-spacing:3px;text-align:center;text-shadow:10px 10px 0 #1d1a16}
+.ban{font:400 86px/1 A;background:#3f6fd1;color:#fff;border:8px solid #1d1a16;border-radius:20px;padding:14px 40px;box-shadow:10px 10px 0 #1d1a16;letter-spacing:4px;white-space:nowrap}
+.free{font:400 170px/1 A;color:#fff;background:#e8453c;border:10px solid #1d1a16;border-radius:28px;padding:6px 46px;box-shadow:12px 12px 0 #1d1a16;letter-spacing:8px}
+.tag{font:800 40px P;background:#fff8e8;border:6px solid #1d1a16;border-radius:16px;padding:10px 24px;box-shadow:7px 7px 0 #1d1a16;white-space:nowrap}
+</style></head><body>
+<div class="rays"></div><div class="dots"></div>
+<div class="ab title" style="left:0;right:0;top:300px">LAST 10 MIN<br>SHEET</div>
+<div class="ab ban" style="left:50%;top:620px;transform:translateX(-50%) rotate(-2deg)">CLASS 10 + 12</div>
+<div class="ab" style="left:110px;top:790px;transform:rotate(-7deg)"><div class="page" style="width:430px"><img src="art/s10-2.png"></div></div>
+<div class="ab" style="left:420px;top:760px;transform:rotate(6deg)"><div class="page" style="width:430px"><img src="art/s10-6.png"></div></div>
+<div class="ab free" style="left:300px;top:1040px;transform:rotate(-12deg)">FREE</div>
+<div class="ab" style="left:740px;top:1050px"><img src="art/momo_pointing.png" style="height:480px;transform:scaleX(-1);filter:drop-shadow(10px 12px 0 rgba(0,0,0,.35))"></div>
+<div class="ab" style="left:60px;top:1300px;font:400 92px/1 A;color:#ff3b30;background:#140b0b;border:8px solid #1d1a16;border-radius:18px;padding:8px 26px;box-shadow:8px 8px 0 #1d1a16;letter-spacing:5px;text-shadow:0 0 22px rgba(255,59,48,.8)">10:00</div>
+<div class="ab tag" style="left:60px;top:1432px;transform:rotate(-2deg)">Formulas · Reactions · Diagrams</div>
+<script>Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>i.onload=i.onerror=r))).then(()=>document.fonts.ready).then(()=>window.READY=true)</script>
+</body></html>
