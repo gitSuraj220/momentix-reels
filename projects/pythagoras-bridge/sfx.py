@@ -106,11 +106,17 @@ section(T['eq1'], T['musicCut'])                     # maths + climb: full
 # tiny ending sting after the final splash
 for k, m in enumerate([67, 72, 76]): put(T['endQ'] - 0.3 + k * 0.12, pluck(f(m), 0.6, 0.35), 1)
 section(T['eq5'], T['nextDay'], mel_on=False)
-section(T['nextDay'], END)
+section(T['nextDay'], T['loop'][0])
 for k, m in enumerate([72, 76, 79, 84]): put(T['finale'] + k * 0.1, pluck(f(m), 0.7, 0.35), 1)
 fade = np.ones(N); i0 = int(T['musicCut'] * SR); fade[i0:i0 + 2400] = np.linspace(1, 0, 2400)
 mus = lp(mus, 5000) * np.where(np.arange(N) < i0 + 2400, fade, np.where(np.arange(N) > (T['endQ'] - 0.4) * SR, 1, 0))
-mus *= np.minimum(1, (END - np.arange(N) / SR) / 1.5).clip(0)
+mus *= np.minimum(1, (T['loop'][0] + 0.3 - np.arange(N) / SR) / 1.5).clip(0)
+# loop rewind: tape-rewind chatter that speeds up, then cuts to silence on the seam
+def rewind(d):
+    n = int(d * SR); t = np.arange(n) / SR; fr = 6 + 40 * (t / d) ** 1.5
+    s = bp(R.standard_normal(n), 900, 5000) * (0.55 + 0.45 * np.sign(np.sin(2 * np.pi * np.cumsum(fr) / SR)))
+    return s / np.abs(s).max() * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.12)
+add(T['loop'][0], rewind(T['loop'][1] - T['loop'][0] - 0.15), 0.22); add(T['loop'][0], bank('whoosh_fast/crisp'), 0.25)
 # ---------------- mix ----------------
 sfx_r = np.sqrt((mix ** 2).mean()); m_r = np.sqrt((mus ** 2).mean())
 out = mix + (mus * (sfx_r / m_r) * 0.9)[:, None]

@@ -34,7 +34,7 @@ const T = {
   eq1: 35.3, eq2: 36.9, eq3: 38.6, eq4: 40.2, ramp: 41.0, cheer: 41.4,
   hopIn: 42.7, backUp: [43.3, 44.3], climb: [44.5, 46.0], cross: [46.0, 49.0], musicCut: 48.8, brake: 48.9, edge: 49.4,
   look: 49.9, fall: [50.4, 50.9], tip: [51.0, 51.6], splash2: 51.6, ending: 52.4, endQ: 53.0, think: [53.8, 56.0], eq5: 56.3, eq6: 57.7, eq7: 59.1, ramp2: 60.1,
-  nextDay: 61.2, j1: [61.9, 63.1], j2: [63.1, 65.3], j3: [65.3, 66.9], j4: [66.9, 67.9], outCar: 68.1, finale: 68.5, end: 71.5
+  nextDay: 61.2, j1: [61.9, 63.1], j2: [63.1, 65.3], j3: [65.3, 66.9], j4: [66.9, 67.9], outCar: 68.1, finale: 68.5, loop: [71.5, 72.7], end: 72.7
 };
 // ===================== helpers =====================
 const W2 = 1080, H2 = 1920;
@@ -220,9 +220,11 @@ function eqLine(parts, y, size, k) { // parts [[text,color]]
 }
 // ===================== frame =====================
 function renderAt(tIn) {
-  const hook = tIn < T.hook; const t = hook ? 14.95 : tIn;  // hook = freeze of the car falling
+  const RW = tIn >= T.loop[0] ? seg(tIn, ...T.loop) : -1;  // loop: rewind the whole story back to the hook frame
+  const hook = tIn < T.hook || RW >= 1; const t = hook ? 14.95 : RW >= 0 ? lerp(T.loop[0], 14.95, eio(RW)) : tIn;  // hook = freeze of the car falling
   x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#07070a'; x.fillRect(0, 0, W2, H2);
   CAM = camAt(hook ? 0 : t);
+  if (RW >= 0 && !hook) { const c0 = camAt(0), kc = eio(seg(RW, 0.7, 1)); CAM = {x: lerp(CAM.x, c0.x, kc), y: lerp(CAM.y, c0.y, kc), s: lerp(CAM.s, c0.s, kc)}; }
   if (!hook && t >= T.d1[0] - 0.01 && t < T.carIn - 0.2) { const ph = t < T.d2[0] ? T.d1 : t < T.d3[0] ? T.d2 : T.d3; const wx = walkPos(t, ph)[0]; CAM = {x: cl(wx, 700, 3200), y: 1260, s: 0.72}; }
   if (!hook && t >= T.carIn - 0.2 && t < T.carIn + 0.8) { const k = eio(seg(t, T.carIn - 0.2, T.carIn + 0.8)); CAM = {x: lerp(700, 1000, k), y: lerp(1260, 1300, k), s: lerp(0.72, 0.52, k)}; } let shx = 0, shy = 0; for (const [st, a] of [[T.snap, 22], [T.splash1, 16], [T.deck + 0.95, 14], [T.fall[1], 26], [T.splash2, 18], [T.ramp + 0.85, 10], [T.ramp2 + 0.85, 10]]) { const k = tIn - st; if (k > 0 && k < 0.45) { const d = a * (1 - k / 0.45); shx += Math.sin(k * 90) * d; shy += Math.cos(k * 77) * d; } }
   x.setTransform(CAM.s, 0, 0, CAM.s, W2 / 2 - CAM.x * CAM.s + shx, H2 / 2 - CAM.y * CAM.s + shy);
@@ -350,7 +352,7 @@ function renderAt(tIn) {
   // ===================== screen-space overlays =====================
   x.setTransform(1, 0, 0, 1, 0, 0);
   // montage day label
-  if (t >= T.d1[0] && t < T.carIn) { const lab = t < T.d2[0] ? '1800' : t < T.d3[0] ? '1900' : '2000'; const d0 = t < T.d2[0] ? T.d1[0] : t < T.d3[0] ? T.d2[0] : T.d3[0];
+  if (t >= T.d1[0] && t < T.carIn) { const lab = t < T.d2[0] ? '1800 BC' : t < T.d3[0] ? '1900 BC' : '2000 BC'; const d0 = t < T.d2[0] ? T.d1[0] : t < T.d3[0] ? T.d2[0] : T.d3[0];
     txt(lab, 540, 330, 92 * back(seg(t, d0, d0 + 0.3)), '#fff'); }
   if (t >= T.carIn && t < T.carIn + 1.6) txt('2025', 540, 330, 92 * back(seg(t, T.carIn, T.carIn + 0.3)), '#fff');
   // equation
@@ -364,8 +366,8 @@ function renderAt(tIn) {
     x.restore(); }
   // ending text
   if (t > T.endQ && t < T.eq5) { const k = eo(seg(t, T.endQ, T.endQ + 0.4)) * (1 - seg(t, T.eq5 - 0.3, T.eq5));
-    x.save(); x.globalAlpha = k; txt('Utarne ka ramp', 540, 300, 84, '#fff'); txt('kitna lamba hoga?', 540, 400, 84, C.ramp);
-    if (t > T.think[0]) { const n = 3 - Math.floor(seg(t, ...T.think) * 3); const kk = (seg(t, ...T.think) * 3) % 1; txt('Socho…', 540, 1560, 70, '#fff'); txt(String(Math.max(1, n)), 540, 1700, 150 * back(cl(kk * 3)), C.ramp); }
+    x.save(); x.globalAlpha = k; txt('How long is', 540, 300, 84, '#fff'); txt('the exit ramp?', 540, 400, 84, C.ramp);
+    if (t > T.think[0]) { const n = 3 - Math.floor(seg(t, ...T.think) * 3); const kk = (seg(t, ...T.think) * 3) % 1; txt('Think…', 540, 1560, 70, '#fff'); txt(String(Math.max(1, n)), 540, 1700, 150 * back(cl(kk * 3)), C.ramp); }
     x.restore(); }
   if (t >= T.eq5 && t < T.nextDay) { const o = 1 - seg(t, T.nextDay - 0.4, T.nextDay);
     x.save(); x.globalAlpha = o; x.fillStyle = 'rgba(7,7,10,.65)'; rr(70, 170, 940, 430, 40); x.fill(); x.restore(); window.EQA = o;
@@ -374,10 +376,13 @@ function renderAt(tIn) {
     eqLine([['c = √289 = ', '#fff'], ['17 m', C.ramp]], 530, 100, seg(t, T.eq7, T.eq7 + 0.4)); }
   if (t >= T.nextDay && t < T.nextDay + 1.6) txt('NEXT DAY', 540, 330, 92 * back(seg(t, T.nextDay, T.nextDay + 0.3)), '#fff');
   if (t > T.finale + 0.6) { const k = eo(seg(t, T.finale + 0.6, T.finale + 1.0)); x.save(); x.globalAlpha = k;
-    txt('a² + b² = c²', 540, 300, 110, C.ramp); txt('Pythagoras ne bacha liya!', 540, 420, 58, '#fff');
-    const b = Math.abs(Math.sin(t * 4)) * 14; x.fillStyle = 'rgba(255,207,58,.16)'; rr(110, 1610 - b, 860, 130, 65); x.fill(); x.strokeStyle = C.ramp; x.lineWidth = 6; rr(110, 1610 - b, 860, 130, 65); x.stroke(); txt('AGLA TOPIC? COMMENT KARO ↓', 540, 1675 - b, 46, C.ramp); x.restore(); }
+    txt('a² + b² = c²', 540, 300, 110, C.ramp); txt('Pythagoras saved the day!', 540, 420, 58, '#fff');
+    const b = Math.abs(Math.sin(t * 4)) * 14; x.fillStyle = 'rgba(255,207,58,.16)'; rr(110, 1610 - b, 860, 130, 65); x.fill(); x.strokeStyle = C.ramp; x.lineWidth = 6; rr(110, 1610 - b, 860, 130, 65); x.stroke(); txt('NEXT TOPIC? COMMENT BELOW ↓', 540, 1675 - b, 44, C.ramp); x.restore(); }
+  // loop rewind overlay (fades into the exact first frame)
+  if (RW >= 0 && !hook) { const fo = 1 - seg(RW, 0.8, 1); x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = `rgba(0,0,0,${0.25 * seg(RW, 0.6, 1)})`; x.fillRect(0, 0, W2, H2);
+    x.save(); x.globalAlpha = fo; for (let i = 0; i < 14; i++) { const yy = ((i * 157 + tIn * 4000) % 1920); x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(0, yy, 1080, 6); } x.fillStyle = 'rgba(7,7,10,.7)'; x.beginPath(); x.arc(540, 960, 130, 0, Math.PI * 2); x.fill(); txt('◀◀', 540, 960, 120, '#fff'); x.restore(); }
   // hook overlay
-  if (hook) { x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, 0, W2, H2); const k = back(seg(tIn, 0.15, 0.45)); txt('?', 540, 420, 260 * k, '#fff');
+  if (hook && RW < 0) { x.fillStyle = 'rgba(0,0,0,.25)'; x.fillRect(0, 0, W2, H2); const k = back(seg(tIn, 0.15, 0.45)); txt('?', 540, 420, 260 * k, '#fff');
     if (tIn > 1.0) { for (let i = 0; i < 14; i++) { const yy = ((i * 157 + tIn * 4000) % 1920); x.fillStyle = 'rgba(255,255,255,.12)'; x.fillRect(0, yy, 1080, 6); } txt('◀◀', 540, 1650, 120, '#fff'); } }
   // flash at transitions
   for (const ft of [T.hook, T.splash1, T.splash2]) { const k = 1 - Math.abs(tIn - ft) / 0.12; if (k > 0) { x.fillStyle = `rgba(255,255,255,${0.35 * k})`; x.fillRect(0, 0, W2, H2); } }
