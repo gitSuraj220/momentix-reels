@@ -273,7 +273,7 @@ const HANDS = [HPH, HD1]; const TMONT = w('M4', 'exactly') + 0.35;
   stampE('PROVED ✓', EX, 860, 96, C.g, w(M5, 'proved') - 0.05, {rot: -5, t1: PE, wipe: 5, punch: 0.05});
   // F6 / M6
   add('bas itna?', 960, 960, 46, C.p, MK.F6[0], {t1: w('M6', 'bas') - 0.1, fadeOut: 1, plain: 1});
-  cardE(`<div style="display:flex;gap:30px;align-items:center;justify-content:center"><div style="font:700 50px KL;color:${C.r}">sin ×</div><div style="font:700 50px KL;color:${C.g}">sin A ✓</div><div style="font:700 28px P;color:#fff">har step mein A likho</div></div>`, 380, 965, 700, C.w, w('M6', 'a') - 0.05, {t1: PE, wipe: 5, tilt: 1});
+  cardE(`<div style="display:flex;gap:28px;align-items:center;justify-content:center;white-space:nowrap"><div style="font:700 46px KL;color:${C.r}">sin ×</div><div style="font:700 46px KL;color:${C.g}">sin A ✓</div><div style="font:700 26px P;color:#fff">har step mein A likho</div></div>`, 400, 965, 740, C.w, w('M6', 'a') - 0.05, {t1: PE, wipe: 5, tilt: 1});
 }
 // ===================== SCENE 4: 90 − θ =====================
 { const M7 = 'M7', M8 = 'M8', E4 = CH[5].t;
@@ -299,13 +299,13 @@ const HANDS = [HPH, HD1]; const TMONT = w('M4', 'exactly') + 0.35;
 const HG = {x0: 170, y0: 880, d: 560}; // observer at x0, tower at x0+d, ground y0
 const hgG = mk(ov, 'g', {});
 const H5 = CH[5].t, H5e = CH[6].t;
-let hTower, hSight, hArc, hLabH, hLabD, hAng;
+let hTower, hSight, hArc, hLabH, hLabD, hAng, hObs;
 { const F8 = 'F8', M9 = 'M9';
-  stroke(`M${HG.x0 - 70} ${HG.y0} L${HG.x0 + HG.d + 130} ${HG.y0}`, C.w, 6, w(F8, 'heights') - 0.1, 0.5, {par: hgG, pen: 1});
+  stroke(`M${HG.x0 - 60} ${HG.y0} L${HG.x0 + HG.d + 130} ${HG.y0}`, C.w, 6, w(F8, 'heights') - 0.1, 0.5, {par: hgG, pen: 1});
   hTower = mk(hgG, 'path', {stroke: C.w, 'stroke-width': 8, fill: 'rgba(245,243,236,.06)', filter: 'url(#ck)', 'stroke-linejoin': 'round'});
   hSight = mk(hgG, 'path', {stroke: C.y, 'stroke-width': 5, 'stroke-dasharray': '16 12', filter: 'url(#ck)'});
   hArc = mk(hgG, 'path', {stroke: C.p, 'stroke-width': 5, fill: 'none', filter: 'url(#ck)'});
-  mk(hgG, 'circle', {cx: HG.x0, cy: HG.y0 - 18, r: 16, fill: C.w, filter: 'url(#ck)'});
+  hObs = mk(hgG, 'circle', {cx: HG.x0, cy: HG.y0, r: 14, fill: C.w, filter: 'url(#ck)'}); window.__hObs = hObs;
   hAng = mk(hgG, 'text', {x: HG.x0 + 120, y: HG.y0 - 28, fill: C.p, 'font-family': 'CH', 'font-size': 56});
   hLabH = mk(hgG, 'text', {fill: C.y, 'font-family': 'CH', 'font-size': 50, 'text-anchor': 'start'});
   hLabD = mk(hgG, 'text', {x: HG.x0 + HG.d / 2, y: HG.y0 + 60, fill: C.b, 'font-family': 'CH', 'font-size': 48, 'text-anchor': 'middle'});
@@ -340,8 +340,8 @@ const angAt = t => { let a = ANG[0][1], prev = a, ts = 0, lab = null, dl = 'd'; 
   add('ek PDF mil jaati…', 960, 200, 54, C.p, w(F9, 'pdf') - 0.2, {t1: w(M11, 'bilkul') + 0.2, fadeOut: 1, plain: 1});
   const items = [['Hand trick', 'hand'], ['Hexagon', 'hexagon'], ['Proof steps', 'proof'], ['90 − θ', 'ninety'], ['Heights table', 'heights']];
   items.forEach(([h, wd], i) => chipE('✓ ' + h, 1360, 260 + i * 100, 44, C.g, w(M11, wd) - 0.05, {t1: END + 1, align: 'left'}));
-  chipE('LINK ↓ DESCRIPTION + PINNED COMMENT', 960, 930, 46, C.y, w(M11, 'link') - 0.05, {t1: END + 1, bounce: 1});
-  chipE('kaunsi trick sabse best? COMMENT karo', 960, 830, 42, C.p, w(F10, 'comment') - 0.05, {t1: END + 1});
+  chipE('LINK ↓ DESCRIPTION + PINNED COMMENT', 1100, 930, 46, C.y, w(M11, 'link') - 0.05, {t1: END + 1, bounce: 1});
+  chipE('kaunsi trick sabse best? COMMENT karo', 1360, 790, 38, C.p, w(F10, 'comment') - 0.05, {t1: END + 1});
 }
 const pdfImg = document.createElement('img'); pdfImg.src = 'art/sheet_p1.png'; pdfImg.onerror = () => pdfImg.remove();
 Object.assign(pdfImg.style, {position: 'absolute', left: '430px', top: '250px', width: '430px', borderRadius: '8px', boxShadow: '0 24px 50px rgba(0,0,0,.5)', opacity: 0, transformOrigin: '50% 100%'});
@@ -391,12 +391,14 @@ window.renderAt = (t) => {
   for (const rl of RULES) if (rl.el) { const k = eo(seg(t, rl.t, rl.t + 0.3)); const hi = t >= rl.hi && t < rl.hiE ? 1 : (t >= w('M2', 'six') ? 0.9 : t >= rl.hi ? 0.4 : 0.8); rl.el.setAttribute('opacity', k * hi); }
   // heights diagram
   const hdOn = t >= H5 && t < H5e ? 1 - wipeAmt(t, 8, 500) * (t > H5e - 1 ? 1 : 0) : 0; hgG.style.opacity = hdOn;
-  if (hdOn > 0) { const g = angAt(t); const a = g.a * Math.PI / 180; const grow = eo(seg(t, w('F8', 'diagram') - 0.2, w('F8', 'diagram') + 0.5)); const hh = Math.min(560, HG.d * Math.tan(a)) * grow;
-    const tx = HG.x0 + HG.d; hTower.setAttribute('d', `M${tx - 34} ${HG.y0} L${tx - 34} ${HG.y0 - hh} L${tx + 34} ${HG.y0 - hh} L${tx + 34} ${HG.y0}`);
-    hSight.setAttribute('d', `M${HG.x0} ${HG.y0 - 18} L${tx - 26} ${HG.y0 - hh}`); hSight.style.opacity = grow;
-    const ar = 95, ea = -Math.atan2(hh - 18, HG.d - 26); hArc.setAttribute('d', `M${HG.x0 + ar} ${HG.y0} A${ar} ${ar} 0 0 0 ${HG.x0 + ar * Math.cos(ea)} ${HG.y0 + ar * Math.sin(ea)}`); hArc.style.opacity = grow;
-    hAng.textContent = grow > 0.5 ? Math.round(g.a) + '°' : ''; hAng.setAttribute('x', HG.x0 + 112); hAng.setAttribute('y', HG.y0 - 14 - 30 * Math.sin(-ea / 2));
+  if (hdOn > 0) { const g = angAt(t); const a = g.a * Math.PI / 180; const grow = eo(seg(t, w('F8', 'diagram') - 0.2, w('F8', 'diagram') + 0.5));
+    const tx = HG.x0 + HG.d, dd = Math.min(HG.d, 520 / Math.tan(a)), ox = tx - dd, hh = dd * Math.tan(a) * grow;
+    hTower.setAttribute('d', `M${tx - 34} ${HG.y0} L${tx - 34} ${HG.y0 - hh} L${tx + 34} ${HG.y0 - hh} L${tx + 34} ${HG.y0}`);
+    hSight.setAttribute('d', `M${ox} ${HG.y0} L${tx - 34} ${HG.y0 - hh * (dd - 34) / dd}`); hSight.style.opacity = grow;
+    hObs.setAttribute('cx', ox); const ar = 95; hArc.setAttribute('d', `M${ox + ar} ${HG.y0} A${ar} ${ar} 0 0 0 ${ox + ar * Math.cos(a)} ${HG.y0 - ar * Math.sin(a)}`); hArc.style.opacity = grow;
+    hAng.textContent = grow > 0.5 ? Math.round(g.a) + '°' : ''; hAng.setAttribute('x', ox + 112); hAng.setAttribute('y', HG.y0 - 14 - 34 * Math.sin(a / 2));
     hLabH.textContent = grow > 0.5 ? (g.lab ? 'h = ' + g.lab : 'h') : ''; hLabH.setAttribute('x', tx + 46); hLabH.setAttribute('y', HG.y0 - hh / 2 + 16);
+    hLabD.setAttribute('x', (ox + tx) / 2);
     hLabD.textContent = grow > 0.5 ? g.dl : ''; }
   // text
   for (const e of E) { const tin = e.t0 + (e.delayIn || 0); const p = seg(t, tin, tin + e.dur); let op = t >= tin ? 1 : 0; let blur = 0, tf = '';
