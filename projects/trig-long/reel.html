@@ -1,0 +1,450 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:CH;src:url(fonts/ph.woff2)}
+@font-face{font-family:CH;src:url(fonts/KaTeX_Main-Bold.woff2);unicode-range:U+221A,U+2248,U+2194,U+21D2,U+2192,U+2260,U+2212,U+00D7,U+00F7,U+2264,U+2265}
+@font-face{font-family:CH;src:url(fonts/KaTeX_Math-Italic.woff2);unicode-range:U+03B8}
+@font-face{font-family:CH;src:url(fonts/KaTeX_AMS-Regular.woff2);unicode-range:U+2713}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(fonts/KaTeX_Main-Bold.woff2);unicode-range:U+221A,U+2248,U+2194,U+2192,U+2212,U+00D7,U+00F7}
+@font-face{font-family:P;font-weight:800;src:url(fonts/KaTeX_Math-Italic.woff2);unicode-range:U+03B8}
+@font-face{font-family:AN;src:url(fonts/anton.woff2)}
+@font-face{font-family:AN;src:url(fonts/KaTeX_Main-Bold.woff2);unicode-range:U+221A,U+2248,U+2212,U+00D7}
+@font-face{font-family:AN;src:url(fonts/KaTeX_Math-Italic.woff2);unicode-range:U+03B8}
+@font-face{font-family:KL;font-weight:700;src:url(fonts/kalam-lat-700.woff2)}
+@font-face{font-family:KL;font-weight:700;src:url(fonts/KaTeX_Main-Bold.woff2);unicode-range:U+221A,U+2248,U+2194,U+2192,U+2212}
+*{margin:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#1a110b}
+#wall{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,#4a311f 0%,#2b1b11 55%,#150d08 100%)}
+#cam{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:960px 560px}
+#frame{position:absolute;left:30px;top:80px;width:1860px;height:978px;border-radius:16px;background:linear-gradient(160deg,#9a6534,#7a4c24 40%,#5f3a1b);box-shadow:0 26px 60px rgba(0,0,0,.6),inset 0 0 0 3px #4d2f15,inset 0 2px 0 #c08a52}
+#slate{position:absolute;left:52px;top:102px;width:1816px;height:934px;border-radius:6px;overflow:hidden;background:radial-gradient(ellipse at 42% 38%,#33704f 0%,#265a3f 52%,#1a4430 100%)}
+#smudge{position:absolute;left:0;top:0}
+#tray{position:absolute;left:120px;top:1040px;width:1680px;height:18px;border-radius:4px;background:linear-gradient(#8a5a2c,#5a3518);box-shadow:0 6px 10px rgba(0,0,0,.4)}
+#photos{position:absolute;inset:0;opacity:0}
+#photos img{position:absolute;left:-5px;top:40px;width:1930px;height:1080px;opacity:0}
+#clip{position:absolute;inset:0;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#ov{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.el{position:absolute;white-space:nowrap;font-family:CH;line-height:1.05;text-shadow:0 0 3px rgba(255,255,255,.3);-webkit-mask-image:var(--grain);-webkit-mask-size:420px 420px;will-change:transform}
+.el.ui{-webkit-mask-image:none;text-shadow:none;font-family:P;font-weight:800}
+.el.card{white-space:normal;-webkit-mask-image:none;text-shadow:none;border-radius:22px;padding:22px 30px;background:rgba(10,30,22,.72);border:4px solid rgba(255,255,255,.25);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.rt{white-space:nowrap}.rt>i{font-style:normal}.rt>span{border-top:.075em solid currentColor;padding:.02em .06em 0;margin-left:-.04em}
+.sm{font-size:.62em}
+#lightA{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 14% 6%,rgba(255,220,150,.22),transparent 45%);mix-blend-mode:screen}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 58%,rgba(0,0,0,.45) 100%)}
+#dust{position:absolute;inset:0;pointer-events:none}
+#top{position:absolute;left:0;top:0;width:1920px;height:64px;background:linear-gradient(#0f0a06,#1c120b);border-bottom:2px solid rgba(255,226,122,.25);display:flex;align-items:center;padding:0 30px;gap:14px;z-index:5}
+#brand{font:800 22px P;color:#ffe27a;letter-spacing:3px;margin-right:18px;white-space:nowrap}
+.pill{position:relative;flex:1;height:34px;border-radius:18px;background:rgba(255,255,255,.07);overflow:hidden;display:flex;align-items:center;justify-content:center;font:700 17px P;color:rgba(255,255,255,.5);letter-spacing:1px}
+.pill i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#d9b84a,#ffe27a);opacity:.9}
+.pill b{position:relative;font-weight:700}
+.pill.on{color:#1a110b;box-shadow:0 0 0 2px #ffe27a}
+.pill.done{color:#1a110b}
+#chalk{position:absolute;left:0;top:0;width:90px;height:26px;transform-origin:6px 13px;opacity:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+#eraser{position:absolute;left:0;top:0;width:300px;height:120px;opacity:0;filter:drop-shadow(0 12px 18px rgba(0,0,0,.5))}
+#card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none}
+#card .k{font:800 38px P;letter-spacing:10px;color:#ffe27a}
+#card .n{font:400 150px/1.05 AN;color:#fff;letter-spacing:4px;text-shadow:0 10px 0 rgba(0,0,0,.35)}
+#card .s{font:700 40px KL;color:#9ed0ff}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style></head><body>
+<div id="wall"></div>
+<div id="cam">
+  <div id="frame"></div>
+  <div id="slate"><canvas id="smudge" width="1816" height="934"></canvas></div>
+  <div id="tray"></div>
+  <div id="photos"></div>
+  <div id="clip"><svg id="ov"></svg><div id="stage"></div>
+    <div id="card"><div class="k"></div><div class="n"></div><div class="s"></div></div></div>
+  <div id="eraser"><svg viewBox="0 0 300 120" width="300" height="120"><rect x="8" y="6" width="284" height="66" rx="12" fill="#b07a45"/><rect x="8" y="6" width="284" height="22" rx="10" fill="#c99360"/><rect x="14" y="66" width="272" height="42" rx="7" fill="#3b3f46"/><rect x="14" y="96" width="272" height="12" rx="4" fill="#d9d9d9" opacity=".55"/></svg></div>
+  <div id="chalk"><svg viewBox="0 0 90 26" width="90" height="26"><rect x="0" y="3" width="86" height="20" rx="6" fill="#f4f1e8"/><rect x="0" y="3" width="14" height="20" rx="6" fill="#ddd8c8"/></svg></div>
+</div>
+<canvas id="dust" width="1920" height="1080"></canvas>
+<div id="lightA"></div><div id="vig"></div>
+<div id="flash"></div>
+<div id="top"><div id="brand">TRIG TRICKS · CLASS 10</div></div>
+<script type="module">
+const TL = await (await fetch('timeline.json?' + Date.now())).json(); const WD = TL.words, END = TL.T.end;
+const MK = Object.fromEntries(TL.marks.map(m => [m[0], [m[1], m[2]]]));
+const w = (k, word, n = 1) => { let c = 0; for (const o of WD) if (o.k === k && o.w === word && ++c === n) return o.s; throw new Error(`no ${k} ${word} ${n}`); };
+const $ = id => document.getElementById(id);
+const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = x => 1 - Math.pow(1 - x, 3), eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const back = x => { const c = 2.0; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const r = x => `<span class="rt"><i>√</i><span>${x}</span></span>`;
+const th = 'θ';
+const C = {w: '#f5f3ec', y: '#ffe27a', b: '#9ed0ff', p: '#f6a8c8', g: '#9be7b0', o: '#ffb27a', r: '#ff7b6b'};
+// ---------- chapters ----------
+const CH = [
+  {id: 'hook', t: 0, name: 'Intro'},
+  {id: 'hex', t: MK.F2[0], name: 'Hexagon', k: 'TRICK 1', n: 'THE HEXAGON', s: '27 identities, 1 drawing'},
+  {id: 'hand', t: MK.F3[0], name: 'Hand Table', k: 'TRICK 2', n: 'TABLE ON YOUR HAND', s: 'sin cos tan · 0° to 90°'},
+  {id: 'proof', t: MK.F5[0], name: 'Proofs', k: 'TRICK 3', n: 'PROVE THAT', s: 'sirf 3 steps'},
+  {id: 'co', t: MK.M7[0], name: '90 − θ', k: 'TRICK 4', n: '90 − θ', s: '"co" lagao ya hatao'},
+  {id: 'hd', t: MK.F8[0], name: 'Heights', k: 'TRICK 5', n: 'HEIGHTS & DISTANCES', s: '30° · 45° · 60° shortcut'},
+  {id: 'trap', t: MK.M10[0], name: '3 Traps', k: 'EXAM ALERT', n: '3 GALTIYAN', s: 'jo marks kaat deti hain'},
+  {id: 'cta', t: MK.F9[0], name: 'PDF', k: '', n: '', s: ''}];
+CH.forEach((c, i) => c.e = i + 1 < CH.length ? CH[i + 1].t : END);
+const chap = t => { let i = 0; CH.forEach((c, j) => { if (t >= c.t) i = j; }); return i; };
+const top = $('top'); const PILLS = CH.slice(1).map(c => { const d = document.createElement('div'); d.className = 'pill'; d.innerHTML = `<i></i><b>${c.name}</b>`; top.appendChild(d); return d; });
+// ---------- textures ----------
+{ const c = document.createElement('canvas'); c.width = c.height = 420; const x = c.getContext('2d'); const im = x.createImageData(420, 420); let s = 7; const rr = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < im.data.length; i += 4) { const v = rr(); im.data[i] = im.data[i + 1] = im.data[i + 2] = 255; im.data[i + 3] = v < 0.12 ? 70 : 205 + v * 50; }
+  x.putImageData(im, 0, 0); document.documentElement.style.setProperty('--grain', `url(${c.toDataURL()})`); }
+{ const x = $('smudge').getContext('2d'); let s = 3; const rr = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 46; i++) { x.fillStyle = `rgba(255,255,255,${0.03 + rr() * 0.05})`; const ww = 60 + rr() * 160; x.beginPath(); x.roundRect(rr() * 1760, rr() * 900, ww, 8 + rr() * 8, 6); x.fill(); }
+  for (let i = 0; i < 9; i++) { const g = x.createRadialGradient(0, 0, 0, 0, 0, 160); g.addColorStop(0, 'rgba(255,255,255,.05)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.save(); x.translate(rr() * 1800, rr() * 900); x.scale(1.8, 0.6); x.fillStyle = g; x.beginPath(); x.arc(0, 0, 160, 0, 7); x.fill(); x.restore(); } }
+const DUST = Array.from({length: 70}, (_, i) => ({x: (i * 977) % 1920, y: (i * 613) % 1080, s: 1 + (i % 3), v: 6 + (i % 7) * 2, ph: i}));
+// ---------- photos ----------
+const PH = {};
+for (const n of ['h_open', 'h_0', 'h_30', 'h_45', 'h_60', 'h_90']) { const im = document.createElement('img'); im.src = `art/${n}.jpg`; $('photos').appendChild(im); PH[n] = im; }
+// ---------- svg + strokes ----------
+const NS = 'http://www.w3.org/2000/svg', ov = $('ov');
+const mk = (par, tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); par.appendChild(e); return e; };
+mk(ov, 'defs', {}).innerHTML = `<filter id="ck" filterUnits="userSpaceOnUse" x="-100" y="-100" width="2200" height="1300"><feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="1" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.6 1.5"/><feComposite in="SourceGraphic" operator="in"/></filter>
+<filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="hatch" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><rect width="18" height="18" fill="rgba(246,168,200,.10)"/><line x1="0" y1="0" x2="0" y2="18" stroke="rgba(246,168,200,.5)" stroke-width="5"/></pattern>`;
+const under = mk(ov, 'g', {});
+const S = [];  // strokes {el,t0,dur,L,t1,pen,g}
+const stroke = (d, color, wd, t0, dur, o = {}) => { const el = mk(o.par || ov, 'path', {d, stroke: color, 'stroke-width': wd, fill: o.fill || 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', filter: o.nof ? '' : 'url(#ck)'});
+  const L = el.getTotalLength(); el.style.strokeDasharray = L; const s = {el, t0, dur, L, ...o}; S.push(s); return s; };
+// ---------- text elements ----------
+const E = [];
+const add = (html, x, y, size, color, t0, o = {}) => { const e = {html, x, y, size, color, t0, dur: o.dur ?? Math.min(1.1, 0.12 + html.replace(/<[^>]+>/g, '').length * 0.035), ...o}; E.push(e); return e; };
+const chipE = (html, x, y, size, col, t0, o = {}) => add(html, x, y, size, col, t0, {kind: 'chip', ...o});
+const stampE = (html, x, y, size, col, t0, o = {}) => add(html, x, y, size, col, t0, {kind: 'stamp', ...o});
+const cardE = (html, x, y, wdt, col, t0, o = {}) => add(html, x, y, o.size || 34, col, t0, {kind: 'card', wdt, ...o});
+// chapter end default
+const chEnd = t => CH[chap(t + 0.01)].e;
+
+// ===================== SCENE 0: HOOK =====================
+{ const F0 = 'F0';
+  add('TRIGONOMETRY', 960, 330, 150, C.w, w(F0, 'trigonometry') - 0.1, {dur: 0.7, shake: [w(F0, 'darr'), w(F0, 'table')], t1: w('M0', 'toh') + 0.3, wipe: 0});
+  const scary = [['table?', 430, 560, C.y, 'table', -6], ['identities??', 1000, 620, C.b, 'identities', 4], ['heights & distances?!', 1430, 520, C.p, 'heights', -3]];
+  scary.forEach(([h, x, y, col, wd, rot]) => add(h, x, y, 78, col, w(F0, wd) - 0.05, {dur: 0.45, rot, forget: w(F0, 'bhool'), t1: w('M0', 'toh') + 0.3, wipe: 0}));
+  add('sab bhool jaate hain…', 960, 800, 62, C.w, w(F0, 'sab') - 0.05, {dur: 0.6, t1: w('M0', 'toh') + 0.3, wipe: 0, plain: 1});
+  // M0
+  add('boards mein', 960, 250, 56, C.w, w('M0', 'boards') - 0.05, {dur: 0.4, t1: MK.F1[0], fadeOut: 1});
+  stampE('12 MARKS', 960, 410, 170, C.y, w('M0', 'baarah') - 0.05, {t1: MK.F1[0], fadeOut: 1, punch: 0.05});
+  chipE('5 MIN', 520, 680, 64, C.b, w('M0', 'paanch') - 0.05, {t1: MK.F1[0], fadeOut: 1});
+  chipE('CLASS 10', 960, 680, 64, C.w, w('M0', 'class') - 0.05, {t1: MK.F1[0], fadeOut: 1});
+  chipE('SIRF TRICKS ✓', 1400, 680, 64, C.g, w('M0', 'tricks') - 0.05, {t1: MK.F1[0], fadeOut: 1});
+  add('RATTA', 960, 860, 110, C.w, w('M0', 'koi') - 0.05, {dur: 0.35, strike: w('M0', 'nahi') - 0.05, t1: MK.F1[0], fadeOut: 1});
+  // F1 teaser
+  add('END MEIN ↓', 960, 230, 54, C.y, w('F1', 'end') - 0.05, {dur: 0.4, t1: MK.F2[0], wipe: 1, plain: 1});
+  cardE(`<div style="font:400 74px AN;color:${C.r};letter-spacing:2px">3 GALTIYAN</div><div style="font:700 34px KL;color:#fff;margin-top:6px">jinse sabse zyada marks katte hain</div>`, 590, 480, 640, C.r, w('F1', 'teen') - 0.05, {t1: MK.F2[0], wipe: 1});
+  cardE(`<div style="font:400 74px AN;color:${C.g};letter-spacing:2px">REVISION PDF</div><div style="font:700 34px KL;color:#fff;margin-top:6px">sab tricks, ek page pe</div>`, 1330, 480, 640, C.g, w('F1', 'revision') - 0.05, {t1: MK.F2[0], wipe: 1});
+  stampE('SKIP MAT KARNA!', 960, 760, 84, C.p, w('F1', 'skip') - 0.05, {rot: -4, t1: MK.F2[0], wipe: 1, punch: 0.03});
+  chipE('RARE TRICK · bahut kam log jaante hain', 960, 900, 46, C.y, w('M1', 'bahut') - 0.05, {t1: MK.F2[0], wipe: 1});
+}
+// ===================== SCENE 1: HEXAGON =====================
+const CX = 560, CY = 590, R = 290;
+const P = {tan: [CX - R, CY], sin: [CX - R / 2, CY - R * 0.866], cos: [CX + R / 2, CY - R * 0.866], cot: [CX + R, CY], cosec: [CX + R / 2, CY + R * 0.866], sec: [CX - R / 2, CY + R * 0.866], one: [CX, CY]};
+const COL = {sin: C.y, tan: C.y, sec: C.y, cos: C.b, cot: C.b, cosec: C.b, one: C.w};
+const ORDER = ['tan', 'sin', 'cos', 'cot', 'cosec', 'sec'];
+const HX0 = MK.F2[0], HX1 = CH[2].t;
+const hexU = mk(under, 'g', {}); const hexG = mk(ov, 'g', {}); const hexBg = mk(ov, 'g', {}); const hexC = mk(ov, 'g', {});
+{ const M2 = 'M2'; const tH = w(M2, 'hexagon');
+  // wall of formulas (F2)
+  const WALL = ['sin·cosec=1', 'cos·sec=1', 'tan·cot=1', 'tan=sin/cos', 'cot=cos/sin', 'sin=cos/cot', 'cos=sin/tan', 'sec=cosec/cot', 'cosec=sec/tan', 'tan=sec/cosec', 'cot=cosec/sec', 'sin=tan/sec',
+    'cos=cot/cosec', 'sec=tan/sin', 'cosec=cot/cos', 'sin=1/cosec', 'cos=1/sec', 'tan=sin·sec', 'cos=sin·cot', 'sec=tan·cosec', 'cosec=sec·cot', 'cot=cos·cosec', 'sin=cos·tan', 'sin²+cos²=1', 'tan²+1=sec²', '1+cot²=cosec²', 'tan=1/cot'];
+  const t0 = w('F2', 'identities') - 0.2;
+  WALL.forEach((f, i) => add(f, 230 + (i % 5) * 365, 200 + Math.floor(i / 5) * 128, 46, [C.w, C.y, C.b, C.p][i % 4], t0 + i * 0.075, {dur: 0.12, nohand: 1, t1: tH - 0.3, wipe: 2}));
+  stampE('27 FORMULAS?!', 960, 560, 130, C.r, w('F2', 'bahut') - 0.05, {rot: -5, t1: tH - 0.3, wipe: 2, punch: 0.04});
+  stroke('M' + ORDER.map(k => P[k].join(' ')).join(' L') + ' Z', C.w, 7, tH, 0.8, {pen: 1, par: hexG});
+  for (const [a, b] of [['sin', 'cosec'], ['cos', 'sec'], ['tan', 'cot']]) stroke(`M${P[a].join(' ')} L${P[b].join(' ')}`, 'rgba(245,243,236,.5)', 4, tH + 0.75, 0.35, {par: hexG});
+  const LAB = {sin: ['sin', w(M2, 'sine')], tan: ['tan', w(M2, 'tan')], sec: ['sec', w(M2, 'sec')], cos: ['cos', w(M2, 'cos')], cot: ['cot', w(M2, 'cot')], cosec: ['cosec', w(M2, 'cosec')], one: ['1', w(M2, 'one')]};
+  for (const k in LAB) { const [x, y] = P[k]; const rr = k === 'one' ? 50 : 70;
+    stroke(`M${x + rr} ${y} A${rr} ${rr} 0 1 1 ${x - rr} ${y} A${rr} ${rr} 0 1 1 ${x + rr} ${y}`, COL[k], 6, LAB[k][1] + 0.1, 0.3, {par: hexC});
+    mk(hexBg, 'circle', {cx: x, cy: y, r: rr - 3, fill: '#24573d'}).dataset.t = LAB[k][1];
+    add(LAB[k][0], x, y + 3, k === 'cosec' ? 42 : k === 'one' ? 60 : 54, COL[k], LAB[k][1] - 0.02, {dur: 0.22, id: 'lb_' + k, t1: HX1, wipe: 3}); }
+  add('"co" wale →', 860, 300, 46, C.b, w(M2, 'co') - 0.1, {dur: 0.4, t1: w(M2, 'rule'), fadeOut: 1});
+  add('setup done ✓', CX, 975, 50, C.g, w(M2, 'one') + 0.15, {dur: 0.4, t1: w(M2, 'rule'), fadeOut: 1});
+}
+// hexagon rules (right panel)
+const RX = 1360;
+const RULES = [];
+{ const M2 = 'M2'; const rT = [w(M2, 'rule', 1), w(M2, 'rule', 2), w(M2, 'rule', 3), w(M2, 'rule', 4)], rEnd = [rT[1], rT[2], rT[3], w(M2, 'six')];
+  const chips = [['RULE 1 · aamne-saamne = 1', C.y], ['RULE 2 · ghadi ki direction', C.b], ['RULE 3 · 2 padosi multiply', C.g], ['RULE 4 · upar² + upar² = neeche²', C.p]];
+  chips.forEach(([h, col], i) => chipE(h, RX, 200, 42, col, rT[i] - 0.05, {t1: rEnd[i] - 0.05, fadeOut: 1}));
+  // rule 1
+  const s2 = w(M2, 'sine', 2);
+  add('sin × cosec = 1', RX, 360, 70, C.w, s2 - 0.05, {t1: rEnd[0] - 0.05, fadeOut: 1});
+  add('cos × sec = 1', RX, 470, 70, C.w, s2 + 1.05, {t1: rEnd[0] - 0.05, fadeOut: 1});
+  add('tan × cot = 1', RX, 580, 70, C.w, s2 + 1.65, {t1: rEnd[0] - 0.05, fadeOut: 1});
+  RULES.push({k: 1, t: s2, e: rEnd[0]});
+  // rule 2
+  add('tan = sin ÷ cos', RX, 400, 74, C.w, w(M2, 'tan', 2) - 0.05, {t1: rEnd[1] - 0.05, fadeOut: 1});
+  add('cot = cos ÷ sin', RX, 540, 74, C.w, w(M2, 'cot', 2) - 0.05, {t1: rEnd[1] - 0.05, fadeOut: 1});
+  add('(ulta chalo)', RX, 615, 40, C.o, w(M2, 'ulta') - 0.05, {t1: rEnd[1] - 0.05, fadeOut: 1});
+  // rule 3
+  add('tan = sin × sec', RX, 420, 74, C.w, w(M2, 'tan', 3) - 0.05, {t1: rEnd[2] - 0.05, fadeOut: 1});
+  add('har kona = 2 padosi ×', RX, 540, 48, C.g, w(M2, 'tan', 3) + 0.9, {t1: rEnd[2] - 0.05, fadeOut: 1});
+  // rule 4
+  add('sin² + cos² = 1', RX, 360, 68, C.w, w(M2, 'sine', 6) - 0.05, {t1: HX1, wipe: 3});
+  add('tan² + 1 = sec²', RX, 470, 68, C.w, w(M2, 'tan', 4) - 0.05, {t1: HX1, wipe: 3});
+  add('1 + cot² = cosec²', RX, 580, 68, C.w, w(M2, 'one', 7) - 0.05, {t1: HX1, wipe: 3});
+  add('6 + 12 + 6 + 3', RX, 740, 64, C.y, w(M2, 'six') - 0.05, {dur: 1.4, t1: HX1, wipe: 3});
+  stampE('= 27', RX, 860, 120, C.y, w(M2, 'twenty') - 0.05, {t1: HX1, wipe: 3, punch: 0.05});
+  // overlays
+  const g1 = mk(ov, 'g', {}); const diag = [['sin', 'cosec', s2], ['cos', 'sec', s2 + 1.05], ['tan', 'cot', s2 + 1.65]].map(([a, b, t]) => stroke(`M${P[a].join(' ')} L${P[b].join(' ')}`, C.y, 14, t - 0.1, 0.4, {par: g1, t1: rEnd[0] - 0.05}));
+  const arcPath = (ks, out) => 'M' + ks.map(k => { const [x, y] = P[k]; const dx = x - CX, dy = y - CY, l = Math.hypot(dx, dy); return [x + dx / l * out, y + dy / l * out].join(' '); }).join(' L');
+  const g2 = mk(ov, 'g', {});
+  const A1 = stroke(arcPath(['tan', 'sin', 'cos'], 92), C.b, 10, w(M2, 'tan', 2) - 0.35, 0.6, {par: g2, t1: rEnd[1] - 0.05, head: 1});
+  const A2 = stroke(arcPath(['cot', 'cos', 'sin'], 130), C.o, 10, w(M2, 'ulta') - 0.1, 0.6, {par: g2, t1: rEnd[1] - 0.05, head: 1});
+  stroke(`M${P.sin.join(' ')} L${P.tan.join(' ')} L${P.sec.join(' ')}`, C.g, 14, w(M2, 'padosi') - 0.2, 0.6, {par: ov, t1: rEnd[2] - 0.05, fill: 'rgba(155,231,176,.12)'});
+  const tris = [['sin', 'cos', 'one'], ['tan', 'one', 'sec'], ['one', 'cot', 'cosec']];
+  const tT = [w(M2, 'sine', 6), w(M2, 'tan', 4), w(M2, 'one', 7)];
+  tris.forEach((ks, i) => { const el = mk(hexU, 'path', {d: 'M' + ks.map(k => P[k].join(' ')).join(' L') + ' Z', fill: 'url(#hatch)', stroke: C.p, 'stroke-width': 6, 'stroke-linejoin': 'round', opacity: 0}); RULES.push({k: 4, el, t: w(M2, 'triangles') + i * 0.25, hi: tT[i], hiE: tT[i + 1] ?? w(M2, 'six')}); });
+}
+// ===================== SCENE 2: HAND =====================
+const HD0 = MK.F3[0], HPH = w('M3', 'haath') - 0.25, HD1 = CH[3].t;
+const TIP = {0: [959, 380], 30: [1138, 234], 45: [1257, 182], 60: [1417, 243], 90: [1710, 629]};
+{ const F3 = 'F3';
+  // empty table on board (F3)
+  const TX = 560, TY = 300, CW = 190, RH = 110;
+  const tg = mk(ov, 'g', {}); const tE = HPH;
+  for (let i = 0; i <= 4; i++) stroke(`M${TX - 40} ${TY + 60 + i * RH - 55} L${TX + CW * 5 + 160} ${TY + 60 + i * RH - 55}`, 'rgba(245,243,236,.55)', 4, w(F3, 'table') + i * 0.08, 0.3, {par: tg, t1: tE});
+  stroke(`M${TX + 120} ${TY - 50} L${TX + 120} ${TY + 4 * RH + 5}`, 'rgba(245,243,236,.55)', 4, w(F3, 'table') + 0.3, 0.3, {par: tg, t1: tE});
+  ['θ', 'sin', 'cos', 'tan'].forEach((h, i) => add(h, TX + 40, TY + i * RH, 54, [C.w, C.y, C.b, C.g][i], w(F3, 'table') + 0.2 + i * 0.1, {dur: 0.2, t1: tE, fadeOut: 1}));
+  ['zero', 'thirty', 'forty', 'sixty', 'ninety'].forEach((wd, j) => { const tt = w(F3, wd);
+    add(['0°', '30°', '45°', '60°', '90°'][j], TX + 220 + j * CW, TY, 56, C.w, tt - 0.05, {dur: 0.25, t1: tE, fadeOut: 1});
+    for (let i = 1; i <= 3; i++) add('?', TX + 220 + j * CW, TY + i * RH, 54, 'rgba(245,243,236,.5)', tt + 0.05 + i * 0.05, {dur: 0.1, nohand: 1, t1: tE, fadeOut: 1}); });
+}
+// photo schedule [t, name]
+const M3 = 'M3';
+const PHS = [[HPH, 'h_open'], [w(M3, 'ring') - 0.15, 'h_30'], [w('F4', 'sixty') - 0.15, 'h_60']];
+{ const tM = w('M4', 'exactly') + 0.35; const seq = ['h_0', 'h_30', 'h_45', 'h_60', 'h_90']; seq.forEach((n, i) => PHS.push([tM + i * 0.55, n])); PHS.push([tM + 5 * 0.55, 'h_open']); }
+const photoAt = t => { let cur = null, prev = null, ts = 0; for (const [tt, n] of PHS) if (t >= tt) { prev = cur; cur = n; ts = tt; } return {cur, prev, k: seg(t, ts, ts + 0.22)}; };
+const HANDS = [HPH, HD1]; const TMONT = w('M4', 'exactly') + 0.35;
+{ // finger labels on photo
+  const lbl = [['0°', 'zero', 0, [0, -70]], ['30°', 'thirty', 30, [0, -70]], ['45°', 'forty', 45, [0, -66]], ['60°', 'sixty', 60, [0, -70]], ['90°', 'ninety', 90, [86, -58]]];
+  lbl.forEach(([h, wd, a, [dx, dy]]) => chipE(h, TIP[a][0] + dx, TIP[a][1] + dy, 40, C.y, w(M3, wd) - 0.05, {t1: HD1 - 0.4, fadeOut: 1, onPhoto: 1}));
+  // left panel
+  const LX = 450;
+  add('1 ungli mod do ↓', LX, 165, 52, C.w, w(M3, 'mod') - 0.1, {t1: w(M3, 'example') - 0.1, fadeOut: 1, plain: 1});
+  cardE(`<div style="font:700 44px KL;color:${C.y};white-space:nowrap">sin ${th} = ${r('neeche ki ungliyan')} ÷ 2</div><div style="font:700 26px P;color:#fff;opacity:.8;margin-top:2px">neeche = chhoti ungli wali side</div>`, LX, 300, 780, C.y, w(M3, 'sine') - 0.05, {t1: TMONT - 0.3, fadeOut: 1});
+  cardE(`<div style="font:700 44px KL;color:${C.b};white-space:nowrap">cos ${th} = ${r('upar ki ungliyan')} ÷ 2</div><div style="font:700 26px P;color:#fff;opacity:.8;margin-top:2px">upar = angoothe wali side</div>`, LX, 468, 780, C.b, w(M3, 'cos') - 0.05, {t1: TMONT - 0.3, fadeOut: 1});
+  chipE('θ = 30°  →  ring finger', LX, 595, 46, C.w, w(M3, 'example') - 0.05, {t1: w('F4', 'sixty') - 0.2, fadeOut: 1});
+  add(`sin 30° = ${r('1')}/2 = 1/2`, LX, 690, 62, C.y, w(M3, 'sine', 2) - 0.05, {t1: w('F4', 'sixty') - 0.2, fadeOut: 1});
+  add(`cos 30° = ${r('3')}/2`, LX, 785, 62, C.b, w(M3, 'cos', 2) - 0.05, {t1: w('F4', 'sixty') - 0.2, fadeOut: 1});
+  add(`tan 30° = 1/${r('3')}`, LX, 880, 62, C.g, w(M3, 'tan', 3) - 0.05, {t1: w('F4', 'sixty') - 0.2, fadeOut: 1});
+  chipE('HEXAGON RULE 2 · tan = sin ÷ cos', LX, 975, 36, C.g, w(M3, 'hexagon') - 0.05, {t1: w('F4', 'sixty') - 0.2, fadeOut: 1});
+  // counts on photo (30)
+  chipE('1', 890, 470, 70, C.y, w(M3, 'neeche', 2) - 0.05, {t1: w('F4', 'sixty') - 0.2, fadeOut: 1, onPhoto: 1, round: 1});
+  chipE('3', 1600, 390, 70, C.b, w(M3, 'upar') - 0.05, {t1: w('F4', 'sixty') - 0.2, fadeOut: 1, onPhoto: 1, round: 1});
+  // 60
+  const F4 = 'F4';
+  chipE('θ = 60°  →  index finger', LX, 595, 46, C.w, w(F4, 'sixty') - 0.05, {t1: w('M4', 'exactly'), fadeOut: 1});
+  add(`sin 60° = ${r('3')}/2`, LX, 700, 62, C.y, w(F4, 'sine') - 0.05, {t1: w('M4', 'exactly'), fadeOut: 1});
+  add('cos 60° = 1/2', LX, 800, 62, C.b, w(F4, 'cos') - 0.05, {t1: w('M4', 'exactly'), fadeOut: 1});
+  chipE('3', 905, 172, 70, C.y, w(F4, 'sixty') + 0.4, {t1: w('M4', 'exactly'), fadeOut: 1, onPhoto: 1, round: 1});
+  chipE('1', 1790, 430, 70, C.b, w(F4, 'sixty') + 0.6, {t1: w('M4', 'exactly'), fadeOut: 1, onPhoto: 1, round: 1});
+  // full table montage (M4)
+  const tM = w('M4', 'exactly') + 0.35;
+  const VAL = {sin: ['0', '1/2', `1/${r('2')}`, `${r('3')}/2`, '1'], cos: ['1', `${r('3')}/2`, `1/${r('2')}`, '1/2', '0'], tan: ['0', `1/${r('3')}`, '1', r('3'), '∞ ✗']};
+  const BX = 90, BY = 260;
+  cardE('', 470, 520, 820, C.w, tM - 0.2, {hgt: 470, t1: HD1 - 0.4, fadeOut: 1, blank: 1});
+  ['θ', 'sin', 'cos', 'tan'].forEach((h, i) => add(h, BX + 60, BY + 50 + i * 100, 48, [C.w, C.y, C.b, C.g][i], tM - 0.1, {dur: 0.15, t1: HD1 - 0.4, fadeOut: 1, nohand: 1}));
+  [0, 30, 45, 60, 90].forEach((a, j) => { const tt = tM + j * 0.55;
+    add(a + '°', BX + 210 + j * 140, BY + 50, 44, C.w, tt, {dur: 0.12, t1: HD1 - 0.4, fadeOut: 1, nohand: 1});
+    ['sin', 'cos', 'tan'].forEach((k, i) => add(VAL[k][j].replace('∞ ✗', 'ND'), BX + 210 + j * 140, BY + 150 + i * 100, 40, [C.y, C.b, C.g][i], tt + 0.1 + i * 0.06, {dur: 0.15, t1: HD1 - 0.4, fadeOut: 1, nohand: 1})); });
+  stampE('POORI TABLE HAATH MEIN', 470, 900, 60, C.y, w('M4', 'literally') - 0.05, {t1: HD1 - 0.4, fadeOut: 1, punch: 0.04, rot: -3});
+}
+// ===================== SCENE 3: PROOFS =====================
+{ const F5 = 'F5', M5 = 'M5', PE = CH[4].t;
+  add('PROVE THAT …', 960, 330, 110, C.w, w(F5, 'prove') - 0.05, {t1: w(M5, 'teen') - 0.1, wipe: 4});
+  stampE('ATAK GAYE?', 960, 560, 90, C.r, w(F5, 'atak') - 0.05, {rot: -4, t1: w(M5, 'teen') - 0.1, wipe: 4});
+  chipE('3 STEPS', 380, 190, 52, C.y, w(M5, 'teen') - 0.05, {t1: PE, wipe: 5});
+  const st = [['1', 'Lambi / complicated side se shuru karo', w(M5, 'ek')], ['2', 'Sab kuch sin & cos mein badlo', w(M5, 'do')], ['3', '1 ± sin dikhe → jodidaar multiply', w(M5, 'teen', 2)]];
+  st.forEach(([n, h, tt], i) => cardE(`<div style="display:flex;gap:18px;align-items:center"><div style="font:400 64px AN;color:${C.y}">${n}</div><div style="font:700 40px KL;color:#fff;line-height:1.15;text-align:left">${h}</div></div>`, 380, 330 + i * 165, 640, C.y, tt - 0.05, {t1: PE, wipe: 5}));
+  add('(1 − sin)(1 + sin) = cos²', 380, 830, 50, C.p, w(M5, 'one', 3) - 0.05, {t1: PE, wipe: 5});
+  // example (right)
+  const EX = 1300;
+  chipE('EXAMPLE', EX, 190, 42, C.w, w(M5, 'example') - 0.05, {t1: PE, wipe: 5});
+  add('(sec A − tan A)(sec A + tan A) = 1', EX, 300, 52, C.w, w(M5, 'sec') - 0.05, {dur: 1.6, t1: PE, wipe: 5});
+  add('(a − b)(a + b) = a² − b²', EX, 410, 46, C.p, w(M5, 'ye') - 0.05, {t1: PE, wipe: 5});
+  add('= sec²A − tan²A', EX, 520, 62, C.w, w(M5, 'sec', 3) - 0.05, {t1: PE, wipe: 5});
+  add('hexagon: tan² + 1 = sec²', EX, 630, 44, C.g, w(M5, 'hexagon') - 0.05, {t1: PE, wipe: 5});
+  add('= 1', EX, 730, 90, C.y, w(M5, 'one', 5) - 0.05, {t1: PE, wipe: 5});
+  stampE('PROVED ✓', EX, 860, 96, C.g, w(M5, 'proved') - 0.05, {rot: -5, t1: PE, wipe: 5, punch: 0.05});
+  // F6 / M6
+  add('bas itna?', 960, 960, 46, C.p, MK.F6[0], {t1: w('M6', 'bas') - 0.1, fadeOut: 1, plain: 1});
+  cardE(`<div style="display:flex;gap:30px;align-items:center;justify-content:center"><div style="font:700 50px KL;color:${C.r}">sin ×</div><div style="font:700 50px KL;color:${C.g}">sin A ✓</div><div style="font:700 28px P;color:#fff">har step mein A likho</div></div>`, 380, 965, 700, C.w, w('M6', 'a') - 0.05, {t1: PE, wipe: 5, tilt: 1});
+}
+// ===================== SCENE 4: 90 − θ =====================
+{ const M7 = 'M7', M8 = 'M8', E4 = CH[5].t;
+  chipE('HAR SAAL AATA HAI', 960, 180, 44, C.y, w(M7, 'har') - 0.05, {t1: E4, wipe: 6});
+  add('tan 26° × tan 64° = ?', 520, 330, 76, C.w, w(M7, 'tan') - 0.05, {dur: 0.9, t1: E4, wipe: 6});
+  add('table mein nahi!', 520, 440, 50, C.r, MK.F7[0], {t1: w(M8, 'dekho'), fadeOut: 1, plain: 1});
+  add('26 + 64 = 90', 520, 450, 66, C.y, w(M8, 'twenty') - 0.05, {t1: E4, wipe: 6, ring: 1});
+  cardE(`<div style="font:400 62px AN;color:${C.y};letter-spacing:1px">A + B = 90°</div><div style="font:700 40px KL;color:#fff;margin-top:6px">"co" lagao ya hatao</div>`, 1400, 330, 640, C.y, w(M8, 'jab') - 0.05, {t1: w(M8, 'sine', 2) - 0.15, fadeOut: 1});
+  chipE('sin ↔ cos', 1400, 520, 50, C.y, w(M8, 'sine') - 0.05, {t1: w(M8, 'sine', 2) - 0.15, fadeOut: 1});
+  chipE('tan ↔ cot', 1400, 610, 50, C.b, w(M8, 'tan') - 0.05, {t1: w(M8, 'sine', 2) - 0.15, fadeOut: 1});
+  chipE('sec ↔ cosec', 1400, 700, 50, C.p, w(M8, 'sec') - 0.05, {t1: w(M8, 'sine', 2) - 0.15, fadeOut: 1});
+  add('tan 64° = cot 26°', 520, 570, 64, C.b, w(M8, 'tan', 2) - 0.05, {t1: E4, wipe: 6});
+  add('tan 26° × cot 26° = 1', 520, 680, 62, C.w, w(M8, 'aur') - 0.05, {t1: E4, wipe: 6});
+  stampE('ANSWER = 1', 520, 800, 84, C.g, w(M8, 'answer') - 0.05, {rot: -4, t1: E4, wipe: 6, punch: 0.05});
+  // Q2 replaces rule card area (right)
+  const q2 = w(M8, 'sine', 2);
+  add('sin 18° ÷ cos 72° = ?', 1400, 330, 64, C.w, q2 - 0.05, {t1: E4, wipe: 6});
+  add('18 + 72 = 90', 1400, 450, 60, C.y, w(M8, 'eighteen', 2) - 0.05, {t1: E4, wipe: 6, ring: 1});
+  add('cos 72° = sin 18°', 1400, 570, 62, C.b, w(M8, 'cos', 3) - 0.05, {t1: E4, wipe: 6});
+  stampE('ANSWER = 1', 1400, 720, 84, C.g, w(M8, 'answer', 2) - 0.05, {rot: -4, t1: E4, wipe: 6, punch: 0.04});
+}
+// ===================== SCENE 5: HEIGHTS =====================
+const HG = {x0: 170, y0: 880, d: 560}; // observer at x0, tower at x0+d, ground y0
+const hgG = mk(ov, 'g', {});
+const H5 = CH[5].t, H5e = CH[6].t;
+let hTower, hSight, hArc, hLabH, hLabD, hAng;
+{ const F8 = 'F8', M9 = 'M9';
+  stroke(`M${HG.x0 - 70} ${HG.y0} L${HG.x0 + HG.d + 130} ${HG.y0}`, C.w, 6, w(F8, 'heights') - 0.1, 0.5, {par: hgG, pen: 1});
+  hTower = mk(hgG, 'path', {stroke: C.w, 'stroke-width': 8, fill: 'rgba(245,243,236,.06)', filter: 'url(#ck)', 'stroke-linejoin': 'round'});
+  hSight = mk(hgG, 'path', {stroke: C.y, 'stroke-width': 5, 'stroke-dasharray': '16 12', filter: 'url(#ck)'});
+  hArc = mk(hgG, 'path', {stroke: C.p, 'stroke-width': 5, fill: 'none', filter: 'url(#ck)'});
+  mk(hgG, 'circle', {cx: HG.x0, cy: HG.y0 - 18, r: 16, fill: C.w, filter: 'url(#ck)'});
+  hAng = mk(hgG, 'text', {x: HG.x0 + 120, y: HG.y0 - 28, fill: C.p, 'font-family': 'CH', 'font-size': 56});
+  hLabH = mk(hgG, 'text', {fill: C.y, 'font-family': 'CH', 'font-size': 50, 'text-anchor': 'start'});
+  hLabD = mk(hgG, 'text', {x: HG.x0 + HG.d / 2, y: HG.y0 + 60, fill: C.b, 'font-family': 'CH', 'font-size': 48, 'text-anchor': 'middle'});
+  chipE('30°', 1150, 190, 50, C.w, w(M9, 'thirty') - 0.05, {t1: w(M9, 'example') - 0.1, fadeOut: 1});
+  chipE('45°', 1350, 190, 50, C.w, w(M9, 'forty') - 0.05, {t1: w(M9, 'example') - 0.1, fadeOut: 1});
+  chipE('60°', 1550, 190, 50, C.w, w(M9, 'sixty') - 0.05, {t1: w(M9, 'example') - 0.1, fadeOut: 1});
+  const RX5 = 1360;
+  add('45°  →  h = d', RX5, 350, 74, C.w, w(M9, 'forty', 2) - 0.05, {t1: w(M9, 'example') - 0.1, fadeOut: 1});
+  chipE('BARABAR', RX5 + 330, 350, 34, C.g, w(M9, 'barabar') - 0.05, {t1: w(M9, 'example') - 0.1, fadeOut: 1});
+  add(`60°  →  h = d × ${r('3')}`, RX5, 490, 74, C.w, w(M9, 'sixty', 2) - 0.05, {t1: w(M9, 'example') - 0.1, fadeOut: 1});
+  add(`30°  →  h = d ÷ ${r('3')}`, RX5, 630, 74, C.w, w(M9, 'thirty', 2) - 0.05, {t1: w(M9, 'example') - 0.1, fadeOut: 1});
+  chipE('EXAMPLE', RX5, 190, 42, C.w, w(M9, 'example') - 0.05, {t1: H5e, wipe: 7});
+  add('d = 20 m,  θ = 60°', RX5, 330, 70, C.b, w(M9, 'twenty') - 0.05, {t1: H5e, wipe: 7});
+  add(`h = 20${r('3')}`, RX5, 470, 84, C.y, w(M9, 'height', 4) - 0.05, {t1: H5e, wipe: 7});
+  stampE('≈ 34.6 m', RX5, 620, 110, C.g, w(M9, 'lagbhag') - 0.05, {rot: -4, t1: H5e, wipe: 7, punch: 0.05});
+  chipE('✓ diagram banao = marks', RX5, 800, 46, C.g, w(M9, 'diagram') - 0.05, {t1: H5e, wipe: 7});
+}
+// angle schedule for the diagram
+const M9 = 'M9';
+const ANG = [[H5, 40, null], [w(M9, 'forty', 2), 45, 'd'], [w(M9, 'sixty', 2), 60, 'd√3'], [w(M9, 'thirty', 2), 30, 'd/√3'], [w(M9, 'example'), 60, '?'], [w(M9, 'lagbhag'), 60, '34.6 m']];
+const angAt = t => { let a = ANG[0][1], prev = a, ts = 0, lab = null, dl = 'd'; for (const [tt, v, lb] of ANG) if (t >= tt) { prev = a; a = v; ts = tt; lab = lb; } const k = eio(seg(t, ts, ts + 0.6)); return {a: lerp(prev, a, k), lab, dl: t >= w(M9, 'twenty') ? '20 m' : 'd'}; };
+// ===================== SCENE 6: TRAPS =====================
+{ const M10 = 'M10', E6 = CH[7].t;
+  const cards = [[`<div style="font:700 46px KL;color:#fff">sin²${th} = (sin ${th})²</div><div style="font:700 36px KL;color:${C.r};margin-top:10px">× sin(${th}²)</div>`, w(M10, 'ek')],
+    [`<div style="font:700 46px KL;color:#fff">sin ${th} ÷ ${th}</div><div style="font:700 36px KL;color:${C.r};margin-top:10px">× ${th} cancel nahi hota</div>`, w(M10, 'do')],
+    [`<div style="font:700 46px KL;color:#fff">tan 90° = not defined</div><div style="font:700 36px KL;color:${C.y};margin-top:10px">kyunki cos 90° = 0</div>`, w(M10, 'teen', 2)]];
+  chipE('EXAM MEIN YE MAT KARNA', 960, 220, 46, C.r, MK.M10[0] + 1.6, {t1: E6, wipe: 8});
+  cards.forEach(([h, tt], i) => cardE(`<div style="font:400 80px AN;color:${C.r};margin-bottom:14px">#${i + 1}</div>` + h.replaceAll('46px', '58px').replaceAll('36px', '44px'), 375 + i * 585, 560, 560, C.r, tt - 0.05, {t1: E6, wipe: 8, hgt: 420, punch: 0.025}));
+}
+// ===================== SCENE 7: CTA =====================
+{ const F9 = 'F9', M11 = 'M11', F10 = 'F10';
+  add('ek PDF mil jaati…', 960, 200, 54, C.p, w(F9, 'pdf') - 0.2, {t1: w(M11, 'bilkul') + 0.2, fadeOut: 1, plain: 1});
+  const items = [['Hand trick', 'hand'], ['Hexagon', 'hexagon'], ['Proof steps', 'proof'], ['90 − θ', 'ninety'], ['Heights table', 'heights']];
+  items.forEach(([h, wd], i) => chipE('✓ ' + h, 1360, 260 + i * 100, 44, C.g, w(M11, wd) - 0.05, {t1: END + 1, align: 'left'}));
+  chipE('LINK ↓ DESCRIPTION + PINNED COMMENT', 960, 930, 46, C.y, w(M11, 'link') - 0.05, {t1: END + 1, bounce: 1});
+  chipE('kaunsi trick sabse best? COMMENT karo', 960, 830, 42, C.p, w(F10, 'comment') - 0.05, {t1: END + 1});
+}
+const pdfImg = document.createElement('img'); pdfImg.src = 'art/sheet_p1.png'; pdfImg.onerror = () => pdfImg.remove();
+Object.assign(pdfImg.style, {position: 'absolute', left: '430px', top: '250px', width: '430px', borderRadius: '8px', boxShadow: '0 24px 50px rgba(0,0,0,.5)', opacity: 0, transformOrigin: '50% 100%'});
+$('stage').appendChild(pdfImg);
+// ---------- build DOM ----------
+const stage = $('stage');
+for (const e of E) { const d = document.createElement('div'); d.className = 'el' + (e.kind === 'chip' ? ' ui' : '') + (e.kind === 'card' ? ' card' : ''); d.innerHTML = e.html;
+  d.style.fontSize = e.size + 'px'; d.style.color = e.color;
+  if (e.kind === 'chip') { Object.assign(d.style, {padding: e.round ? '10px 26px' : '12px 30px', border: `4px solid ${e.color}`, borderRadius: '60px', background: e.onPhoto ? 'rgba(10,20,15,.82)' : 'rgba(10,30,22,.6)', letterSpacing: '1px'}); }
+  if (e.kind === 'stamp') { Object.assign(d.style, {padding: '8px 34px 0', border: `9px solid ${e.color}`, borderRadius: '22px', background: 'rgba(20,45,33,.6)', fontFamily: 'AN', letterSpacing: '3px'}); }
+  if (e.kind === 'card') { d.style.width = e.wdt + 'px'; d.style.borderColor = e.color + '99'; if (e.hgt) d.style.height = e.hgt + 'px'; d.style.textAlign = 'center'; }
+  if (e.plain) d.style.webkitMaskImage = 'none';
+  stage.appendChild(d); e.d = d; }
+for (const e of E) { const rc = e.d.getBoundingClientRect(); e.w = rc.width; e.h = rc.height; e.lx = e.align === 'left' ? e.x - 300 : e.x - rc.width / 2; e.ty = e.y - rc.height / 2; e.d.style.left = e.lx + 'px'; e.d.style.top = e.ty + 'px'; e.d.style.transformOrigin = '50% 50%'; }
+// ---------- wipes (eraser passes) ----------
+const WIPES = [[MK.M0[0] - 0.05, MK.M0[0] + 0.55], [MK.F2[0] - 0.55, MK.F2[0] + 0.05], [w('M2', 'hexagon') - 0.75, w('M2', 'hexagon') - 0.05], [HPH - 0.6, HPH], [w('M5', 'teen') - 0.5, w('M5', 'teen') + 0.05],
+  [CH[4].t - 0.55, CH[4].t + 0.05], [CH[5].t - 0.55, CH[5].t + 0.05], [CH[6].t - 0.55, CH[6].t + 0.05], [CH[7].t - 0.55, CH[7].t + 0.05]];
+const wipeAmt = (t, wi, x) => { const [w0, w1] = WIPES[wi]; const bx = -300 + 2300 * seg(t, w0, w1); return cl((bx - x) / 300); };
+// ---------- punches ----------
+const PUNCH = E.filter(e => e.punch).map(e => [e.t0 + 0.05, e.punch]);
+// ---------- dust ----------
+const dctx = $('dust').getContext('2d');
+// ---------- frame ----------
+window.renderAt = (t) => {
+  const ci = chap(t);
+  // top bar
+  PILLS.forEach((p, i) => { const c = CH[i + 1]; const k = seg(t, c.t, c.e); p.querySelector('i').style.width = (k * 100) + '%'; p.className = 'pill' + (ci === i + 1 ? ' on' : '') + (t >= c.e ? ' done' : ''); });
+  // photo layer (hand scene)
+  const phOn = seg(t, HPH, HPH + 0.35) * (1 - seg(t, HD1 - 0.45, HD1 - 0.05));
+  $('photos').style.opacity = phOn; const pa = photoAt(t);
+  for (const n in PH) PH[n].style.opacity = n === pa.cur ? 1 : n === pa.prev ? 1 - pa.k : 0;
+  const kb = 1.0 + 0.035 * seg(t, HPH, HD1) + (t > HPH ? 0.06 * Math.exp(-(t - HPH) * 3) : 0);
+  $('photos').style.transform = `scale(${kb})`; $('photos').style.transformOrigin = '1250px 500px';
+  // flash
+  const fl = Math.max(0, 1 - Math.abs(t - HPH) / 0.18) * 0.55 + Math.max(0, 1 - Math.abs(t - (HD1 - 0.25)) / 0.18) * 0.35; $('flash').style.opacity = fl;
+  // strokes
+  let pen = null;
+  for (const s of S) { const p = seg(t, s.t0, s.t0 + s.dur); let op = t >= s.t0 ? 1 : 0; if (s.t1 !== undefined) op *= 1 - seg(t, s.t1, s.t1 + 0.25);
+    s.el.style.strokeDashoffset = s.L * (1 - eo(p)); s.el.style.opacity = op; if (s.pen && p > 0 && p < 1) { const q = s.el.getPointAtLength(s.L * eo(p)); pen = {x: q.x, y: q.y}; }
+    if (s.head) { if (!s.hd) s.hd = mk(s.el.parentNode, 'path', {stroke: s.el.getAttribute('stroke'), 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round'});
+      const kk = eo(p); if (kk > 0.03 && op > 0) { const q = s.el.getPointAtLength(s.L * kk), q0 = s.el.getPointAtLength(Math.max(0, s.L * kk - 8)); const a = Math.atan2(q.y - q0.y, q.x - q0.x), h = 30;
+        s.hd.setAttribute('d', `M${q.x - h * Math.cos(a - 0.5)} ${q.y - h * Math.sin(a - 0.5)} L${q.x} ${q.y} L${q.x - h * Math.cos(a + 0.5)} ${q.y - h * Math.sin(a + 0.5)}`); s.hd.style.opacity = op; } else s.hd.style.opacity = 0; } }
+  // hexagon group visibility
+  const hexOn = t >= HX0 && t < HX1 ? 1 - wipeAmt(t, 3, 400) * (t > HX1 - 1.5 ? 1 : 0) : 0;
+  hexG.style.opacity = hexOn; hexU.style.opacity = hexOn; hexBg.style.opacity = hexOn; hexC.style.opacity = hexOn;
+  hexBg.querySelectorAll('circle').forEach(c => c.setAttribute('opacity', t >= +c.dataset.t ? 1 : 0));
+  for (const rl of RULES) if (rl.el) { const k = eo(seg(t, rl.t, rl.t + 0.3)); const hi = t >= rl.hi && t < rl.hiE ? 1 : (t >= w('M2', 'six') ? 0.9 : t >= rl.hi ? 0.4 : 0.8); rl.el.setAttribute('opacity', k * hi); }
+  // heights diagram
+  const hdOn = t >= H5 && t < H5e ? 1 - wipeAmt(t, 8, 500) * (t > H5e - 1 ? 1 : 0) : 0; hgG.style.opacity = hdOn;
+  if (hdOn > 0) { const g = angAt(t); const a = g.a * Math.PI / 180; const grow = eo(seg(t, w('F8', 'diagram') - 0.2, w('F8', 'diagram') + 0.5)); const hh = Math.min(560, HG.d * Math.tan(a)) * grow;
+    const tx = HG.x0 + HG.d; hTower.setAttribute('d', `M${tx - 34} ${HG.y0} L${tx - 34} ${HG.y0 - hh} L${tx + 34} ${HG.y0 - hh} L${tx + 34} ${HG.y0}`);
+    hSight.setAttribute('d', `M${HG.x0} ${HG.y0 - 18} L${tx - 26} ${HG.y0 - hh}`); hSight.style.opacity = grow;
+    const ar = 95, ea = -Math.atan2(hh - 18, HG.d - 26); hArc.setAttribute('d', `M${HG.x0 + ar} ${HG.y0} A${ar} ${ar} 0 0 0 ${HG.x0 + ar * Math.cos(ea)} ${HG.y0 + ar * Math.sin(ea)}`); hArc.style.opacity = grow;
+    hAng.textContent = grow > 0.5 ? Math.round(g.a) + '°' : ''; hAng.setAttribute('x', HG.x0 + 112); hAng.setAttribute('y', HG.y0 - 14 - 30 * Math.sin(-ea / 2));
+    hLabH.textContent = grow > 0.5 ? (g.lab ? 'h = ' + g.lab : 'h') : ''; hLabH.setAttribute('x', tx + 46); hLabH.setAttribute('y', HG.y0 - hh / 2 + 16);
+    hLabD.textContent = grow > 0.5 ? g.dl : ''; }
+  // text
+  for (const e of E) { const tin = e.t0 + (e.delayIn || 0); const p = seg(t, tin, tin + e.dur); let op = t >= tin ? 1 : 0; let blur = 0, tf = '';
+    if (e.t1 !== undefined) { if (e.wipe !== undefined && t > e.t1 - 1.2) { const er = wipeAmt(t, e.wipe, e.lx + e.w * 0.3); op *= 1 - er; blur = er * 10; } else if (e.fadeOut || e.wipe === undefined) op *= 1 - seg(t, e.t1, e.t1 + 0.25); if (t > e.t1 + 0.6) op = 0; }
+    if (e.onPhoto) op *= phOn;
+    if (e.forget) { const k = seg(t, e.forget, e.forget + 0.7); op *= 1 - 0.65 * k; blur = Math.max(blur, k * 5); }
+    let sc = 1, rot = e.rot || 0, dx = 0, dy = 0;
+    if (e.kind === 'chip' || e.kind === 'stamp' || e.kind === 'card') {
+      const k = seg(t, tin, tin + 0.38); sc = e.kind === 'stamp' ? (t >= tin ? 1.9 - 0.9 * eo(seg(t, tin, tin + 0.28)) : 0) : (t >= tin ? 0.55 + 0.45 * back(k) : 0);
+      if (e.kind === 'card') { dy = (1 - eo(k)) * 40; sc = t >= tin ? 0.9 + 0.1 * back(k) : 0; op *= eo(seg(t, tin, tin + 0.2)); }
+      e.d.style.clipPath = 'none';
+    } else e.d.style.clipPath = `inset(-60px ${(1 - p) * 100}% -60px -30px)`;
+    if (e.bounce && t > tin + 0.4) dy += Math.abs(Math.sin((t - tin) * 3.2)) * -10;
+    if (e.shake) { const [a, b] = e.shake; if (t > a && t < b + 0.4) { dx += Math.sin(t * 70) * 5; dy += Math.cos(t * 53) * 3; } }
+    if (e.ring && t > tin + 0.5) sc *= 1 + 0.04 * Math.sin((t - tin) * 6);
+    // label pulse in hexagon
+    e.d.style.opacity = op; e.d.style.filter = blur ? `blur(${blur}px)` : 'none';
+    e.d.style.transform = `translate(${dx}px,${dy}px) rotate(${rot}deg) scale(${sc})`;
+    if (e.strike !== undefined) { e.d.style.textDecoration = t >= e.strike ? 'line-through' : 'none'; e.d.style.textDecorationColor = C.r; e.d.style.textDecorationThickness = '10px'; e.d.style.color = t >= e.strike ? C.r : e.color; }
+    if (op > 0 && p > 0 && p < 1 && !e.kind && !e.nohand) pen = {x: e.lx + e.w * p, y: e.y + e.size * 0.22}; }
+  // pdf image (CTA)
+  { const t0 = w('F9', 'pdf') - 0.1; const k = seg(t, t0, t0 + 0.5); pdfImg.style.opacity = eo(k); pdfImg.style.transform = `translateY(${(1 - eo(k)) * 80}px) rotate(${-4 + 4 * eo(k)}deg) scale(${0.9 + 0.1 * back(k)})`;
+    pdfImg.style.left = '330px'; }
+  // eraser
+  const wi = WIPES.find(x => t >= x[0] - 0.05 && t <= x[1] + 0.05); const er = $('eraser');
+  if (wi && !(t > HPH - 0.7 && t < HPH + 0.1 && wi[1] === HPH)) { const k = seg(t, wi[0], wi[1]); er.style.opacity = 1; er.style.transform = `translate(${-340 + 2300 * k}px, ${520 + Math.sin(k * Math.PI * 5) * 300 - 60}px) rotate(${-8 + 6 * Math.sin(k * 20)}deg)`; } else er.style.opacity = 0;
+  // chalk stick
+  const ck = $('chalk'); if (pen) { ck.style.opacity = 1; ck.style.transform = `translate(${pen.x - 4 + Math.sin(t * 60) * 2}px, ${pen.y - 12 + Math.cos(t * 47) * 2}px) rotate(-38deg)`; } else ck.style.opacity = 0;
+  // chapter card
+  const cc = CH[ci]; const cd = $('card');
+  if (cc.k && t < cc.t + 1.7) { const k = seg(t, cc.t, cc.t + 0.3), ko = seg(t, cc.t + 1.35, cc.t + 1.7); cd.style.opacity = eo(k) * (1 - ko);
+    cd.querySelector('.k').textContent = cc.k; cd.querySelector('.n').textContent = cc.n; cd.querySelector('.s').textContent = cc.s;
+    cd.style.transform = `scale(${(0.85 + 0.15 * back(k)) * (1 + 0.08 * ko)})`; cd.style.background = `rgba(15,40,28,${0.86 * eo(k) * (1 - ko)})`; } else cd.style.opacity = 0;
+  const cardOn = cc.k && t >= cc.t && t < cc.t + 1.6 ? 1 : 0; $('stage').style.opacity = 1;
+  // camera
+  let z = 1 + 0.012 * Math.sin(t * 0.35);
+  for (const [tt, a] of PUNCH) if (t > tt) z += a * Math.exp(-(t - tt) * 4);
+  z += (t > HD1 - 0.5 && t < HD1 + 0.6 ? 0.0 : 0);
+  const fx = 960 + 40 * Math.sin(t * 0.21), fy = 560 + 20 * Math.cos(t * 0.17);
+  $('cam').style.transformOrigin = `${fx}px ${fy}px`; $('cam').style.transform = `scale(${z})`;
+  // dust in light
+  dctx.clearRect(0, 0, 1920, 1080); for (const d of DUST) { const x = (d.x + t * d.v * 0.6 + Math.sin(t * 0.5 + d.ph) * 20) % 1920, y = (d.y - t * d.v + 1080 * 4) % 1080; const near = Math.max(0, 1 - Math.hypot(x - 300, y - 60) / 900);
+    dctx.fillStyle = `rgba(255,240,210,${0.08 + 0.35 * near})`; dctx.beginPath(); dctx.arc(x, y, d.s, 0, 7); dctx.fill(); }
+};
+await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r)));
+await Promise.all(['56px CH', '700 30px P', '800 30px P', '40px AN', '700 40px KL'].map(f => document.fonts.load(f, 'Aa27×÷²=√θ→')));
+// re-measure after fonts
+for (const e of E) { const rc = e.d.getBoundingClientRect(); e.w = e.d.offsetWidth; e.h = e.d.offsetHeight; e.lx = e.align === 'left' ? e.x - 300 : e.x - e.w / 2; e.ty = e.y - e.h / 2; e.d.style.left = e.lx + 'px'; e.d.style.top = e.ty + 'px'; }
+window.CUES = {E: E.map(e => ({t: e.t0 + (e.delayIn || 0), dur: e.dur, kind: e.kind || 'write', x: e.x, nohand: !!e.nohand, punch: e.punch || 0, txt: e.d.textContent.slice(0, 30), photo: !!e.onPhoto, strike: e.strike})), S: S.map(s => ({t: s.t0, dur: s.dur, pen: !!s.pen})), WIPES, PHS, CH: CH.map(c => ({t: c.t, k: c.k || ''})), HPH, HD1};
+window.renderAt(0); window.READY = true;
+</script></body></html>

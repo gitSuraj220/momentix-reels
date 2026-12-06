@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="sheet.css">
+<script src="katex/katex.min.js"></script><script src="katex/auto-render.min.js"></script><script src="diagrams.js"></script><script src="paginate.js"></script>
+<style>
+.cols{column-count:2}
+.hand{position:relative;width:38mm;margin:1mm auto}.hand img{width:100%;border-radius:2.5mm;display:block}
+.hand b{position:absolute;transform:translate(-50%,-120%);background:#101b37;color:#ffd166;font:800 6.4pt P;padding:.2mm 1.1mm;border-radius:3mm;white-space:nowrap}
+.two{display:flex;gap:2mm;align-items:flex-start}.two>div{flex:1}
+.k{display:inline-block;background:#101b37;color:#ffd166;font:800 7.6pt P;border-radius:3mm;padding:.3mm 1.8mm;margin-right:1mm}
+table.id td{font-size:9.4pt;padding:1.2mm 1.4mm;line-height:1.45}
+.bad{color:#c0392b;font-weight:700}.good{color:#2e7d4f;font-weight:700}
+</style></head><body>
+
+<div class="pg">
+<div class="hd"><h1>Trig <span>Cheat Sheet</span><br>Class 10 · CBSE Boards</h1><p>5 tricks + 3 traps. Ratta nahi — exam se pehle bas 5 minute. Trigonometry = 12 marks.</p></div>
+<div class="band"><span class="pill">TRICK 1</span><span class="t">The Hexagon — 27 identities</span></div>
+<div class="cols">
+ <div class="box star"><div class="n">1</div><h2>Hexagon banao</h2>
+  <div class="dg big" data-d="hexa"></div>
+  <div class="r">Left (upar se): <b>sin, tan, sec</b> · Right: unke "co" wale <b>cos, cot, cosec</b> · Beech mein <b>1</b>.</div></div>
+ <div class="box"><div class="n">2</div><h2>4 Rules</h2>
+  <div class="r"><span class="k">RULE 1</span><b>Aamne-saamne multiply = 1</b></div>
+  <div class="m">$\sin\theta\cdot\csc\theta=1\quad \cos\theta\cdot\sec\theta=1\quad \tan\theta\cdot\cot\theta=1$</div>
+  <div class="r"><span class="k">RULE 2</span><b>Kona = agla ÷ uske baad wala</b> (kisi bhi direction mein)</div>
+  <div class="m">$\tan\theta=\dfrac{\sin\theta}{\cos\theta}\qquad\cot\theta=\dfrac{\cos\theta}{\sin\theta}$</div>
+  <div class="r"><span class="k">RULE 3</span><b>Kona = do padosi multiply</b></div>
+  <div class="m">$\tan\theta=\sin\theta\cdot\sec\theta\qquad \cos\theta=\sin\theta\cdot\cot\theta$</div>
+  <div class="r"><span class="k">RULE 4</span><b>Neeche ke 3 triangles: upar² + upar² = neeche²</b></div>
+  <div class="m">$\sin^2\theta+\cos^2\theta=1\qquad \tan^2\theta+1=\sec^2\theta$</div><div class="m">$1+\cot^2\theta=\csc^2\theta$</div>
+  <div class="tip">Total: 6 + 12 + 6 + 3 = 27 identities ✓</div></div>
+ <div class="box"><div class="n">3</div><h2>Sab 27 ek jagah</h2>
+  <table class="id"><tr><th>Type</th><th>Identities</th></tr>
+   <tr><td><b>Reciprocal (6)</b></td><td>sin = 1/cosec · cosec = 1/sin · cos = 1/sec · sec = 1/cos · tan = 1/cot · cot = 1/tan</td></tr>
+   <tr><td><b>Quotient (12)</b></td><td>sin = cos/cot = tan/sec · cos = cot/cosec = sin/tan · tan = sin/cos = sec/cosec · cot = cos/sin = cosec/sec · sec = tan/sin = cosec/cot · cosec = sec/tan = cot/cos</td></tr>
+   <tr><td><b>Product (6)</b></td><td>sin = tan·cos · cos = sin·cot · tan = sin·sec · cot = cos·cosec · sec = tan·cosec · cosec = sec·cot</td></tr>
+   <tr><td><b>Pythagorean (3)</b></td><td>sin² + cos² = 1 · 1 + tan² = sec² · 1 + cot² = cosec²</td></tr></table></div>
+</div>
+<div class="foot"></div></div>
+
+<div class="pg">
+<div class="band"><span class="pill">TRICK 2</span><span class="t">Table on your hand</span></div>
+<div class="cols">
+ <div class="box star"><div class="n">4</div><h2>Left haath = poori table</h2>
+  <div class="hand"><img src="hand_open.jpg">
+   <b style="left:11%;top:31%">0°</b><b style="left:30%;top:17%">30°</b><b style="left:43%;top:12%">45°</b><b style="left:60%;top:17.5%">60°</b><b style="left:88%;top:55%">90°</b></div>
+  <div class="r">1. Jis angle ki value chahiye, <b>wo ungli mod do</b>.</div>
+  <div class="m">$\sin\theta=\dfrac{\sqrt{N}}{2}\qquad \cos\theta=\dfrac{\sqrt{U}}{2}\qquad \tan\theta=\dfrac{\sin\theta}{\cos\theta}$</div>
+  <div class="r">N = mudi ungli ke <b>neeche</b> (chhoti ungli wali side) ki ungliyan · U = <b>upar</b> (angoothe wali side) ki ungliyan</div>
+  <div class="ex">30° → ring finger modo → neeche 1, upar 3 → sin 30° = √1/2 = 1/2, cos 30° = √3/2, tan 30° = 1/√3</div>
+  <div class="ex">60° → index finger modo → neeche 3, upar 1 → sin 60° = √3/2, cos 60° = 1/2</div></div>
+ <div class="box"><div class="n">5</div><h2>Poori table</h2>
+  <table><tr><th>θ</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+   <tr><td>sin</td><td>0</td><td>$\frac12$</td><td>$\frac1{\sqrt2}$</td><td>$\frac{\sqrt3}2$</td><td>1</td></tr>
+   <tr><td>cos</td><td>1</td><td>$\frac{\sqrt3}2$</td><td>$\frac1{\sqrt2}$</td><td>$\frac12$</td><td>0</td></tr>
+   <tr><td>tan</td><td>0</td><td>$\frac1{\sqrt3}$</td><td>1</td><td>$\sqrt3$</td><td>not defined</td></tr>
+   <tr><td>cosec</td><td>not defined</td><td>2</td><td>$\sqrt2$</td><td>$\frac2{\sqrt3}$</td><td>1</td></tr>
+   <tr><td>sec</td><td>1</td><td>$\frac2{\sqrt3}$</td><td>$\sqrt2$</td><td>2</td><td>not defined</td></tr>
+   <tr><td>cot</td><td>not defined</td><td>$\sqrt3$</td><td>1</td><td>$\frac1{\sqrt3}$</td><td>0</td></tr></table>
+  <div class="tip">cosec, sec, cot = bas sin, cos, tan ka ulta (hexagon Rule 1)</div></div>
+</div>
+<div class="foot"></div></div>
+<div class="pg"><div class="band"><span class="pill">TRICK 3</span><span class="t">"Prove that" in 3 steps</span></div>
+<div class="cols">
+ <div class="box star"><div class="n">6</div><h2>3 steps</h2>
+  <div class="r"><b>1.</b> Jo side lambi / complicated hai, wahan se shuru karo.</div>
+  <div class="r"><b>2.</b> Sab kuch <b>sin</b> aur <b>cos</b> mein badal do.</div>
+  <div class="r"><b>3.</b> $1\pm\sin$ ya $1\pm\cos$ dikhe → jodidaar multiply: $(1-\sin A)(1+\sin A)=\cos^2A$</div>
+  <div class="ex">Prove: (sec A − tan A)(sec A + tan A) = 1<br>= sec²A − tan²A &nbsp;[(a−b)(a+b) = a² − b²]<br>= 1 &nbsp;[1 + tan²A = sec²A] ✓</div>
+  <div class="ex">Prove: (1 − cos²A)(1 + cot²A) = 1<br>= sin²A · cosec²A = 1 ✓</div>
+  <div class="tip">Har step mein angle (A) likho: "sin" nahi, "sin A".</div></div>
+</div>
+<div class="foot"></div></div>
+<div class="pg"><div class="band"><span class="pill">TRICK 4</span><span class="t">90° − θ</span></div>
+<div class="cols">
+ <div class="box"><div class="n">7</div><h2>"co" lagao ya hatao</h2>
+  <div class="m">Agar $A+B=90^\circ$: $\ \sin A=\cos B,\ \tan A=\cot B,\ \sec A=\csc B$</div>
+  <div class="m">$\sin(90^\circ-\theta)=\cos\theta\quad \tan(90^\circ-\theta)=\cot\theta\quad \sec(90^\circ-\theta)=\csc\theta$</div>
+  <div class="ex">tan 26° × tan 64° = tan 26° × cot 26° = 1</div>
+  <div class="ex">sin 18° ÷ cos 72° = sin 18° ÷ sin 18° = 1</div></div>
+</div>
+<div class="foot"></div></div>
+<div class="pg"><div class="band"><span class="pill">TRICK 5</span><span class="t">Heights &amp; Distances</span></div>
+<div class="cols">
+ <div class="box star"><div class="n">8</div><h2>30° · 45° · 60° shortcut</h2>
+  <div class="dg" data-d="hd"></div>
+  <table><tr><th>Angle of elevation</th><th>Height h</th></tr>
+   <tr><td>45°</td><td>h = d (barabar)</td></tr><tr><td>60°</td><td>h = d × √3</td></tr><tr><td>30°</td><td>h = d ÷ √3</td></tr></table>
+  <div class="ex">Tower se 20 m door, angle 60° → h = 20√3 ≈ 34.64 m</div>
+  <div class="r">√2 ≈ 1.414 · √3 ≈ 1.732 · Depression angle = elevation angle (alternate angles).</div>
+  <div class="tip">Diagram zaroor banao — uske alag marks milte hain.</div></div>
+</div>
+<div class="foot"></div></div>
+<div class="pg"><div class="band"><span class="pill">EXAM ALERT</span><span class="t">3 galtiyan jo marks kaat-ti hain</span></div>
+<div class="cols">
+ <div class="box"><div class="n">!</div><h2>Traps</h2>
+  <div class="r"><b>1.</b> $\sin^2\theta=(\sin\theta)^2$ <span class="bad">≠ sin(θ²)</span></div>
+  <div class="r"><b>2.</b> $\dfrac{\sin\theta}{\theta}$ mein θ <span class="bad">cancel nahi hota</span> (sin θ ek value hai, multiplication nahi)</div>
+  <div class="r"><b>3.</b> tan 90° <span class="bad">not defined</span>, kyunki cos 90° = 0</div></div>
+</div>
+<div class="foot"></div></div>
+
+<script>
+D.hexa = () => { const cx = 150, cy = 120, R = 92, p = { tan: [cx - R, cy], sin: [cx - R / 2, cy - R * .866], cos: [cx + R / 2, cy - R * .866], cot: [cx + R, cy], csc: [cx + R / 2, cy + R * .866], sec: [cx - R / 2, cy + R * .866], one: [cx, cy] };
+  const o = ['tan', 'sin', 'cos', 'cot', 'csc', 'sec']; const lab = { tan: 'tan', sin: 'sin', cos: 'cos', cot: 'cot', csc: 'cosec', sec: 'sec', one: '1' };
+  const tri = [['sin', 'cos', 'one'], ['tan', 'one', 'sec'], ['one', 'cot', 'csc']].map(k => `<path d="M${k.map(x => p[x].join(' ')).join(' L')} Z" fill="#ffe1ec" stroke="#d1477a" stroke-width="1.4"/>`).join('');
+  return S(300, 240, `${tri}<path d="M${o.map(k => p[k].join(' ')).join(' L')} Z" fill="none" stroke="${INK}" stroke-width="2"/>
+  ${[['sin', 'csc'], ['cos', 'sec'], ['tan', 'cot']].map(([a, b]) => L(...p[a], ...p[b], { c: '#c9a227', w: 1.6, d: '4 3' })).join('')}
+  <path d="M${p.tan[0] - 18} ${p.tan[1] - 12} Q${p.sin[0] - 30} ${p.sin[1] - 30} ${p.cos[0] - 8} ${p.cos[1] - 26}" fill="none" stroke="${BL}" stroke-width="1.6" marker-end="url(#ar)"/>
+  ${Object.keys(p).map(k => `<circle cx="${p[k][0]}" cy="${p[k][1]}" r="${k === 'one' ? 14 : 19}" fill="${['sin', 'tan', 'sec'].includes(k) ? '#fff3c4' : k === 'one' ? '#fff' : '#dcecff'}" stroke="${INK}" stroke-width="1.6"/>` + T(p[k][0], p[k][1] + 4.5, lab[k], { fs: k === 'csc' ? 9 : 11 })).join('')}
+  ${T(150, 6, "clockwise: tan = sin ÷ cos", { fs: 9, c: BL })}${T(150, 238, 'gulabi triangles = Rule 4', { fs: 9, c: '#d1477a' })}`, 20); };
+D.hd = () => S(300, 150, `${L(20, 130, 280, 130, { w: 2 })}<rect x="236" y="20" width="22" height="110" fill="#eef3ff" stroke="${INK}" stroke-width="2"/>
+  ${L(40, 128, 236, 22, { c: RD, d: '5 3', w: 1.8 })}<circle cx="40" cy="128" r="4" fill="${INK}"/><path d="M80 130 A40 40 0 0 0 75.5 111" fill="none" stroke="${BL}" stroke-width="2"/>
+  ${T(96, 120, 'θ', { fs: 13, c: BL, it: 1 })}${T(140, 146, 'd (distance)', { fs: 10.5 })}${T(272, 80, 'h', { fs: 13, c: RD, it: 1 })}${T(160, 60, 'line of sight', { fs: 9, c: GY })}`);
+document.querySelectorAll('.dg[data-d]').forEach(d => { d.innerHTML = D[d.dataset.d](); });
+renderMathInElement(document.body, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => i.onload = i.onerror = r))).then(() => document.fonts.ready).then(() => { paginate('Momentix · Trig Cheat Sheet · Class 10 · Sirf revision ke liye, NCERT se ek baar match karo'); window.READY = true; });
+</script></body></html>
