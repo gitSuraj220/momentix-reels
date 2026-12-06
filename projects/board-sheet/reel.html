@@ -1,0 +1,132 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#222;font-family:P}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.rays{position:absolute;left:-600px;top:-400px;width:2280px;height:2720px;transform-origin:50% 50%}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.12) 2.2px,transparent 2.6px);background-size:22px 22px;mix-blend-mode:multiply;opacity:.55}
+.e{position:absolute;transform-origin:50% 50%}
+.burst text{font-family:A}
+.ink{border:7px solid #1d1a16;box-shadow:9px 9px 0 #1d1a16}
+.cap{position:absolute;left:90px;right:90px;top:1410px;background:#fff8e8;border:6px solid #1d1a16;border-radius:22px;box-shadow:8px 8px 0 #1d1a16;padding:22px 30px;text-align:center;font:800 50px/1.25 P;color:#1d1a16;z-index:50}
+.cap b{color:#e8453c}
+.tag{font:800 44px P;background:#ffd166;border:6px solid #1d1a16;border-radius:16px;padding:8px 26px;box-shadow:6px 6px 0 #1d1a16;white-space:nowrap}
+.stampx{font:400 96px/1 A;color:#fff;background:#2e9e5b;border:7px solid #1d1a16;border-radius:16px;padding:10px 30px;box-shadow:8px 8px 0 #1d1a16;white-space:nowrap}
+.page{background:#fff;border:6px solid #1d1a16;box-shadow:10px 10px 0 #1d1a16;overflow:hidden}
+.page img{display:block;width:100%}
+</style></head><body>
+<div id="root"></div>
+<div class="cap" id="cap"></div>
+<script src="chars.js"></script>
+<script>
+let T, CAPS, BX;
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = k => 1 - Math.pow(1 - k, 3), eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2,
+  back = k => { const c = 2.2; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2) }, lerp = (a, b, k) => a + (b - a) * k;
+const rays = (c1, c2) => `<div class="rays" style="background:repeating-conic-gradient(from 0deg at 50% 50%,${c1} 0deg 9deg,${c2} 9deg 18deg)"></div><div class="dots"></div>`;
+function burst(txt, fill, w = 640, h = 300, fs = 110, rot = -6) {
+  const n = 18, pts = []; for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * Math.PI * 2, r = i % 2 ? .78 : 1; pts.push(`${(w / 2 + Math.cos(a) * w / 2 * r).toFixed(1)},${(h / 2 + Math.sin(a) * h / 2 * r).toFixed(1)}`) }
+  const lines = txt.split('|'); return `<svg class="burst" width="${w}" height="${h}" style="overflow:visible;transform:rotate(${rot}deg)"><polygon points="${pts.join(' ')}" fill="#1d1a16" transform="translate(10 10)"/><polygon points="${pts.join(' ')}" fill="${fill}" stroke="#1d1a16" stroke-width="7" stroke-linejoin="round"/>${lines.map((l, i) => `<text x="${w / 2}" y="${h / 2 + (i - (lines.length - 1) / 2) * fs * .95 + fs * .36}" font-size="${fs}" text-anchor="middle" fill="#1d1a16" stroke="#fff" stroke-width="10" paint-order="stroke" letter-spacing="2">${l}</text>`).join('')}</svg>`
+}
+const mImg = (pose, h) => `<img src="art/momo_${pose}.png" style="height:${h}px;display:block;filter:drop-shadow(8px 10px 0 rgba(0,0,0,.35))">`;
+const pg = (src, w) => `<div class="page" style="width:${w}px"><img src="art/${src}.png"></div>`;
+let S = [], E = [];
+function scene(a, b, html) { S.push({ a, b, html }); return S.length - 1 }
+function el(si, html, x, y, a, b, an = 'pop', extra = '') { E.push({ si, html, x, y, a, b, an, extra }) }
+function build() {
+  const k = T;
+  // S0 hook: exam hall gate
+  let s = scene(0, k.poori - .1, `<div style="position:absolute;inset:0;background:linear-gradient(#2f5d62,#1d3b40)"></div><div class="dots"></div>
+    <div style="position:absolute;left:0;right:0;top:1180px;height:800px;background:#7a5a3a;border-top:8px solid #1d1a16"></div>
+    <div style="position:absolute;left:300px;top:420px;width:480px;height:770px;background:#8b5e34;border:8px solid #1d1a16;box-shadow:inset 0 0 0 26px #a8743f,inset 0 0 0 33px #1d1a16"></div>
+    <div style="position:absolute;left:330px;top:340px;width:420px;height:84px;background:#fff8e8;border:7px solid #1d1a16;border-radius:12px;font:400 62px/72px A;text-align:center;letter-spacing:3px">EXAM HALL</div>
+    <div style="position:absolute;left:700px;top:820px;width:34px;height:34px;border-radius:50%;background:#ffd166;border:6px solid #1d1a16"></div>`);
+  el(s, `<div id="timer" style="font:400 150px/1 A;color:#ff3b30;background:#140b0b;border:8px solid #1d1a16;border-radius:20px;padding:8px 34px;box-shadow:8px 8px 0 #1d1a16;letter-spacing:6px;text-shadow:0 0 26px rgba(255,59,48,.8)">10:00</div>`, 320, 150, 0, 99, 'drop');
+  [[40, '#e0533c', 'curly'], [190, '#3d6fd8', 'short'], [790, '#2ecc71', 'long']].forEach(([x, c, hr], i) => el(s, `<div style="position:relative">${[0, 1, 2, 3].map(j => `<div style="position:absolute;left:${30 + j % 2 * 8}px;top:${-30 - j * 34}px;width:150px;height:30px;border:5px solid #1d1a16;border-radius:6px;background:${['#e8453c', '#ffd166', '#3f6fd1', '#2e9e5b'][(j + i) % 4]}"></div>`).join('')}${person({ top: c, hair: hr, mood: 'confused', arm: 'up', w: 210 })}</div>`, x, 860, .2 + i * .15, 99, 'up'));
+  el(s, burst('TOPPER KE|LAST 10 MIN', '#ffd166', 760, 340, 100), 160, 560, k.topper - .1, 99, 'slam');
+  el(s, `<div style="position:relative">${mImg('front', 520)}<div style="position:absolute;left:-40px;top:250px;transform:rotate(-12deg)">${pg('s10-1', 170)}</div></div>`, 700, 900, k.bas1 - .2, 99, 'right');
+  // S1 book stack vs one sheet
+  s = scene(k.poori - .1, k.formulas - .15, rays('#ffd166', '#ffc23a'));
+  el(s, `<div style="position:relative;width:420px;height:700px">${Array.from({ length: 11 }, (_, j) => `<div style="position:absolute;left:${(j % 3) * 14}px;bottom:${j * 62}px;width:380px;height:60px;border:6px solid #1d1a16;border-radius:8px;background:${['#e8453c', '#3f6fd1', '#2e9e5b', '#7b4fc9', '#e8892c'][j % 5]};box-shadow:inset 0 -12px 0 rgba(0,0,0,.15)"></div>`).join('')}</div>`, 90, 330, k.poori - .05, k.sheet - .1, 'drop');
+  el(s, `<svg width="520" height="520"><path d="M40 40 L480 480 M480 40 L40 480" stroke="#1d1a16" stroke-width="88" stroke-linecap="round"/><path d="M40 40 L480 480 M480 40 L40 480" stroke="#e8453c" stroke-width="60" stroke-linecap="round"/></svg>`, 40, 420, k.nahi - .05, k.sheet - .1, 'slam');
+  el(s, `<div style="transform:rotate(4deg)">${pg('s10-1', 470)}</div>`, 520, 360, k.sheet - .15, 99, 'pop');
+  el(s, burst('BAS EK|SHEET!', '#fff', 620, 300, 104), 60, 160, k.sheet, 99, 'slam');
+  // S2 real sheet zooms
+  s = scene(k.formulas - .15, k.roz - .1, rays('#5b8ee6', '#4a7fd8'));
+  el(s, `<div id="zoom" style="width:900px;height:1240px;position:relative"><div class="page" id="zp" style="position:absolute;left:0;top:0;width:900px"><img id="zimgA" src="art/s10-1.png"><img id="zimgB" src="art/s10-2.png" style="display:none"></div><div id="hl" style="position:absolute;border:10px solid #ff3b30;border-radius:18px;box-shadow:0 0 0 2000px rgba(0,0,0,.35)"></div></div>`, 90, 110, k.formulas - .2, 99, 'pop');
+  [['FORMULAS ✓', k.formulas, '#2e9e5b'], ['REACTIONS ✓', k.reactions, '#e8453c'], ['DIAGRAMS ✓', k.diagrams, '#7b4fc9']].forEach(([t, a, c], i) => el(s, `<div class="stampx" style="background:${c};transform:rotate(${-8 + i * 7}deg)">${t}</div>`, 150 + i * 40, 1180 - 0, a + .05, i < 2 ? [k.reactions, k.diagrams][i] - .05 : 99, 'slam'));
+  // S3 roz subah
+  s = scene(k.roz - .1, k.phir - .1, `<div style="position:absolute;inset:0;background:#f4a7a0"></div><div class="dots"></div><div style="position:absolute;left:0;right:0;top:1150px;bottom:0;background:#8a5a3a;border-top:8px solid #1d1a16"></div>
+    <div style="position:absolute;left:120px;top:260px;width:440px;height:440px;background:#ffcf8a;border:9px solid #1d1a16;overflow:hidden"><div id="sun" style="position:absolute;left:150px;top:300px;width:150px;height:150px;border-radius:50%;background:#ffd166;border:7px solid #1d1a16"></div><div style="position:absolute;left:0;right:0;top:300px;bottom:0;background:#8fd18a;border-top:7px solid #1d1a16"></div><div style="position:absolute;left:206px;top:0;bottom:0;width:9px;background:#1d1a16"></div><div style="position:absolute;top:206px;left:0;right:0;height:9px;background:#1d1a16"></div></div>`);
+  el(s, `<div class="tag">☀ ROZ SUBAH · 10 MIN</div>`, 300, 150, k.roz, 99, 'drop');
+  el(s, `<svg width="230" height="250"><circle cx="115" cy="135" r="98" fill="#fff8e8" stroke="#1d1a16" stroke-width="10"/><circle cx="45" cy="40" r="30" fill="#e8453c" stroke="#1d1a16" stroke-width="8"/><circle cx="185" cy="40" r="30" fill="#e8453c" stroke="#1d1a16" stroke-width="8"/><g id="hand" style="transform-origin:115px 135px"><path d="M115 135 V60" stroke="#1d1a16" stroke-width="10" stroke-linecap="round"/></g><path d="M115 135 L165 135" stroke="#e8453c" stroke-width="9" stroke-linecap="round"/><text x="115" y="205" font-family="A" font-size="40" text-anchor="middle" fill="#1d1a16">10 MIN</text></svg>`, 660, 330, k.roz + .2, 99, 'pop');
+  el(s, `<div style="position:relative">${mImg('thinking', 620)}<div style="position:absolute;left:-150px;top:290px;transform:rotate(-8deg)">${pg('s10-2', 230)}</div></div>`, 470, 640, k.roz + .1, 99, 'up');
+  el(s, burst('SAB READY!', '#7ee8a0', 620, 260, 96), 60, 700, k.ready - .1, 99, 'slam');
+  // S4 mithai
+  s = scene(k.phir - .1, k.cls - .1, rays('#9a6ad6', '#8a5ac8') + `<div style="position:absolute;left:60px;right:60px;top:430px;height:820px;background:#fff8e8;border:8px solid #1d1a16;border-radius:40px;box-shadow:10px 10px 0 #1d1a16"></div>`);
+  el(s, `<div class="tag" style="background:#2e9e5b;color:#fff">RESULT ✓ PASS!</div>`, 330, 470, k.result - .1, 99, 'slam');
+  el(s, person({ top: '#e8453c', hair: 'long', mood: 'happy', arm: 'up', w: 290, skin: '#e8b48c', legs: '#c2185b' }), 130, 600, k.mummy - .2, 99, 'up');
+  el(s, person({ top: '#3d6fd8', hair: 'short', mood: 'happy', arm: 'wave', w: 240, glasses: 1 }), 520, 680, k.mummy + .1, 99, 'right');
+  el(s, person({ top: '#2ecc71', hair: 'grey', mood: 'happy', arm: 'down', w: 230, skin: '#d9a577' }), 760, 700, k.mummy + .25, 99, 'right');
+  el(s, `<svg width="300" height="150"><ellipse cx="150" cy="112" rx="140" ry="28" fill="#c9cfd8" stroke="#1d1a16" stroke-width="7"/>${[[70, 82], [120, 74], [170, 78], [220, 84], [95, 48], [150, 44], [200, 50], [125, 18], [175, 20]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="28" fill="#ff9f2e" stroke="#1d1a16" stroke-width="6"/><circle cx="${x - 8}" cy="${y - 8}" r="6" fill="#ffd38a"/>`).join('')}</svg>`, 330, 900, k.mithai - .25, 99, 'drop');
+  el(s, burst('MITHAI!', '#ffd166', 520, 240, 120), 280, 180, k.mithai, 99, 'slam');
+  el(s, `<div id="conf" style="position:relative;width:1080px;height:1300px"></div>`, 0, 150, k.mithai, 99, 'none');
+  // S5 two sheets free
+  s = scene(k.cls - .1, k.comment - .4, `<div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffd166 0 70px,#ffc23a 70px 140px)"></div><div class="dots"></div>`);
+  el(s, `<div style="position:relative;width:430px;height:640px">${['s10-2', 's10-1'].map((p, i) => `<div style="position:absolute;left:${i * 40}px;top:${i * 30}px;transform:rotate(${-8 + i * 6}deg)">${pg(p, 360)}</div>`).join('')}</div>`, 60, 430, k.cls - .05, 99, 'left');
+  el(s, `<div style="position:relative;width:430px;height:640px">${['s12-3', 's12-2', 's12-1'].map((p, i) => `<div style="position:absolute;left:${i * 34}px;top:${i * 26}px;transform:rotate(${6 - i * 5}deg)">${pg(p, 360)}</div>`).join('')}</div>`, 570, 430, k.c12 - .1, 99, 'right');
+  el(s, `<div class="tag" style="font-size:56px">CLASS 10</div>`, 90, 300, k.cls, 99, 'drop');
+  el(s, `<div class="tag" style="font-size:56px">CLASS 12</div>`, 600, 300, k.c12, 99, 'drop');
+  el(s, `<div class="tag" style="background:#fff;font-size:46px">"LAST 10 MINUTE SHEET"</div>`, 200, 1120, k.last - .1, 99, 'up');
+  el(s, `<div style="font:400 240px/1 A;color:#fff;background:#e8453c;border:10px solid #1d1a16;border-radius:30px;padding:10px 60px;box-shadow:12px 12px 0 #1d1a16;transform:rotate(-12deg);letter-spacing:8px">FREE</div>`, 240, 600, k.free - .05, 99, 'slam');
+  // S6 CTA
+  s = scene(k.comment - .4, 99, rays('#5b8ee6', '#4a7fd8'));
+  el(s, burst('COMMENT:|CLASS', '#ffd166', 760, 380, 128), 160, 200, k.comment - .3, 99, 'slam');
+  el(s, `<div style="width:840px;height:118px;background:#fff;border:7px solid #1d1a16;border-radius:60px;box-shadow:8px 8px 0 #1d1a16;display:flex;align-items:center;padding:0 30px;gap:24px"><div style="width:64px;height:64px;border-radius:50%;background:#2e9e5b;border:5px solid #1d1a16"></div><div id="typed" style="flex:1;font:800 52px P;color:#1d1a16"></div><div id="sendb" style="width:78px;height:78px;border-radius:50%;background:#3f6fd1;border:5px solid #1d1a16;color:#fff;font:800 44px/70px P;text-align:center">➤</div></div>`, 120, 640, k.comment - .2, 99, 'up');
+  el(s, `<div id="dm" style="width:600px;background:#fff8e8;border:7px solid #1d1a16;border-radius:30px 30px 30px 8px;box-shadow:8px 8px 0 #1d1a16;padding:26px 30px;font:800 40px/1.3 P">📩 DM mein:<div style="margin-top:14px;display:flex;flex-direction:column;gap:12px">${['📄 Class 10 Sheet', '📄 Class 12 Sheet', '🎁 10 Maths Tricks PDF'].map(x => `<div style="background:#fff;border:5px solid #1d1a16;border-radius:16px;padding:8px 18px;font-size:38px">${x}</div>`).join('')}</div></div>`, 110, 830, k.dm - .3, 99, 'left');
+  el(s, mImg('pointing', 470), 760, 880, k.kw, 99, 'right');
+}
+function render() {
+  const root = document.getElementById('root');
+  root.innerHTML = S.map((x, i) => `<div class="scene" id="s${i}">${x.html}</div>`).join('');
+  E.forEach((e, i) => { const d = document.createElement('div'); d.className = 'e'; d.style.left = e.x + 'px'; d.style.top = e.y + 'px'; d.innerHTML = e.html; document.getElementById('s' + e.si).appendChild(d); e.d = d });
+}
+function renderAt(t) {
+  const k = T;
+  S.forEach((x, i) => { const d = document.getElementById('s' + i); const on = t >= x.a && t < x.b; d.style.display = on ? 'block' : 'none';
+    if (on) { const kk = lin(t, x.a, x.a + .22); d.style.transform = `scale(${1.08 - .08 * eo(kk)}) rotate(${(1 - eo(kk)) * (i % 2 ? 2 : -2)}deg)`; const r = d.querySelector('.rays'); if (r) r.style.transform = `rotate(${t * 6}deg)` } });
+  E.forEach(e => { const k1 = lin(t, e.a, e.a + (e.an === 'slam' ? .22 : .35)), out = e.b < 99 ? lin(t, e.b - .15, e.b) : 0; let tr = '', o = k1 * (1 - out);
+    if (e.an === 'pop') tr = `scale(${k1 > 0 ? back(k1) : 0})`;
+    else if (e.an === 'slam') tr = `scale(${k1 < 1 ? 2.4 - 1.4 * eo(k1) : 1 + Math.sin((t - e.a) * 9) * .015}) rotate(${(1 - k1) * 10}deg)`;
+    else if (e.an === 'drop') tr = `translateY(${-(1 - eo(k1)) * 700}px)`;
+    else if (e.an === 'up') tr = `translateY(${(1 - eo(k1)) * 500}px)`;
+    else if (e.an === 'left') tr = `translateX(${-(1 - eo(k1)) * 900}px) rotate(${-(1 - k1) * 8}deg)`;
+    else if (e.an === 'right') tr = `translateX(${(1 - eo(k1)) * 900}px) rotate(${(1 - k1) * 8}deg)`;
+    else if (e.an === 'none') o = t >= e.a && t < e.b ? 1 : 0;
+    const bob = e.an !== 'none' && k1 >= 1 ? ` translateY(${Math.sin(t * 3 + e.x * .01) * 5}px)` : '';
+    e.d.style.opacity = o; e.d.style.transform = tr + bob });
+  // timer
+  const tm = document.getElementById('timer'); if (tm) { const sec = Math.max(0, 600 - Math.floor(t * 1.6)); tm.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}` }
+  // zoom on real sheet
+  const zp = document.getElementById('zp'), hl = document.getElementById('hl');
+  if (zp) { const W = 900, H = 900 * 1522 / 1076; let key = '0:TRIGONOMETRY', page = 's10-1';
+    if (t >= k.reactions - .1) { key = '1:TYPES OF CHEMICAL REACTIONS'; page = 's10-2' } if (t >= k.diagrams - .1) { key = '1:DIAGRAMS — PRACTISE THESE'; page = 's10-2' }
+    document.getElementById('zimgA').style.display = page === 's10-1' ? 'block' : 'none'; document.getElementById('zimgB').style.display = page === 's10-2' ? 'block' : 'none';
+    const [bx, by, bw, bh] = BX[key]; const seg = t < k.reactions - .1 ? k.formulas : t < k.diagrams - .1 ? k.reactions : k.diagrams; const z = eio(lin(t, seg, seg + .5));
+    const sc = lerp(1, Math.min(1.9, 860 / (bw * W)), z); const cx = (bx + bw / 2) * W, cy = (by + bh / 2) * H;
+    const tx = lerp(0, 450 - cx * sc, z), ty = lerp(0, 560 - cy * sc, z);
+    zp.style.transformOrigin = '0 0'; zp.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
+    hl.style.left = (tx + bx * W * sc - 10) + 'px'; hl.style.top = (ty + by * H * sc - 10) + 'px'; hl.style.width = (bw * W * sc + 20) + 'px'; hl.style.height = (bh * H * sc + 20) + 'px'; hl.style.opacity = z }
+  const hand = document.getElementById('hand'); if (hand) hand.style.transform = `rotate(${t * 120}deg)`;
+  const sun = document.getElementById('sun'); if (sun) sun.style.top = (300 - 160 * eo(lin(t, k.roz, k.ready))) + 'px';
+  const cf = document.getElementById('conf'); if (cf && t >= k.mithai) { const s2 = t - k.mithai; cf.innerHTML = Array.from({ length: 40 }, (_, i) => { const x = (i * 263) % 1080, y = -40 + s2 * (420 + i % 7 * 60) - (i % 5) * 60; return `<div style="position:absolute;left:${x + Math.sin(s2 * 4 + i) * 30}px;top:${y}px;width:22px;height:34px;background:${['#e8453c', '#ffd166', '#2e9e5b', '#3f6fd1', '#fff'][i % 5]};border:3px solid #1d1a16;transform:rotate(${s2 * 400 + i * 30}deg)"></div>` }).join('') }
+  const ty2 = document.getElementById('typed'); if (ty2) { const n = Math.floor(lin(t, k.kw - .3, k.kw + .3) * 5); ty2.textContent = n > 0 ? 'CLASS'.slice(0, n) : 'Add a comment…'; ty2.style.color = n > 0 ? '#1d1a16' : '#999';
+    document.getElementById('sendb').style.transform = `scale(${t > k.kw + .45 && t < k.kw + .8 ? 1.25 : 1})` }
+  const cap = CAPS.find(c => t >= c[0] && t < c[1]); document.getElementById('cap').innerHTML = cap ? cap[2].replace(/\b(CLASS|sheet|10|12|free|DM|mithai|ready)\b/gi, '<b>$1</b>') : '';
+}
+(async () => { const TL = await (await fetch('timeline.json')).json(); T = TL.T; CAPS = TL.caps; BX = TL.boxes; build(); render();
+  await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
+  for (const p of ['s10-2']) await new Promise(r => { const i = new Image(); i.onload = r; i.src = 'art/' + p + '.png' });
+  renderAt(0); window.READY = true })();
+</script></body></html>
