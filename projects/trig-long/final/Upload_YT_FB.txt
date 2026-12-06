@@ -4,15 +4,15 @@ PDF link: https://drive.google.com/file/d/15QuxBNSgWv9df367NNfc3tf-9PqSaoXE/view
 ==================== YOUTUBE ====================
 
 TITLE (use this):
-Complete Trigonometry in 5 Minutes: Class 10 Board Exam Tricks (Free PDF)
+Complete Trigonometry in 5 Minutes: Board Exam Tricks (Free PDF)
 
 Backup titles:
-- Complete Trigonometry in 5 Minutes | Class 10 Boards 2027 Tricks
-- Trigonometry Class 10 in 5 Minutes: Hexagon Trick, Hand Table, Heights & Distances
+- Complete Trigonometry in 5 Minutes | Board Exams 2027 Tricks
+- Complete Trigonometry in 5 Minutes: Hexagon Trick, Hand Table, Heights & Distances
 
 DESCRIPTION:
-Complete Trigonometry Class 10 sirf 5 minute mein, sirf tricks se. Koi ratta nahi.
-Board exam mein trigonometry 12 marks ka hai, aur ye 5 tricks + 3 traps poora chapter cover karte hain.
+Complete Trigonometry sirf 5 minute mein, sirf tricks se. Koi ratta nahi.
+Class 10 boards ka poora chapter (12 marks) + Class 11, 12 aur JEE ke liye basics ka fast revision: identities, table, proofs, 90 − θ, heights.
 
 📄 FREE Trig Cheat Sheet (2 pages, sab tricks ek jagah):
 https://drive.google.com/file/d/15QuxBNSgWv9df367NNfc3tf-9PqSaoXE/view?usp=drivesdk
@@ -39,10 +39,10 @@ Comment karo: kaunsi trick sabse best lagi? 👇
 
 Sirf revision ke liye. NCERT se ek baar match zaroor karo.
 
-#trigonometry #class10maths #boardexam2027 #cbse #trigonometrytricks #mathstricks #class10
+#trigonometry #boardexam2027 #class10maths #class12maths #cbse #trigonometrytricks #mathstricks
 
 TAGS (paste in Tags box):
-complete trigonometry in 5 minutes, trigonometry class 10, trigonometry in 5 minutes, class 10 trigonometry board exam, trigonometry tricks, trigonometry one shot class 10, trigonometry table trick, trigonometry identities trick, hexagon trick trigonometry, trig table on hand, heights and distances class 10, prove that trigonometry, 90 minus theta, complementary angles trigonometry, class 10 maths, cbse class 10 maths, board exam 2027, trigonometry hindi, maths tricks, trigonometry formulas
+complete trigonometry in 5 minutes, trigonometry in 5 minutes, trigonometry board exam, trigonometry class 10, trigonometry class 12, trigonometry class 11, trigonometry for jee, trigonometry tricks, trigonometry one shot class 10, trigonometry table trick, trigonometry identities trick, hexagon trick trigonometry, trig table on hand, heights and distances class 10, prove that trigonometry, 90 minus theta, complementary angles trigonometry, class 10 maths, class 12 maths, cbse maths, board exam 2027, trigonometry hindi, maths tricks, trigonometry formulas
 
 PINNED COMMENT:
 📄 Trig Cheat Sheet (FREE, 2 pages): https://drive.google.com/file/d/15QuxBNSgWv9df367NNfc3tf-9PqSaoXE/view?usp=drivesdk
@@ -59,15 +59,15 @@ SETTINGS:
 - Schedule: 6 PM IST (or your choice)
 
 THUMBNAIL PROMPT (GPT image, 16:9):
-YouTube thumbnail, 16:9, bold and clean. Left half: a real student's open hand held up in front of a dark green school chalkboard, small yellow tags above each finger: 0°, 30°, 45°, 60°, 90°. Right half: a glowing chalk hexagon with sin, tan, sec on the left corners and cos, cot, cosec on the right corners, "1" in the centre. Big bold text top-right: "COMPLETE TRIG IN 5 MIN" in thick white letters with black outline, a yellow sticker below: "CLASS 10 BOARDS". Warm light from top-left, high contrast, sharp, no extra text, no logos, no watermark.
+YouTube thumbnail, 16:9, bold and clean. Left half: a real student's open hand held up in front of a dark green school chalkboard, small yellow tags above each finger: 0°, 30°, 45°, 60°, 90°. Right half: a glowing chalk hexagon with sin, tan, sec on the left corners and cos, cot, cosec on the right corners, "1" in the centre. Big bold text top-right: "COMPLETE TRIG IN 5 MIN" in thick white letters with black outline, a yellow sticker below: "BOARD EXAMS". Warm light from top-left, high contrast, sharp, no extra text, no logos, no watermark.
 
 ==================== FACEBOOK ====================
 
 TITLE (FB video title field):
-Complete Trigonometry in 5 Minutes: Class 10 Board Exam Tricks
+Complete Trigonometry in 5 Minutes: Board Exam Tricks
 
 CAPTION:
-Complete Trigonometry Class 10, sirf 5 minute mein 🔥
+Complete Trigonometry, sirf 5 minute mein 🔥 (Class 10 boards + Class 11/12 revision)
 Hexagon se 27 identities, haath pe poori table, "prove that" 3 steps mein, 90 − θ aur heights ka shortcut. End mein 3 galtiyan jo marks kaat deti hain ⚠️
 
 📄 FREE Trig Cheat Sheet (2 pages): https://drive.google.com/file/d/15QuxBNSgWv9df367NNfc3tf-9PqSaoXE/view?usp=drivesdk
@@ -77,7 +77,7 @@ Comment karo: kaunsi trick sabse best lagi?
 
 Sirf revision ke liye, NCERT se ek baar match karo.
 
-#trigonometry #class10 #boardexam2027 #cbse #mathstricks
+#trigonometry #boardexam2027 #class10 #class12 #cbse #mathstricks
 
 FB SETTINGS:
 - Post as a normal video (16:9), not a reel
