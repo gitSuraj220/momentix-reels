@@ -9,7 +9,7 @@ Changes from your file (only flow and wording; the content is yours):
 - The hook line had no speaker; it's now M and split into two short lines.
 - Spelling and grammar fixed for the voice (hi/he, kisi ne, poori trigonometry…).
 - SOH CAH TOA kept (Suraj's choice); the letters light up on screen so viewers see S-O-H = sin = opposite/hypotenuse.
-- The ending stopped right after the recap, so there are 2 OPTIONAL closing lines (marked OPT). Delete them if you want it to end on the recap.
+- Ending: stops on the recap (no CTA, no extra lines), per the brief.
 
 ==================================================
 ## 0:00 HOOK
