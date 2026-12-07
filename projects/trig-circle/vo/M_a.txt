@@ -1,0 +1,27 @@
+Bachpan se humein kabhi achhe se sikhaya hi nahi gaya, ki trigonometry asal mein hai kya.
+Jabki trigonometry, ek circle se zyada kuch hai hi nahi.
+Dekho, ye wave sine hai. Ye cos. Aur ye, tan ki wave hai.
+School mein ye teen alag cheezein batayi jaati hain. Upar se values ki table, aur radian, jiska logic aaj tak kisi ne nahi bataya.
+Aaj is video mein, sirf ek circle se, poori trigonometry samjhenge.
+Start karte hain zero se. Ek point, aur ek line. Iski lambai one. Na centimetre, na metre, bas one. Ye radius hai.
+Isko poora ghumao. Tip ek circle banata hai. Ye hai unit circle.
+Ab isko thoda sa ghumao. Jitna ghooma, wo angle hai: theta.
+Aur trigonometry ka poora sawaal bas itna hai: theta ghumane ke baad, tip kahan pahuncha?
+Tip ki position do tarah se measure hogi: kitna upar, aur kitna side mein.
+Tip se seedhi line neeche giraao. Ye height hai, sine theta.
+Aur centre se kitna door side mein: ye hai cos theta.
+Bas. Yahi poori definition hai. Sine matlab upar kitna, cos matlab side kitna.
+Seedha right mein: height zero, doori one. Toh sine zero equals zero, cos zero equals one.
+Seedha upar: ulta. Sine ninety equals one, cos ninety equals zero.
+Haan. Aur seedha left mein, one eighty pe: height zero, doori minus one. Toh cos one eighty equals minus one. Koi ratta nahi.
+Dekho, andar ek right triangle chhupa hai. Iska sabse lamba side radius hai, toh wo hamesha one.
+Par agar triangle bada ho? Same angle, par lamba side five ho?
+Har side five guna badhegi. Height ab five sine theta.
+Sine wapas chahiye? Height ko five se divide karo. Yaani opposite by hypotenuse. SOH!
+Cos bhi waise hi: adjacent by hypotenuse. CAH!
+Ye koi naya rule nahi hai. Ye bas unit circle ko bada kiya hai. Tan ki baat, thodi der mein.
+Is triangle se ek cheez free mein milti hai. Har side pe ek square banao.
+Chhote squares ka area: sine square, aur cos square. Bade wale ka: one.
+Aur Pythagoras kehta hai, dono chhote milke, bade ko poora bhar dete hain.
+Toh sine square plus cos square equals one. Har angle ke liye. Kyunki tip hamesha circle pe hi rehta hai.
+Bilkul. Ab pata hai, wo sach kyun hai.

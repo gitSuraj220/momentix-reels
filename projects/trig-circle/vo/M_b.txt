@@ -1,0 +1,24 @@
+Ab angle measurement ki baat. Degree, poore chakkar ko three sixty tukdon mein divide karti hai. Ye number purane astronomers ka choice tha. Circle se iska koi lena dena nahi.
+Isse natural tareeka bhi hai: tip ne edge pe kitna safar kiya, aur radius ko hi ruler bana lo.
+Radius ko utha ke edge pe mod do. Jitna angle cover hua, wo one radian. Lagbhag fifty seven degree.
+Doosra rakho. Teesra rakho. Three se thoda zyada mein, aadha circle. Aadha equals pi. Poora equals two pi.
+Matlab radian mein, angle aur safar, ek hi number hai.
+Ab sabse mazedaar part. Circle ki edge ko nikalo, aur measuring tape ki tarah seedha bichha do.
+Tape ka har point ek angle hai. Zero, pi by two, pi, aur two pi.
+Ab radius ghumao, aur tip ki height ko tape pe utaaro.
+Zero pe height zero. Quarter chakkar pe one. Pi pe phir zero. Teen quarter pe minus one. Aur two pi pe, wapas ghar.
+Ye curve hai sine wave. Koi nayi shape nahi. Bas circle ki height, khol ke bichhaayi hui.
+Ab side wali doori utaaro. One se shuru, girti hai, pi pe sabse neeche, phir upar. Ye cos wave.
+Aur dekho: bilkul same wave, bas quarter chakkar aage. Sine aur cos do cheezein nahi. Ek circle ko, do side se dekhna hai.
+Isiliye ye wave har jagah hai. Sound mein, light mein, samundar ki lehron mein.
+Aur tumhare ghar ki bijli mein! Plug mein current, second mein fifty baar, is wave ki tarah upar neeche hota hai.
+Circle bada karo, wave oonchi. Ye amplitude. Tez ghumao, waves paas paas. Ye frequency. Bas yahi do knob hain.
+Aur ek bonus: pehle quarter mein sab positive. Doosre mein sirf sine. Teesre mein sirf tan. Chauthe mein sirf cos. Circle dekho, sign apne aap dikh jayega.
+Ab SOH CAH TOA ka last part: TOA, yaani tan. Circle ke right mein ek line kheencho, jo bas circle ko chhoo ke nikle. Ise kehte hain tangent line. Naam yahin se aaya.
+Radius ko lamba karo, jab tak wo is line se na takraye. Wo height hai, tan theta.
+Ye opposite by adjacent kyun? Andar wale triangle ko itna bada karo, ki base one ho jaye. Height ban jaati hai, sine by cos. Yahi tan hai.
+Aur jaise angle ninety ke paas pahunchta hai, radius line ke almost parallel ho jaata hai. Takrane ka point, infinity ki taraf bhaagta hai.
+Isiliye tan ninety defined nahi hai. Aur tan ka graph, upar bhaag ke, neeche se wapas aata hai.
+Toh ye rahi poori trigonometry, ek picture mein.
+Sine matlab tip kitna upar. Cos matlab kitna side mein. Tan matlab radius tangent line pe kahan takraya.
+Radian matlab tip ne kitna safar kiya. Aur graphs? Bas circle, khol ke bichhaaya hua.
