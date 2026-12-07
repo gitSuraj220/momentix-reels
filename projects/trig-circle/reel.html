@@ -1,0 +1,398 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/KaTeX_Math-Italic.woff2);unicode-range:U+03B8,U+03C0}
+@font-face{font-family:P;font-weight:700;src:url(fonts/KaTeX_Math-Italic.woff2);unicode-range:U+03B8,U+03C0}
+@font-face{font-family:P;font-weight:800;src:url(fonts/KaTeX_Math-Italic.woff2);unicode-range:U+03B8,U+03C0}
+@font-face{font-family:P;font-weight:800;src:url(fonts/KaTeX_Main-Bold.woff2);unicode-range:U+2212,U+00D7,U+00F7,U+2248,U+221E,U+2713,U+2192}
+@font-face{font-family:P;font-weight:700;src:url(fonts/KaTeX_Main-Bold.woff2);unicode-range:U+2212,U+00D7,U+00F7,U+2248,U+221E,U+2713,U+2192}
+*{margin:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#fbf7ee}
+</style></head><body><canvas id="c" width="1920" height="1080"></canvas>
+<script type="module">
+const TL = await (await fetch('timeline.json?' + Date.now())).json(); const WD = TL.words, END = TL.T.end;
+const MK = Object.fromEntries(TL.marks.map(m => [m[0], [m[1], m[2], m[3]]]));
+const MISS = window.MISS = [];
+const w = (k, word, n = 1, off = 0) => { let c = 0; for (const o of WD) if (o.k === k && o.w === word && ++c === n) return o.s + off; MISS.push(`${k}:${word}:${n}`); return MK[k][0] + off; };
+const we = (k, word, n = 1) => { let c = 0; for (const o of WD) if (o.k === k && o.w === word && ++c === n) return o.e; return MK[k][1]; };
+const s0 = k => MK[k][0], s1 = k => MK[k][1];
+const cv = document.getElementById('c'), x = cv.getContext('2d');
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), seg = (t, a, b) => cl((t - a) / (b - a));
+const eo = v => 1 - Math.pow(1 - v, 3), eio = v => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+const back = v => { const c = 1.9; return v <= 0 ? 0 : v >= 1 ? 1 : 1 + (c + 1) * Math.pow(v - 1, 3) + c * Math.pow(v - 1, 2); };
+const lerp = (a, b, k) => a + (b - a) * k; const D = Math.PI / 180, TAU = Math.PI * 2;
+const C = {bg: '#fbf7ee', ink: '#2b2b3a', grey: '#b9b4c6', pink: '#e8507a', fill: 'rgba(196,196,236,.38)', rad: '#ff8a1f', sin: '#3b6fe0', cos: '#11966b', tan: '#7b4fd6', th: '#ffc23a', red: '#e23b3b', soft: '#8a86a0'};
+// ---------- SFX cue log (read by sfx.py) ----------
+const SFX = []; const sfx = (t, k, g = 1) => { SFX.push([+t.toFixed(3), k, g]); return t; };
+// ---------- chapters ----------
+const order = TL.marks.map(m => m[0]); const CH = [];
+for (const m of TL.marks) if (!CH[m[3]]) CH[m[3]] = {t0: m[1] - (m[3] ? 0.45 : 0)};
+CH.forEach((c, i) => c.t1 = i + 1 < CH.length ? CH[i + 1].t0 : END);
+const chA = (t, i, fi = 0.3, fo = 0.35) => seg(t, CH[i].t0, CH[i].t0 + fi) * (1 - seg(t, CH[i].t1 - fo, CH[i].t1));
+const inCh = (t, i) => t >= CH[i].t0 && t < CH[i].t1;
+// ---------- keyframe tracks ----------
+function track(v0) { const K = []; const f = t => { let v = v0, p = v0; for (const k of K) { if (t < k.t) break; p = v; v = k.v; const q = seg(t, k.t, k.t + k.d); if (q < 1) return lerp(p, v, (k.e || eio)(q)); } return v; }; f.k = (t, v, d = 0.8, e) => { K.push({t, v, d, e}); K.sort((a, b) => a.t - b.t); return f; }; return f; }
+// circle state
+const CX = track(960), CY = track(540), CR = track(220), CA = track(0), CP = track(1), TH = track(35 * D);
+// zoom punches
+const PUNCH = []; const punch = t => { PUNCH.push(t); return t; };
+// ---------- drawing helpers ----------
+const font = (s, wt = 800) => `${wt} ${s}px P`;
+function txt(s, X, Y, size, col, o = {}) { const k = o.k ?? 1; if (k <= 0) return; x.save(); x.globalAlpha *= cl(k * 1.4) * (o.a ?? 1); x.translate(X, Y); const sc = o.pop === false ? 1 : back(cl(k)); x.scale(sc, sc); if (o.rot) x.rotate(o.rot); x.font = font(size, o.wt || 800); x.fillStyle = col; x.textAlign = o.al || 'center'; x.textBaseline = 'middle'; if (o.halo) { x.lineWidth = 10; x.strokeStyle = C.bg; x.lineJoin = 'round'; x.strokeText(s, 0, 0); } x.fillText(s, 0, 0); x.restore(); }
+function rr(X, Y, W, H, r) { x.beginPath(); x.roundRect(X, Y, W, H, r); }
+function chip(s, X, Y, size, col, k, o = {}) { if (k <= 0) return; x.save(); x.globalAlpha *= cl(k * 1.4) * (o.a ?? 1); x.translate(X, Y); const sc = back(cl(k)); x.scale(sc, sc); if (o.rot) x.rotate(o.rot); x.font = font(size, 800); const W = x.measureText(s).width + size * 1.1, H = size * 1.7; rr(-W / 2, -H / 2, W, H, H / 2); x.fillStyle = o.bg || '#fff'; x.fill(); x.lineWidth = 4; x.strokeStyle = col; x.stroke(); x.fillStyle = o.fg || col; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(s, 0, 2); x.restore(); }
+function line(x1, y1, x2, y2, col, wd, p = 1, o = {}) { if (p <= 0) return; x.save(); x.strokeStyle = col; x.lineWidth = wd; x.lineCap = 'round'; if (o.dash) x.setLineDash(o.dash); if (o.a != null) x.globalAlpha *= o.a; x.beginPath(); x.moveTo(x1, y1); x.lineTo(lerp(x1, x2, p), lerp(y1, y2, p)); x.stroke(); x.restore(); }
+function dot(X, Y, r, col, a = 1) { x.save(); x.globalAlpha *= a; x.fillStyle = col; x.beginPath(); x.arc(X, Y, r, 0, TAU); x.fill(); x.restore(); }
+function tip(X, Y, col, a = 1) { dot(X, Y, 11, '#fff', a); dot(X, Y, 8, col, a); }   // drawing-tip node
+// math: angle a (rad, counter-clockwise visually) -> screen point
+const P = (cx, cy, R, a) => [cx + R * Math.cos(a), cy - R * Math.sin(a)];
+function circle(cx, cy, R, prog = 1, a = 1, fillA = 1) { if (a <= 0) return; x.save(); x.globalAlpha *= a; if (fillA > 0) { x.globalAlpha *= 1; x.fillStyle = C.fill; x.beginPath(); x.arc(cx, cy, R, 0, TAU); x.globalAlpha *= fillA * cl(prog * 1.2); x.fill(); x.globalAlpha /= fillA * cl(prog * 1.2) || 1; } x.strokeStyle = C.pink; x.lineWidth = 6; x.beginPath(); x.arc(cx, cy, R, 0, -TAU * prog, true); x.stroke(); x.restore(); }
+function radius(cx, cy, R, a, al = 1, len = 1) { const [px, py] = P(cx, cy, R * len, a); line(cx, cy, px, py, C.rad, 9, 1, {a: al}); dot(cx, cy, 7, C.ink, al); dot(px, py, 10, C.ink, al); return [px, py]; }
+function wedge(cx, cy, r, a0, a1, col, al = 1) { if (al <= 0) return; x.save(); x.globalAlpha *= al; x.fillStyle = col; x.beginPath(); x.moveTo(cx, cy); x.arc(cx, cy, r, -a0, -a1, a1 > a0); x.closePath(); x.fill(); x.restore(); }
+function axes(cx, cy, R, a) { if (a <= 0) return; line(cx - R * 1.3, cy, cx + R * 1.3, cy, C.grey, 3, 1, {a}); line(cx, cy - R * 1.3, cx, cy + R * 1.3, C.grey, 3, 1, {a}); }
+function rightBox(X, Y, sx, sy, s, col, a = 1) { x.save(); x.globalAlpha *= a; x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); x.moveTo(X + sx * s, Y); x.lineTo(X + sx * s, Y + sy * s); x.lineTo(X, Y + sy * s); x.stroke(); x.restore(); }
+function poly(pts, fill, a = 1, stroke) { x.save(); x.globalAlpha *= a; x.beginPath(); pts.forEach(([px, py], i) => i ? x.lineTo(px, py) : x.moveTo(px, py)); x.closePath(); if (fill) { x.fillStyle = fill; x.fill(); } if (stroke) { x.strokeStyle = stroke; x.lineWidth = 4; x.stroke(); } x.restore(); }
+function curve(fn, x0, x1, p, col, wd, a = 1, o = {}) { if (p <= 0) return; x.save(); x.globalAlpha *= a; x.strokeStyle = col; x.lineWidth = wd; x.lineCap = 'round'; x.lineJoin = 'round'; if (o.clip) { x.beginPath(); x.rect(...o.clip); x.clip(); } x.beginPath(); const xe = lerp(x0, x1, p); let pen = false; for (let X = x0; X <= xe + 0.01; X += 3) { const Y = fn(X); if (!isFinite(Y) || Math.abs(Y) > 5000) { pen = false; continue; } pen ? x.lineTo(X, Y) : x.moveTo(X, Y); pen = true; } x.stroke(); x.restore(); return [xe, fn(xe)]; }
+function card(X, Y, W, H, k, o = {}) { if (k <= 0) return; x.save(); x.globalAlpha *= cl(k * 1.5) * (o.a ?? 1); x.translate(X + W / 2, Y + H / 2); const sc = back(cl(k)); x.scale(sc, sc); if (o.rot) x.rotate(o.rot); x.shadowColor = 'rgba(60,50,90,.18)'; x.shadowBlur = 24; x.shadowOffsetY = 10; rr(-W / 2, -H / 2, W, H, 26); x.fillStyle = '#fff'; x.fill(); x.shadowColor = 'transparent'; x.lineWidth = 3; x.strokeStyle = o.col || '#e3dcef'; x.stroke(); x.restore(); }
+// ---------- Momo reaction badge ----------
+const MOMO = {}; const imgs = []; for (const n of ['shocked', 'happy', 'laugh']) { const im = new Image(); im.src = `art/momo_${n}.png`; MOMO[n] = im; imgs.push(im.decode()); }
+const REACT = [];
+function momo(t) { for (const [k, n] of REACT) { const a = s0(k) - 0.15, b = s1(k) + 0.45; if (t < a || t > b) continue; const kin = back(seg(t, a, a + 0.4)), kout = 1 - eo(seg(t, b - 0.3, b)); const s = kin * kout; if (s <= 0) continue; x.save(); x.translate(1735, 880 + (1 - kin) * 160); x.rotate(Math.sin((t - a) * 9) * 0.05 * (1 - seg(t, a, a + 1.2))); x.scale(s, s); x.shadowColor = 'rgba(30,30,70,.3)'; x.shadowBlur = 24; x.shadowOffsetY = 10; dot(0, 0, 128, '#fff'); x.shadowColor = 'transparent'; x.save(); x.beginPath(); x.arc(0, 0, 118, 0, TAU); x.clip(); x.drawImage(MOMO[n], -118, -118, 236, 236); x.restore(); x.lineWidth = 6; x.strokeStyle = C.th; x.beginPath(); x.arc(0, 0, 121, 0, TAU); x.stroke(); x.restore(); } }
+
+// =====================================================================
+// SCENES. Each registers keyframes/sfx at load, then draws per frame.
+// =====================================================================
+const SC = [];
+const waveFn = (kind, x0, R, y0, amp = 1, fq = 1, ph = 0) => X => { const a = (X - x0) / R * fq + ph; const v = kind === 'sin' ? Math.sin(a) : kind === 'cos' ? Math.cos(a) : Math.tan(a); return y0 - v * R * amp; };
+
+// ---------- CH0 HOOK ----------
+{ const tDot = sfx(w('M0', 'bachpan'), 'pop'), tQ = sfx(w('M0', 'kya'), 'pop'), tCirc = sfx(w('M1', 'circle', 1, -0.35), 'whoosh'); punch(w('M1', 'circle') + 0.5);
+  CA.k(0, 0, 0).k(tCirc, 1, 0.01); CP.k(0, 0, 0).k(tCirc, 1, 1.0, eio);
+  const tMv = w('M2', 'dekho', 1, -0.2); CX.k(tMv, 360, 0.8); CR.k(tMv, 150, 0.8);
+  const tS = sfx(w('M2', 'sine', 1, -0.1), 'draw'), tC = sfx(w('M2', 'cos', 1, -0.1), 'draw'), tT = sfx(w('M2', 'tan', 1, -0.1), 'draw');
+  const tTeen = sfx(w('M3', 'teen', 1, -0.1), 'whoosh'), tTab = sfx(w('M3', 'table'), 'pop'), tRad = sfx(w('M3', 'radian'), 'pop'), tX1 = sfx(w('M3', 'logic'), 'stamp'), tX2 = sfx(w('M3', 'nahi', 1, 0.15), 'stamp');
+  CA.k(tTeen, 0, 0.4);
+  const tSuck = sfx(w('M4', 'circle', 1, -0.45), 'suck'); CA.k(tSuck + 0.2, 1, 0.3); CX.k(tSuck, 960, 0.01); CR.k(tSuck, 220, 0.01); CP.k(tSuck, 0, 0.01).k(tSuck + 0.2, 1, 0.6);
+  punch(w('M4', 'circle') + 0.2); const tChip = sfx(w('M4', 'poori'), 'ding');
+  REACT.push(['F0', 'shocked']); sfx(s0('F0'), 'boing');
+  SC.push(t => { if (!inCh(t, 0)) return; const A = chA(t, 0, 0.01);
+    x.save(); x.globalAlpha = A;
+    // pre-circle dot + ?
+    if (t < tCirc + 1.2) { const k = seg(t, tDot, tDot + 0.3); dot(960, 540, 12 * back(k), C.rad); txt('?', 960, 420, 150, C.ink, {k: seg(t, tQ, tQ + 0.35), a: 1 - seg(t, tCirc, tCirc + 0.3)}); }
+    // the circle itself is drawn by the base layer; spinning radius while it draws
+    if (t > tCirc && t < tMv + 0.8) { const q = CP(t); radius(CX(t), CY(t), CR(t), TAU * q * (t < tCirc + 1.0 ? 1 : 1) + (t > tCirc + 1 ? (t - tCirc - 1) * 2.4 : 0), cl(1 - seg(t, tMv, tMv + 0.3) * 0)); }
+    // three waves
+    const x0 = 600, R = 150, y0 = 540, wA = 1 - seg(t, tTeen, tTeen + 0.35);
+    if (t > tS && wA > 0) { const sp = t > tMv + 0.8 ? (t - tMv) * 2.2 : 0; const a = CX(t) <= 400 ? 1 : 0;
+      if (a) radius(CX(t), CY(t), CR(t), sp, wA);
+      curve(waveFn('sin', x0, R, y0), x0, 1840, eo(seg(t, tS, tS + 0.9)), C.sin, 7, wA); txt('sin', 1600, 330, 54, C.sin, {k: seg(t, tS + 0.4, tS + 0.7), a: wA});
+      curve(waveFn('cos', x0, R, y0), x0, 1840, eo(seg(t, tC, tC + 0.9)), C.cos, 7, wA); txt('cos', 1720, 760, 54, C.cos, {k: seg(t, tC + 0.4, tC + 0.7), a: wA});
+      curve(waveFn('tan', x0, R * 0.5, y0), x0, 1840, eo(seg(t, tT, tT + 0.9)), C.tan, 6, wA, {clip: [x0, 120, 1300, 840]}); txt('tan', 1080, 230, 54, C.tan, {k: seg(t, tT + 0.4, tT + 0.7), a: wA}); }
+    // separate textbook cards
+    const shake = t > s0('F0') && t < s1('F0') ? Math.sin(t * 40) * 6 : 0;
+    const suckK = eio(seg(t, tSuck - 0.1, tSuck + 0.35));
+    const cards = [['sin', C.sin, 330, -0.06, tTeen], ['cos', C.cos, 760, 0.04, tTeen + 0.12], ['tan', C.tan, 1190, -0.03, tTeen + 0.24], ['table', C.ink, 1590, 0.06, tTab], ['rad', C.th, 1590, -0.05, tRad]];
+    cards.forEach(([n, col, X, rot, t0], i) => { const k = seg(t, t0, t0 + 0.4); if (k <= 0) return; let cx = X, cy = n === 'rad' ? 760 : n === 'table' ? 330 : 540, W = 340, H = 260;
+      cx = lerp(cx, 960, suckK) + shake * (i % 2 ? 1 : -1); cy = lerp(cy, 540, suckK); const sc = 1 - suckK * 0.95; if (sc <= 0.05) return;
+      x.save(); x.translate(cx, cy); x.scale(sc, sc); card(-W / 2, -H / 2, W, H, k, {rot: rot + shake * 0.004, col});
+      x.save(); x.globalAlpha *= cl(k * 1.5); x.rotate(rot);
+      if (n === 'table') { txt('VALUES TABLE', 0, -88, 26, C.soft); for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) txt(['0', '½', '√2', '?', '1'][(r + c) % 5], -120 + c * 60, -30 + r * 50, 28, C.ink, {pop: false}); }
+      else if (n === 'rad') { txt('1 rad = ?', 0, 0, 52, C.ink); }
+      else { txt(n + ' θ', 0, -80, 40, col); curve(waveFn(n, -130, 32, 30, 1), -130, 130, 1, col, 5, 1, n === 'tan' ? {clip: [-140, -50, 280, 160]} : {}); }
+      x.restore();
+      const tx = n === 'table' ? tX1 : n === 'rad' ? tX2 : -1; if (tx > 0) { const kx = seg(t, tx, tx + 0.25); if (kx > 0) { x.save(); x.rotate(rot); x.globalAlpha *= cl(kx * 2); const s = 1 + (1 - kx) * 1.2; x.scale(s, s); line(-70, -70, 70, 70, C.red, 16); line(70, -70, -70, 70, C.red, 16); x.restore(); } }
+      x.restore(); });
+    chip('1 CIRCLE  =  POORI TRIG', 960, 880, 46, C.pink, seg(t, tChip, tChip + 0.4));
+    x.restore(); }); }
+
+// ---------- CH1 one circle ----------
+const C1 = [700, 590, 300];
+{ const t0 = CH[1].t0; CA.k(t0, 0, 0.3); CX.k(t0 + 0.3, C1[0], 0.01); CY.k(t0 + 0.3, C1[1], 0.01); CR.k(t0 + 0.3, C1[2], 0.01); CP.k(t0 + 0.3, 0, 0.01);
+  const tPt = sfx(w('M5', 'point'), 'pop'), tLn = sfx(w('M5', 'line'), 'draw'), tOne = sfx(w('M5', 'one'), 'pop'), tCm = sfx(w('M5', 'centimetre'), 'tick'), tM = sfx(w('M5', 'metre'), 'tick'), tRadL = sfx(w('M5', 'radius'), 'pop');
+  const tSpin = sfx(w('M6', 'ghumao', 1, -0.1), 'whoosh'); CA.k(tSpin, 1, 0.01); CP.k(tSpin, 1, 1.5, x => x); const tUnit = sfx(w('M6', 'unit'), 'ding'); punch(tUnit);
+  TH.k(tSpin, 0, 0.01).k(tSpin, 360 * D, 1.5, x => x).k(tSpin + 1.55, 0, 0.01);
+  const tTh = sfx(w('M7', 'ghumao', 1, -0.1), 'swish'); TH.k(tTh, 35 * D, 1.0); const tThL = sfx(w('M7', 'theta'), 'pop');
+  const tTip = sfx(w('M8', 'tip'), 'pop'); punch(w('M8', 'kahan'));
+  SC.push(t => { if (!inCh(t, 1)) return; const A = chA(t, 1); x.save(); x.globalAlpha = A; const [cx, cy, R] = C1;
+    if (t < tSpin) { dot(cx, cy, 10 * back(seg(t, tPt, tPt + 0.3)), C.ink); const p = eo(seg(t, tLn, tLn + 0.6)); line(cx, cy, cx + R * p, cy, C.rad, 9); if (p > 0 && p < 1) tip(cx + R * p, cy, C.rad); if (p >= 1) dot(cx + R, cy, 10, C.ink);
+      txt('1', cx + R / 2, cy - 50, 64, C.rad, {k: seg(t, tOne, tOne + 0.35)});
+      [['cm', tCm, cx + 80], ['m', tM, cx + 220]].forEach(([s, tt, X]) => { const k = seg(t, tt, tt + 0.3); chip(s, X, cy + 90, 36, C.soft, k); if (k > 0.5) line(X - 40, cy + 110, X + 40, cy + 70, C.red, 6, seg(t, tt + 0.2, tt + 0.4)); });
+      txt('radius', cx + R / 2, cy - 120, 48, C.ink, {k: seg(t, tRadL, tRadL + 0.35)}); }
+    else { const th = TH(t); const [px, py] = radius(cx, cy, R, th); if (t < tSpin + 1.5) tip(px, py, C.pink);
+      txt('unit circle', cx, cy + R + 70, 52, C.pink, {k: seg(t, tUnit, tUnit + 0.4)});
+      if (t > tTh) { const k = seg(t, tTh, tTh + 0.3); wedge(cx, cy, 90, 0, th, C.th, 0.75 * k); txt('θ', cx + 120 * Math.cos(th / 2), cy - 120 * Math.sin(th / 2), 56, C.ink, {k: seg(t, tThL, tThL + 0.35)}); }
+      if (t > tTip) { const k = seg(t, tTip, tTip + 0.4); dot(px, py, 10 + 12 * Math.abs(Math.sin((t - tTip) * 5)), C.rad, 0.35 * k); chip('?', px + 70, py - 70, 54, C.ink, k); line(px + 40, py - 40, px + 12, py - 12, C.ink, 4, k, {dash: [8, 8]}); } }
+    x.restore(); }); }
+
+// ---------- CH2 sin = height, cos = across ----------
+{ const t0 = CH[2].t0, [cx, cy, R] = C1;
+  const tAr = sfx(w('M9', 'upar'), 'pop'), tAr2 = sfx(w('M9', 'side'), 'pop');
+  const tSinL = sfx(w('M10', 'neeche'), 'draw'), tSinT = sfx(w('M10', 'sine'), 'pop'), tCosL = sfx(w('M11', 'door'), 'draw'), tCosT = sfx(w('M11', 'cos'), 'pop');
+  const tDef = sfx(w('M12', 'definition'), 'pop');
+  const tR = sfx(w('M13', 'right', 1, -0.1), 'swish'); TH.k(tR, 0, 0.8); const e1 = sfx(w('M13', 'equals', 1), 'pop'), e2 = sfx(w('M13', 'equals', 2), 'pop');
+  const tU = sfx(w('M14', 'upar', 1, -0.1), 'swish'); TH.k(tU, 90 * D, 0.8); const e3 = sfx(w('M14', 'equals', 1), 'pop'), e4 = sfx(w('M14', 'equals', 2), 'pop'); punch(e3);
+  const tTab = sfx(s0('F1'), 'whoosh'); REACT.push(['F1', 'happy']);
+  const tL = sfx(w('M15', 'left', 1, -0.1), 'swish'); TH.k(tL, 180 * D, 0.9); const e5 = sfx(w('M15', 'equals', 1), 'ding'); const tNR = sfx(w('M15', 'ratta'), 'stamp');
+  SC.push(t => { if (!inCh(t, 2)) return; const A = chA(t, 2); x.save(); x.globalAlpha = A; const th = TH(t); const [px, py] = P(cx, cy, R, th);
+    axes(cx, cy, R, seg(t, t0, t0 + 0.5) * 0.8); radius(cx, cy, R, th);
+    if (t < tSinL + 0.3) { const k = seg(t, tAr, tAr + 0.3), k2 = seg(t, tAr2, tAr2 + 0.3), fade = 1 - seg(t, tSinL, tSinL + 0.3);
+      line(px, py + 30, px, py - 110, C.sin, 5, k, {dash: [10, 8], a: fade}); txt('kitna upar?', px, py - 150, 40, C.sin, {k, a: fade});
+      line(px - 20, py, px + 160, py, C.cos, 5, k2, {dash: [10, 8], a: fade}); txt('kitna side?', px + 260, py, 40, C.cos, {k: k2, a: fade}); }
+    const ks = eo(seg(t, tSinL, tSinL + 0.5)), kc = eo(seg(t, tCosL, tCosL + 0.5));
+    line(px, py, px, lerp(py, cy, ks), C.sin, 9, ks > 0 ? 1 : 0); if (ks > 0 && ks < 1) tip(px, lerp(py, cy, ks), C.sin);
+    line(cx, cy, lerp(cx, px, kc), cy, C.cos, 9, kc > 0 ? 1 : 0); if (kc > 0 && kc < 1) tip(lerp(cx, px, kc), cy, C.cos);
+    dot(px, py, 10, C.ink);
+    txt('sin θ', px + (Math.cos(th) >= 0 ? 90 : -90), (py + cy) / 2, 44, C.sin, {k: seg(t, tSinT, tSinT + 0.35), halo: 1});
+    txt('cos θ', (cx + px) / 2, cy + 50, 44, C.cos, {k: seg(t, tCosT, tCosT + 0.35), halo: 1});
+    // definition card + live values
+    const kd = seg(t, tDef, tDef + 0.4); card(1180, 170, 600, 200, kd); if (kd > 0) { txt('sin θ = kitna upar', 1480, 230, 44, C.sin, {k: kd, pop: false}); txt('cos θ = kitna side', 1480, 310, 44, C.cos, {k: kd, pop: false}); }
+    if (t > tDef + 0.3) { const k = seg(t, tDef + 0.3, tDef + 0.7); const deg = Math.round(th / D); txt(`θ = ${deg}°`, 1480, 440, 50, C.ink, {k, pop: false}); txt(`sin = ${Math.sin(th).toFixed(2).replace('-0.00', '0.00')}`, 1370, 510, 40, C.sin, {k, pop: false}); txt(`cos = ${Math.cos(th).toFixed(2).replace('-0.00', '0.00')}`, 1600, 510, 40, C.cos, {k, pop: false}); }
+    // value chips near circle
+    const ch = [['sin 0 = 0', e1, C.sin, 560], ['cos 0 = 1', e2, C.cos, 640], ['sin 90 = 1', e3, C.sin, 560], ['cos 90 = 0', e4, C.cos, 640], ['cos 180 = −1', e5, C.cos, 600]];
+    ch.forEach(([s, tt, col, Y], i) => { const end = i < 2 ? e3 - 0.2 : i < 4 ? tTab : CH[2].t1; chip(s, 1480, Y + 120, 38, col, seg(t, tt, tt + 0.35), {a: 1 - seg(t, end - 0.25, end)}); });
+    // mini table
+    const kt = eo(seg(t, tTab, tTab + 0.5)); if (kt > 0) { const X = 1220 + (1 - kt) * 700, Y = 600; card(X, Y, 560, 230, 1); const cols = [['0°', e1], ['90°', e3], ['180°', e5]];
+      txt('sin', X + 70, Y + 115, 36, C.sin, {pop: false}); txt('cos', X + 70, Y + 185, 36, C.cos, {pop: false});
+      cols.forEach(([h, tt], j) => { const XX = X + 210 + j * 135; txt(h, XX, Y + 45, 34, C.ink, {pop: false}); const fill = j < 2 ? seg(t, s0('F1') + 0.3 + j * 0.3, s0('F1') + 0.6 + j * 0.3) : seg(t, e5, e5 + 0.3);
+        const v = [['0', '1'], ['1', '0'], ['0', '−1']][j]; txt(v[0], XX, Y + 115, 40, C.sin, {k: fill}); txt(v[1], XX, Y + 185, 40, C.cos, {k: fill}); });
+      line(X + 20, Y + 80, X + 540, Y + 80, '#e3dcef', 3); line(X + 140, Y + 20, X + 140, Y + 210, '#e3dcef', 3); }
+    if (t > tNR) chip('NO RATTA ✓', 1500, 970, 48, C.cos, seg(t, tNR, tNR + 0.35), {rot: -0.05});
+    x.restore(); });
+  [s0('F1') + 0.3, s0('F1') + 0.6].forEach(tt => sfx(tt, 'ding', 0.7)); }
+
+// ---------- CH3 triangle = scaled circle ----------
+{ const t0 = CH[3].t0, [cx, cy, R] = C1; TH.k(t0, 35 * D, 0.8);
+  const tTri = sfx(w('M16', 'triangle'), 'pop'), tOne = sfx(w('M16', 'one'), 'ding');
+  const tBig = sfx(w('M17', 'bada'), 'whoosh'), tFive = sfx(w('M17', 'five'), 'pop');
+  const tL1 = sfx(w('M18', 'badhegi'), 'pop'), tL2 = sfx(w('M18', 'sine'), 'pop');
+  const tDiv = sfx(w('M19', 'divide'), 'pop'), tO = sfx(w('M19', 'opposite'), 'pop'), tH = sfx(w('M19', 'hypotenuse'), 'pop'), tSOH = sfx(w('M19', 'soh'), 'ding'); punch(tSOH);
+  const tA = sfx(w('M20', 'adjacent'), 'pop'), tCAH = sfx(w('M20', 'cah'), 'ding'); punch(tCAH);
+  const tBack = sfx(w('M21', 'bada'), 'suck'), tTan = sfx(w('M21', 'tan'), 'pop');
+  SC.push(t => { if (!inCh(t, 3)) return; const A = chA(t, 3); x.save(); x.globalAlpha = A; const th = TH(t); const [px, py] = radius(cx, cy, R, th);
+    axes(cx, cy, R, 0.8 * (1 - seg(t, tBig, tBig + 0.4)));
+    const kt = seg(t, tTri, tTri + 0.4); poly([[cx, cy], [px, py], [px, cy]], 'rgba(255,194,58,.45)', kt); line(px, py, px, cy, C.sin, 8); line(cx, cy, px, cy, C.cos, 8); radius(cx, cy, R, th); rightBox(px, cy, -1, -1, 26, C.ink, kt);
+    txt('1', (cx + px) / 2 - 30, (cy + py) / 2 - 30, 54, C.rad, {k: seg(t, tOne, tOne + 0.35), halo: 1});
+    // big triangle
+    const kb = eio(seg(t, tBig, tBig + 0.9)) * (1 - eio(seg(t, tBack, tBack + 0.8)));
+    if (kb > 0) { const S = lerp(R, 140 * 5, kb), bx = lerp(cx, 1060, kb), by = lerp(cy, 960, kb); const qx = bx + S * Math.cos(th), qy = by - S * Math.sin(th);
+      poly([[bx, by], [qx, qy], [qx, by]], 'rgba(255,194,58,.45)', 1); line(qx, qy, qx, by, C.sin, 9); line(bx, by, qx, by, C.cos, 9); line(bx, by, qx, qy, C.rad, 9); rightBox(qx, by, -1, -1, 30, C.ink);
+      const la = cl(kb * 3 - 2) * (1 - seg(t, tBack, tBack + 0.3));
+      txt('5', (bx + qx) / 2 - 40, (by + qy) / 2 - 40, 60, C.rad, {k: seg(t, tFive, tFive + 0.35), a: la, halo: 1});
+      txt('5 sin θ', qx + 110, (qy + by) / 2, 44, C.sin, {k: seg(t, tL2, tL2 + 0.35), a: la}); txt('5 cos θ', (bx + qx) / 2, by + 50, 44, C.cos, {k: seg(t, tL1, tL1 + 0.35), a: la});
+      chip('×5', qx + 110, (qy + by) / 2 - 70, 30, C.rad, seg(t, tL1, tL1 + 0.3), {a: la * (1 - seg(t, tDiv, tDiv + 0.3))});
+      txt('O', qx + 40, (qy + by) / 2 + 60, 44, C.sin, {k: seg(t, tO, tO + 0.35), a: la}); txt('H', (bx + qx) / 2 + 10, (by + qy) / 2 + 40, 44, C.rad, {k: seg(t, tH, tH + 0.35), a: la}); txt('A', (bx + qx) / 2 + 120, by - 36, 44, C.cos, {k: seg(t, tA, tA + 0.35), a: la});
+      const eqA = la; const k1 = seg(t, tDiv, tDiv + 0.35), m1 = seg(t, tO - 0.05, tO + 0.3);
+      txt('sin θ = height ÷ 5', 1420, 290, 50, C.sin, {k: k1, a: eqA * (1 - m1)}); txt('sin θ = O / H', 1420, 290, 56, C.sin, {k: m1, a: eqA});
+      txt('cos θ = A / H', 1420, 380, 56, C.cos, {k: seg(t, tA, tA + 0.35), a: eqA}); }
+    // SOH CAH TOA bar
+    const kbar = seg(t, tSOH - 0.4, tSOH); if (kbar > 0) { [['SOH', tSOH, C.sin], ['CAH', tCAH, C.cos], ['TOA', 1e9, C.tan]].forEach(([s, tt, col], i) => { const on = seg(t, tt, tt + 0.3); const X = 1180 + i * 220;
+      x.save(); x.globalAlpha *= cl(kbar * 2); rr(X - 90, 100, 180, 86, 22); x.fillStyle = on > 0 ? col : '#ece8f3'; x.globalAlpha *= on > 0 ? lerp(0.25, 1, on) : 1; x.fill(); x.restore(); txt(s, X, 145, 50, on > 0.5 ? '#fff' : '#b7b1c7', {k: kbar, pop: false}); });
+      chip('baad mein', 1620, 220, 28, C.tan, seg(t, tTan, tTan + 0.3)); }
+    x.restore(); }); }
+
+// ---------- CH4 squares: sin² + cos² = 1 ----------
+{ const t0 = CH[4].t0; const cx = 760, cy = 560, R = 270;
+  const tSq = sfx(w('M22', 'square'), 'pop'); [0.25, 0.5].forEach(d => sfx(tSq + d, 'pop'));
+  const tLs = sfx(w('M23', 'sine'), 'pop'), tLc = sfx(w('M23', 'cos'), 'pop'), tL1 = sfx(w('M23', 'one'), 'pop');
+  const tPour = sfx(w('M24', 'milke'), 'pour'); const tEq = sfx(w('M25', 'equals'), 'ding'); punch(tEq);
+  const tHar = w('M25', 'har'); TH.k(tHar, 62 * D, 0.9).k(tHar + 1.0, 18 * D, 1.0).k(tHar + 2.1, 35 * D, 0.8); sfx(tHar, 'swish', 0.6);
+  const tHex = sfx(s0('F2'), 'whoosh'); REACT.push(['F2', 'laugh']); const tTick = sfx(w('M26', 'bilkul'), 'ding');
+  SC.push(t => { if (!inCh(t, 4)) return; const A = chA(t, 4); x.save(); x.globalAlpha = A; const th = TH(t);
+    circle(cx, cy, R, 1, 0.5); const [px, py] = P(cx, cy, R, th); const s = R * Math.sin(th), c = R * Math.cos(th);
+    const k1 = eo(seg(t, tSq, tSq + 0.4)), k2 = eo(seg(t, tSq + 0.25, tSq + 0.65)), k3 = eo(seg(t, tSq + 0.5, tSq + 0.9)); const pour = eio(seg(t, tPour, tPour + 1.4));
+    // height square (right of the sin side)
+    poly([[px, py], [px + s * k1, py], [px + s * k1, cy], [px, cy]], 'rgba(59,111,224,.28)', k1 > 0 ? 1 - pour * 0.75 : 0, C.sin);
+    // base square (below the cos side)
+    poly([[cx, cy], [px, cy], [px, cy + c * k2], [cx, cy + c * k2]], 'rgba(17,150,107,.28)', k2 > 0 ? 1 - pour * 0.75 : 0, C.cos);
+    // hyp square (outer side, up-left)
+    const nx = -Math.sin(th), ny = -Math.cos(th); const hq = [[cx, cy], [px, py], [px + nx * R * k3, py + ny * R * k3], [cx + nx * R * k3, cy + ny * R * k3]];
+    poly(hq, 'rgba(255,138,31,.10)', k3 > 0 ? 1 : 0, C.rad);
+    if (pour > 0) { // fill the big square: blue share sin², then green cos²
+      x.save(); x.beginPath(); hq.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.closePath(); x.clip();
+      const f = pour; const sh = Math.sin(th) ** 2; x.translate(cx, cy); x.rotate(-th); // local: hyp along +x, square towards -y
+      x.fillStyle = 'rgba(59,111,224,.45)'; x.fillRect(0, -R * Math.min(f, sh), R, R * Math.min(f, sh)); if (f > sh) { x.fillStyle = 'rgba(17,150,107,.45)'; x.fillRect(0, -R * f, R, R * (f - sh)); } x.restore(); }
+    line(px, py, px, cy, C.sin, 8); line(cx, cy, px, cy, C.cos, 8); radius(cx, cy, R, th); rightBox(px, cy, -1, -1, 24, C.ink);
+    txt('sin²θ', px + s / 2, (py + cy) / 2, 40, C.sin, {k: seg(t, tLs, tLs + 0.35), halo: 1});
+    txt('cos²θ', (cx + px) / 2, cy + c / 2, 40, C.cos, {k: seg(t, tLc, tLc + 0.35), halo: 1});
+    txt('1', (cx + px) / 2 + nx * R / 2, (cy + py) / 2 + ny * R / 2, 64, C.rad, {k: seg(t, tL1, tL1 + 0.35), halo: 1});
+    // equation
+    const ke = seg(t, tEq, tEq + 0.45); if (ke > 0) { x.save(); x.globalAlpha *= cl(ke * 2); const sc = back(ke); x.translate(1450, 300); x.scale(sc, sc); x.font = font(76); x.textBaseline = 'middle'; const parts = [['sin²θ', C.sin], [' + ', C.ink], ['cos²θ', C.cos], [' = ', C.ink], ['1', C.rad]]; const W = parts.reduce((a, [p]) => a + x.measureText(p).width, 0); let X = -W / 2; for (const [p, col] of parts) { x.fillStyle = col; x.textAlign = 'left'; x.fillText(p, X, 0); X += x.measureText(p).width; } x.restore();
+      if (t > tHar) chip(`θ = ${Math.round(th / D)}°  ✓`, 1450, 400, 36, C.cos, seg(t, tHar, tHar + 0.3)); }
+    // hexagon thumbnail
+    const kh = eo(seg(t, tHex, tHex + 0.5)) * (1 - seg(t, CH[4].t1 - 0.6, CH[4].t1 - 0.2)); if (kh > 0) { const X = 1450 + (1 - kh) * 600, Y = 700; card(X - 210, Y - 190, 420, 380, 1);
+      const pts = [...Array(6)].map((_, i) => [X + 130 * Math.cos(i * 60 * D - 90 * D), Y - 10 + 130 * Math.sin(i * 60 * D - 90 * D)]); poly(pts, null, 1, C.ink);
+      poly([pts[2], pts[3], pts[4]], 'rgba(255,194,58,.5)', 0.6 + 0.4 * Math.abs(Math.sin(t * 4)));
+      const lb = ['sin', 'cos', 'cot', 'cosec', 'sec', 'tan']; // around: top-left sin, top-right cos (approximation of the earlier hexagon)
+      [['sin', 5], ['cos', 1], ['tan', 4], ['cot', 2], ['sec', 3], ['cosec', 3]].slice(0, 0);
+      [['sin', pts[5]], ['cos', pts[1]], ['tan', pts[4]], ['cot', pts[2]], ['sec', pts[3]], ['', pts[0]]].forEach(([s, [a, b]]) => s && txt(s, a + (a < X ? -36 : 36), b, 28, C.ink, {pop: false}));
+      txt('cosec', pts[3][0] + 64, pts[3][1] + 8, 26, C.ink, {pop: false}); txt('1', X, Y - 10, 32, C.rad, {pop: false}); txt('hexagon video', X, Y + 160, 30, C.soft, {pop: false});
+      if (t > tTick) { const k = seg(t, tTick, tTick + 0.3); dot(X + 170, Y - 160, 40 * back(k), C.cos); txt('✓', X + 170, Y - 158, 44, '#fff', {k}); } }
+    x.restore(); }); }
+
+// ---------- CH5 radians ----------
+{ const t0 = CH[5].t0; const cx = 760, cy = 560, R = 280; TH.k(t0, 0, 0.6);
+  const tDeg = sfx(w('M27', 'degree'), 'ticks'), t360 = sfx(w('M27', 'three'), 'pop'), tAst = sfx(w('M27', 'astronomers'), 'pop'), tShrug = sfx(w('M27', 'lena'), 'boing');
+  const tTrail = sfx(w('M28', 'safar'), 'draw'), tRuler = sfx(w('M28', 'ruler'), 'pop');
+  const tPeel = sfx(w('M29', 'utha'), 'whoosh'), tRad1 = sfx(w('M29', 'radian'), 'ding'), t57 = sfx(w('M29', 'fifty'), 'pop'); punch(tRad1);
+  const tR2 = sfx(w('M30', 'doosra'), 'pop'), tR3 = sfx(w('M30', 'teesra'), 'pop'), tHalf = sfx(w('M30', 'aadha', 1), 'draw'), tPi = sfx(w('M30', 'pi', 1), 'ding'), tFull = sfx(w('M30', 'poora'), 'draw'), t2pi = sfx(w('M30', 'pi', 2), 'ding'); punch(tPi);
+  const tAng = sfx(w('M31', 'angle'), 'pop'), tSaf = sfx(w('M31', 'safar'), 'pop');
+  SC.push(t => { if (!inCh(t, 5)) return; const A = chA(t, 5); x.save(); x.globalAlpha = A; circle(cx, cy, R, 1, 1);
+    // 360 ticks
+    const kt = seg(t, tDeg, tDeg + 1.2), ko = 1 - seg(t, tTrail - 0.3, tTrail); if (kt > 0 && ko > 0) { x.save(); x.globalAlpha *= ko; x.strokeStyle = C.ink; x.lineWidth = 2; x.beginPath(); for (let i = 0; i < 360 * kt; i++) { const a = i * D, l = i % 10 ? 10 : 22; const [a1, b1] = P(cx, cy, R, a), [a2, b2] = P(cx, cy, R - l, a); x.moveTo(a1, b1); x.lineTo(a2, b2); } x.stroke(); x.restore();
+      txt(`${Math.round(360 * seg(t, t360 - 0.6, t360 + 0.3))}°`, cx, cy, 96, C.ink, {k: seg(t, tDeg, tDeg + 0.3), a: ko});
+      const ka = seg(t, tAst, tAst + 0.4); if (ka > 0) { card(1250, 220, 520, 170, ka, {a: ko}); x.save(); x.globalAlpha *= ko * cl(ka * 2); for (let i = 0; i < 7; i++) { const a = 1320 + (i * 53) % 120, b = 260 + (i * 37) % 90; dot(a, b, 4 + (i % 3) * 2, C.th); } x.restore(); txt('purane astronomers', 1560, 305, 38, C.ink, {k: ka, a: ko, pop: false}); }
+      txt('?', 1520, 520, 120, C.red, {k: seg(t, tShrug, tShrug + 0.35), a: ko}); txt('circle se koi lena-dena nahi', 1520, 640, 34, C.soft, {k: seg(t, tShrug + 0.2, tShrug + 0.5), a: ko, pop: false}); }
+    // trail along rim
+    if (t > tTrail && t < tPeel) { const k = seg(t, tTrail, tTrail + 1.4); x.save(); x.strokeStyle = C.rad; x.lineWidth = 12; x.globalAlpha *= 0.6; x.lineCap = 'round'; x.beginPath(); x.arc(cx, cy, R, 0, -k * 2.2, true); x.stroke(); x.restore(); const [a, b] = P(cx, cy, R, k * 2.2); tip(a, b, C.rad);
+      const kr = seg(t, tRuler, tRuler + 0.35); if (kr > 0) { card(1300, 420, 440, 120, kr); for (let i = 0; i <= 10; i++) line(1340 + i * 36, 450, 1340 + i * 36, 450 + (i % 5 ? 22 : 40), C.ink, 3, kr); txt('ruler = radius', 1520, 580, 38, C.rad, {k: kr}); } }
+    // base radius
+    radius(cx, cy, R, 0);
+    // radius copies bending onto the rim
+    const arcs = [[tPeel, 0], [tR2, 1], [tR3, 2]]; arcs.forEach(([ta, a0], i) => { const kk = eio(seg(t, ta, ta + 0.9)); if (kk <= 0) return; x.save(); x.strokeStyle = C.rad; x.lineWidth = 12; x.lineCap = 'round'; x.beginPath();
+      for (let j = 0; j <= 40; j++) { const s = j / 40; const [ax, ay] = P(cx, cy, R, a0 + s); const sx = cx + R + 0, sy = cy - s * R; const [ox, oy] = [P(cx, cy, R, a0)[0], P(cx, cy, R, a0)[1]]; // straight copy rises from the start point along the tangent
+        const tx_ = -Math.sin(a0), ty_ = -Math.cos(a0); const lx = ox + tx_ * s * R, ly = oy + ty_ * s * R; const X = lerp(lx, ax, kk), Y = lerp(ly, ay, kk); j ? x.lineTo(X, Y) : x.moveTo(X, Y); }
+      x.stroke(); x.restore(); wedge(cx, cy, R - 8, a0, a0 + 1, i % 2 ? 'rgba(255,138,31,.18)' : 'rgba(255,194,58,.3)', seg(t, ta + 0.7, ta + 1.0)); const [mx, my] = P(cx, cy, R + 50, a0 + 0.5); txt(String(i + 1), mx, my, 46, C.rad, {k: seg(t, ta + 0.7, ta + 1.0)}); });
+    txt('1 rad', cx + 150, cy - 90, 46, C.ink, {k: seg(t, tRad1, tRad1 + 0.35), a: 1 - seg(t, tR2, tR2 + 0.3), halo: 1}); chip('≈ 57°', 1450, 300, 46, C.rad, seg(t, t57, t57 + 0.35), {a: 1 - seg(t, tR2, tR2 + 0.3)});
+    // gap to π, then full
+    const kh = eo(seg(t, tHalf, tHalf + 0.5)); if (kh > 0) { x.save(); x.strokeStyle = C.th; x.lineWidth = 12; x.lineCap = 'round'; x.beginPath(); x.arc(cx, cy, R, -3, -(3 + (Math.PI - 3) * kh), true); x.stroke(); x.restore(); }
+    const [pxp, pyp] = P(cx, cy, R, Math.PI); txt('π', pxp - 70, pyp, 90, C.ink, {k: seg(t, tPi, tPi + 0.4), halo: 1}); txt('aadha', pxp - 70, pyp + 70, 32, C.soft, {k: seg(t, tPi + 0.1, tPi + 0.4), pop: false});
+    const kf = eo(seg(t, tFull, tFull + 0.8)); if (kf > 0) { x.save(); x.strokeStyle = C.rad; x.globalAlpha *= 0.55; x.lineWidth = 12; x.lineCap = 'round'; x.beginPath(); x.arc(cx, cy, R, -Math.PI, -(Math.PI + Math.PI * kf), true); x.stroke(); x.restore(); }
+    txt('2π', cx + R + 90, cy + 60, 80, C.rad, {k: seg(t, t2pi, t2pi + 0.4), halo: 1});
+    chip('angle = 2π', 1380, 820, 46, C.ink, seg(t, tAng, tAng + 0.35)); chip('safar = 2π', 1720, 820, 46, C.rad, seg(t, tSaf, tSaf + 0.35)); txt('=', 1552, 820, 60, C.ink, {k: seg(t, tSaf, tSaf + 0.35)});
+    x.restore(); }); }
+
+// ---------- CH6 unroll -> waves ----------
+const U = {cx: 330, cy: 560, R: 170, x0: 620}; U.L = TAU * U.R;
+{ const t0 = CH[6].t0, {cx, cy, R, x0, L} = U;
+  const tPeel = sfx(w('M32', 'nikalo'), 'whoosh'); const tk = ['zero', ['pi', 1], ['pi', 2], ['two', 1]].map((q, i) => Array.isArray(q) ? w('M33', q[0], q[1]) : w('M33', q)); tk.forEach(tt => sfx(tt, 'tick'));
+  // spin: sin pass synced to M35 words
+  const kz = [w('M35', 'zero'), w('M35', 'quarter'), w('M35', 'pi'), w('M35', 'teen'), w('M35', 'two')]; const tUt = sfx(w('M34', 'ghumao'), 'swish', 0.6);
+  kz.forEach(tt => sfx(tt, 'pop', 0.7)); const tSinL = sfx(w('M36', 'sine'), 'ding'); punch(tSinL);
+  const tC0 = w('M37', 'one'), tC1 = we('M37', 'upar'); const tCosL = sfx(w('M37', 'cos'), 'ding'); sfx(tC0, 'swish', 0.6);
+  const tShift = sfx(w('M38', 'same'), 'whoosh'), tShiftB = w('M38', 'cheezein');
+  const angS = t => { if (t < kz[0]) return 0; for (let i = 0; i < 4; i++) if (t < kz[i + 1]) return (i + seg(t, kz[i], kz[i + 1])) * Math.PI / 2; return TAU; };
+  const angC = t => seg(t, tC0, tC1) * TAU;
+  SC.push(t => { if (!inCh(t, 6)) return; const A = chA(t, 6); x.save(); x.globalAlpha = A;
+    const kp = eio(seg(t, tPeel, tPeel + 1.2)); circle(cx, cy, R, 1, 1, 1);
+    // unrolling tape
+    line(x0, cy, x0 + L * kp, cy, C.pink, 6); if (kp > 0) { x.save(); x.globalAlpha *= 1 - kp * 0.5; x.strokeStyle = C.pink; x.lineWidth = 6; x.beginPath(); x.moveTo(cx + R, cy); x.quadraticCurveTo(lerp(cx + R, x0, 0.5), cy - 40 * (1 - kp), x0, cy); x.stroke(); x.restore(); }
+    line(x0, cy - R - 30, x0, cy + R + 30, C.grey, 3, kp);
+    ['0', 'π/2', 'π', '3π/2', '2π'].forEach((s, i) => { const tt = i < 3 ? tk[i] : i === 3 ? (tk[2] + tk[3]) / 2 : tk[3]; const X = x0 + L * i / 4; line(X, cy - 12, X, cy + 12, C.ink, 3, seg(t, tt, tt + 0.2)); txt(s, X, cy + 50, 34, C.ink, {k: seg(t, tt, tt + 0.35)}); });
+    // sin pass
+    const as = angS(t), ac = angC(t); const sinOn = t > kz[0] - 0.4;
+    let th = 0; if (t < tC0 - 0.3) th = as; else th = ac;
+    const [px, py] = radius(cx, cy, R, th);
+    const sinF = X => cy - Math.sin((X - x0) / R) * R, cosF = X => cy - Math.cos((X - x0) / R) * R;
+    const shift = eio(seg(t, tShift, tShift + 0.8)) * (1 - eio(seg(t, tShiftB, tShiftB + 0.7)));
+    if (sinOn) { const e = curve(sinF, x0, x0 + L, as / TAU, C.sin, 7); if (as < TAU && t < tC0) { line(px, py, e[0], e[1], C.sin, 3, 1, {dash: [8, 8], a: 0.7}); line(px, py, px, cy, C.sin, 6); tip(e[0], e[1], C.sin); } }
+    txt('sin θ', x0 + L * 0.25, cy - R - 50, 46, C.sin, {k: seg(t, tSinL, tSinL + 0.35)}); chip('= circle ki height', x0 + L * 0.62, 190, 36, C.sin, seg(t, tSinL + 0.3, tSinL + 0.7), {a: 1 - seg(t, tC0 - 0.5, tC0)});
+    if (t > tC0 - 0.3) { const sx = shift * L / 4; x.save(); x.translate(sx, 0); const e = curve(cosF, x0, x0 + L, ac / TAU, C.cos, 7, shift > 0.95 ? 0.9 : 1); x.restore();
+      if (ac < TAU && ac > 0) { const [qx] = P(cx, cy, R, ac); line(cx, cy, qx, cy, C.cos, 7); const vx = x0 + ac * R, vy = cy - Math.cos(ac) * R; line(qx, cy, qx, cy, C.cos, 1); tip(vx, vy, C.cos); line(vx, cy, vx, vy, C.cos, 3, 1, {dash: [6, 6], a: 0.6}); } }
+    txt('cos θ', x0 + L * 0.06, cy - R - 50, 46, C.cos, {k: seg(t, tCosL, tCosL + 0.35)});
+    if (shift > 0.9) { x.save(); x.globalAlpha *= (shift - 0.9) * 10 * 0.5; x.fillStyle = '#fff'; x.fillRect(x0, cy - R - 10, L, 2 * R + 20); x.restore(); }
+    chip('π/2 aage →', x0 + L * 0.75, cy + R + 90, 40, C.cos, seg(t, tShift + 0.3, tShift + 0.6));
+    x.restore(); }); }
+
+// ---------- CH7 waves everywhere, knobs, quadrants ----------
+{ const t0 = CH[7].t0, {cx, cy, R, x0, L} = U;
+  const tSo = sfx(w('M39', 'sound'), 'pop'), tLi = sfx(w('M39', 'light'), 'pop'), tSea = sfx(w('M39', 'samundar'), 'pop');
+  const tBij = sfx(w('M40', 'bijli'), 'pop'), t50 = sfx(w('M40', 'fifty'), 'ding'); punch(t50);
+  const tBig = sfx(w('M41', 'bada'), 'swish'), tAmp = sfx(w('M41', 'amplitude'), 'pop'), tTez = sfx(w('M41', 'tez'), 'swish'), tFq = sfx(w('M41', 'frequency'), 'pop'), tKnob = w('M41', 'knob');
+  const tQ = s0('M42'); const qs = [w('M42', 'pehle'), w('M42', 'doosre'), w('M42', 'teesre'), w('M42', 'chauthe')]; qs.forEach(tt => sfx(tt, 'pop')); const tSign = sfx(w('M42', 'sign'), 'ding');
+  const AMP = track(1).k(tBig, 1.35, 0.6).k(tTez - 0.1, 1, 0.5); const FQ = track(1).k(tTez, 2.2, 0.6).k(tKnob + 0.3, 1, 0.6);
+  SC.push(t => { if (!inCh(t, 7)) return; const A = chA(t, 7); x.save(); x.globalAlpha = A;
+    const wa = 1 - seg(t, tQ - 0.4, tQ);   // waves part
+    if (wa > 0) { x.save(); x.globalAlpha *= wa; const amp = AMP(t), fq = FQ(t); const sp = 2.2 * (t < t50 ? 1 : t < t50 + 1.5 ? 2.5 : 1);
+      const ph = (t - t0) * sp; const r = R * amp; circle(cx, cy, r, 1, 1); const [px, py] = radius(cx, cy, r, ph * fq); line(px, py, px, cy, C.sin, 6);
+      line(x0, cy, x0 + L, cy, C.pink, 4); curve(X => cy - Math.sin(ph * fq - (X - x0) / R * fq) * r, x0, x0 + L, 1, C.sin, 7, 1, {clip: [x0, 0, L, 1080]}); line(px, py, x0, cy - Math.sin(ph * fq) * r, C.sin, 3, 1, {dash: [8, 8], a: 0.6});
+      // icons
+      const ic = [['speaker', tSo, 760], ['bulb', tLi, 1010], ['sea', tSea, 1260], ['plug', tBij, 1560]]; ic.forEach(([n, tt, X]) => { const k = seg(t, tt, tt + 0.4); if (k <= 0) return; card(X - 90, 120, 180, 150, k); x.save(); x.globalAlpha *= cl(k * 2); x.translate(X, 195); const s = back(k); x.scale(s, s); x.strokeStyle = C.ink; x.lineWidth = 6; x.lineCap = 'round'; x.lineJoin = 'round';
+        if (n === 'speaker') { x.beginPath(); x.moveTo(-40, -15); x.lineTo(-20, -15); x.lineTo(0, -35); x.lineTo(0, 35); x.lineTo(-20, 15); x.lineTo(-40, 15); x.closePath(); x.stroke(); for (let i = 1; i < 3; i++) { x.beginPath(); x.arc(5, 0, 14 * i + Math.sin(t * 8) * 2, -0.8, 0.8); x.stroke(); } }
+        if (n === 'bulb') { x.beginPath(); x.arc(0, -10, 28, Math.PI * 0.8, Math.PI * 2.2); x.lineTo(12, 30); x.lineTo(-12, 30); x.closePath(); x.stroke(); line(-10, 42, 10, 42, C.ink, 6); x.strokeStyle = C.th; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + (i - 2) * 0.5; line(Math.cos(a) * 40, -10 + Math.sin(a) * 40, Math.cos(a) * 52, -10 + Math.sin(a) * 52, C.th, 5); } }
+        if (n === 'sea') { for (let j = 0; j < 2; j++) { x.beginPath(); for (let X = -55; X <= 55; X += 4) { const Y = -10 + j * 26 + Math.sin(X / 9 + t * 4) * 8; X === -55 ? x.moveTo(X, Y) : x.lineTo(X, Y); } x.strokeStyle = '#3b9bd6'; x.stroke(); } }
+        if (n === 'plug') { rr(-30, -40, 60, 70, 12); x.stroke(); line(-12, -40, -12, -60, C.ink, 7); line(12, -40, 12, -60, C.ink, 7); line(0, 30, 0, 55, C.ink, 6); }
+        x.restore(); });
+      chip('50 Hz = 50 baar / second', 1560, 330, 34, C.red, seg(t, t50, t50 + 0.35), {a: 1 - seg(t, tBig - 0.3, tBig)});
+      // knobs
+      const kk = seg(t, tBig - 0.4, tBig); if (kk > 0) { [['SIZE', 1250, AMP(t) - 1, tAmp, 'amplitude', C.sin], ['SPEED', 1600, (FQ(t) - 1) / 1.2, tFq, 'frequency', C.tan]].forEach(([n, X, v, tl, lab, col]) => { card(X - 140, 700, 280, 300, kk); const Y = 830;
+        dot(X, Y, 70, '#f1edf7', cl(kk * 2)); x.save(); x.globalAlpha *= cl(kk * 2); x.strokeStyle = col; x.lineWidth = 8; x.beginPath(); x.arc(X, Y, 70, Math.PI * 0.75, Math.PI * 0.75 + Math.PI * 1.5 * cl(0.15 + v * 1.6)); x.stroke(); x.restore(); const a = Math.PI * 0.75 + Math.PI * 1.5 * cl(0.15 + v * 1.6); line(X, Y, X + Math.cos(a) * 55, Y + Math.sin(a) * 55, C.ink, 8, 1, {a: cl(kk * 2)});
+        txt(n, X, 740, 34, C.ink, {k: kk, pop: false}); txt(lab, X, 950, 40, col, {k: seg(t, tl, tl + 0.35)}); }); }
+      x.restore(); }
+    // quadrants
+    const kq = seg(t, tQ - 0.2, tQ + 0.5); if (kq > 0) { const qx = 960, qy = 560, QR = 300; x.save(); x.globalAlpha *= kq; circle(qx, qy, QR, 1, 1); axes(qx, qy, QR, 0.9);
+      const lab = [['ALL +', '#111', 1, -1], ['sin +', C.sin, -1, -1], ['tan +', C.tan, -1, 1], ['cos +', C.cos, 1, 1]];
+      let th = 45 * D; qs.forEach((tt, i) => { if (t > tt - 0.3) th = lerp(th, (45 + 90 * i) * D, eio(seg(t, tt - 0.3, tt + 0.2))); });
+      lab.forEach(([s, col, sx, sy], i) => { const k = seg(t, qs[i], qs[i] + 0.35); const X = qx + sx * 410, Y = qy + sy * 250; if (k > 0) { x.save(); x.globalAlpha *= 0.12 * cl(k * 2); x.fillStyle = col; x.beginPath(); x.moveTo(qx, qy); x.arc(qx, qy, QR, -(i * 90) * D, -(i * 90 + 90) * D, true); x.closePath(); x.fill(); x.restore(); } chip(s, X, Y, 46, col, k); });
+      const [px, py] = P(qx, qy, QR, th); line(px, py, px, qy, C.sin, 8); line(qx, qy, px, qy, C.cos, 8); radius(qx, qy, QR, th);
+      chip('Circle dekho → sign dikh jayega', 960, 1010, 36, C.ink, seg(t, tSign, tSign + 0.35)); x.restore(); }
+    x.restore(); }); }
+
+// ---------- CH8 tan ----------
+{ const t0 = CH[8].t0; const cx = 560, cy = 640, R = 260, TX = cx + R; TH.k(t0, 35 * D, 0.3);
+  const tToa = sfx(w('M43', 'toa', 1), 'ding'), tLine = sfx(w('M43', 'kheencho'), 'draw'), tTg = sfx(w('M43', 'tangent'), 'pop');
+  const tExt = sfx(w('M44', 'lamba'), 'draw'), tTanL = sfx(w('M44', 'tan'), 'pop'); punch(tTanL);
+  const tScale = sfx(w('M45', 'bada'), 'whoosh'), tEq1 = sfx(w('M45', 'sine'), 'pop'), tEq2 = sfx(w('M45', 'tan'), 'ding');
+  const t89 = sfx(w('M46', 'ninety'), 'riser'); TH.k(t89, 88.5 * D, 2.2, x => x * x); const tInf = sfx(w('M46', 'infinity'), 'ding'); punch(tInf);
+  const tGr = sfx(w('M47', 'graph'), 'draw'), tDef = sfx(w('M47', 'defined'), 'stamp'); TH.k(tGr - 0.6, 35 * D, 0.6);
+  SC.push(t => { if (!inCh(t, 8)) return; const A = chA(t, 8); x.save(); x.globalAlpha = A; const th = TH(t);
+    axes(cx, cy, R, 0.7); circle(cx, cy, R, 1, 1);
+    // TOA bar
+    [['SOH', C.sin], ['CAH', C.cos], ['TOA', C.tan]].forEach(([s, col], i) => { const X = 1180 + i * 220; const on = i < 2 ? 0.25 : seg(t, tToa, tToa + 0.3); x.save(); rr(X - 90, 90, 180, 86, 22); x.fillStyle = col; x.globalAlpha *= lerp(0.2, 1, on); x.fill(); x.restore(); txt(s, X, 135, 50, on > 0.5 ? '#fff' : '#9e98b0', {pop: false}); });
+    const kl = eo(seg(t, tLine, tLine + 0.7)); line(TX, cy, TX, lerp(cy, 40, kl), C.tan, 6); line(TX, cy, TX, lerp(cy, 1060, kl), C.tan, 6); if (kl > 0 && kl < 1) tip(TX, lerp(cy, 40, kl), C.tan);
+    if (kl > 0) { const s = Math.abs(Math.sin(t * 6)); dot(TX, cy, 10 + 6 * s * (1 - seg(t, tLine + 1, tLine + 2)), C.tan, 0.7); }
+    txt('tangent line', TX + 120, 960, 38, C.tan, {k: seg(t, tTg, tTg + 0.35)});
+    const [px, py] = P(cx, cy, R, th); const hy = cy - R * Math.tan(th);
+    const ke = eo(seg(t, tExt, tExt + 0.7)); if (ke > 0) { const ex = lerp(px, TX, ke), ey = lerp(py, hy, ke); line(px, py, ex, ey, C.rad, 5, 1, {dash: [12, 10]}); if (ke < 1) tip(ex, ey, C.rad); else { dot(TX, Math.max(-50, hy), 12, C.tan); } }
+    const kT = seg(t, tTanL, tTanL + 0.35); if (kT > 0) { line(TX, cy, TX, Math.max(-50, hy), C.tan, 12); txt('tan θ', TX + 100, Math.max(80, (cy + hy) / 2), 46, C.tan, {k: kT, halo: 1}); }
+    // inner triangle, then scaled to base = 1
+    const ks = eio(seg(t, tScale, tScale + 0.9)) * (1 - seg(t, t89 - 0.3, t89)); const sc = lerp(1, 1 / Math.cos(th), ks); const qx = cx + R * Math.cos(th) * sc, qy = cy - R * Math.sin(th) * sc;
+    if (t > s0('M45')) { const k0 = seg(t, s0('M45'), s0('M45') + 0.4); poly([[cx, cy], [qx, qy], [qx, cy]], 'rgba(255,194,58,.45)', k0 * (1 - seg(t, t89 - 0.3, t89))); line(qx, qy, qx, cy, C.sin, 8, 1, {a: k0 * (1 - seg(t, t89 - 0.3, t89))}); line(cx, cy, qx, cy, C.cos, 8, 1, {a: k0 * (1 - seg(t, t89 - 0.3, t89))}); }
+    radius(cx, cy, R, th);
+    if (ks > 0.95) txt('base = 1', (cx + TX) / 2, cy + 50, 38, C.cos, {k: seg(t, tScale + 0.9, tScale + 1.2), a: 1 - seg(t, t89 - 0.3, t89)});
+    // equation
+    const k1 = seg(t, tEq1, tEq1 + 0.4); if (k1 > 0) { txt('tan θ = O / A', 1480, 360, 58, C.tan, {k: seg(t, s0('M45'), s0('M45') + 0.4)}); txt('= sin θ / cos θ', 1480, 450, 58, C.ink, {k: k1}); }
+    // infinity
+    chip('∞', TX + 90, 110, 64, C.tan, seg(t, tInf, tInf + 0.35), {a: 1 - seg(t, tGr - 0.6, tGr - 0.2)});
+    // tan graph
+    const kg = seg(t, tGr, tGr + 1.4); if (kg > 0) { const gx0 = 1100, gL = 760, gy = 760, gr = gL / TAU; card(gx0 - 40, 560, gL + 80, 420, seg(t, tGr - 0.3, tGr));
+      line(gx0, gy, gx0 + gL, gy, C.grey, 3); line(gx0 + gL / 4, 580, gx0 + gL / 4, 960, C.red, 3, kg, {dash: [8, 8]}); line(gx0 + gL * 3 / 4, 580, gx0 + gL * 3 / 4, 960, C.red, 3, kg, {dash: [8, 8]});
+      curve(X => gy - Math.tan((X - gx0) / gr) * 50, gx0, gx0 + gL, kg, C.tan, 6, 1, {clip: [gx0, 575, gL, 395]}); txt('π/2', gx0 + gL / 4, 990, 30, C.red, {k: kg}); txt('3π/2', gx0 + gL * 3 / 4, 990, 30, C.red, {k: kg}); }
+    chip('tan 90 = not defined', 1480, 520, 40, C.red, seg(t, tDef, tDef + 0.35), {rot: -0.03});
+    x.restore(); }); }
+
+// ---------- CH9 one picture ----------
+{ const t0 = CH[9].t0; const cx = 600, cy = 600, R = 270, TX = cx + R; TH.k(t0, 35 * D, 0.5);
+  const tPic = sfx(w('M48', 'picture'), 'ding'); punch(tPic);
+  const tS = sfx(w('M49', 'sine'), 'pop'), tC = sfx(w('M49', 'cos'), 'pop'), tT = sfx(w('M49', 'tan'), 'pop'), tR = sfx(w('M50', 'radian'), 'pop'), tG = sfx(w('M50', 'graphs'), 'whoosh');
+  SC.push(t => { if (!inCh(t, 9)) return; const A = seg(t, CH[9].t0, CH[9].t0 + 0.3) * (1 - seg(t, END - 1.3, END - 0.3)); x.save(); x.globalAlpha = A; const th = TH(t);
+    const kz = eo(seg(t, t0, t0 + 1.0)); x.translate(960, 540); x.scale(lerp(1.25, 1, kz), lerp(1.25, 1, kz)); x.translate(-960, -540);
+    axes(cx, cy, R, 0.6); circle(cx, cy, R, 1, 1); const [px, py] = P(cx, cy, R, th); const hy = cy - R * Math.tan(th);
+    const glow = (tt) => 1 + 0.6 * Math.max(0, 1 - Math.abs(t - tt - 0.3) / 0.6);
+    line(TX, 60, TX, 1040, C.tan, 4, 1, {a: 0.6}); line(px, py, TX, hy, C.rad, 4, 1, {dash: [10, 8]}); line(TX, cy, TX, hy, C.tan, 9 * glow(tT));
+    const kr = seg(t, tR, tR + 0.8); x.save(); x.strokeStyle = C.rad; x.lineWidth = 12; x.globalAlpha *= 0.55 * (kr > 0 ? 1 : 0); x.lineCap = 'round'; x.beginPath(); x.arc(cx, cy, R, 0, -th * eo(kr), true); x.stroke(); x.restore();
+    line(px, py, px, cy, C.sin, 8 * glow(tS)); line(cx, cy, px, cy, C.cos, 8 * glow(tC)); radius(cx, cy, R, th); wedge(cx, cy, 70, 0, th, C.th, 0.7);
+    txt('sin = kitna upar', 1380, 260, 46, C.sin, {k: seg(t, tS, tS + 0.35)}); txt('cos = kitna side', 1380, 360, 46, C.cos, {k: seg(t, tC, tC + 0.35)}); txt('tan = tangent line pe hit', 1380, 460, 46, C.tan, {k: seg(t, tT, tT + 0.35)}); txt('radian = safar', 1380, 560, 46, C.rad, {k: seg(t, tR, tR + 0.35)});
+    const kg = seg(t, tG, tG + 1.4); if (kg > 0) { const gx = 1040, gL = 820; [[C.sin, 'sin', 720], [C.cos, 'cos', 860], [C.tan, 'tan', 1000]].forEach(([col, k, Y], i) => { const R2 = 40; curve(X => { const a = (X - gx) / R2 + t * 2; const v = k === 'sin' ? Math.sin(a) : k === 'cos' ? Math.cos(a) : Math.tan(a) * 0.5; return Y - v * R2; }, gx, gx + gL, seg(t, tG + i * 0.15, tG + 1 + i * 0.15), col, 5, 1, {clip: [gx, Y - 65, gL, 130]}); }); }
+    txt('1 CIRCLE  =  POORI TRIGONOMETRY', 960, 70, 48, C.pink, {k: seg(t, tPic, tPic + 0.4)});
+    x.restore(); }); }
+
+// ---------- base circle layer (chapters 0) ----------
+function base(t) { if (!inCh(t, 0)) return; const a = CA(t); if (a <= 0) return; circle(CX(t), CY(t), CR(t), CP(t), a); }
+
+// ---------- frame ----------
+function renderAt(t) {
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.fillStyle = C.bg; x.fillRect(0, 0, 1920, 1080);
+  // faint paper dots
+  x.fillStyle = 'rgba(120,110,150,.08)'; for (let i = 0; i < 1920; i += 48) for (let j = 0; j < 1080; j += 48) x.fillRect(i, j, 3, 3);
+  let z = 1; for (const p of PUNCH) { const k = t - p; if (k > 0 && k < 0.7) z += 0.045 * Math.sin(Math.min(1, k / 0.12) * Math.PI / 2) * (1 - seg(k, 0.12, 0.7)); }
+  x.setTransform(z, 0, 0, z, 960 * (1 - z), 540 * (1 - z));
+  base(t); for (const f of SC) f(t);
+  x.setTransform(1, 0, 0, 1, 0, 0); momo(t);
+  // soft vignette
+  const g = x.createRadialGradient(960, 540, 600, 960, 540, 1150); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(70,50,30,.10)'); x.fillStyle = g; x.fillRect(0, 0, 1920, 1080);
+}
+window.renderAt = renderAt; window.SFX = SFX.sort((a, b) => a[0] - b[0]); window.CHT = CH.map(c => +c.t0.toFixed(2));
+await Promise.all([document.fonts.load('800 40px P', 'aθπ²−'), document.fonts.load('700 40px P', 'aθ'), ...imgs]);
+renderAt(0); window.READY = true;
+</script></body></html>
