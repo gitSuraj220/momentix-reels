@@ -8,7 +8,7 @@ Motion rule: something moves every 0.5 s: lines draw themselves, labels pop in, 
 Changes from your file (only flow and wording; the content is yours):
 - The hook line had no speaker; it's now M and split into two short lines.
 - Spelling and grammar fixed for the voice (hi/he, kisi ne, poori trigonometry…).
-- "SOH CAH TOA" is replaced with the Indian trick "Pandit Badri Prasad, Har Har Bhole" (why: see the note at the end).
+- SOH CAH TOA kept (Suraj's choice); the letters light up on screen so viewers see S-O-H = sin = opposite/hypotenuse.
 - The ending stopped right after the recap, so there are 2 OPTIONAL closing lines (marked OPT). Delete them if you want it to end on the recap.
 
 ==================================================
@@ -68,12 +68,10 @@ M: Par agar triangle bada ho, same angle, par lamba side 5 ho?
    VISUAL: the triangle lifts out of the circle and scales up 5× to the right (the circle stays small on the left); the hypotenuse label ticks 1 → 5.
 M: Har side 5 guna badhegi. Height ab 5 sin theta.
    VISUAL: the side labels update: blue "5 sin θ", green "5 cos θ"; a "×5" chip flashes on each side.
-M: Sin wapas chahiye? Height ko 5 se divide karo. Yaani perpendicular by hypotenuse.
-   VISUAL: an equation builds on the right: "sin θ = height ÷ 5" → "sin θ = P / H". The labels P (perpendicular) and H (hypotenuse) pop onto the big triangle.
-M: Cos bhi waise hi: base by hypotenuse.
-   VISUAL: "cos θ = B / H" builds under it; B (base) pops onto the green side.
-M: Yaad rakhne ka trick: Pandit Badri Prasad, Har Har Bhole.
-   VISUAL: the six words appear in two rows, coloured: "Pandit Badri Prasad" over "Har Har Bhole". The first letters P B P / H H B light up, and arrows join them into P/H = sin, B/H = cos, P/B = tan (tan stays dim with a "baad mein" tag).
+M: Sin wapas chahiye? Height ko 5 se divide karo. Yaani opposite by hypotenuse. SOH!
+   VISUAL: an equation builds on the right: "sin θ = height ÷ 5" → "sin θ = O / H". O (opposite) and H (hypotenuse) pop onto the big triangle; the block "SOH" lights up in blue at the top (S = sin, O, H).
+M: Cos bhi waise hi: adjacent by hypotenuse. CAH!
+   VISUAL: "cos θ = A / H" builds under it; A (adjacent) pops onto the green side; "CAH" lights up in green next to SOH. "TOA" sits dim beside them.
 M: Ye koi naya rule nahi hai. Ye bas unit circle ko bada kiya hai. Tan ki baat thodi der mein.
    VISUAL: the big triangle shrinks back into the circle and snaps into place (click sound).
 
@@ -140,12 +138,12 @@ M: Aur ek bonus: pehle quarter mein sab positive. Doosre mein sirf sin. Teesre m
 ==================================================
 ## 5:05 CHAPTER 8: Tan, the tangent line
 ==================================================
-M: Ab teesra: tan. Circle ke right mein ek line kheencho jo bas circle ko chhoo ke nikle. Ise kehte hain tangent line, naam yahin se aaya.
-   VISUAL: a purple vertical line draws at x = 1, just touching the circle; "tangent line" label; a sparkle at the touching point.
+M: Ab SOH CAH TOA ka last part: TOA, yaani tan. Circle ke right mein ek line kheencho jo bas circle ko chhoo ke nikle. Ise kehte hain tangent line, naam yahin se aaya.
+   VISUAL: the dim "TOA" chip lights up purple at the top; a purple vertical line draws at x = 1, just touching the circle; "tangent line" label; a sparkle at the touching point.
 M: Radius ko lamba karo, jab tak wo is line se na takraye. Wo height hai tan theta.
    VISUAL: the radius extends as a dashed orange line until it hits the purple line; the hit point gets a purple dot and the segment "tan θ".
-M: Ye perpendicular by base kyun? Andar wale triangle ko itna bada karo ki base 1 ho jaye. Height ban jaati hai sin by cos. Yahi tan hai.
-   VISUAL: the inner triangle scales until its base reaches the tangent line (base = 1); the height lands exactly on tan θ. Equation: "tan θ = P/B = sin θ / cos θ"; the dim "P/B" from the Pandit Badri Prasad trick lights up now.
+M: Ye opposite by adjacent kyun? Andar wale triangle ko itna bada karo ki base 1 ho jaye. Height ban jaati hai sin by cos. Yahi tan hai.
+   VISUAL: the inner triangle scales until its base reaches the tangent line (base = 1); the height lands exactly on tan θ. Equation: "tan θ = O/A = sin θ / cos θ".
 M: Aur jaise angle 90 ke paas pahunchta hai, radius line ke almost parallel ho jaata hai. Takrane ka point infinity ki taraf bhaagta hai.
    VISUAL: the angle creeps to 89°; the hit point races up off the screen; the camera tilts up to chase it; a "∞" pops.
 M: Isiliye tan 90 defined nahi hai, aur tan ka graph upar bhaag ke neeche se wapas aata hai.
@@ -160,17 +158,3 @@ M: Sin = tip kitna upar. Cos = kitna side mein. Tan = radius tangent line pe kah
    VISUAL: each line glows as it is named: blue height, green across, purple tangent hit.
 M: Radian = tip ne kitna safar kiya. Aur graphs? Bas circle, khol ke bichhaaya hua.
    VISUAL: the orange arc glows along the rim; then all three waves run out to the right from the circle at the same time.
-M (OPT): Agli baar koi wave dikhe, toh uske peeche ka circle dhoondhna. Wo hamesha wahan hai.
-   VISUAL: everything fades except the spinning circle and one sine wave.
-M (OPT): Poori trigonometry ki cheat sheet free PDF mein. Comment karo "TRIG".
-   VISUAL: the PDF page slides in + a "COMMENT TRIG ↓" pill. End.
-
-==================================================
-WHY "SOH CAH TOA" (your question)
-==================================================
-"SOH CAH TOA" is not a mistake. It's the memory trick foreign schools use:
-- SOH = Sin = Opposite / Hypotenuse
-- CAH = Cos = Adjacent / Hypotenuse
-- TOA = Tan = Opposite / Adjacent
-The first letter is the function (S, C, T), the next two are the sides. That's why it reads "SOH", "CAH", "TOA" rather than sin, cos, tan.
-Indian students learn the same thing as "Pandit Badri Prasad, Har Har Bhole" (P = perpendicular, B = base, H = hypotenuse: sin = P/H, cos = B/H, tan = P/B). So this script uses the Indian version, which your viewers already know.
