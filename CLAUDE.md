@@ -6,6 +6,7 @@ Suraj gives all orders in one chat. At the start of a session, read these two sk
 - `.claude/skills/momentix-reels/SKILL.md` — channel rules, SEO-first titles/descriptions, upload + scheduling flow.
 - `.claude/skills/video-script/SKILL.md` — ideas + scripts from analytics; its profile is `video-script/profile.md` (use instead of ~/.video-script/profile.md).
 - `.claude/skills/animated-video/SKILL.md` — Remotion animation pipeline (from cstack by Charles Zheng, MIT).
+- `.claude/skills/cinema-skill/SKILL.md` — cinematic 3D shots in Blender from an approved Higgsfield reference frame (use for /cinema-skill or premium 3D b-roll, e.g. the ATM video). Needs a Blender connector; renders run on Suraj's Mac.
 
 ## Layout
 - `engine/` — HTML/SVG → Playwright render scripts, `audio_lib.py` SFX synth, align/mix/cover scripts, Poppins fonts.
