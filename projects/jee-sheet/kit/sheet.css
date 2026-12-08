@@ -1,0 +1,52 @@
+@font-face{font-family:P;src:url(../fonts/p500.woff2);font-weight:500}
+@font-face{font-family:P;src:url(../fonts/p700.woff2);font-weight:700}
+@font-face{font-family:P;src:url(../fonts/p800.woff2);font-weight:800}
+@font-face{font-family:K;src:url(../fonts/kalam-lat-700.woff2);font-weight:700}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:P;color:#1d1a16;background:#fffdf7;font-size:10pt;line-height:1.45;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{width:210mm;height:297mm;padding:10mm 11mm 10mm;position:relative;overflow:hidden;page-break-after:always;background:#fffdf7}
+.hd{background:#101b37;color:#fff;border-radius:4mm;padding:5.5mm 7mm;margin-bottom:4.5mm;display:flex;justify-content:space-between;align-items:center}
+.hd h1{font-weight:800;font-size:23pt;line-height:1.05}
+.hd h1 span{color:#ffd166}
+.hd p{font-size:9pt;color:#b9c6ea;text-align:right;max-width:70mm}
+.band{display:flex;align-items:center;gap:3mm;margin-bottom:4mm}
+.band .pill{background:#101b37;color:#ffd166;font:800 10pt P;border-radius:20mm;padding:1.6mm 4.5mm;letter-spacing:.3px}
+.band .t{font:800 15pt P}
+.band .s{font:700 9pt P;color:#8a8073;margin-left:auto}
+.cols{column-count:2;column-gap:5mm}
+.box{break-inside:avoid;border:1.5px solid #e6dccb;border-radius:3mm;padding:3mm 3.6mm 3.2mm;margin-bottom:4mm;background:#fff;position:relative}
+.box h2{font-weight:800;font-size:11pt;margin-bottom:1.4mm;padding-left:9mm;line-height:1.25}
+.box .n{position:absolute;left:3mm;top:2.7mm;width:6.5mm;height:6.5mm;border-radius:50%;background:#101b37;color:#ffd166;font:800 8.5pt/6.5mm P;text-align:center}
+.star{border-color:#ffd166;background:#fffaf0}
+.m{margin:1.1mm 0;font-size:10pt}
+.m .katex{font-size:1.08em}
+.r{font-size:9.4pt;color:#4a443b;margin:.8mm 0}
+.ex{font-family:K;font-size:11.6pt;color:#16337a;margin-top:1mm;line-height:1.35}
+.tip{font-family:K;font-size:10.6pt;color:#c0392b;margin-top:1.2mm;line-height:1.3}
+.rx{margin:1.2mm 0;padding:1.2mm 2mm;border-left:3px solid #ffd166;background:#fffaf0;border-radius:0 2mm 2mm 0;font-size:9.6pt}
+.rx .k{font:800 8.6pt P;color:#8a5a00;display:block;margin-bottom:.3mm;text-transform:uppercase;letter-spacing:.3px}
+.rx .katex{font-size:1.05em}
+table{border-collapse:collapse;width:100%;font-size:9.2pt;margin:1.4mm 0}
+td,th{border:1px solid #e6dccb;padding:1mm 1.4mm;text-align:center}
+th{background:#101b37;color:#fff;font-weight:700}
+tr:nth-child(even) td{background:#fbf6ea}
+.dg{text-align:center;margin:1.5mm 0 .5mm}
+.dg svg{max-width:100%;width:auto;height:auto;max-height:50mm}
+.cap{font:700 8.4pt P;color:#8a8073;text-align:center;margin-top:.5mm}
+.foot{position:absolute;left:11mm;right:11mm;bottom:5.5mm;font-size:7.6pt;color:#8a8073;display:flex;justify-content:space-between}
+.full{column-span:all}
+svg text{font-family:P;font-weight:700}
+.dg.big svg{max-height:62mm}
+.rx .katex{white-space:normal}
+.secbox{break-inside:avoid;break-after:avoid;background:#101b37;color:#fff;border-radius:3mm;padding:2.6mm 3.6mm;margin-bottom:3.5mm;display:flex;flex-wrap:wrap;align-items:center;gap:1mm 3mm}
+.secbox .pill{background:#ffd166;color:#101b37;font:800 9pt P;border-radius:20mm;padding:1mm 3.4mm}
+.secbox .t{font:800 11.5pt/1.2 P;color:#fff;flex-basis:100%}
+.secbox .s{font:700 8.4pt P;color:#b9c6ea}
+/* JEE additions */
+.hot{display:inline-block;background:#ff5a36;color:#fff;font:800 6.8pt/1 P;border-radius:10mm;padding:1mm 2mm;margin-left:1.5mm;vertical-align:middle;letter-spacing:.3px}
+.trap{margin-top:1.4mm;border:1.5px dashed #e0473a;background:#fff3f1;border-radius:2mm;padding:1.2mm 2mm;font-size:9.2pt;color:#5a1d16}
+.trap b{font:800 7.6pt P;color:#fff;background:#e0473a;border-radius:1.2mm;padding:.3mm 1.4mm;margin-right:1.4mm;letter-spacing:.3px}
+.trap .katex{font-size:1.02em}
+/* JEE: bigger type, since each chapter group gets its own page */
+.m{font-size:11.2pt;margin:1.5mm 0}.r{font-size:10.4pt}.ex{font-size:12.6pt}.trap{font-size:10.2pt}.box h2{font-size:12pt}.box{padding:3.6mm 4mm;margin-bottom:5mm}
