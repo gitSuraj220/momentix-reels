@@ -1,0 +1,133 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="pack.css">
+<style>
+/* ---------- cover ---------- */
+.cover{padding:0;background:var(--navy);color:#fff}
+.cover .art{position:absolute;inset:0}
+.cover .in{position:absolute;left:18mm;right:18mm;top:22mm;bottom:18mm;display:flex;flex-direction:column}
+.cover .brand{font:800 9pt P;letter-spacing:3px;color:#7fe0cf}
+.cover .cls{margin-top:30mm;font:800 11pt P;letter-spacing:2.5px;color:#ffd166}
+.cover h1{font:800 54pt/0.95 P;letter-spacing:-1px;margin-top:3mm}
+.cover h1 em{font-style:normal;color:#7fe0cf}
+.cover .sub{font:700 15pt/1.3 P;margin-top:5mm;color:#dfe7f5;max-width:150mm}
+.cover .chips{display:flex;gap:2.4mm;flex-wrap:wrap;margin-top:7mm}
+.cover .chip{font:700 8.6pt P;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:10mm;padding:1.2mm 3.6mm}
+.cover .chip.hot{background:#ffd166;color:var(--navy);border-color:#ffd166}
+.cover .stats{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.cover .st{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:3mm;padding:3.4mm 4mm}
+.cover .st b{display:block;font:800 22pt/1 P;color:#fff}
+.cover .st span{display:block;font:700 8.2pt/1.3 P;color:#b9c6dd;margin-top:1.4mm}
+.cover .foot{margin-top:6mm;display:flex;justify-content:space-between;font:700 7.8pt P;color:#8fa0bf}
+/* ---------- inner front pages ---------- */
+.lead{font-size:10pt;color:var(--ink)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 4mm;margin-top:2mm}
+.legend .call,.legend .ex,.legend .pyq,.legend .card{margin:0}
+.legend .card{padding:2.2mm 3.2mm}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:2mm}
+.plan .p{border:1px solid var(--line);border-radius:2.5mm;padding:2.8mm 3.2mm;border-top:3.2px solid var(--teal)}
+.plan .p h4{font:800 8pt P;letter-spacing:.8px;text-transform:uppercase;color:var(--teal)}
+.plan .p .w{font:800 11pt P;color:var(--navy);margin:.6mm 0 1mm}
+.plan .p ul{padding-left:4mm;font-size:8.8pt}.plan .p li{margin:.5mm 0}
+.del{columns:2;column-gap:6mm;font-size:8.5pt}.del p{break-inside:avoid;margin:.6mm 0}
+.del b{color:var(--navy)}
+/* contents */
+.toc{width:100%;border-collapse:collapse;margin-top:2mm}
+.toc td{border-bottom:1px solid var(--line);padding:1.9mm 2mm;font-size:9.6pt;vertical-align:middle}
+.toc .unit td{background:var(--blue-l);font:800 8pt P;letter-spacing:.8px;color:var(--navy);text-transform:uppercase;border-bottom:none;padding:1.6mm 2mm}
+.toc .unit td span{float:right;color:var(--teal)}
+.toc .n{white-space:nowrap;width:15mm;font:800 10pt P;color:var(--teal)}
+.toc .t{font-weight:700;color:var(--ink)}
+.toc .pp{width:14mm;text-align:right;font:800 10pt P;color:var(--navy)}
+.toc .u{white-space:nowrap;width:42mm;font:700 7.6pt P;color:var(--muted)}
+.toc .np{width:18mm;text-align:right;font-size:8pt;color:var(--muted)}
+.toc .bonus td{background:var(--amber-l)}
+.toc .bonus .n{color:var(--amber)}
+.marks{display:flex;gap:1mm;margin-top:3mm;height:9mm;border-radius:2mm;overflow:hidden}
+.marks div{display:flex;align-items:center;justify-content:center;color:#fff;font:800 7.6pt P;white-space:nowrap}
+/* bonus divider */
+.divider{background:var(--amber-l)}
+.divider .in{position:absolute;left:22mm;right:22mm;top:80mm}
+.divider .tag{font:800 10pt P;letter-spacing:3px;color:var(--amber)}
+.divider h1{font:800 40pt/1 P;color:var(--navy);margin-top:3mm}
+.divider p{font-size:11pt;max-width:140mm;margin-top:5mm;color:var(--ink)}
+</style>
+</head><body>
+
+<!-- ===================== HOW TO USE ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Maths · Class 10</b> · Complete Board Pack</span><span>How to use this pack</span></div>
+<h2 style="margin-top:3mm">How to use this pack</h2>
+<p class="lead">Each chapter follows the same order: notes with proofs and solved examples first, then an exam-day list, a one-page summary, solved board questions, a practice sheet and its answer key. The boxes always mean the same thing:</p>
+
+<div class="legend">
+ <div class="ex"><div class="hd">SOLVED EXAMPLE <span class="lvl">STANDARD</span><span>3 marks</span></div><div class="bd" style="font-size:8.6pt">Numbered steps; the badge on each step <span class="mk" style="float:none">½</span> is the mark it earns. The green box is the final answer. Learn the steps, not only the answer.</div></div>
+ <div class="ex"><div class="hd">PROOF · THEOREM <span>3 marks</span></div><div class="bd" style="font-size:8.6pt">The theorems CBSE asks you to prove (√2 irrational, BPT, the two circle theorems), written in the given / to prove / construction / steps format.</div></div>
+ <div class="call exam"><span class="t">How marks are given</span>What the examiner looks for, mark by mark. Read it before you write a long answer.</div>
+ <div class="call tip"><span class="t">Board tip</span>Short facts, shortcuts and memory tricks that save time in the paper.</div>
+ <div class="call warn"><span class="t">Common mistake</span>The errors that cost marks most often: signs, wrong formula for the case, missing steps.</div>
+ <div class="card"><h4>Quick check · 1 mark</h4><span style="font-size:8.6pt">An MCQ with the answer and the reason right under it. Cover the answer and try first.</span></div>
+ <div class="pyq" style="grid-column:1/3"><span class="tag">BOARD-STYLE · 3 MARKS</span>Questions in the board's style (including case studies), solved the way examiners mark them, with the marks for each step on the right.</div>
+</div>
+
+<h2 style="margin-top:3.2mm">Standard or Basic?</h2>
+<div class="call tip" style="margin-top:1.5mm"><span class="t">One pack for both papers</span>Maths Standard and Maths Basic have the <b>same syllabus</b>; Standard has harder questions. Everything in this pack is for both. Questions tagged <span class="lvl">STANDARD</span> are at the Standard paper's level: <b>Basic students can skip them</b> on the first pass and come back only if time allows. There are {{N_LVL}} such tags in the pack.</div>
+
+<h2 style="margin-top:3.2mm">A three-pass revision plan</h2>
+<div class="plan">
+ <div class="p"><h4>Pass 1 · learn</h4><div class="w">Now to mid-January</div><ul><li>One chapter at a time: notes, proofs, solved examples.</li><li>Write every proof once on paper, with the steps numbered.</li><li>Do the quick checks as you go.</li></ul></div>
+ <div class="p"><h4>Pass 2 · practise</h4><div class="w">Mid-January to early February</div><ul><li>Board questions: try first, then compare with the marked solution.</li><li>Full practice sheet; check with the answer key.</li><li>Redo the questions you got wrong a week later.</li></ul></div>
+ <div class="p"><h4>Pass 3 · revise</h4><div class="w">Last week before 17 Feb</div><ul><li>Chapter summaries and exam-day lists only.</li><li>Read every "common mistake" box once more.</li><li>Formula boxes on the morning of the exam.</li></ul></div>
+</div>
+
+<h2 style="margin-top:3.2mm">Built for the 2026-27 syllabus</h2>
+<p>Topics CBSE has deleted are left out, so you do not waste time on them. If your book or an old guide has these, you can skip them:</p>
+<div class="del">
+ <p><b>Ch 1</b> Euclid's division lemma, decimal expansions</p>
+ <p><b>Ch 2</b> Division algorithm for polynomials</p>
+ <p><b>Ch 3</b> Cross-multiplication, equations reducible to linear</p>
+ <p><b>Ch 4</b> Completing the square method</p>
+ <p><b>Ch 6</b> Areas of similar triangles, Pythagoras theorem</p>
+ <p><b>Ch 7</b> Area of a triangle from coordinates</p>
+ <p><b>Ch 8</b> Ratios of complementary angles</p>
+ <p><b>Ch 11</b> Areas of combinations of plane figures</p>
+ <p><b>Ch 12</b> Conversion of solids, frustum of a cone</p>
+ <p><b>Ch 13</b> Ogives (cumulative frequency graphs)</p>
+ <p><b>Old Ch</b> Constructions (whole chapter)</p>
+</div>
+
+<div class="ft"><span>Momentix · Complete Board Pack · Maths</span><span class="pn">2</span></div>
+</div>
+
+<!-- ===================== CONTENTS ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Maths · Class 10</b> · Complete Board Pack</span><span>Contents</span></div>
+<h2 style="margin-top:3mm">Contents</h2>
+<p class="lead">Board paper: 80 marks (plus 20 internal). The bar shows how the 80 marks are split between the seven units.</p>
+<div class="marks">
+ <div style="flex:6;background:#12264d">I · 6</div>
+ <div style="flex:20;background:#1f4b8f">II Algebra · 20</div>
+ <div style="flex:6;background:#3aa0ff">III · 6</div>
+ <div style="flex:15;background:#0e8f7e">IV Geometry · 15</div>
+ <div style="flex:12;background:#6b3fa0">V Trig · 12</div>
+ <div style="flex:10;background:#b7791f">VI Mens. · 10</div>
+ <div style="flex:11;background:#c0504d">VII Stats · 11</div>
+</div>
+<table class="toc">
+{{TOC}}
+</table>
+<h2 style="margin-top:5mm">Paper pattern · 80 marks, 3 hours</h2>
+<p class="lead">As in the latest CBSE sample paper. Check the 2027 sample paper when CBSE releases it.</p>
+<table class="toc">
+<tr class="unit"><td colspan="4">Section<span>Marks</span></td></tr>
+<tr><td class="n">A</td><td class="t">20 MCQs, including 2 assertion–reason questions</td><td class="np">1 each</td><td class="pp">20</td></tr>
+<tr><td class="n">B</td><td class="t">5 very short answer questions</td><td class="np">2 each</td><td class="pp">10</td></tr>
+<tr><td class="n">C</td><td class="t">6 short answer questions</td><td class="np">3 each</td><td class="pp">18</td></tr>
+<tr><td class="n">D</td><td class="t">4 long answer questions</td><td class="np">5 each</td><td class="pp">20</td></tr>
+<tr><td class="n">E</td><td class="t">3 case-study questions (with sub-parts)</td><td class="np">4 each</td><td class="pp">12</td></tr>
+</table>
+<div class="call tip" style="margin-top:3mm"><span class="t">Page numbers</span>The page numbers in this pack are the same as the PDF page numbers, so "p. 12" in the text means page 12 in your PDF reader too.</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Maths</span><span class="pn">3</span></div>
+</div>
+
+<script>document.fonts.ready.then(()=>{window.READY=true});</script>
+</body></html>
