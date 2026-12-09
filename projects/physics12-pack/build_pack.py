@@ -70,6 +70,7 @@ for k, v in {'N_DER': cnt(r'>DERIVATION ·'), 'N_EX': cnt(r'>SOLVED EXAMPLE'), '
              'P_BONUS': P_BONUS, 'TOC': '\n'.join(rows)}.items():
     f = f.replace('{{' + k + '}}', str(v))
 open(f'{KIT}/_book_front.html', 'w').write(f)
+open(f'{KIT}/_book_cover.html', 'w').write(open(f'{KIT}/cover.html').read())
 
 # --- render ------------------------------------------------------------------
 class Q(http.server.SimpleHTTPRequestHandler):
@@ -79,13 +80,21 @@ FIT = "[...document.querySelectorAll('.pg')].map((p,i)=>{const ft=p.querySelecto
 bad = []
 with sync_playwright() as pw:
     b = pw.chromium.launch()
-    for name in ['front'] + [f'ch{n:02d}' for n in range(1, 15)]:
+    for name in ['cover', 'front'] + [f'ch{n:02d}' for n in range(1, 15)]:
         pg = b.new_page(); pg.on('pageerror', lambda e: print('ERR', e))
         pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/{KIT}/_book_{name}.html'); pg.wait_for_function('window.READY'); pg.wait_for_timeout(400)
         fit = pg.evaluate(FIT); ke = pg.evaluate("document.querySelectorAll('.katex-error').length")
         neg = [x for x in fit if x[1] < 0]
         print(name, fit, 'katex', ke)
         if neg or ke: bad.append((name, neg, ke))
+        if name == 'cover':  # chalk filters rasterise badly in print: use a sharp screenshot instead
+            pg.close(); pg = b.new_page(viewport={'width': 794, 'height': 1123}, device_scale_factor=3)
+            pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/{KIT}/_book_cover.html'); pg.wait_for_function('window.READY'); pg.wait_for_timeout(600)
+            pg.screenshot(path=f'{BUILD}/cover.png'); pg.close()
+            from PIL import Image
+            im = Image.open(f'{BUILD}/cover.png').convert('RGB'); im.save('final/Physics_Pack_Cover.jpg', quality=92)
+            im.save(f'{BUILD}/cover.pdf', 'PDF', resolution=288.0)
+            continue
         pg.add_style_tag(content='body{background:#fff}.pg{margin:0}'); pg.emulate_media(media='print')
         pg.pdf(path=f'{BUILD}/{name}.pdf', format='A4', print_background=True, margin={'top': '0', 'bottom': '0', 'left': '0', 'right': '0'})
         pg.close()
@@ -96,7 +105,8 @@ if bad: print('PROBLEMS', bad); sys.exit(1)
 # --- merge -------------------------------------------------------------------
 w = PdfWriter()
 fr = PdfReader(f'{BUILD}/front.pdf')
-for i in range(FRONT): w.add_page(fr.pages[i])
+w.add_page(PdfReader(f'{BUILD}/cover.pdf').pages[0])
+for i in range(1, FRONT): w.add_page(fr.pages[i])
 for n in range(1, 15):
     for pgx in PdfReader(f'{BUILD}/ch{n:02d}.pdf').pages: w.add_page(pgx)
 w.add_page(fr.pages[FRONT])
