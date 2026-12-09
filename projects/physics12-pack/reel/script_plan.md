@@ -1,51 +1,32 @@
-# Class 12 Physics 66-day plan: script v1 (draft for Suraj)
-Format: same as the Class 10 Science 73-day plan reel (F student hook + M Suraj clone, 70/70 stamp, drum hit).
-Proposed post: Sat 12 Dec 2026 → Physics paper Tue 16 Feb 2027 = **66 days** (67 if posted 11 Dec, 65 if 13 Dec: change the number to match).
-Voices: F = Anika (student hook) · M = Suraj clone. Keyword: PHYSICS.
+# Class 12 Physics "exam 16 ko hai" reel: script v2 (Suraj's flow, tightened)
+Format: two voices, like the Science plan reel. F = Anika (panicking student) · M = Suraj clone (calm senior/friend).
+Keyword: **PDF**. Price in the reel: **₹99** (Suraj, 10 Dec). Landing page, handoff and checkout must say ₹99 too.
+~108 words ≈ 26–28 s at the Science reel's pace.
 
-F: Suno Class 12 walo! Physics mein 70 mein 70 chahiye, toh ye galti bilkul mat karna.
-M: Physics ka paper 16 February ko hai. Aaj se sirf 66 din.
-M: Agar NCERT ke order mein chapter 1 se padhna shuru kiya, toh bro, game over.
-M: Kyunki sabse zyada marks Optics mein hain: 18. Magnetism aur EMI mein 17, Electrostatics mein 16.
-M: Aur Modern Physics plus Semiconductors? 19 marks, aur sabse easy.
-M: Toh plan ye lo:
-M: December: Optics. Roz 2 ray diagrams aur lens ke numericals. 18 marks pakke.
-M: Phir 2 hafte Electrostatics aur Current. Aur 16.
-M: Mid January se Magnetism, EMI aur AC. Aur 17.
-M: January end: Modern Physics aur Semiconductors. 19 easy marks.
-M: February: sirf derivations steps ke saath, aur sample papers.
-M: Roz bas 2 ghante. Bas itna hi.
-M: Har derivation step-wise marks ke saath chahiye? Comment karo PHYSICS, free sample aur poora pack DM mein.
+| # | Voice | Line | On screen |
+|---|---|---|---|
+| 1 | F | Yaar, 12th Physics ka paper 16 February ko hai, aur maine abhi tak kuch padha hi nahi. Samajh nahi aa raha ab kya karun. | Student at a messy desk at night, head in hands; calendar behind her: **16 FEB · PHYSICS** circled red, days counter ticking down. Clock ticks SFX. |
+| 2 | M | Ruk. Agar ab NCERT ke order mein chapter 1 se shuru kiya, toh bro, game over. | Chapter list 1 → 14 slides in, then cracks apart: **GAME OVER** (glass-crack SFX). |
+| 3 | M | Kyunki sabse zyada marks Optics mein hain: 18. Magnetism aur EMI mein 17, Electrostatics mein 16. | Unit bars grow: **Optics 18 · Magnetism + EMI 17 · Electrostatics 16**; the 18 bar glows yellow. |
+| 4 | M | Aur Modern Physics plus Semiconductors? 19 marks, aur sabse easy. | Two small bars merge: **12 + 7 = 19 EASY MARKS**. |
+| 5 | M | Toh pehle bade chapters, phir easy wale. Abhi kuch bigda nahi hai. Sahi strategy se Physics mein ache marks aaram se aa sakte hain. | Bars reorder into a plan strip: Optics → Magnetism + EMI → Electrostatics → Modern + Semi; a green tick lands; her face relaxes. |
+| 6 | M | Aur ye Physics Boards PDF follow kar. Saare 14 chapters, 50 se zyada important derivations, aur har step ke saath uske marks. | The real pack cover flips in on the chalkboard; a derivation page zooms in, ½-mark badges pop one by one; chips **14 CHAPTERS · 56 DERIVATIONS**. |
+| 7 | M | Saath mein 160 practice questions answers ke saath, bilkul board ki marking ke style mein, taaki poore marks milein. | Practice sheet + answer key pages flip; chip **160 PRACTICE Qs**; a red **70/70** stamp (drum hit). |
+| 8 | M | Bas 99 rupaye mein. Link chahiye? Comment karo "PDF", link seedha DM mein. | Price card **₹99**; end card **COMMENT "PDF" ↓** with a DM card showing the link button. |
 
-## On screen (beat by beat)
-| Line | Visual |
-|---|---|
-| Hook (F) | Girl in a school uniform at a study desk (Higgsfield photo, as in the Science reel), a big red **70/70** stamp lands on her answer sheet with a drum hit. |
-| Paper date | Calendar slams: **16 FEB · PHYSICS** circled red; counter rolls **66 DAYS**. |
-| NCERT order = game over | Chapter list 1 → 14 slides by in order; it cracks/breaks apart (like the beaker crack) with "GAME OVER". |
-| Weightage | Bars grow by unit: **Optics 18 · Magnetism+EMI+AC 17 · Electrostatics+Current 16 · Modern Physics 12 · Semiconductors 7**; the 18 bar glows. |
-| 19 easy marks | Modern Physics 12 and Semiconductors 7 bars merge into one: **12 + 7 = 19 EASY MARKS**. |
-| Plan | A 66-day calendar strip fills block by block in colour, each block labelled with its unit and marks: |
-| | 12–24 Dec **Optics + EM Waves (18)** · lens and ray diagram doodles |
-| | 25 Dec–6 Jan **Electrostatics + Current (16)** · field lines, circuit |
-| | 7–19 Jan **Magnetism + EMI + AC (17)** · magnet, coil |
-| | 20 Jan–2 Feb **Modern Physics + Semiconductors (19)** · atom, diode |
-| | 3–15 Feb **Derivations + sample papers** · derivation page with ½ marks |
-| Roz 2 ghante | Clock 2:00, the calendar completes; total ticks up to **70/70**. |
-| CTA | The real pack cover flips in (Physics 2027 · Board Exams Pack); end card **COMMENT "PHYSICS" ↓** with DM buttons Free Sample · Full Pack ₹149. |
+## What changed from Suraj's draft, and why
+- Line 1 names the date fully ("16 February") so nobody thinks it's 16 December.
+- Line 2 starts with "Ruk." so the friend's voice answers the panic straight away; the strategy now comes **before** the reassurance, so "abhi kuch bigda nahi" lands as a conclusion, not a promise.
+- Added line 4 (19 easy marks) and the order in line 5: the draft named the big chapters but never said what to do. This is the twist people save and share.
+- "NCERT ke style mein solution" → "board ki marking ke style mein": the pack's solutions follow how examiners give marks (½ / 1 per step), which is the real selling point and is accurate. NCERT doesn't publish solutions in a marking style.
+- "160 practice questions jiska solution" → "160 practice questions answers ke saath": the practice sheet has an answer key (answers with short working). The fully worked, step-marked solutions are the 45 board questions and 56 derivations, so the line doesn't over-promise.
+- "aaram se acche marks la sakta hai" kept as "ache marks aaram se aa sakte hain" (no "70/70 guaranteed" in the voice; the 70/70 stamp is a visual of the goal).
+- Keyword "PDF" and ₹99 as Suraj wrote.
 
-## Numbers (to check before posting)
-- Paper date: Physics, 16 Feb 2027, as stated by Suraj (same as the Physics sheet reel). Re-check against the CBSE 2027 date sheet.
-- Theory is **70 marks** for Class 12 Physics (Class 10 Science was 80), so the stamp is 70/70, not 80/80.
-- Unit weightage (CBSE Class 12 Physics 2026-27, as used in the pack): Units I–II 16 · III–IV 17 · V–VI 18 · VII–VIII 12 · IX 7 = 70.
-  - "Optics 18" = Units V–VI together (EM Waves + Ray Optics + Wave Optics); EM Waves is in the December block.
-  - "Magnetism aur EMI 17" = Units III–IV (incl. AC). "Electrostatics 16" = Units I–II (incl. Current).
-  - "19 easy marks" = 12 + 7. "Easy" = mostly short numericals and facts with few derivations: an opinion line, said as advice.
-- Calendar: 12–24 Dec (13 days) · 25 Dec–6 Jan (13) · 7–19 Jan (13) · 20 Jan–2 Feb (14) · 3–15 Feb (13). The voice says "December / 2 hafte / mid January / January end / February", which matches.
-- "Roz 2 ghante": our plan suggestion.
+## Must match before posting
+- **Price ₹99** everywhere: landing page (`site/index.html`: ₹149 → ₹99), handoff, checkout. Decide what the strike-through price is (₹249 after the offer?) and the offer end date.
+- DM automation: any comment → DM with "Physics Boards PDF · ₹99" link button (landing page), optional "Free Sample (Ch 14)".
+- Paper date 16 Feb 2027 (Suraj's date), weightage 18 / 17 / 16 / 12 / 7 = 70 (as in the pack's contents page).
 
 ## Original input (monetization guard)
-Real weightage, the paper date with a live countdown, our own unit-order calendar, our own pack. Nobody presented as a teacher or expert; the girl is a student character, not an advisor.
-
-## DM
-Comment PHYSICS → two buttons: "Free Sample (Ch 14)" and "Full Pack ₹149" (Prime Picker landing page). The checkout link must be live before posting.
+Real weightage, our own chapter order, our own pack pages on screen. The student and friend are characters, not teachers or advisors.
