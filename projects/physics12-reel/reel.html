@@ -1,0 +1,165 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+@font-face{font-family:K;src:url(fonts/kalam-lat-700.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0d2a24;font-family:P}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.e{position:absolute;transform-origin:50% 50%}
+.bgimg{position:absolute;left:-10px;top:-10px;width:1100px;height:1940px;object-fit:cover;transform-origin:50% 55%}
+.board{position:absolute;inset:-20px;background:#0f3029 url(pages/board.jpg) center 35%/1120px auto no-repeat;filter:blur(7px) brightness(.55);transform-origin:50% 50%}
+.dim{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 45%,rgba(8,26,22,.15),rgba(6,20,17,.75))}
+.cap{position:absolute;left:70px;right:70px;top:1560px;background:#fffdf6;border:5px solid #12352d;border-radius:22px;box-shadow:8px 8px 0 #12352d;padding:16px 26px;text-align:center;font:800 54px/1.22 P;color:#12352d;z-index:50}
+.cap b{color:#e8434b}
+.cap.f{background:#ffe9f1;border-color:#7a1f45;box-shadow:8px 8px 0 #7a1f45;color:#7a1f45}
+.big{font:400 150px/1 A;color:#f6f1e3;letter-spacing:3px;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+.tag{font:800 50px P;color:#12352d;background:#ffd166;border:6px solid #12352d;border-radius:18px;padding:10px 30px;box-shadow:7px 7px 0 #12352d;white-space:nowrap}
+.warn{font:800 56px P;color:#fff;background:#e8434b;border:6px solid #fff;border-radius:18px;padding:12px 32px;box-shadow:0 10px 30px rgba(232,67,75,.5);white-space:nowrap}
+.ok{font:800 56px P;color:#fff;background:#1f9d55;border:6px solid #fff;border-radius:18px;padding:12px 32px;box-shadow:0 10px 30px rgba(31,157,85,.5);white-space:nowrap}
+.stamp{font:400 130px/1 A;color:#e8434b;border:11px solid #e8434b;border-radius:26px;padding:8px 36px;letter-spacing:4px;background:rgba(255,253,246,.92)}
+.chalk{font:700 64px/1.1 K;color:#f6f1e3;text-shadow:0 0 12px rgba(255,248,225,.35)}
+.bar{height:96px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;padding:0 26px;box-sizing:border-box;font:800 40px P;color:#12352d;white-space:nowrap;overflow:hidden}
+.bar b{font:400 76px/1 A;color:#12352d}
+.chip{font:800 54px P;color:#12352d;background:#ffd166;border:6px solid #12352d;border-radius:60px;padding:10px 36px;box-shadow:6px 6px 0 #12352d;white-space:nowrap}
+.page{background:#fff;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden;position:relative}
+.page img{display:block;width:100%}
+.ring{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border:6px solid #e8434b;border-radius:50%;box-sizing:border-box}
+.plus{position:absolute;font:700 46px/1 K;color:#e8434b;white-space:nowrap}
+.blk{width:420px;height:200px;border-radius:22px;border:5px solid #12352d;box-shadow:7px 7px 0 #12352d;padding:18px 22px;box-sizing:border-box;color:#12352d}
+.blk i{font:400 46px/1 A;font-style:normal;opacity:.6}.blk div{font:800 38px/1.15 P;margin-top:6px}.blk b{font:400 58px/1 A}
+</style></head><body>
+<div id="root"></div>
+<div class="cap" id="cap"></div>
+<script>
+let T, CAPS, SEGS;
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = k => 1 - Math.pow(1 - k, 3), eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2,
+  back = k => { const c = 2.2; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2) }, lerp = (a, b, k) => a + (b - a) * k;
+let S = [], E = [];
+const CLIP = { c0: ['clips/c0', 'photos/pv_girl_a.png'], c1: ['clips/c1', 'photos/pv_girl_curious.png'], c2: ['clips/c2', 'photos/pv_girl_relief.png'], c3: ['clips/c3', 'photos/pv_girl_lean.png', 35] };
+let NFR = {};
+function scene(a, b, html, clip) { S.push({ a, b, html, clip }); return S.length - 1 }
+function el(si, html, x, y, a, b, an = 'pop') { E.push({ si, html, x, y, a, b, an }) }
+const BOARD = `<div class="board"></div><div class="dim"></div>`;
+const RED = '#e8434b', YEL = '#ffd166', CRM = '#f6f1e3', GRN = '#1f9d55', BLU = '#3aa0ff';
+function build() {
+  const k = T; const Z = 1000 / 933;
+  // S0 hook: panic clip
+  let s = scene(0, k.ruk - .08, `<img class="bgimg clip" data-c="c0"><div class="dim" style="background:linear-gradient(180deg,rgba(6,20,17,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 60%,rgba(6,20,17,.6) 100%)"></div><div id="redv" style="position:absolute;inset:0;box-shadow:inset 0 0 220px rgba(232,67,75,.0)"></div>`, 'c0');
+  el(s, `<div class="tag" style="font-size:52px">CLASS 12 · PHYSICS</div>`, 290, 80, .05, 99, 'drop');
+  el(s, `<div style="width:520px;background:#fffdf6;border-radius:22px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.5);text-align:center;transform:rotate(-3deg)"><div style="background:${RED};color:#fff;font:400 60px/1.5 A;letter-spacing:5px">FEBRUARY 2027</div>
+    <div style="position:relative;font:400 210px/1.05 A;color:#12352d">16<svg id="circ" width="300" height="230" style="position:absolute;left:110px;top:-6px;overflow:visible"><ellipse cx="150" cy="115" rx="130" ry="98" fill="none" stroke="${RED}" stroke-width="12" stroke-linecap="round" stroke-dasharray="760" stroke-dashoffset="760" transform="rotate(-8 150 115)"/></svg></div>
+    <div style="background:#12352d;color:${YEL};font:800 46px/1.7 P">PHYSICS PAPER</div></div>`, 280, 240, .15, 99, 'slam');
+  el(s, `<svg id="clock" width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="66" fill="#fffdf6" stroke="#12352d" stroke-width="9"/><line id="hh" x1="75" y1="75" x2="75" y2="38" stroke="#12352d" stroke-width="9" stroke-linecap="round"/><line id="mh" x1="75" y1="75" x2="75" y2="22" stroke="${RED}" stroke-width="6" stroke-linecap="round"/><circle cx="75" cy="75" r="7" fill="#12352d"/></svg>`, 820, 300, k.feb, 99, 'pop');
+  el(s, `<div class="warn">KUCH PADHA HI NAHI</div>`, 200, 1080, k.padha - .1, 99, 'slam');
+  // S1 ruk + NCERT order game over
+  s = scene(k.ruk - .08, k.kyunki - .1, BOARD + `<div id="redf" style="position:absolute;inset:0;background:${RED};opacity:0"></div>`);
+  el(s, `<div class="big" style="font-size:230px;color:${YEL}">RUK.</div>`, 330, 110, k.ruk - .05, k.ncert + .2, 'slam');
+  el(s, `<div class="chalk" style="font-size:66px">NCERT ka order: chapter 1 → 14</div>`, 90, 140, k.ncert, 99, 'drop');
+  el(s, `<div id="stack" style="position:relative;width:760px;height:1060px">${['Electric Charges & Fields', 'Potential & Capacitance', 'Current Electricity', 'Moving Charges', 'Magnetism & Matter', 'EM Induction', 'Alternating Current', 'EM Waves', 'Ray Optics', 'Wave Optics', 'Dual Nature', 'Atoms', 'Nuclei', 'Semiconductors'].map((n, i) =>
+    `<div class="ch" style="position:absolute;left:0;top:${i * 74}px;width:760px;height:64px;border-radius:12px;background:rgba(246,241,227,.94);display:flex;align-items:center;gap:18px;padding:0 20px;box-sizing:border-box;font:800 34px P;color:#12352d;box-shadow:0 6px 14px rgba(0,0,0,.35)"><span style="font:400 40px A;color:${RED};width:52px">${i + 1}</span>${n}</div>`).join('')}</div>`, 160, 300, k.ncert, 99, 'pop');
+  el(s, `<div class="big" style="font-size:200px;color:${RED};-webkit-text-stroke:7px #fff;transform:rotate(-7deg);white-space:nowrap">GAME OVER</div>`, 70, 640, k.game + .02, 99, 'slam');
+  // S2 weightage bars
+  s = scene(k.kyunki - .1, k.matlab - .15, BOARD);
+  el(s, `<div class="chalk" style="font-size:80px">Marks kahan hain?</div>`, 250, 150, k.kyunki, 99, 'drop');
+  const BARS = [['OPTICS + EM WAVES', 18, YEL, k.atharah], ['MAGNETISM + EMI + AC', 17, '#7fe0cf', k.satrah], ['ELECTROSTATICS + CURRENT', 16, '#9cc8ff', k.solah2], ['MODERN PHYSICS', 12, '#ffb3c7', k.modern + .1], ['SEMICONDUCTORS', 7, '#ffb3c7', k.semi + .1]];
+  BARS.forEach(([n, m, c, a], i) => el(s, `<div id="bar${i}" class="bar" style="width:${180 + m * 42}px;background:${c}"><span>${n}</span><b id="bn${i}">0</b></div>`, 60, 320 + i * 150 + (i > 2 ? 40 : 0), a - .25, 99, 'left'));
+  el(s, `<div class="stamp" style="font-size:96px;color:${GRN};border-color:${GRN};transform:rotate(-8deg)">12 + 7 = 19 EASY</div>`, 180, 1150, k.unnees - .05, 99, 'slam');
+  // S3 curious clip + thought bubble
+  s = scene(k.matlab - .15, k.haan - .08, `<img class="bgimg clip" data-c="c1"><div class="dim" style="background:linear-gradient(180deg,rgba(6,20,17,.3) 0%,rgba(0,0,0,0) 35%,rgba(6,20,17,.55) 100%)"></div>`, 'c1');
+  el(s, `<div class="tag" style="font-size:56px">PEHLE OPTICS?</div>`, 320, 130, k.optics2 - .2, 99, 'drop');
+  el(s, `<div style="position:relative;width:600px;height:380px"><svg width="600" height="380" style="position:absolute;inset:0;overflow:visible"><ellipse cx="300" cy="170" rx="290" ry="165" fill="#fffdf6" stroke="#12352d" stroke-width="7"/><circle cx="150" cy="360" r="26" fill="#fffdf6" stroke="#12352d" stroke-width="6"/><circle cx="110" cy="420" r="14" fill="#fffdf6" stroke="#12352d" stroke-width="5"/></svg>
+    <div style="position:absolute;left:80px;top:70px;font:700 40px/1.35 K;color:#12352d">1/v + 1/u = 1/f<br><s style="color:#8a94a8">B'A'/BA = ...</s><br>??? step 3 ??</div><div style="position:absolute;right:40px;top:40px;font:400 170px/1 A;color:${RED}">?</div></div>`, 380, 300, k.deriv1 - .1, 99, 'pop');
+  el(s, `<div class="warn">DERIVATIONS YAAD NAHI</div>`, 180, 1080, k.wahi - .1, 99, 'slam');
+  // S4 plan order
+  s = scene(k.haan - .08, k.abhi - .08, BOARD);
+  el(s, `<div class="chalk" style="font-size:78px">Pehle bade, phir easy</div>`, 200, 140, k.haan, 99, 'drop');
+  [['1', 'OPTICS', 18, YEL, k.bade - .2], ['2', 'MAGNETISM + EMI', 17, '#7fe0cf', k.bade + .1], ['3', 'ELECTROSTATICS', 16, '#9cc8ff', k.bade + .4], ['4', 'MODERN + SEMI', 19, '#b8f0c8', k.easy2 - .1]].forEach(([n, t, m, c, a], i) =>
+    el(s, `<div class="blk" style="background:${c}"><i>STEP ${n}</i><div>${t}</div><b>${m}${i === 3 ? ' <span style="font:800 34px P">EASY</span>' : ''}</b> <span style="font:800 30px P">marks</span></div>`, i % 2 ? 580 : 80, 330 + Math.floor(i / 2) * 290 + (i % 2) * 70, a, 99, 'pop'));
+  // S5 relief clip
+  s = scene(k.abhi - .08, k.deriv2 - .05, `<img class="bgimg clip" data-c="c2"><div class="dim" style="background:linear-gradient(180deg,rgba(6,20,17,.25) 0%,rgba(0,0,0,0) 35%,rgba(6,20,17,.5) 100%)"></div>`, 'c2');
+  el(s, `<div class="ok">ABHI KUCH BIGDA NAHI ✓</div>`, 150, 170, k.abhi, 99, 'slam');
+  // S6 the PDF cover
+  s = scene(k.deriv2 - .05, k.saare - .08, BOARD + `<div id="glow" style="position:absolute;left:140px;top:220px;width:800px;height:1100px;border-radius:50%;background:radial-gradient(rgba(255,209,102,.45),rgba(255,209,102,0) 65%);opacity:0"></div>`);
+  el(s, `<div class="chalk" style="font-size:74px;text-align:center;width:1000px">Derivations ke liye...</div>`, 40, 120, k.deriv2, 99, 'drop');
+  el(s, `<div id="cov" style="width:640px;perspective:1600px"><img src="pages/cover.jpg" style="width:640px;display:block;border-radius:12px;box-shadow:0 30px 70px rgba(0,0,0,.6)"></div>`, 220, 260, k.deriv2 + .05, 99, 'none');
+  el(s, `<div class="tag" style="font-size:56px">PHYSICS BOARDS PDF</div>`, 250, 1230, k.boards - .1, 99, 'slam');
+  // S7 contents -> derivation with step marks
+  s = scene(k.saare - .08, k.ek2 - .1, BOARD);
+  el(s, `<div class="page" id="pg3" style="width:820px"><img src="pages/p3.png"></div>`, 130, 150, k.saare - .05, k.pachaas - .05, 'up');
+  el(s, `<div class="chip">14 CHAPTERS</div>`, 300, 1290, k.chaudah - .05, k.pachaas - .05, 'slam');
+  el(s, `<div class="page" id="pg74" style="width:1000px"><img src="pages/crop74.png">${[118, 217, 310, 369, 430, 520].map((y, i) => `<div class="ring" id="rg${i}" style="left:${(758 + 7) * Z}px;top:${(y + 12) * Z}px;opacity:0"></div><div class="plus" id="pl${i}" style="left:${(758 + 40) * Z}px;top:${(y - 8) * Z}px;opacity:0">+½</div>`).join('')}</div>`, 40, 360, k.pachaas, 99, 'up');
+  el(s, `<div class="chalk" style="font-size:72px;text-align:center;width:1000px">Har step ke marks</div>`, 40, 200, k.har - .1, 99, 'drop');
+  el(s, `<div class="chip">50+ DERIVATIONS</div>`, 250, 1260, k.deriv3 - .1, 99, 'slam');
+  // S8 practice -> board marking + 70/70
+  s = scene(k.ek2 - .1, k.ye2 - .1, BOARD);
+  el(s, `<div class="page" style="width:820px"><img src="pages/p117.png"></div>`, 130, 150, k.ek2 - .05, k.board - .05, 'up');
+  el(s, `<div class="chip">160 PRACTICE Qs + ANSWERS</div>`, 90, 1290, k.practice - .05, k.board - .05, 'slam');
+  el(s, `<div class="page" style="width:1000px"><img src="pages/crop116.png">${[43, 81, 281, 340, 377, 546, 614].map((y, i) => `<div class="ring" id="rb${i}" style="left:${(1192 + 4) * .769}px;top:${(y + 12) * .769}px;opacity:0"></div>`).join('')}</div>`, 40, 380, k.board - .05, 99, 'up');
+  el(s, `<div class="chalk" style="font-size:70px;text-align:center;width:1000px">Board ki marking ke style mein</div>`, 40, 210, k.board, 99, 'drop');
+  el(s, `<div class="stamp" style="transform:rotate(-12deg)">70/70</div>`, 560, 1060, k.style + .05, 99, 'slam');
+  // S9 lean clip
+  s = scene(k.ye2 - .1, k.bas - .08, `<img class="bgimg clip" data-c="c3"><div class="dim" style="background:linear-gradient(180deg,rgba(6,20,17,.3) 0%,rgba(0,0,0,0) 35%,rgba(6,20,17,.5) 100%)"></div>`, 'c3');
+  el(s, `<div class="tag" style="font-size:64px">YE KAHAN MILEGA?</div>`, 220, 170, k.ye2, 99, 'slam');
+  // S10 price + CTA
+  s = scene(k.bas - .08, 99, BOARD);
+  el(s, `<div style="display:flex;align-items:center;gap:30px"><img src="pages/cover.jpg" style="width:300px;border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.5);transform:rotate(-5deg)"><div style="background:#fffdf6;border:8px solid #12352d;border-radius:30px;box-shadow:10px 10px 0 #12352d;padding:14px 40px;text-align:center"><div style="font:800 40px P;color:#12352d">SIRF</div><div style="font:400 210px/1 A;color:${RED}">₹99</div></div></div>`, 110, 150, k.bas, 99, 'pop');
+  el(s, `<div class="big" style="font-size:150px;text-align:center;width:1000px">COMMENT <span style="color:${YEL}">"PDF"</span></div>`, 40, 720, k.comment - .1, 99, 'slam');
+  el(s, `<div style="width:840px;height:118px;background:#fffdf6;border-radius:60px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:flex;align-items:center;padding:0 30px;gap:24px"><div style="width:64px;height:64px;border-radius:50%;background:#7fe0cf"></div><div id="typed" style="flex:1;font:800 52px P;color:#12352d"></div><div id="sendb" style="width:78px;height:78px;border-radius:50%;background:#1c7ed6;color:#fff;font:800 44px/78px P;text-align:center">➤</div></div>`, 120, 920, k.comment + .1, 99, 'up');
+  el(s, `<div style="width:800px;background:rgba(12,38,32,.95);border:4px solid ${YEL};border-radius:30px 30px 30px 8px;box-shadow:0 20px 40px rgba(0,0,0,.45);padding:24px 30px;font:800 40px/1.3 P;color:#fff">DM mein link:<div style="margin-top:14px;display:flex;gap:22px;align-items:center;background:#fffdf6;border-radius:16px;padding:14px 18px;color:#12352d"><img src="pages/cover.jpg" style="width:100px;border-radius:6px"><div style="font-size:38px;line-height:1.25">Physics Boards PDF<br><span style="color:#1c7ed6">primepicker.in/physics</span></div></div></div>`, 140, 1100, k.link - .3, 99, 'left');
+}
+function render() {
+  const root = document.getElementById('root');
+  root.innerHTML = S.map((x, i) => `<div class="scene" id="s${i}">${x.html}</div>`).join('');
+  E.forEach((e, i) => { const d = document.createElement('div'); d.className = 'e'; d.style.left = e.x + 'px'; d.style.top = e.y + 'px'; d.innerHTML = e.html; document.getElementById('s' + e.si).appendChild(d); e.d = d });
+}
+async function renderAt(t) {
+  const k = T; const waits = [];
+  S.forEach((x, i) => { const d = document.getElementById('s' + i); const on = t >= x.a && t < x.b; d.style.display = on ? 'block' : 'none';
+    if (on) { const kk = lin(t, x.a, x.a + .2); d.style.transform = `scale(${1.07 - .07 * eo(kk)})`;
+      const bi = d.querySelector('.clip'); if (bi) { const c = x.clip, n = NFR[c] || 0; let src;
+        if (n) { let f = Math.floor((t - x.a) * 30 * .9) + (CLIP[c][2] || 0); const per = 2 * (n - 1); f = f % per; if (f >= n) f = per - f; src = `${CLIP[c][0]}/${String(f + 1).padStart(4, '0')}.jpg` } else src = CLIP[c][1];
+        if (!bi.src.endsWith(src)) { bi.src = src; waits.push(bi.decode().catch(() => 0)) }
+        bi.style.transform = `scale(${1.02 + (t - x.a) * .012})` }
+      const bd = d.querySelector('.board'); if (bd) bd.style.transform = `scale(${1.04 + (t - x.a) * .01}) translateX(${Math.sin(t * .5) * 10}px)` } });
+  E.forEach(e => { const k1 = lin(t, e.a, e.a + (e.an === 'slam' ? .22 : .35)), out = e.b < 99 ? lin(t, e.b - .15, e.b) : 0; let tr = '', o = k1 * (1 - out);
+    if (e.an === 'pop') tr = `scale(${k1 > 0 ? back(k1) : 0})`;
+    else if (e.an === 'slam') tr = `scale(${k1 < 1 ? 2.3 - 1.3 * eo(k1) : 1 + Math.sin((t - e.a) * 9) * .012}) rotate(${(1 - k1) * 9}deg)`;
+    else if (e.an === 'drop') tr = `translateY(${-(1 - eo(k1)) * 600}px)`;
+    else if (e.an === 'up') tr = `translateY(${(1 - eo(k1)) * 900}px)`;
+    else if (e.an === 'left') tr = `translateX(${-(1 - eo(k1)) * 1000}px)`;
+    else if (e.an === 'none') { o = k1 > 0 ? 1 - out : 0 }
+    const bob = k1 >= 1 && e.an !== 'none' && e.an !== 'up' ? ` translateY(${Math.sin(t * 3 + e.x * .01) * 4}px)` : '';
+    e.d.style.opacity = o; e.d.style.transform = tr + bob });
+  // S0: calendar circle, clock, red vignette
+  const ci = document.querySelector('#circ ellipse'); if (ci) ci.style.strokeDashoffset = 760 * (1 - eo(lin(t, k.feb, k.feb + .5)));
+  const mh = document.getElementById('mh'); if (mh) { mh.setAttribute('transform', `rotate(${t * 360} 75 75)`); document.getElementById('hh').setAttribute('transform', `rotate(${t * 30} 75 75)`) }
+  const rv = document.getElementById('redv'); if (rv) rv.style.boxShadow = `inset 0 0 260px rgba(232,67,75,${.45 * lin(t, k.padha, k.padha + .4) * (.7 + .3 * Math.sin(t * 6))})`;
+  // S1: chapter cards cascade, then crack apart
+  document.querySelectorAll('#stack .ch').forEach((c, i) => { const a = k.ncert + .15 + i * .13; const q = eo(lin(t, a, a + .25)); const g = lin(t, k.game, k.game + .9);
+    c.style.opacity = q; c.style.transform = `translateX(${(1 - q) * 600 + (g > 0 ? (i % 2 ? 1 : -1) * 700 * g * g : 0)}px) rotate(${g * (i % 2 ? 18 : -18) * (1 + i % 3)}deg) translateY(${g * g * 600}px)` });
+  const rf = document.getElementById('redf'); if (rf) rf.style.opacity = t > k.game && t < k.game + .3 ? .4 * (1 - lin(t, k.game, k.game + .3)) : 0;
+  // S2 bars grow + counters, then merge
+  [[18, k.atharah], [17, k.satrah], [16, k.solah2], [12, k.modern + .1], [7, k.semi + .1]].forEach(([m, a], i) => { const q = eo(lin(t, a - .25, a + .25)); const b = document.getElementById('bar' + i); if (!b) return; b.style.width = (180 + m * 42) * (.25 + .75 * q) + 'px'; document.getElementById('bn' + i).textContent = Math.round(m * q);
+    if (i > 2) { const g = eo(lin(t, k.unnees - .3, k.unnees + .1)); b.style.boxShadow = `0 0 ${40 * g}px rgba(184,240,200,${g})`; b.style.background = g > .5 ? '#b8f0c8' : '#ffb3c7' } });
+  document.querySelectorAll('.ar').forEach((p, i) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L * (1 - eo(lin(t, k.bade + i * .3, k.bade + .3 + i * .3))) });
+  // S6 cover flip + glow
+  const cv = document.getElementById('cov'); if (cv) { const q = eo(lin(t, k.deriv2 + .05, k.boards)); cv.firstChild.style.transform = `rotateY(${(1 - q) * 90}deg) scale(${.8 + .2 * q})`; document.getElementById('glow').style.opacity = q * (.75 + .25 * Math.sin(t * 4)) }
+  // S7 derivation badges: rings + "+½" one by one
+  for (let i = 0; i < 6; i++) { const a = k.har - .25 + i * .2; const q = lin(t, a, a + .2); const r = document.getElementById('rg' + i); if (!r) break; r.style.opacity = q; r.style.transform = `scale(${q > 0 ? back(q) : 0})`; const p = document.getElementById('pl' + i); p.style.opacity = q; p.style.transform = `translateX(${(1 - q) * -30}px)` }
+  for (let i = 0; i < 7; i++) { const a = k.marking - .2 + i * .1; const q = lin(t, a, a + .18); const r = document.getElementById('rb' + i); if (!r) break; r.style.opacity = q; r.style.transform = `scale(${q > 0 ? back(q) : 0})` }
+  // typing PDF
+  const ty = document.getElementById('typed'); if (ty) { const n = Math.floor(lin(t, k.pdf2 - .25, k.pdf2 + .2) * 3 + .001); ty.textContent = n > 0 ? 'PDF'.slice(0, n) : 'Add a comment…'; ty.style.color = n > 0 ? '#12352d' : '#8a94a8';
+    document.getElementById('sendb').style.transform = `scale(${t > k.pdf2 + .3 && t < k.pdf2 + .6 ? 1.25 : 1})` }
+  // captions: female lines in pink
+  const cap = CAPS.find(c => t >= c[0] && t < c[1]); const ce = document.getElementById('cap'); ce.style.display = cap ? 'block' : 'none';
+  if (cap) { const seg = SEGS.find(g => cap[0] >= g.s - .05 && cap[0] < g.e + .1); ce.className = 'cap' + (seg && seg.id.endsWith('F') ? ' f' : '');
+    ce.innerHTML = cap[2].replace(/(12th|16|18|17|19|14|50|160|₹99|game over|PDF|DM|Optics|easy|derivations|marks)/gi, '<b>$1</b>') }
+  await Promise.all(waits);
+}
+(async () => { const TL = await (await fetch('timeline.json')).json(); T = TL.T; CAPS = TL.caps; SEGS = await (await fetch('vo/segs.json')).json();
+  try { NFR = await (await fetch('clips/frames.json')).json() } catch (e) { NFR = {} }
+  build(); render();
+  await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
+  await renderAt(0); window.READY = true })();
+</script></body></html>
