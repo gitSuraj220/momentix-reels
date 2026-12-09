@@ -12,8 +12,8 @@ Keyword: **PDF**. Price in the reel: **₹99** (Suraj, 10 Dec). Landing page, ha
 | 5 | F | Matlab pehle Optics? Par derivations ka kya, wahi toh yaad nahi hoti. | Back to the student, now sitting up, pen in hand; a thought bubble with a messy half-written derivation and a red "?". |
 | 6 | M | Haan, pehle bade chapters, phir easy wale. Abhi kuch bigda nahi hai. Aur derivations ke liye ye Physics Boards PDF follow kar. | Bars reorder into a plan strip: Optics → Magnetism + EMI → Electrostatics → Modern + Semi, green tick; the real pack cover flips in on the chalkboard. |
 | 7 | M | Saare 14 chapters, 50 se zyada important derivations, har step ke saath uske marks. Aur 160 practice questions answers ke saath, board ki marking ke style mein. | A derivation page zooms in, ½-mark badges pop one by one; chips **14 CHAPTERS · 56 DERIVATIONS · 160 PRACTICE Qs**; practice + answer-key pages flip; red **70/70** stamp (drum hit). |
-| 8 | F | Kitne ka hai? | Student leans toward the camera, eyebrows up (quick zoom). |
-| 9 | M | Bas 99 rupaye. Link chahiye? Comment karo "PDF", link seedha DM mein. | Price card **₹99**; end card **COMMENT "PDF" ↓** with a DM card showing the link button. |
+| 8 | F | Ye kahan milega? | Student leans toward the camera, eyebrows up (quick zoom). |
+| 9 | M | Bas 99 rupaye mein. Comment karo "PDF", link seedha DM mein. | Price card **₹99**; end card **COMMENT "PDF" ↓** with a DM card showing the link button. |
 
 ## What changed from Suraj's draft, and why
 - Line 1 names the date fully ("16 February") so nobody thinks it's 16 December.
