@@ -66,7 +66,7 @@ vo = np.pad(vo, (0, L - len(vo)))
 e = np.convolve(np.abs(vo), np.ones(2400) / 2400, 'same'); duck = 1 - np.clip(e / (e.max() * .25 + 1e-9), 0, 1) * .4
 out = out * duck[:, None] * .6 + vo[:, None]; out *= .95 / (np.abs(out).max() + 1e-9)
 os.makedirs('final', exist_ok=True); os.makedirs('build', exist_ok=True)
-subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=4dB,alimiter=limit=0.8,loudnorm=I=-14:TP=-1.5:LRA=11,volume=1.3dB', '-ar', '48000', 'build/mix.wav'], input=out.astype(np.float32).tobytes())
+subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'acompressor=threshold=-20dB:ratio=3:attack=5:release=90:makeup=4dB,alimiter=limit=0.8,loudnorm=I=-14:TP=-1.5:LRA=11,alimiter=limit=0.84', '-ar', '48000', 'build/mix.wav'], input=out.astype(np.float32).tobytes())
 if os.path.exists('build/video_only.mp4'):
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', 'build/video_only.mp4', '-i', 'build/mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-b:v', '10M', '-maxrate', '10M', '-bufsize', '20M',
                     '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '256k', '-shortest', '-movflags', '+faststart', 'final/Physics_Pack_Reel.mp4'])
