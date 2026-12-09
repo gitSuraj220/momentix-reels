@@ -2,7 +2,7 @@
 
 **Idea (one sentence):** Physics boards mein marks har step pe milte hain, aur ye pack har derivation ko examiner ke steps aur marks ke saath sikhata hai.
 **Goal:** sales (comments → DM → landing page) + shares ("Physics wale dost ko bhejo"). Reach is secondary.
-**Length:** ~31 s at 2.8 words/s (87 words). Voice: Suraj's clone (same as the Physics sheet reel). Look: same chalkboard world as the cover (green board, chalk, red examiner pen).
+**Length:** ~34 s at 2.8–3 words/s (98 words). Voice: Suraj's clone (same as the Physics sheet reel). Look: same chalkboard world as the cover (green board, chalk, red examiner pen).
 
 | Time | Spoken (Hinglish) | On screen | Capture / asset |
 |---|---|---|---|
