@@ -1,129 +1,139 @@
-# Physics 2027 Board Exams Pack: product handoff
+# Physics 2027 Board Exams Pack: launch handoff
 
-Give this file and the files listed below to the chat that puts the product live.
-Owner: Suraj (Momentix). Everything here is ready to use; ask Suraj before changing price or wording.
+You (the new chat) are putting this paid PDF product live for Suraj (Momentix).
+The **landing page is hosted on our own domain, Prime Picker**. Everything below is ready; do not rewrite the product.
+Ask Suraj before changing the price, the wording or publishing anything.
 
 ---
 
 ## 1. Files (all in `~/Downloads/Physics_Pack/` on Suraj's Mac)
 
-| File | Use |
+| File | What it is |
 |---|---|
-| `Physics_Complete_Board_Pack.pdf` | **The paid product** (133 pages, A4, 5 MB). Deliver this after payment. |
-| `Physics_Pack_Cover.jpg` | Product cover / thumbnail (2382 × 3369, portrait). |
-| `listing/preview_1_cover.jpg` … `preview_7_bonus_sheet.jpg` | Inside-page previews for the product page gallery (cover, contents, a derivation page, solved examples, board questions, practice + answer key, bonus sheet). |
-| `listing/Physics_Pack_Free_Sample.pdf` | Free sample (10 pages: cover, how-to, contents, full Chapter 14). Use as a free lead magnet / "try before you buy". |
-
-Do **not** share the full PDF publicly (no public Drive link). Deliver it only through the paid checkout.
+| `Physics_Complete_Board_Pack.pdf` | **The paid product.** 133 pages, A4, 5 MB. Deliver only after payment. Never put it on the website or a public link. |
+| `Physics_Pack_Cover.jpg` | Product cover (2382 × 3369). Use as product image on the payment page. |
+| `listing/Physics_Pack_Landing_Site.zip` | **The landing page, ready to upload** (index.html + img/ + free sample PDF). Details in section 4. |
+| `listing/Physics_Pack_Free_Sample.pdf` | Free 10-page sample (cover, how-to, contents, all of Chapter 14). Public; OK to link anywhere. |
+| `listing/preview_1_cover.jpg` … `preview_7_bonus_sheet.jpg` | Page previews for the payment page gallery or posts. |
 
 ---
 
 ## 2. Price
 
-**Recommended: ₹149 launch price, then ₹249 regular price.**
+**₹149 launch price until 31 Dec 2026, 11:59 PM IST. ₹249 from 1 Jan 2027.**
 
-- Launch price ₹149 until **31 Dec 2026** (real deadline, say it in posts), then ₹249 from 1 Jan 2027 until the exam.
-- Why this level:
-  - Students in India buy study PDFs on impulse below ₹200; above that they ask parents.
-  - Short formula PDFs sell for about ₹30 (e.g. an 18-page Class 12 physics formula PDF on Topmate is ₹30), while printed 4-subject handwritten notes sell for about ₹359. Our pack is a complete 133-page Physics product, much more than a formula sheet, so ₹149–249 is fair and still cheap.
-  - ₹149 is low enough to convert from a reel comment → DM → checkout without a long decision.
-- Do **not** show a fake "MRP ₹999, 85% off". Only show a strike-through price that is real (₹249 → ₹149 during launch is real).
-- Optional add-on later: bundle with a Chemistry/Maths pack when those exist.
+- Students in India buy study PDFs on impulse under ₹200; above that they ask parents.
+- Market check (Dec 2026): an 18-page Class 12 physics formula PDF sells for ₹30 on Topmate; printed 4-subject handwritten notes sell for ₹359 on the PW store. Ours is a complete 133-page Physics pack, so ₹149–249 is fair and still cheap.
+- The ₹249 strike-through is real (the price really goes up on 1 Jan). Never show a fake "MRP ₹999, 85% off".
+- On 1 Jan: change the price to ₹249 on the payment page AND on the landing page (section 4, "Price change on 1 Jan").
 
 ---
 
 ## 3. Punch line
 
-**Main (use on cover posts, reel end card, product page headline):**
-> **Har derivation. Har step. Har mark.**
-> Physics 2027 Board Exams Pack: sab chapters, examiner jaise solved.
+**Main:** **Har derivation. Har step. Har mark.**
+**Headline:** Physics 2027 Board Exams Pack: all chapters covered, every step with marks.
+**Hook (reels, ads, first line of captions):** Answer aata hai, phir bhi marks kat-te hain?
 
-**Alternates (A/B test in reels and captions):**
+Alternates to A/B test:
 1. "Physics mein marks steps se milte hain. Ye pack wahi steps sikhata hai."
 2. "133 pages. 14 chapters. Ek bhi derivation adhoora nahi."
-3. "Answer pata hai, phir bhi marks kat-te hain? Steps likhna seekho."
-4. "16 Feb se pehle poori Physics, examiner ki nazar se."
-
-English headline (for the product page title line):
-> **Physics 2027 Board Exams Pack: all chapters covered, every step with marks.**
+3. "16 Feb se pehle poori Physics, examiner ki nazar se."
 
 ---
 
-## 4. Product page copy
+## 4. Landing page on Prime Picker
+
+### What is in the zip
+```
+index.html                     the whole page (HTML + CSS + a small script, no build step)
+img/cover.jpg                  hero cover
+img/og-cover.jpg               share preview image (WhatsApp/Instagram link preview)
+img/p2_contents.jpg … p7_bonus_sheet.jpg   gallery pages
+Physics_Pack_Free_Sample.pdf   free sample, linked from the price section
+```
+It is a plain static page: upload the folder as it is. Fonts load from Google Fonts; nothing else is external.
+
+### Suggested URL
+`https://<primepicker domain>/physics-2027/` (upload the unzipped folder to a `physics-2027` folder). Any path works; keep the files together because links are relative.
+
+### Must-do before going live
+1. **Checkout link.** Create the product on the payment platform first (SuperProfile digital product, ₹149, deliverable = `Physics_Complete_Board_Pack.pdf`). Then open `index.html`, find this line near the bottom:
+   ```js
+   const BUY_URL = ''; // <-- PASTE THE CHECKOUT LINK HERE ...
+   ```
+   and paste the checkout link between the quotes. While it is empty, the buy button shows "Checkout opens soon" and does nothing (safe default).
+2. **Share image.** In `<head>`, change `content="img/og-cover.jpg"` of `og:image` to the full URL, e.g. `https://<domain>/physics-2027/img/og-cover.jpg`, so WhatsApp and Instagram show the cover when the link is shared.
+3. **Check on a phone**: buy button opens checkout, gallery arrows scroll, free sample opens, countdown shows days left to 31 Dec, no sideways scroll.
+4. Show Suraj the live page before sharing it anywhere.
+
+### Price change on 1 Jan (or end the offer)
+In `index.html` replace the launch texts: `₹149` → `₹249`, remove `<s>₹249</s>`, and change the "Launch price till 31 December" section heading and line under it (e.g. "Price ₹249"). The countdown hides nothing by itself; after 31 Dec it shows 00, so remove the `<div class="timer">` block too. Change the payment page price at the same time.
+
+### Page sections (for reference)
+Sticky top bar with "Get the pack" → hero (cover, "Physics 2027 / Board Exams Pack", punch line, ₹149 ~~₹249~~ button) → "Answer aata hai, phir bhi marks kat-te hain?" with an answer sheet marked in red pen (½ per step, 2/2) → what's inside (14 chapters, 56 derivations, 69 solved examples, 45 board questions, 160 practice questions, 55 quick checks) → gallery of 6 real pages → all 14 chapters with page numbers and unit marks → 3-pass plan to 16 Feb → price card with countdown and free sample link → FAQ → final call to action → footer ("Independent study material. Not affiliated with CBSE or NCERT.") → sticky buy bar on phones.
+
+No testimonials on purpose. Add only real student messages later, with their permission.
+
+---
+
+## 5. Payment page copy (SuperProfile or any checkout)
 
 **Product name:** Physics 2027 Board Exams Pack (CBSE Class 12)
 
-**Short description (1–2 lines):**
-Complete CBSE Class 12 Physics for the 2027 board exam: all 14 chapters, every derivation in numbered steps with the marks each step earns, solved board questions and a practice sheet with answers. Instant PDF download.
+**Short description:** Complete CBSE Class 12 Physics for the 2027 board exam: all 14 chapters, every derivation in numbered steps with the marks each step earns, solved board questions and a practice sheet with answers. Instant PDF download.
 
 **What's inside:**
-- All **14 chapters** of the 2026-27 CBSE syllabus (NCERT order), 133 pages
-- **56 derivations**, written in numbered steps with **marks on every step**
-- **69 solved examples**, including "common trap" examples where most students lose marks
-- **45 board-style questions** solved the way examiners mark them
-- **160 practice questions** with a full answer key
-- **55 one-mark quick checks** with answers and reasons
+- All 14 chapters of the 2026-27 CBSE syllabus (NCERT order), 133 pages
+- 56 derivations in numbered steps with marks on every step
+- 69 solved examples, including "common trap" examples
+- 45 board-style questions solved the way examiners mark them
+- 160 practice questions with a full answer key
+- 55 one-mark quick checks with answers and reasons
 - "How marks are given", "Board tip" and "Common mistake" boxes in every chapter
-- One-page **chapter summary** for every chapter (night-before revision)
-- **Deleted topics left out**: built for the 2026-27 syllabus, so no time wasted
-- **Bonus:** Last 10 Minute Sheet (15 pages) for exam morning
-- Clickable chapter bookmarks; works on phone and prints cleanly on A4
+- One-page chapter summary for every chapter
+- Deleted topics left out (built for 2026-27)
+- Bonus: Last 10 Minute Sheet (15 pages)
+- Clickable chapter bookmarks; reads on phone, prints on A4
 
-**Who it is for:** CBSE Class 12 students writing the Physics board paper in 2027 (paper on 16 Feb 2027, theory 70 marks). Useful for state-board students on the NCERT syllabus too.
-
-**How to use it (3 passes):** learn (now to mid-January) → practise board questions and the practice sheet (to early February) → revise only summaries, common mistakes and the bonus sheet (last week).
-
-**FAQ (keep answers honest):**
-- *Is it a printed book?* No. It is a PDF, delivered instantly after payment. You can print it.
-- *Is it the latest syllabus?* Yes, built for the CBSE 2026-27 syllabus with the deleted topics removed. Always check doubts against your NCERT textbook.
-- *Does it guarantee marks?* No guarantee. It shows exactly what examiners look for so you write full-mark answers; the practice is up to you.
-- *Can I share it?* It is for your personal use. Please don't forward or upload it.
-- *Hindi medium?* The notes are in English (simple English).
+**FAQ (honest answers):**
+- *Printed book?* No, a PDF, delivered instantly after payment. You can print it.
+- *Latest syllabus?* Yes, CBSE 2026-27 with deleted topics removed. Match doubts with your NCERT textbook.
+- *Guaranteed marks?* No guarantee. It shows exactly what examiners look for; the practice is up to you.
+- *Share it?* Personal use only; please don't forward or upload it.
+- *Hindi?* Notes are in simple English.
+- *How do I get it?* Download link right after payment and on the email entered at checkout.
 
 ---
 
-## 4b. Landing page (ready)
+## 6. Launch flow
 
-- Live page (private until Suraj shares it): https://claude.ai/artifact/UoTRYwqJpVLVyVEApaF9kS
-- Sections: hero with cover and punch line · "Answer aata hai, phir bhi marks kat-te hain?" with a red-pen marked answer sheet · what's inside (stats) · page preview gallery · all 14 chapters with page numbers · 3-pass plan · launch price card with countdown to 31 Dec 11:59 PM IST · free sample link · FAQ · final CTA · sticky buy bar on phones.
-- **The buy button is switched off** ("Checkout opens soon") until the checkout link exists. When the SuperProfile product is live, put its checkout link in the page: in the script, `const BUY_URL = '';` → paste the link between the quotes and republish (read the artifact by its URL first, then publish to the same URL).
-- No testimonials on purpose. Add only real student messages later, with permission.
-- If Suraj prefers the page on SuperProfile's own product page, reuse the same copy and section order there.
-
-## 5. Where to put it live (suggested flow)
-
-1. **SuperProfile digital product** (creator already uses SuperProfile):
-   - Product type: digital product (PDF), price ₹149 (launch).
-   - Upload `Physics_Complete_Board_Pack.pdf` as the deliverable, `Physics_Pack_Cover.jpg` as the cover, previews as gallery images.
-   - Save as **draft first**, show Suraj the preview, publish only after Suraj says yes.
-2. **Free sample as lead magnet:** `Physics_Pack_Free_Sample.pdf` (Chapter 14 complete). Give it in DMs to people who comment, with the buy link as a second button.
-3. **Instagram reel + auto-DM:** reel on "why you lose marks in derivations" → comment "PHYSICS" → DM with two buttons: "Free Sample (Ch 14)" and "Full Pack ₹149". Follow gate on, 30 s delay, like the existing automations.
-4. **Already-live free sheet audience:** people who got the free "Last 10 Min Sheet" are warm leads; a follow-up DM/story can point them to the full pack.
+1. Payment product live as a **draft** → Suraj checks → publish.
+2. Paste the checkout link in `index.html` → upload to Prime Picker → Suraj checks on phone.
+3. Instagram reel with the hook line → comment "PHYSICS" → auto-DM with two buttons: "Free Sample (Ch 14)" (sample PDF link on the site) and "Full Pack ₹149" (landing page link). Follow gate on, 30 s delay, same style as the existing automations.
+4. People who already got the free Last 10 Min Sheet are warm leads: one story/DM pointing to the landing page.
+5. Bio link → landing page.
 
 ---
 
-## 6. Rules the new chat must follow
+## 7. Rules
 
 - Instagram captions never name Suraj or the YouTube channel.
-- No fake discounts, fake reviews, fake "1000+ students bought" or invented testimonials. Use real numbers only.
-- No marks guarantee or "95% pakka" claims.
-- Never type passwords or payment details; Suraj logs in himself.
-- Save drafts first; publish, price changes and payouts only with Suraj's OK.
-- Board date "16 Feb 2027": keep as stated by Suraj; re-check against the official CBSE date sheet when it is out.
+- No fake discounts, fake reviews, fake "1000+ students bought", invented testimonials or marks guarantees.
+- Never type passwords or payment details; Suraj logs in himself. Domain/hosting logins are Suraj's to enter.
+- Drafts first; publish, price changes and payouts only with Suraj's OK.
+- Board date "16 Feb 2027" is as stated by Suraj; re-check against the official CBSE date sheet when it is out and update the page if it changes.
+- The full PDF is never uploaded to the website or shared by a public link.
 
 ---
 
-## 7. Facts for quick reference
+## 8. Quick facts
 
 | | |
 |---|---|
-| Pages | 133 (cover, how-to, contents, 14 chapters on pp. 4–117, bonus pp. 118–133) |
-| Chapters | 14 (Electric Charges … Semiconductor Electronics) |
-| Derivations | 56 |
-| Solved examples | 69 |
-| Board-style questions | 45 |
-| Practice questions | 160 + answer key |
-| Quick checks | 55 |
+| Pages | 133 (cover, how-to, contents, chapters pp. 4–117, bonus pp. 118–133) |
+| Chapters | 14 · Derivations 56 · Solved examples 69 · Board questions 45 · Practice 160 + key · Quick checks 55 |
 | Bonus | Last 10 Minute Sheet, 15 pages |
 | Format | PDF, A4, 5 MB, chapter bookmarks |
 | Syllabus | CBSE 2026-27, deleted topics removed |
+| Price | ₹149 till 31 Dec 2026 → ₹249 |
