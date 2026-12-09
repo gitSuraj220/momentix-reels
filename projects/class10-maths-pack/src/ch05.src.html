@@ -1,0 +1,172 @@
+<!-- TITLE: Chapter 5 · Arithmetic Progressions -->
+<div class="op">
+ <svg class="bg" width="300" height="200" viewBox="0 0 300 200"><g fill="none" stroke="#7fe0cf" stroke-width="2.4"><rect x="30" y="150" width="30" height="30"/><rect x="80" y="120" width="30" height="60"/><rect x="130" y="90" width="30" height="90"/><rect x="180" y="60" width="30" height="120"/><rect x="230" y="30" width="30" height="150"/></g></svg>
+ <div class="no">CHAPTER 05 · UNIT II ALGEBRA</div>
+ <h1>Arithmetic<br>Progressions</h1>
+ <div class="chips"><span class="chip hot">Unit II (Algebra) carries 20 marks</span><span class="chip">NCERT Ch 5</span><span class="chip">Board 2027 · Paper on 17 Feb</span></div>
+</div>
+
+<div class="grid2">
+ <div class="card"><h4>In this chapter</h4><ol>
+  <li>What makes a list an AP; common difference $d$</li><li>$n$th term $a_n=a+(n-1)d$</li><li>$n$th term from the end</li><li>Sum of first $n$ terms $S_n$</li><li>Finding $a_n$ from $S_n$; word problems</li></ol></div>
+ <div class="card"><h4>Most asked in boards</h4><ul>
+  <li>Which term of an AP is a given number: 2 marks</li><li>Sum of first $n$ terms; given two sums find $S_n$: 5 marks</li><li>"How many terms give the sum…" (two answers)</li><li>Word problems: prizes, savings, logs, rows of plants</li></ul></div>
+</div>
+
+<h2><span class="sn">5.1</span>Arithmetic Progression</h2>
+<p>A list of numbers is an <span class="k">AP</span> if each term is obtained by adding the same number $d$ (the <span class="k">common difference</span>) to the previous term: $a,\ a+d,\ a+2d,\ \dots$. To check, see that $a_2-a_1=a_3-a_2=\dots$</p>
+<figure style="text-align:center;margin:1mm 0">
+ <svg width="600" height="95" viewBox="0 0 600 95">
+  <g font-size="16" font-weight="800" text-anchor="middle" fill="#12264d">
+   <rect x="20" y="30" width="80" height="44" rx="8" fill="#e6f5f2" stroke="#0e8f7e" stroke-width="1.5"/><text x="60" y="58">2</text>
+   <rect x="140" y="30" width="80" height="44" rx="8" fill="#e6f5f2" stroke="#0e8f7e" stroke-width="1.5"/><text x="180" y="58">7</text>
+   <rect x="260" y="30" width="80" height="44" rx="8" fill="#e6f5f2" stroke="#0e8f7e" stroke-width="1.5"/><text x="300" y="58">12</text>
+   <rect x="380" y="30" width="80" height="44" rx="8" fill="#e6f5f2" stroke="#0e8f7e" stroke-width="1.5"/><text x="420" y="58">17</text>
+   <text x="530" y="58" fill="#6b7385">…</text></g>
+  <g fill="none" stroke="#b7791f" stroke-width="1.8"><path d="M70 28 Q120 0 170 28"/><path d="M190 28 Q240 0 290 28"/><path d="M310 28 Q360 0 410 28"/></g>
+  <g font-size="12" font-weight="800" fill="#b7791f" text-anchor="middle"><text x="120" y="12">+5</text><text x="240" y="12">+5</text><text x="360" y="12">+5</text></g>
+  <text x="300" y="92" font-size="11" fill="#6b7385" text-anchor="middle">a = 2, d = 5 → aₙ = 2 + (n − 1) × 5</text>
+ </svg>
+ <figcaption>Fig 5.1 · An AP adds the same $d$ every step</figcaption>
+</figure>
+
+<h2><span class="sn">5.2</span>The $n$th Term</h2>
+<div class="grid2" style="margin-top:1mm">
+ <div class="fbox" style="margin:0"><span class="lab">From the start</span><span>$a_n=a+(n-1)d$</span></div>
+ <div class="fbox" style="margin:0"><span class="lab">From the end</span><span>$l-(n-1)d$ &nbsp;($l$ = last term)</span></div>
+</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 5.1 <span>2 marks · most asked</span></div><div class="bd">
+ Which term of the AP 3, 8, 13, 18, … is 78?
+ <div class="sol"><ol class="steps">
+  <li>$a=3$, $d=5$, $a_n=78$. <span class="mk">½</span></li>
+  <li>$3+(n-1)\times5=78\Rightarrow n-1=15\Rightarrow n=16$. <span class="mk">1½</span></li>
+ </ol><span class="ans">16th term</span></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 5.2 <span>2 marks</span></div><div class="bd">
+ The 3rd term of an AP is 5 and the 7th term is 9. Find the AP.
+ <div class="sol">$a+2d=5$ and $a+6d=9$. Subtract: $4d=4\Rightarrow d=1$, $a=3$. &nbsp;<span class="ans">3, 4, 5, 6, …</span></div>
+</div></div>
+
+<div class="call warn"><span class="t">Common mistake</span>For "is $x$ a term of the AP?", students stop after getting $n$. If $n$ is a fraction or negative, $x$ is <b>not</b> a term. Example: in 31, 28, 25, … $\ 31-3(n-1)=0$ gives $n=\frac{32}{3}$, so 0 is not a term.</div>
+
+<h2><span class="sn">5.3</span>Sum of First $n$ Terms</h2>
+<div class="grid2" style="margin-top:1mm">
+ <div class="fbox" style="margin:0"><span class="lab">Sum</span><span>$S_n=\dfrac n2\,[\,2a+(n-1)d\,]$</span></div>
+ <div class="fbox" style="margin:0"><span class="lab">If last term known</span><span>$S_n=\dfrac n2\,(a+l)$</span></div>
+</div>
+<div class="fbox"><span class="lab">Useful</span><span>$1+2+\dots+n=\dfrac{n(n+1)}2$ &nbsp;·&nbsp; $a_n=S_n-S_{n-1}$</span></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 5.3 <span>2 marks</span></div><div class="bd">
+ Find the sum of the first 22 terms of 8, 3, −2, …
+ <div class="sol">$a=8$, $d=-5$: $S_{22}=11\,[16+21\times(-5)]=11\times(-89)$ &nbsp;<span class="ans">$-979$</span></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 5.4 <span class="lvl">STANDARD</span><span>3 marks</span></div><div class="bd">
+ How many terms of the AP 24, 21, 18, … must be taken so that their sum is 78?
+ <div class="sol"><ol class="steps">
+  <li>$\dfrac n2[48+(n-1)(-3)]=78\Rightarrow n(51-3n)=156$ <span class="mk">1</span></li>
+  <li>$3n^2-51n+156=0\Rightarrow n^2-17n+52=0\Rightarrow(n-4)(n-13)=0$ <span class="mk">1</span></li>
+  <li>$n=4$ or $n=13$. Both work: terms 5 to 13 add up to 0. <span class="mk">1</span></li>
+ </ol><span class="ans">4 terms or 13 terms</span></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 5.5 <span class="lvl">STANDARD</span><span>2 marks</span></div><div class="bd">
+ The sum of the first $n$ terms of an AP is $S_n=4n-n^2$. Find the first term, the common difference and the $n$th term.
+ <div class="sol">$a_1=S_1=3$; $S_2=4$, so $a_2=4-3=1$ and $d=-2$. $\ a_n=3+(n-1)(-2)$ &nbsp;<span class="ans">$a=3$, $d=-2$, $a_n=5-2n$</span></div>
+</div></div>
+
+<div class="call exam"><span class="t">How marks are given · sum questions</span>Write the correct formula (½) · substitute $a$, $d$, $n$ with signs (½–1) · simplify correctly (1) · answer (½). A wrong sign of $d$ loses everything after it, so write $d=a_2-a_1$ as a separate line.</div>
+
+<h2><span class="sn">5.4</span>Word Problems</h2>
+<div class="ex"><div class="hd">SOLVED EXAMPLE 5.6 · PRIZES <span>3 marks</span></div><div class="bd">
+ A sum of ₹700 is to be used for seven prizes. Each prize is ₹20 less than the one before it. Find each prize.
+ <div class="sol"><ol class="steps">
+  <li>Prizes form an AP with $d=-20$, $n=7$, $S_7=700$. <span class="mk">½</span></li>
+  <li>$\dfrac72[2a+6\times(-20)]=700\Rightarrow2a-120=200\Rightarrow a=160$ <span class="mk">1½</span></li>
+  <li>Prizes: ₹160, 140, 120, 100, 80, 60, 40. <span class="mk">1</span></li>
+ </ol></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 5.7 · COUNTING <span>2 marks</span></div><div class="bd">
+ How many three-digit numbers are divisible by 7?
+ <div class="sol">First is 105, last is 994, $d=7$: $994=105+(n-1)\times7\Rightarrow n-1=127$. &nbsp;<span class="ans">128 numbers</span></div>
+</div></div>
+
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ The next term of the AP $\sqrt2,\ \sqrt8,\ \sqrt{18},\ \dots$ is:
+ <div class="mcq"><span>(a) $\sqrt{24}$</span><span>(b) $\sqrt{28}$</span><span>(c) $\sqrt{32}$</span><span>(d) $\sqrt{36}$</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (c). The terms are $\sqrt2,\ 2\sqrt2,\ 3\sqrt2$, so $d=\sqrt2$ and the next is $4\sqrt2=\sqrt{32}$.</div>
+</div>
+
+<div class="card" style="margin-top:3mm;border-color:#f3dca8;background:var(--amber-l)"><h4 style="color:var(--amber)">Exam-day list · what to know from this chapter</h4>
+ <div class="mcq" style="font-size:8.8pt"><span>✓ $d=a_2-a_1$ with its sign</span><span>✓ $a_n=a+(n-1)d$; from end $l-(n-1)d$</span><span>✓ "Is it a term?": $n$ must be a natural number</span><span>✓ $S_n=\frac n2[2a+(n-1)d]=\frac n2(a+l)$</span><span>✓ $a_n=S_n-S_{n-1}$</span><span>✓ Quadratic in $n$: check both answers</span></div>
+</div>
+
+<div class="sec-banner" style="margin-top:3mm">CHAPTER SUMMARY <span>Read this the night before the exam</span></div>
+<table class="sum">
+ <tr><th style="width:30%">Result</th><th>Formula / fact</th><th style="width:34%">Remember</th></tr>
+ <tr><td>Common difference</td><td>$d=a_{k+1}-a_k$</td><td>Can be negative or zero</td></tr>
+ <tr><td>$n$th term</td><td>$a_n=a+(n-1)d$</td><td>$n$ is a natural number</td></tr>
+ <tr><td>$n$th term from end</td><td>$l-(n-1)d$</td><td>Or reverse the AP</td></tr>
+ <tr><td>Sum</td><td>$S_n=\frac n2[2a+(n-1)d]$</td><td>Or $\frac n2(a+l)$</td></tr>
+ <tr><td>Term from sums</td><td>$a_n=S_n-S_{n-1}$</td><td>$a_1=S_1$</td></tr>
+ <tr><td>First $n$ naturals</td><td>$\frac{n(n+1)}2$</td><td>First $n$ odd numbers: $n^2$</td></tr>
+ <tr><td>Three terms in AP</td><td>$a-d,\ a,\ a+d$</td><td>Sum $=3a$</td></tr>
+</table>
+
+<div class="sec-banner" style="margin-top:3mm">BOARD QUESTIONS <span>Solved the way examiners mark them</span></div>
+<div class="pyq"><span class="tag">BOARD-STYLE · 2 MARKS</span>Find the sum of all odd numbers between 0 and 50.
+ <div class="sol"><ol class="steps">
+  <li>1, 3, 5, …, 49: $a=1$, $d=2$, $l=49$, so $n=25$. <span class="mk">1</span></li>
+  <li>$S_{25}=\frac{25}2(1+49)=625$. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+<div class="pyq"><span class="tag">BOARD-STYLE · 5 MARKS</span><span class="lvl">STANDARD</span> The sum of the first 7 terms of an AP is 49 and the sum of the first 17 terms is 289. Find the sum of the first $n$ terms.
+ <div class="sol"><ol class="steps">
+  <li>$S_7=\frac72(2a+6d)=49\Rightarrow a+3d=7$. <span class="mk">1½</span></li>
+  <li>$S_{17}=\frac{17}2(2a+16d)=289\Rightarrow a+8d=17$. <span class="mk">1½</span></li>
+  <li>Subtract: $5d=10\Rightarrow d=2$, $a=1$. <span class="mk">1</span></li>
+  <li>$S_n=\frac n2[2+(n-1)2]=n^2$. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>200 logs are stacked: 20 in the bottom row, 19 in the next, 18 in the next, and so on. In how many rows are they placed, and how many logs are in the top row?
+ <div class="sol"><ol class="steps">
+  <li>$\frac n2[40+(n-1)(-1)]=200\Rightarrow n(41-n)=400\Rightarrow n^2-41n+400=0$. <span class="mk">1</span></li>
+  <li>$(n-16)(n-25)=0$. $n=25$ gives a negative top row ($20-24=-4$), so $n=16$. <span class="mk">1½</span></li>
+  <li>Top row: $20-15=5$ logs. <span class="mk">½</span></li>
+ </ol></div>
+</div>
+
+<div class="sec-banner" style="margin-top:3mm">PRACTICE SHEET <span>Try first · answers at the bottom</span></div>
+<ol class="prac">
+ <li><span class="m">1 mark</span>Find the common difference of 3, 1, −1, −3, …</li>
+ <li><span class="m">1 mark</span>Find the 30th term of 10, 7, 4, …</li>
+ <li><span class="m">1 mark</span>Find the sum of the first 15 multiples of 8.</li>
+ <li><span class="m">1 mark</span>Find $2+4+6+\dots+200$.</li>
+ <li><span class="m">2 marks</span>Is −150 a term of the AP 11, 8, 5, …?</li>
+ <li><span class="m">2 marks</span>Which term of 21, 18, 15, … is −81?</li>
+ <li><span class="m">2 marks</span>Find the 11th term from the last of 10, 7, 4, …, −62.</li>
+ <li><span class="m">2 marks</span>In an AP, $a=5$, $d=3$ and $a_n=50$. Find $n$ and $S_n$.</li>
+ <li><span class="m">3 marks</span>If $S_n=3n^2+5n$, find $a_n$ and the 25th term. <span class="lvl">STANDARD</span></li>
+ <li><span class="m">3 marks</span>The 17th term of an AP exceeds its 10th term by 7. Find the common difference.</li>
+ <li><span class="m">3 marks</span>Find three numbers in AP whose sum is 15 and product is 80.</li>
+ <li><span class="m">3 marks</span>Ravi saves ₹5 in week 1 and increases his savings by ₹1.75 every week. In which week will his weekly saving be ₹20.75?</li>
+</ol>
+
+<div class="sec-banner" style="background:var(--navy);margin-top:3mm">ANSWER KEY <span>Check your working, not only the number</span></div>
+<div class="key">
+ <p><b>1.</b> $-2$</p>
+ <p><b>2.</b> $-77$</p>
+ <p><b>3.</b> $8\times120=960$</p>
+ <p><b>4.</b> $2\times5050=10100$</p>
+ <p><b>5.</b> No: $n-1=\frac{161}3$ is not whole</p>
+ <p><b>6.</b> 35th term</p>
+ <p><b>7.</b> $-62+30=-32$</p>
+ <p><b>8.</b> $n=16$, $S_{16}=440$</p>
+ <p><b>9.</b> $a_n=6n+2$; $a_{25}=152$</p>
+ <p><b>10.</b> $7d=7\Rightarrow d=1$</p>
+ <p><b>11.</b> 2, 5, 8 (or 8, 5, 2)</p>
+ <p><b>12.</b> $5+(n-1)1.75=20.75\Rightarrow n=10$: week 10</p>
+</div>
