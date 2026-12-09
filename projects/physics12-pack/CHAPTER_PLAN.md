@@ -24,7 +24,8 @@ About 120 pages in all, plus a cover, contents page and the free 10-minute sheet
 ## Deleted from the 2026-27 syllabus — do NOT include
 
 - Potentiometer and meter bridge (Ch 3)
-- Cyclotron (Ch 4)
+- Cyclotron, velocity selector, toroid, magnetic moment of a revolving electron (Ch 4); solenoid only qualitative
+- Ch 5: bar magnet as solenoid and dipole in a field are qualitative only; Curie law, Curie temperature, hysteresis, permanent magnets and electromagnets deleted
 - Earth's magnetism / magnetic elements (Ch 5)
 - Radioactivity and decay laws (Ch 13)
 - Logic gates (Ch 14)
