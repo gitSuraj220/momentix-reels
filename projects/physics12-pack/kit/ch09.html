@@ -1,0 +1,509 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script><script src="katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="pack.css">
+</head><body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 9 · Ray Optics and Optical Instruments</span></div>
+<div class="edge"></div>
+
+<div class="op">
+ <svg class="bg" width="300" height="200" viewBox="0 0 300 200"><g fill="none" stroke="#7fe0cf" stroke-width="2.2">
+  <path d="M150 20 Q120 100 150 180 Q180 100 150 20 Z"/>
+  <path d="M10 60 H150 L250 100 M10 100 H250 M10 140 H150 L250 100"/>
+ </g></svg>
+ <div class="no">CHAPTER 09 · UNIT VI OPTICS</div>
+ <h1>Ray Optics and<br>Optical Instruments</h1>
+ <div class="chips"><span class="chip hot">Units V–VI carry 18 marks</span><span class="chip">NCERT Ch 9</span><span class="chip">Board 2027 · Paper on 16 Feb</span></div>
+</div>
+
+<div class="grid2">
+ <div class="card"><h4>In this chapter</h4><ol>
+  <li>Spherical mirrors and the mirror equation</li><li>Refraction, Snell's law and TIR</li><li>Refraction at spherical surfaces; lenses</li><li>Power; lenses in contact</li><li>Prism and minimum deviation</li><li>Microscope and telescope</li></ol></div>
+ <div class="card"><h4>Most asked in boards</h4><ul>
+  <li>Mirror equation and lens formula (derivations)</li><li>Lens maker's formula; lenses in contact</li><li>Prism formula at minimum deviation</li><li>Magnifying power of microscope and telescope</li></ul></div>
+</div>
+
+<h2><span class="sn">9.1</span>Spherical Mirrors</h2>
+<div class="fig">
+ <div style="flex:1">
+  <p>The centre of a mirror's surface is the <span class="k">pole</span> P. The centre of the sphere it is part of is the <span class="k">centre of curvature</span> C, and PC is the radius $R$. Rays parallel to the principal axis meet (or seem to come from) the <span class="k">focus</span> F, at focal length $f$ from P.</p>
+  <p><span class="k">Cartesian sign convention:</span> measure every distance from the pole (or optical centre). Distances in the direction of the incident light are +, against it −. Heights above the axis are +, below −.</p>
+ </div>
+ <figure><svg width="225" height="116" viewBox="0 0 225 116"><defs><marker id="g1n" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#12264d"/></marker><marker id="g1m" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="5.6" refY="4.0" orient="auto"><path d="M0 0 L8 4.0 L0 8 Z" fill="#6b7385"/></marker></defs><line x1="8.0" y1="60.0" x2="222.0" y2="60.0" stroke="#c9d1e0" stroke-width="1.2"/><path d="M170 15 A120 120 0 0 1 170 105" fill="none" stroke="#12264d" stroke-width="2.4"/><text x="176.0" y="64.0" font-size="10" fill="#12264d" font-weight="800" text-anchor="start">P</text><line x1="30.0" y1="60.0" x2="30.0" y2="34.0" stroke="#0e8f7e" stroke-width="2.4" marker-end="url(#g1n)"/><text x="22.0" y="30.0" font-size="8" fill="#6b7385" font-weight="700" text-anchor="start">object</text><line x1="60.0" y1="40.0" x2="120.0" y2="40.0" stroke="#6b7385" stroke-width="1.3" marker-end="url(#g1m)"/><text x="64.0" y="34.0" font-size="8" fill="#6b7385" font-weight="700" text-anchor="start">incident light</text><line x1="150.0" y1="80.0" x2="200.0" y2="80.0" stroke="#12264d" stroke-width="1.3" marker-end="url(#g1m)"/><text x="186.0" y="94.0" font-size="13" fill="#12264d" font-weight="800" text-anchor="middle">+</text><line x1="140.0" y1="80.0" x2="90.0" y2="80.0" stroke="#12264d" stroke-width="1.3" marker-end="url(#g1m)"/><text x="100.0" y="94.0" font-size="13" fill="#12264d" font-weight="800" text-anchor="middle">−</text><line x1="212.0" y1="60.0" x2="212.0" y2="30.0" stroke="#12264d" stroke-width="1.3" marker-end="url(#g1m)"/><text x="218.0" y="36.0" font-size="11" fill="#12264d" font-weight="800" text-anchor="start">+</text><line x1="212.0" y1="60.0" x2="212.0" y2="90.0" stroke="#12264d" stroke-width="1.3" marker-end="url(#g1m)"/><text x="218.0" y="92.0" font-size="11" fill="#12264d" font-weight="800" text-anchor="start">−</text><text x="112.0" y="112.0" font-size="8.5" fill="#6b7385" font-weight="700" text-anchor="middle">distances from P</text></svg><figcaption>Fig 9.1 · Sign convention (light from the left)</figcaption></figure>
+</div>
+<div class="ex"><div class="hd">DERIVATION · RELATION BETWEEN f AND R <span>2 marks</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>A ray parallel to the axis strikes a concave mirror at M. CM is the normal, so the angle of incidence $\theta$ equals $\angle$MCP.</li>
+  <li><span class="mk">½</span>The reflected ray passes through F, and $\angle$MFP $=2\theta$.</li>
+  <li><span class="mk">½</span>For a small aperture, $\tan\theta\approx\theta=\dfrac{MN}{CP}$ and $\tan2\theta\approx2\theta=\dfrac{MN}{FP}$, where N is the foot of the perpendicular from M.</li>
+  <li><span class="mk">½</span>So $\dfrac{MN}{FP}=2\,\dfrac{MN}{CP}$, i.e. $FP=\dfrac{CP}{2}$.</li>
+ </ol>
+ <figure style="text-align:center"><svg width="225" height="92" viewBox="0 0 225 92"><defs><marker id="g2n" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#12264d"/></marker><marker id="g2t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0e8f7e"/></marker></defs><line x1="6.0" y1="70.0" x2="215.0" y2="70.0" stroke="#c9d1e0" stroke-width="1.2"/><polyline points="187.0,9.0 188.3,11.9 189.5,14.8 190.6,17.7 191.7,20.7 192.7,23.6 193.6,26.6 194.5,29.7 195.3,32.7 196.0,35.7 196.7,38.8 197.3,41.9 197.9,45.0 198.4,48.1 198.8,51.2 199.2,54.3 199.5,57.4 199.7,60.6 199.9,63.7 200.0,66.9 200.0,70.0 200.0,73.1 199.9,76.3 199.7,79.4 199.5,82.6 199.2,85.7 198.8,88.8 198.4,91.9 197.9,95.0 197.3,98.1 196.7,101.2 196.0,104.3 195.3,107.3 194.5,110.3 193.6,113.4 192.7,116.4 191.7,119.3 190.6,122.3 189.5,125.2 188.3,128.1 187.0,131.0" fill="none" stroke="#12264d" stroke-width="2.4"/><line x1="10.0" y1="30.0" x2="194.6" y2="30.0" stroke="#0e8f7e" stroke-width="1.8"/><line x1="87.1" y1="30.0" x2="95.1" y2="30.0" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g2t)"/><line x1="194.6" y1="30.0" x2="127.8" y2="70.0" stroke="#0e8f7e" stroke-width="1.8"/><line x1="166.3" y1="46.9" x2="159.5" y2="51.0" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g2t)"/><line x1="50.0" y1="70.0" x2="194.6" y2="30.0" stroke="#6b7385" stroke-width="1.1" stroke-dasharray="4 3"/><circle cx="50" cy="70" r="2.4" fill="#12264d"/><text x="47.0" y="84.0" font-size="10" fill="#12264d" font-weight="800" text-anchor="start">C</text><circle cx="125" cy="70" r="2.4" fill="#12264d"/><text x="122.0" y="84.0" font-size="10" fill="#12264d" font-weight="800" text-anchor="start">F</text><circle cx="200" cy="70" r="2.4" fill="#12264d"/><text x="197.0" y="84.0" font-size="10" fill="#12264d" font-weight="800" text-anchor="start">P</text><text x="192.6" y="24.0" font-size="10" fill="#12264d" font-weight="800" text-anchor="end">M</text><text x="74.0" y="66.0" font-size="11" fill="#b7791f" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">θ</text><text x="178.6" y="46.0" font-size="11" fill="#b7791f" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">θ</text><text x="172.6" y="26.0" font-size="11" fill="#b7791f" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">θ</text></svg><figcaption>Fig 9.2 · Paraxial ray on a concave mirror</figcaption></figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$f=\dfrac R2$ &nbsp;(for both concave and convex mirrors)</span></div>
+</div></div>
+<div class="call tip"><span class="t">Board tip</span>A plane mirror has $R=\infty$, so $f=\infty$. It forms a virtual, erect image of the same size, as far behind the mirror as the object is in front.</div>
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ A concave mirror of focal length 15 cm in air is placed under water. Its focal length becomes:
+ <div class="mcq"><span>(a) 15 cm</span><span>(b) 20 cm</span><span>(c) 11.25 cm</span><span>(d) infinite</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (a). $f=R/2$ depends only on the shape. Reflection does not depend on the medium (a lens would change).</div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">1</span></div>
+</div>
+
+<!-- ===================== PAGE 2 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 9 · Ray Optics and Optical Instruments</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">9.2</span>Mirror Equation and Magnification</h2>
+<p>An object AB stands at distance $u$ from a concave mirror, and its image A′B′ forms at distance $v$. We find the relation between $u$, $v$ and $f$.</p>
+<div class="ex"><div class="hd">DERIVATION · MIRROR EQUATION <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>Draw two rays from A: one parallel to the axis, reflected through F; one to the pole P, reflected at an equal angle. They meet at A′ (figure).</li>
+  <li><span class="mk">½</span>Triangles A′B′F and MNF are similar (MN ≈ BA for a small aperture): $\dfrac{B'A'}{BA}=\dfrac{B'F}{FP}$.</li>
+  <li><span class="mk">½</span>Triangles A′B′P and ABP are similar: $\dfrac{B'A'}{BA}=\dfrac{B'P}{BP}$.</li>
+  <li><span class="mk">½</span>So $\dfrac{B'P-FP}{FP}=\dfrac{B'P}{BP}$.</li>
+  <li><span class="mk">½</span>Signs: $B'P=-v$, $FP=-f$, $BP=-u$, which gives $\dfrac vf-1=\dfrac vu$.</li>
+  <li><span class="mk">½</span>Dividing by $v$: $\dfrac1f-\dfrac1v=\dfrac1u$.</li>
+ </ol>
+ <figure style="text-align:center"><svg width="225" height="112" viewBox="0 0 225 112"><defs><marker id="g3t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0e8f7e"/></marker><marker id="g3n" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#12264d"/></marker><marker id="g3r" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#c53030"/></marker></defs><line x1="6.0" y1="66.0" x2="218.0" y2="66.0" stroke="#c9d1e0" stroke-width="1.2"/><polyline points="185.9,7.2 187.7,9.8 189.4,12.4 191.1,15.1 192.6,17.8 194.1,20.6 195.5,23.4 196.8,26.3 198.0,29.2 199.1,32.1 200.1,35.1 201.0,38.1 201.9,41.1 202.6,44.2 203.2,47.3 203.8,50.4 204.2,53.5 204.6,56.6 204.8,59.7 205.0,62.9 205.0,66.0 205.0,69.1 204.8,72.3 204.6,75.4 204.2,78.5 203.8,81.6 203.2,84.7 202.6,87.8 201.9,90.9 201.0,93.9 200.1,96.9 199.1,99.9 198.0,102.8 196.8,105.7 195.5,108.6 194.1,111.4 192.6,114.2 191.1,116.9 189.4,119.6 187.7,122.2 185.9,124.8" fill="none" stroke="#12264d" stroke-width="2.4"/><line x1="65.0" y1="66.0" x2="65.0" y2="36.0" stroke="#12264d" stroke-width="2.4" marker-end="url(#g3n)"/><line x1="127.2" y1="66.0" x2="127.2" y2="82.7" stroke="#c53030" stroke-width="2.4" marker-end="url(#g3r)"/><line x1="65.0" y1="36.0" x2="200.4" y2="36.0" stroke="#0e8f7e" stroke-width="1.5"/><line x1="126.7" y1="36.0" x2="134.7" y2="36.0" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g3t)"/><line x1="200.4" y1="36.0" x2="127.2" y2="82.7" stroke="#0e8f7e" stroke-width="1.5"/><line x1="176.2" y1="51.4" x2="169.4" y2="55.7" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g3t)"/><line x1="65.0" y1="36.0" x2="205.0" y2="66.0" stroke="#b7791f" stroke-width="1.4"/><line x1="129.1" y1="49.7" x2="137.0" y2="51.4" stroke="#b7791f" stroke-width="1.6" marker-end="url(#g3t)"/><line x1="205.0" y1="66.0" x2="127.2" y2="82.7" stroke="#b7791f" stroke-width="1.4"/><line x1="200.4" y1="36.0" x2="200.4" y2="66.0" stroke="#6b7385" stroke-width="1" stroke-dasharray="3 2"/><circle cx="105" cy="66" r="2.3" fill="#12264d"/><text x="107.0" y="61.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="start">C</text><circle cx="155" cy="66" r="2.3" fill="#12264d"/><text x="157.0" y="61.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="start">F</text><circle cx="205" cy="66" r="2.3" fill="#12264d"/><text x="207.0" y="79.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="start">P</text><text x="61.0" y="32.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="end">A</text><text x="61.0" y="78.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="end">B</text><text x="124.2" y="93.7" font-size="9.5" fill="#c53030" font-weight="800" text-anchor="end">A′</text><text x="130.2" y="62.0" font-size="9.5" fill="#c53030" font-weight="800" text-anchor="start">B′</text><text x="203.4" y="32.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="start">M</text><text x="198.4" y="78.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="end">N</text></svg><figcaption>Fig 9.3 · Real image by a concave mirror (object beyond C)</figcaption></figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\dfrac1v+\dfrac1u=\dfrac1f$ &nbsp;(mirror equation)</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>Ray diagram (½) · the two pairs of similar triangles (1) · equating the ratios (½) · signs put in correctly (½) · final equation (½). Drawing the image on the wrong side of C, or as erect, loses the diagram mark.</div>
+<div class="fbox"><span class="lab">Magnification</span><span>$m=\dfrac{h'}{h}=-\dfrac vu$ &nbsp;($m\lt0$: real, inverted; $m\gt0$: virtual, erect)</span></div>
+<table>
+ <tr><th style="width:26%">Object (concave mirror)</th><th style="width:30%">Image at</th><th>Nature and size</th></tr>
+ <tr><td>At infinity</td><td>F</td><td>Real, inverted, point-sized</td></tr>
+ <tr><td>Beyond C</td><td>Between F and C</td><td>Real, inverted, diminished</td></tr>
+ <tr><td>At C</td><td>At C</td><td>Real, inverted, same size</td></tr>
+ <tr><td>Between C and F</td><td>Beyond C</td><td>Real, inverted, magnified</td></tr>
+ <tr><td>At F</td><td>At infinity</td><td>Real, inverted, highly magnified</td></tr>
+ <tr><td>Between F and P</td><td>Behind the mirror</td><td>Virtual, erect, magnified</td></tr>
+</table>
+<div class="call warn"><span class="t">Common mistake</span>Putting $u=+25$ cm for a real object. With light from the left, a real object is always on the left, so $u$ is <b>negative</b>. Put the sign of $f$ in too: $f\lt0$ for a concave mirror.</div>
+
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ For any position of a real object, a convex mirror forms an image that is:
+ <div class="mcq"><span>(a) real and inverted</span><span>(b) virtual, erect, diminished</span><span>(c) virtual and magnified</span><span>(d) at infinity</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (b). With $f\gt0$ and $u\lt0$, $\dfrac1v=\dfrac1f-\dfrac1u\gt0$, so $v\gt0$ (behind the mirror) and $0\lt m\lt1$.</div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">2</span></div>
+</div>
+
+<!-- ===================== PAGE 3 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 9 · Ray Optics and Optical Instruments</span></div>
+<div class="edge"></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 9.1 <span>2 marks</span></div><div class="bd">
+ A 2.0 cm tall object stands 25 cm in front of a concave mirror of focal length 15 cm. Find the position, size and nature of the image.
+ <div class="sol">$u=-25$ cm, $f=-15$ cm. &nbsp; $\dfrac1v=\dfrac1f-\dfrac1u=-\dfrac1{15}+\dfrac1{25}=-\dfrac{2}{75}$, so $v=-37.5$ cm.<br>$m=-\dfrac vu=-\dfrac{-37.5}{-25}=-1.5$, &nbsp; $h'=-3.0$ cm.<br>
+ <span class="ans">37.5 cm in front of the mirror; 3.0 cm tall; real, inverted, magnified</span></div>
+</div></div>
+
+
+<h2><span class="sn">9.3</span>Refraction</h2>
+<p>When light passes from one medium into another, it bends at the boundary. <span class="k">Snell's law:</span> the incident ray, the refracted ray and the normal lie in one plane, and</p>
+<div class="fbox"><span class="lab">Snell's law</span><span>$n_1\sin i=n_2\sin r,\qquad n_{21}=\dfrac{n_2}{n_1}=\dfrac{v_1}{v_2}$</span></div>
+<ul class="pts">
+ <li>Going into a denser medium ($n_2\gt n_1$), the ray bends <b>towards</b> the normal; into a rarer medium, <b>away</b> from it.</li>
+ <li>The <b>frequency</b> does not change on refraction; the speed and the wavelength do.</li>
+</ul>
+<div class="call tip"><span class="t">Board tip</span><b>Apparent depth:</b> seen from above, an object under water looks raised. Near the normal, $n=\dfrac{\text{real depth}}{\text{apparent depth}}$. A 2.0 m deep pool ($n=4/3$) looks only $2.0/(4/3)=1.5$ m deep.</div>
+
+<h2><span class="sn">9.4</span>Total Internal Reflection</h2>
+<div class="fig">
+ <div style="flex:1">
+  <p>When light goes from a denser to a rarer medium, the angle of refraction is larger than the angle of incidence. At the <span class="k">critical angle</span> $i_c$, the refracted ray grazes the surface ($r=90^\circ$). For $i\gt i_c$ no light is refracted: it is all reflected. This is <span class="k">total internal reflection (TIR)</span>.</p>
+  <div class="fbox"><span class="lab">Critical angle</span><span>$\sin i_c=\dfrac{1}{n}$ &nbsp;(denser medium to air)</span></div>
+ </div>
+ <figure><svg width="225" height="116" viewBox="0 0 225 116"><defs><marker id="g4t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0e8f7e"/></marker><marker id="g4r" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#c53030"/></marker><marker id="g4o" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b7791f"/></marker></defs><rect x="4" y="44" width="218" height="70" fill="#eef3fb"/><line x1="4.0" y1="44.0" x2="222.0" y2="44.0" stroke="#12264d" stroke-width="1.4"/><text x="8.0" y="22.0" font-size="8.5" fill="#6b7385" font-weight="700" text-anchor="start">air (rarer)</text><text x="128.0" y="108.0" font-size="8.5" fill="#6b7385" font-weight="700" text-anchor="middle">glass (denser)</text><line x1="196.0" y1="104.0" x2="176.5" y2="44.0" stroke="#0e8f7e" stroke-width="1.6"/><line x1="187.1" y1="76.7" x2="184.7" y2="69.1" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g4t)"/><line x1="176.5" y1="44.0" x2="158.9" y2="10.3" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g4t)"/><line x1="176.5" y1="30.0" x2="176.5" y2="58.0" stroke="#6b7385" stroke-width="0.9" stroke-dasharray="2 2"/><line x1="196.0" y1="104.0" x2="142.3" y2="44.0" stroke="#b7791f" stroke-width="1.6"/><line x1="170.5" y1="75.5" x2="165.2" y2="69.5" stroke="#b7791f" stroke-width="1.6" marker-end="url(#g4o)"/><line x1="142.3" y1="44.0" x2="98.3" y2="44.0" stroke="#b7791f" stroke-width="1.8" marker-end="url(#g4o)"/><line x1="142.3" y1="30.0" x2="142.3" y2="58.0" stroke="#6b7385" stroke-width="0.9" stroke-dasharray="2 2"/><line x1="196.0" y1="104.0" x2="92.1" y2="44.0" stroke="#c53030" stroke-width="1.6"/><line x1="144.0" y1="74.0" x2="137.1" y2="70.0" stroke="#c53030" stroke-width="1.6" marker-end="url(#g4r)"/><line x1="92.1" y1="44.0" x2="8.9" y2="92.0" stroke="#c53030" stroke-width="1.6" marker-end="url(#g4r)"/><line x1="92.1" y1="30.0" x2="92.1" y2="58.0" stroke="#6b7385" stroke-width="0.9" stroke-dasharray="2 2"/><circle cx="196" cy="104" r="3" fill="#12264d"/><text x="150.0" y="12.0" font-size="8.5" fill="#0e8f7e" font-weight="700" text-anchor="end">refracted</text><text x="8.0" y="40.0" font-size="8.5" fill="#b7791f" font-weight="700" text-anchor="start">grazing (i = i<tspan font-size="6.5" dy="2">c</tspan>)</text><text x="8.0" y="108.0" font-size="8.5" fill="#c53030" font-weight="700" text-anchor="start">TIR (i > i<tspan font-size="6.5" dy="2">c</tspan>)</text></svg><figcaption>Fig 9.4 · Refraction, grazing ray and TIR</figcaption></figure>
+</div>
+<div class="call tip"><span class="t">Board tip</span>Both conditions are needed for TIR: light must go from a <b>denser to a rarer</b> medium, and the angle of incidence must be <b>greater than the critical angle</b>.</div>
+<div class="fig">
+ <div style="flex:1">
+  <p><span class="k">Optical fibres</span> are thin glass or plastic threads. A core of higher refractive index is covered by a cladding of lower index. Light entering one end meets the core–cladding boundary at more than the critical angle, so it is totally reflected again and again and reaches the far end with very little loss. Fibres carry telephone and internet signals and are used in medical endoscopes.</p>
+  <p><span class="k">Totally reflecting prisms</span> (right-angled, 45°–90°–45°) use TIR to turn light through 90° or 180°, as in periscopes and binoculars.</p>
+ </div>
+ <figure><svg width="225" height="80" viewBox="0 0 225 80"><defs><marker id="g5t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0e8f7e"/></marker></defs><rect x="6" y="22" width="212" height="40" rx="4" fill="#e6f5f2" stroke="#0e8f7e" stroke-width="1.2"/><rect x="6" y="30" width="212" height="24" fill="#eef3fb" stroke="#12264d" stroke-width="1"/><polyline points="6,46 40,30 80,54 120,30 160,54 200,30 218,39" fill="none" stroke="#c53030" stroke-width="1.6"/><line x1="94.9" y1="45.1" x2="101.7" y2="41.0" stroke="#c53030" stroke-width="1.6" marker-end="url(#g5t)"/><text x="112.0" y="16.0" font-size="8.5" fill="#0e8f7e" font-weight="700" text-anchor="middle">cladding (lower n)</text><text x="112.0" y="76.0" font-size="8.5" fill="#12264d" font-weight="700" text-anchor="middle">core (higher n)</text></svg><figcaption>Fig 9.5 · Light guided by TIR in a fibre</figcaption></figure>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">3</span></div>
+</div>
+
+<!-- ===================== PAGE 4 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 9 · Ray Optics and Optical Instruments</span></div>
+<div class="edge"></div>
+
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ Light goes from glass ($n=1.5$) into water ($n=1.33$). Can it be totally reflected, and if so, what is the critical angle?
+ <div class="mcq"><span>(a) No, water is denser</span><span>(b) Yes, $i_c\approx62^\circ$</span><span>(c) Yes, $i_c\approx42^\circ$</span><span>(d) Yes, $i_c\approx49^\circ$</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (b). Glass is denser than water. In general $\sin i_c=\dfrac{n_{\text{rarer}}}{n_{\text{denser}}}=\dfrac{1.33}{1.5}=0.887$.</div>
+</div>
+<h2><span class="sn">9.5</span>Refraction at a Spherical Surface</h2>
+<p>A spherical surface of radius $R$ separates two media, $n_1$ on the left and $n_2$ on the right. A point object O on the axis forms an image I. We use small-aperture (paraxial) rays.</p>
+<div class="ex"><div class="hd">DERIVATION · REFRACTION AT A CONVEX SURFACE <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>A ray from O meets the surface at N and refracts towards I. NC is the normal. Let the ray ON, the normal CN and the ray NI make angles $\alpha$, $\beta$, $\gamma$ with the axis (figure).</li>
+  <li><span class="mk">½</span>From the triangles: angle of incidence $i=\alpha+\beta$; angle of refraction $r=\beta-\gamma$.</li>
+  <li><span class="mk">½</span>For small angles Snell's law becomes $n_1i=n_2r$, so $n_1(\alpha+\beta)=n_2(\beta-\gamma)$.</li>
+  <li><span class="mk">½</span>With M the pole, $\alpha\approx\dfrac{MN}{OM}$, $\beta\approx\dfrac{MN}{MC}$, $\gamma\approx\dfrac{MN}{MI}$.</li>
+  <li><span class="mk">½</span>Cancelling MN: $\dfrac{n_1}{OM}+\dfrac{n_2}{MI}=\dfrac{n_2-n_1}{MC}$.</li>
+  <li><span class="mk">½</span>Signs: $OM=-u$, $MI=+v$, $MC=+R$, giving the result.</li>
+ </ol>
+ <figure style="text-align:center"><svg width="225" height="124" viewBox="0 0 225 124"><defs><marker id="g6t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0e8f7e"/></marker></defs><path d="M82 4 L222 4 L222 120 L82 120 Z" fill="none"/><polygon points="96.4,117.0 94.8,115.1 93.4,113.1 92.0,111.1 90.6,109.1 89.4,107.0 88.2,104.9 87.1,102.7 86.1,100.5 85.1,98.2 84.2,95.9 83.4,93.6 82.7,91.3 82.1,88.9 81.5,86.6 81.1,84.2 80.7,81.7 80.4,79.3 80.2,76.9 80.0,74.4 80.0,72.0 80.0,69.6 80.2,67.1 80.4,64.7 80.7,62.3 81.1,59.8 81.5,57.4 82.1,55.1 82.7,52.7 83.4,50.4 84.2,48.1 85.1,45.8 86.1,43.5 87.1,41.3 88.2,39.1 89.4,37.0 90.6,34.9 92.0,32.9 93.4,30.9 94.8,28.9 96.4,27.0 222,27.0 222,117.0" fill="#eef3fb" stroke="none"/><polyline points="96.4,117.0 94.8,115.1 93.4,113.1 92.0,111.1 90.6,109.1 89.4,107.0 88.2,104.9 87.1,102.7 86.1,100.5 85.1,98.2 84.2,95.9 83.4,93.6 82.7,91.3 82.1,88.9 81.5,86.6 81.1,84.2 80.7,81.7 80.4,79.3 80.2,76.9 80.0,74.4 80.0,72.0 80.0,69.6 80.2,67.1 80.4,64.7 80.7,62.3 81.1,59.8 81.5,57.4 82.1,55.1 82.7,52.7 83.4,50.4 84.2,48.1 85.1,45.8 86.1,43.5 87.1,41.3 88.2,39.1 89.4,37.0 90.6,34.9 92.0,32.9 93.4,30.9 94.8,28.9 96.4,27.0" fill="none" stroke="#12264d" stroke-width="2.2"/><line x1="4.0" y1="72.0" x2="222.0" y2="72.0" stroke="#c9d1e0" stroke-width="1.2"/><line x1="14.0" y1="72.0" x2="86.8" y2="42.0" stroke="#0e8f7e" stroke-width="1.6"/><line x1="44.8" y1="59.3" x2="52.2" y2="56.2" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g6t)"/><line x1="86.8" y1="42.0" x2="208.0" y2="72.0" stroke="#0e8f7e" stroke-width="1.6"/><line x1="141.6" y1="55.6" x2="149.3" y2="57.5" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g6t)"/><line x1="150.0" y1="72.0" x2="58.3" y2="28.5" stroke="#6b7385" stroke-width="1" stroke-dasharray="4 3"/><circle cx="14" cy="72" r="2.3" fill="#12264d"/><text x="14.0" y="86.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="middle">O</text><circle cx="80" cy="72" r="2.3" fill="#12264d"/><text x="80.0" y="86.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="middle">M</text><circle cx="150" cy="72" r="2.3" fill="#12264d"/><text x="150.0" y="86.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="middle">C</text><circle cx="208" cy="72" r="2.3" fill="#12264d"/><text x="208.0" y="86.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="middle">I</text><text x="84.8" y="36.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="end">N</text><text x="40.0" y="69.0" font-size="10" fill="#b7791f" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">α</text><text x="130.0" y="69.0" font-size="10" fill="#b7791f" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">β</text><text x="178.0" y="69.0" font-size="10" fill="#b7791f" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">γ</text><text x="18.0" y="24.0" font-size="11" fill="#6b7385" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">n₁</text><text x="190.0" y="24.0" font-size="11" fill="#6b7385" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">n₂</text></svg><figcaption>Fig 9.6 · Refraction at a convex surface (not to scale)</figcaption></figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\dfrac{n_2}{v}-\dfrac{n_1}{u}=\dfrac{n_2-n_1}{R}$</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>Figure with angles (½) · $i=\alpha+\beta$, $r=\beta-\gamma$ (½) · Snell for small angles (½) · angles as ratios (½) · cancelling MN (½) · sign convention and result (½). This result is <b>step 1</b> of the lens maker's formula, so learn it well.</div>
+<div class="call tip"><span class="t">Board tip</span>For a <b>plane</b> surface, $R=\infty$ and the result becomes $\dfrac{n_2}{v}=\dfrac{n_1}{u}$. Viewing a coin under water from air gives the apparent-depth relation of 9.3.</div>
+<div class="call warn"><span class="t">Common mistake</span>Putting the denser medium's index as $n_2$ every time. $n_1$ is the medium the light <b>comes from</b>, and $n_2$ the medium it <b>goes into</b>, whichever is denser.</div>
+
+<h2><span class="sn">9.6</span>Lens Maker's Formula</h2>
+<p>A thin lens of index $n_2$ in a medium $n_1$ has two surfaces of radii $R_1$ and $R_2$. The first surface forms an image I₁; this acts as the object for the second surface, which forms the final image I.</p>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">4</span></div>
+</div>
+
+<!-- ===================== PAGE 5 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 9 · Ray Optics and Optical Instruments</span></div>
+<div class="edge"></div>
+
+<div class="ex"><div class="hd">DERIVATION · LENS MAKER'S FORMULA <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">1</span>First surface (object O at $u$, image I₁ at $v_1$): $\dfrac{n_2}{v_1}-\dfrac{n_1}{u}=\dfrac{n_2-n_1}{R_1}$.</li>
+  <li><span class="mk">1</span>Second surface (object I₁, light goes from $n_2$ to $n_1$; the lens is thin, so distances are from the same point): $\dfrac{n_1}{v}-\dfrac{n_2}{v_1}=\dfrac{n_1-n_2}{R_2}$.</li>
+  <li><span class="mk">½</span>Adding: $\dfrac{n_1}{v}-\dfrac{n_1}{u}=(n_2-n_1)\left(\dfrac1{R_1}-\dfrac1{R_2}\right)$.</li>
+  <li><span class="mk">½</span>For $u=\infty$, $v=f$. Dividing by $n_1$ and writing $n_{21}=n_2/n_1$ gives the result.</li>
+ </ol>
+ <figure style="text-align:center"><svg width="225" height="128" viewBox="0 0 225 128"><defs><marker id="g7t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0e8f7e"/></marker></defs><line x1="4.0" y1="66.0" x2="222.0" y2="66.0" stroke="#c9d1e0" stroke-width="1.2"/><path d="M100 14 Q72 66 100 118 Q128 66 100 14 Z" fill="#eef3fb" stroke="#12264d" stroke-width="1.6"/><line x1="14.0" y1="66.0" x2="89.0" y2="40.0" stroke="#0e8f7e" stroke-width="1.6"/><line x1="45.8" y1="55.0" x2="53.4" y2="52.3" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g7t)"/><line x1="89.0" y1="40.0" x2="111.0" y2="44.0" stroke="#0e8f7e" stroke-width="1.6"/><line x1="111.0" y1="44.0" x2="214.0" y2="62.7" stroke="#0e8f7e" stroke-width="1.1" stroke-dasharray="4 3"/><line x1="111.0" y1="44.0" x2="168.0" y2="66.0" stroke="#0e8f7e" stroke-width="1.6"/><line x1="133.9" y1="52.8" x2="141.4" y2="55.7" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g7t)"/><circle cx="14" cy="66" r="2.3" fill="#12264d"/><text x="14.0" y="80.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="middle">O</text><circle cx="168" cy="66" r="2.3" fill="#12264d"/><text x="168.0" y="80.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="middle">I</text><circle cx="214" cy="66" r="2.3" fill="#12264d"/><text x="214.0" y="80.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="middle">I₁</text><text x="82.0" y="30.0" font-size="9" fill="#12264d" font-weight="800" text-anchor="end">N₁</text><text x="116.0" y="34.0" font-size="9" fill="#12264d" font-weight="800" text-anchor="start">N₂</text><text x="86.0" y="124.0" font-size="9.5" fill="#6b7385" font-weight="800" text-anchor="end" font-family="KaTeX_Math" font-style="italic">R₁</text><text x="118.0" y="124.0" font-size="9.5" fill="#6b7385" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">R₂</text><text x="100.0" y="70.0" font-size="9.5" fill="#6b7385" font-weight="800" text-anchor="middle" font-family="KaTeX_Math" font-style="italic">n₂</text><text x="40.0" y="22.0" font-size="10" fill="#6b7385" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">n₁</text><text x="170.0" y="22.0" font-size="10" fill="#6b7385" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">n₁</text></svg><figcaption>Fig 9.7 · Two refractions: O → I₁ → I</figcaption></figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\dfrac1f=(n_{21}-1)\left(\dfrac1{R_1}-\dfrac1{R_2}\right)$, &nbsp;and so $\dfrac1v-\dfrac1u=\dfrac1f$</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>Refraction equation at each surface (1 + 1) · adding (½) · $u=\infty$, $v=f$ and the final form (½). Keep the signs of $R_1$, $R_2$: for a biconvex lens $R_1\gt0$, $R_2\lt0$.</div>
+<div class="call tip"><span class="t">Board tip</span>1-mark "why": a glass lens put in a liquid of the <b>same</b> refractive index seems to vanish. There $n_{21}=1$, so $1/f=0$: the lens does not bend light at all.</div>
+
+<h2><span class="sn">9.7</span>Thin Lens Formula, Magnification and Power</h2>
+<p>The thin lens formula can also be proved directly from a ray diagram. This is the form most often asked in boards.</p>
+<div class="ex"><div class="hd">DERIVATION · THIN LENS FORMULA (CONVEX LENS) <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>Draw two rays from A: one parallel to the axis, refracted through F₂; one through the optical centre O, undeviated. They meet at A′ (figure).</li>
+  <li><span class="mk">½</span>Triangles A′B′F₂ and MOF₂ are similar, with MO = AB: $\dfrac{A'B'}{AB}=\dfrac{B'F_2}{OF_2}$.</li>
+  <li><span class="mk">½</span>Triangles A′B′O and ABO are similar: $\dfrac{A'B'}{AB}=\dfrac{B'O}{BO}$.</li>
+  <li><span class="mk">½</span>So $\dfrac{B'O-OF_2}{OF_2}=\dfrac{B'O}{BO}$.</li>
+  <li><span class="mk">½</span>Signs: $B'O=+v$, $OF_2=+f$, $BO=-u$, which gives $\dfrac vf-1=-\dfrac vu$.</li>
+  <li><span class="mk">½</span>Dividing by $v$ and rearranging: $\dfrac1v-\dfrac1u=\dfrac1f$.</li>
+ </ol>
+ <figure style="text-align:center"><svg width="225" height="118" viewBox="0 0 225 118"><defs><marker id="g8t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0e8f7e"/></marker><marker id="g8n" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#12264d"/></marker><marker id="g8r" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#c53030"/></marker><marker id="g8o" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b7791f"/></marker></defs><line x1="4.0" y1="66.0" x2="222.0" y2="66.0" stroke="#c9d1e0" stroke-width="1.2"/><ellipse cx="116" cy="66" rx="6" ry="48" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/><line x1="18.0" y1="66.0" x2="18.0" y2="38.0" stroke="#12264d" stroke-width="2.4" marker-end="url(#g8n)"/><line x1="183.6" y1="66.0" x2="183.6" y2="85.3" stroke="#c53030" stroke-width="2.4" marker-end="url(#g8r)"/><line x1="18.0" y1="38.0" x2="116.0" y2="38.0" stroke="#0e8f7e" stroke-width="1.5"/><line x1="61.0" y1="38.0" x2="69.0" y2="38.0" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g8t)"/><line x1="116.0" y1="38.0" x2="183.6" y2="85.3" stroke="#0e8f7e" stroke-width="1.5"/><line x1="134.7" y1="51.1" x2="141.3" y2="55.7" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g8t)"/><line x1="18.0" y1="38.0" x2="183.6" y2="85.3" stroke="#b7791f" stroke-width="1.4"/><line x1="61.9" y1="50.5" x2="69.6" y2="52.7" stroke="#b7791f" stroke-width="1.6" marker-end="url(#g8o)"/><circle cx="76" cy="66" r="2.3" fill="#12264d"/><text x="76.0" y="60.0" font-size="9" fill="#12264d" font-weight="800" text-anchor="middle">F₁</text><circle cx="156" cy="66" r="2.3" fill="#12264d"/><text x="156.0" y="60.0" font-size="9" fill="#12264d" font-weight="800" text-anchor="middle">F₂</text><text x="120.0" y="79.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="start">O</text><text x="120.0" y="35.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="start">M</text><text x="15.0" y="36.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="end">A</text><text x="15.0" y="78.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="end">B</text><text x="186.6" y="87.3" font-size="9.5" fill="#c53030" font-weight="800" text-anchor="start">A′</text><text x="186.6" y="62.0" font-size="9.5" fill="#c53030" font-weight="800" text-anchor="start">B′</text></svg><figcaption>Fig 9.8 · Real image by a convex lens</figcaption></figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\dfrac1v-\dfrac1u=\dfrac1f$ &nbsp;(thin lens formula)</span></div>
+</div></div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">5</span></div>
+</div>
+
+<!-- ===================== PAGE 6 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 9 · Ray Optics and Optical Instruments</span></div>
+<div class="edge"></div>
+
+<div class="call exam"><span class="t">How marks are given</span>Ray diagram (½) · two pairs of similar triangles (1) · equating (½) · signs (½) · result (½). Note the <b>minus</b> sign: for a lens it is $\frac1v-\frac1u$; for a mirror it is $\frac1v+\frac1u$.</div>
+<div class="fbox"><span class="lab">Magnification; power</span><span>$m=\dfrac{h'}{h}=\dfrac vu,\qquad P=\dfrac1{f\text{ (in m)}}$ &nbsp;(dioptre, D)</span></div>
+<p>A converging lens has positive power and a diverging lens negative power. A lens of focal length +50 cm has power $1/0.50=+2$ D. A convex lens forms images in the same pattern as the table in 9.2, with 2F in place of C and real images on the far side.</p>
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ A lens has power −2.5 D. It is:
+ <div class="mcq"><span>(a) converging, $f=+40$ cm</span><span>(b) diverging, $f=-40$ cm</span><span>(c) converging, $f=+2.5$ m</span><span>(d) diverging, $f=-2.5$ cm</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (b). $f=1/P=1/(-2.5)$ m $=-0.40$ m; negative power means a diverging (concave) lens.</div>
+</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 9.2 <span>2 marks</span></div><div class="bd">
+ A 3.0 cm tall object is placed 30 cm from a convex lens of focal length 20 cm. Find the image.
+ <div class="sol">$u=-30$ cm, $f=+20$ cm. &nbsp; $\dfrac1v=\dfrac1f+\dfrac1u=\dfrac1{20}-\dfrac1{30}=\dfrac1{60}$, so $v=+60$ cm.<br>$m=\dfrac vu=\dfrac{60}{-30}=-2$, $h'=-6.0$ cm.<br>
+ <span class="ans">60 cm behind the lens; 6.0 cm tall; real, inverted, magnified</span></div>
+</div></div>
+<div class="card" style="margin-top:0"><h4>Quick check · 1 mark</h4>
+ The lower half of a convex lens is covered with black paper. The image of an object:
+ <div class="mcq"><span>(a) loses its lower half</span><span>(b) loses its upper half</span><span>(c) is complete but dimmer</span><span>(d) disappears</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (c). Every part of the lens forms the whole image; covering half lets through half the light.</div>
+</div>
+
+<h2><span class="sn">9.8</span>Thin Lenses in Contact</h2>
+<p>Two thin lenses of focal lengths $f_1$ and $f_2$ are placed in contact. The first lens forms an image I₁, which acts as the object for the second lens.</p>
+<div class="ex"><div class="hd">DERIVATION · LENSES IN CONTACT <span>2 marks</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>First lens: $\dfrac1{v_1}-\dfrac1u=\dfrac1{f_1}$.</li>
+  <li><span class="mk">½</span>Second lens, object I₁ at $v_1$ (the lenses are thin and touching): $\dfrac1v-\dfrac1{v_1}=\dfrac1{f_2}$.</li>
+  <li><span class="mk">½</span>Adding: $\dfrac1v-\dfrac1u=\dfrac1{f_1}+\dfrac1{f_2}$.</li>
+  <li><span class="mk">½</span>This is a single lens of focal length $F$ with $\dfrac1F=\dfrac1{f_1}+\dfrac1{f_2}$.</li>
+ </ol>
+ <figure style="text-align:center"><svg width="225" height="104" viewBox="0 0 225 104"><defs><marker id="g9t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0e8f7e"/></marker></defs><line x1="4.0" y1="50.0" x2="222.0" y2="50.0" stroke="#c9d1e0" stroke-width="1.2"/><ellipse cx="104" cy="50" rx="6" ry="38" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/><ellipse cx="118" cy="50" rx="6" ry="38" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/><line x1="14.0" y1="50.0" x2="104.0" y2="26.0" stroke="#0e8f7e" stroke-width="1.6"/><line x1="53.2" y1="39.5" x2="60.9" y2="37.5" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g9t)"/><line x1="104.0" y1="26.0" x2="118.0" y2="28.0" stroke="#0e8f7e" stroke-width="1.6"/><line x1="118.0" y1="28.0" x2="214.0" y2="52.0" stroke="#0e8f7e" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="118.0" y1="28.0" x2="182.0" y2="50.0" stroke="#0e8f7e" stroke-width="1.6"/><line x1="144.3" y1="37.0" x2="151.9" y2="39.7" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g9t)"/><circle cx="14" cy="50" r="2.3" fill="#12264d"/><text x="14.0" y="64.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="middle">O</text><circle cx="182" cy="50" r="2.3" fill="#12264d"/><text x="182.0" y="64.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="middle">I</text><circle cx="214" cy="50" r="2.3" fill="#12264d"/><text x="214.0" y="64.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="middle">I₁</text><text x="100.0" y="100.0" font-size="10" fill="#12264d" font-weight="800" text-anchor="end" font-family="KaTeX_Math" font-style="italic">f₁</text><text x="122.0" y="100.0" font-size="10" fill="#12264d" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">f₂</text></svg><figcaption>Fig 9.9 · Two thin lenses in contact</figcaption></figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\dfrac1F=\dfrac1{f_1}+\dfrac1{f_2},\quad P=P_1+P_2,\quad m=m_1m_2$</span></div>
+</div></div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">6</span></div>
+</div>
+
+<!-- ===================== PAGE 7 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 9 · Ray Optics and Optical Instruments</span></div>
+<div class="edge"></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 9.3 · A COMMON TRAP <span>3 marks</span></div><div class="bd">
+ A glass lens ($n=1.5$) has focal length +20 cm in air. Find its focal length (a) in water ($n=4/3$), (b) in a liquid with $n=1.6$.
+ <div class="sol">By the lens maker's formula, $f\propto1/(n_{21}-1)$ (the radii do not change). In air $n_{21}-1=0.5$.<br>
+ (a) $n_{21}=\dfrac{1.5}{4/3}=1.125$: $f_w=20\times\dfrac{0.5}{0.125}=80$ cm.<br>(b) $n_{21}=\dfrac{1.5}{1.6}=0.9375$: $f=20\times\dfrac{0.5}{-0.0625}=-160$ cm.<br>
+ <span class="ans">(a) +80 cm, still converging; (b) −160 cm, now diverging</span> &nbsp;<span style="font-size:8.4pt;color:var(--red)">Using $n=1.5$ unchanged gives 20 cm: wrong.</span></div>
+</div></div>
+
+<h2><span class="sn">9.9</span>Refraction through a Prism</h2>
+<p>A ray enters one face of a prism of angle $A$ at angle $i$, and leaves the other face at angle $e$. The angle between the incident and emergent rays is the <span class="k">angle of deviation</span> $\delta$.</p>
+<div class="ex"><div class="hd">DERIVATION · PRISM FORMULA <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>Draw the path through the prism with normals at Q and R; the angles of refraction inside are $r_1$ and $r_2$ (figure).</li>
+  <li><span class="mk">½</span>The normals and the faces form a quadrilateral, which gives $r_1+r_2=A$.</li>
+  <li><span class="mk">½</span>The deviation is the sum of the deviations at the two faces: $\delta=(i-r_1)+(e-r_2)=i+e-A$.</li>
+  <li><span class="mk">½</span>At minimum deviation $D_m$ the path is symmetric: $i=e$ and $r_1=r_2=r$. So $r=\dfrac A2$.</li>
+  <li><span class="mk">½</span>Then $D_m=2i-A$, so $i=\dfrac{A+D_m}{2}$.</li>
+  <li><span class="mk">½</span>Snell's law at the first face: $n=\dfrac{\sin i}{\sin r}$.</li>
+ </ol>
+ <figure style="text-align:center"><svg width="225" height="124" viewBox="0 0 225 124"><defs><marker id="g10t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0e8f7e"/></marker></defs><polygon points="112.0,10.0 52.0,114.0 172.0,114.0" fill="#eef3fb" stroke="#12264d" stroke-width="1.6"/><line x1="15.6" y1="84.3" x2="82.0" y2="62.0" stroke="#0e8f7e" stroke-width="1.8"/><line x1="43.1" y1="75.1" x2="50.7" y2="72.5" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g10t)"/><line x1="82.0" y1="62.0" x2="142.0" y2="62.0" stroke="#0e8f7e" stroke-width="1.8"/><line x1="142.0" y1="62.0" x2="208.4" y2="84.3" stroke="#0e8f7e" stroke-width="1.8"/><line x1="176.1" y1="73.5" x2="183.7" y2="76.0" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g10t)"/><line x1="82.0" y1="62.0" x2="186.2" y2="26.9" stroke="#6b7385" stroke-width="1" stroke-dasharray="4 3"/><line x1="62.9" y1="51.0" x2="104.5" y2="75.0" stroke="#6b7385" stroke-width="1" stroke-dasharray="3 2"/><line x1="161.1" y1="51.0" x2="119.5" y2="75.0" stroke="#6b7385" stroke-width="1" stroke-dasharray="3 2"/><text x="112.0" y="32.0" font-size="10" fill="#12264d" font-weight="800" text-anchor="middle" font-family="KaTeX_Math" font-style="italic">A</text><text x="76.0" y="56.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="end">Q</text><text x="148.0" y="56.0" font-size="9.5" fill="#12264d" font-weight="800" text-anchor="start">R</text><text x="29.6" y="82.3" font-size="10" fill="#b7791f" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">i</text><text x="194.4" y="82.3" font-size="10" fill="#b7791f" font-weight="800" text-anchor="end" font-family="KaTeX_Math" font-style="italic">e</text><text x="184.2" y="38.9" font-size="11" fill="#c53030" font-weight="800" text-anchor="end" font-family="KaTeX_Math" font-style="italic">δ</text></svg><figcaption>Fig 9.10 · Symmetric path at minimum deviation</figcaption></figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$n=\dfrac{\sin\left(\dfrac{A+D_m}{2}\right)}{\sin\left(\dfrac A2\right)}$</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>Ray diagram with normals (½) · $r_1+r_2=A$ (½) · $\delta=i+e-A$ (½) · conditions at minimum deviation (½) · $i=(A+D_m)/2$ (½) · result (½). At minimum deviation the ray inside is <b>parallel to the base</b>.</div>
+<div class="fig">
+ <div style="flex:1">
+  <ul class="pts">
+   <li>As $i$ increases, $\delta$ first decreases, reaches a minimum $D_m$, then increases (Fig 9.11).</li>
+   <li><span class="k">Thin prism</span> (small $A$): $\sin$ can be replaced by the angle, giving $\delta=(n-1)A$. The deviation does not depend on $i$.</li>
+  </ul>
+  <div class="fbox"><span class="lab">Thin prism</span>$\delta=(n-1)A$</div>
+ </div>
+ <figure><svg width="225" height="114" viewBox="0 0 225 114"><defs><marker id="g11a" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="5.6" refY="4.0" orient="auto"><path d="M0 0 L8 4.0 L0 8 Z" fill="#6b7385"/></marker></defs><line x1="30.0" y1="96.0" x2="218.0" y2="96.0" stroke="#6b7385" stroke-width="1.2" marker-end="url(#g11a)"/><line x1="30.0" y1="96.0" x2="30.0" y2="6.0" stroke="#6b7385" stroke-width="1.2" marker-end="url(#g11a)"/><polyline points="33.2,11.4 37.2,24.0 41.2,33.4 45.2,40.7 49.2,46.7 53.2,51.6 57.2,55.7 61.2,59.1 65.2,61.9 69.2,64.3 73.2,66.2 77.1,67.8 81.1,69.0 85.1,69.9 89.1,70.5 93.1,70.8 97.1,70.9 101.1,70.8 105.1,70.4 109.1,69.7 113.1,68.9 117.1,67.9 121.1,66.7 125.1,65.2 129.1,63.6 133.1,61.8 137.1,59.8 141.1,57.6 145.1,55.2 149.1,52.6 153.1,49.9 157.0,46.9 161.0,43.8 165.0,40.5 169.0,37.0 173.0,33.2 177.0,29.4 181.0,25.3 185.0,21.0 189.0,16.5 193.0,11.8" fill="none" stroke="#0e8f7e" stroke-width="2.2"/><line x1="96.4" y1="70.9" x2="96.4" y2="96.0" stroke="#c9d1e0" stroke-width="1.2" stroke-dasharray="4 3"/><line x1="30.0" y1="70.9" x2="96.4" y2="70.9" stroke="#c9d1e0" stroke-width="1.2" stroke-dasharray="4 3"/><text x="14.0" y="74.9" font-size="10" fill="#c53030" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">Dₘ</text><text x="96.4" y="109.0" font-size="8.5" fill="#12264d" font-weight="700" text-anchor="middle">i at Dₘ</text><text x="212.0" y="110.0" font-size="10" fill="#6b7385" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">i</text><text x="14.0" y="12.0" font-size="10" fill="#6b7385" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">δ</text></svg><figcaption>Fig 9.11 · Deviation against angle of incidence</figcaption></figure>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">7</span></div>
+</div>
+
+<!-- ===================== PAGE 8 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 9 · Ray Optics and Optical Instruments</span></div>
+<div class="edge"></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 9.4 <span>2 marks</span></div><div class="bd">
+ A prism of angle 60° gives a minimum deviation of 30°. Find its refractive index and the angle of incidence at minimum deviation.
+ <div class="sol">$i=\dfrac{A+D_m}{2}=\dfrac{60^\circ+30^\circ}{2}=45^\circ$; &nbsp; $n=\dfrac{\sin45^\circ}{\sin30^\circ}=\dfrac{0.707}{0.5}$ &nbsp; <span class="ans">$n=\sqrt2\approx1.41$, $i=45^\circ$</span></div>
+</div></div>
+<div class="call warn"><span class="t">Common mistake</span>Using $r=A$ in $n=\dfrac{\sin i}{\sin r}$. At minimum deviation $r=\dfrac A2$ and $i=\dfrac{A+D_m}{2}$; use both halves.</div>
+
+<h2><span class="sn">9.10</span>Microscopes</h2>
+<p>An object looks bigger when the angle it makes at the eye is larger. The <span class="k">magnifying power</span> of an instrument is the angle made by the final image divided by the angle made by the object seen directly (at $D=25$ cm, the least distance of distinct vision, or at its actual place for a distant object).</p>
+<h3>Simple microscope</h3>
+<div class="fig">
+ <div style="flex:1">
+  <p>A convex lens of short focal length $f$, with the object just inside F, gives an erect, magnified, virtual image (Fig 9.12). With the image at the near point, the magnification is $1+\dfrac Df$. With the image at infinity (relaxed eye, object at F), it is $\dfrac Df$.</p>
+  <div class="fbox"><span class="lab">Simple microscope</span><span>$1+\dfrac Df$ (near point); &nbsp;$\dfrac Df$ (infinity)</span></div>
+ </div>
+ <figure><svg width="225" height="128" viewBox="0 0 225 128"><defs><marker id="g12t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0e8f7e"/></marker><marker id="g12n" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#12264d"/></marker><marker id="g12r" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#c53030"/></marker></defs><line x1="4.0" y1="74.0" x2="222.0" y2="74.0" stroke="#c9d1e0" stroke-width="1.2"/><ellipse cx="150" cy="74" rx="6" ry="52" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/><line x1="118.0" y1="74.0" x2="118.0" y2="58.0" stroke="#12264d" stroke-width="2.4" marker-end="url(#g12n)"/><line x1="61.1" y1="74.0" x2="61.1" y2="29.6" stroke="#c53030" stroke-width="2.4" stroke-dasharray="5 3" marker-end="url(#g12r)"/><line x1="118.0" y1="58.0" x2="150.0" y2="58.0" stroke="#0e8f7e" stroke-width="1.5"/><line x1="150.0" y1="58.0" x2="214.0" y2="78.5" stroke="#0e8f7e" stroke-width="1.5"/><line x1="182.7" y1="68.5" x2="190.3" y2="70.9" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g12t)"/><line x1="150.0" y1="58.0" x2="61.1" y2="29.6" stroke="#0e8f7e" stroke-width="1" stroke-dasharray="3 3"/><line x1="118.0" y1="58.0" x2="214.0" y2="106.0" stroke="#b7791f" stroke-width="1.4"/><line x1="118.0" y1="58.0" x2="61.1" y2="29.6" stroke="#b7791f" stroke-width="1" stroke-dasharray="3 3"/><circle cx="200" cy="74" r="2.3" fill="#12264d"/><text x="200.0" y="87.0" font-size="9" fill="#12264d" font-weight="800" text-anchor="middle">F</text><circle cx="100" cy="74" r="2.3" fill="#12264d"/><text x="96.0" y="87.0" font-size="9" fill="#12264d" font-weight="800" text-anchor="end">F</text><text x="57.1" y="51.6" font-size="8.5" fill="#c53030" font-weight="700" text-anchor="end">virtual</text><text x="57.1" y="61.6" font-size="8.5" fill="#c53030" font-weight="700" text-anchor="end">image</text><text x="118.0" y="98.0" font-size="8" fill="#12264d" font-weight="700" text-anchor="middle">object</text></svg><figcaption>Fig 9.12 · Simple microscope: object inside F</figcaption></figure>
+</div>
+<h3>Compound microscope</h3>
+<p>The <span class="k">objective</span> (small $f_o$) forms a real, inverted, magnified image of a small object. The <span class="k">eyepiece</span> acts as a simple microscope on this image. $L$, the distance between the second focal point of the objective and the first focal point of the eyepiece, is the tube length.</p>
+<div class="ex"><div class="hd">DERIVATION · MAGNIFYING POWER OF A COMPOUND MICROSCOPE <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">1</span>Objective: by similar triangles about its second focal point, $\tan\beta=\dfrac{h}{f_o}=\dfrac{h'}{L}$, so $m_o=\dfrac{h'}{h}=\dfrac{L}{f_o}$.</li>
+  <li><span class="mk">½</span>Eyepiece (a simple microscope), final image at the near point: $m_e=1+\dfrac{D}{f_e}$.</li>
+  <li><span class="mk">½</span>Final image at infinity (normal use): $m_e=\dfrac{D}{f_e}$.</li>
+  <li><span class="mk">½</span>Total magnifying power $m=m_om_e$.</li>
+  <li><span class="mk">½</span>So $m=\dfrac{L}{f_o}\left(1+\dfrac D{f_e}\right)$ at the near point, and $m=\dfrac{L}{f_o}\cdot\dfrac{D}{f_e}$ at infinity.</li>
+ </ol>
+ <figure style="text-align:center"><svg width="225" height="121" viewBox="0 0 225 121"><defs><marker id="g13t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0e8f7e"/></marker><marker id="g13n" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#12264d"/></marker><marker id="g13r" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#c53030"/></marker><marker id="g13o" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#b7791f"/></marker></defs><line x1="4.0" y1="30.0" x2="222.0" y2="30.0" stroke="#c9d1e0" stroke-width="1.2"/><ellipse cx="44" cy="30" rx="6" ry="22" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/><ellipse cx="143.99999999999997" cy="30" rx="6" ry="34" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/><line x1="16.0" y1="30.0" x2="16.0" y2="22.0" stroke="#12264d" stroke-width="2.4" marker-end="url(#g13n)"/><line x1="114.0" y1="30.0" x2="114.0" y2="50.0" stroke="#b7791f" stroke-width="2.4" marker-end="url(#g13o)"/><line x1="24.0" y1="30.0" x2="24.0" y2="110.0" stroke="#c53030" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#g13r)"/><line x1="16.0" y1="22.0" x2="44.0" y2="22.0" stroke="#0e8f7e" stroke-width="1.3"/><line x1="44.0" y1="22.0" x2="114.0" y2="50.0" stroke="#0e8f7e" stroke-width="1.3"/><line x1="16.0" y1="22.0" x2="114.0" y2="50.0" stroke="#0e8f7e" stroke-width="1.3"/><line x1="114.0" y1="50.0" x2="144.0" y2="50.0" stroke="#0e8f7e" stroke-width="1.3"/><line x1="144.0" y1="50.0" x2="222.0" y2="11.0" stroke="#0e8f7e" stroke-width="1.3"/><line x1="185.4" y1="29.3" x2="192.6" y2="25.7" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g13t)"/><line x1="144.0" y1="50.0" x2="24.0" y2="110.0" stroke="#0e8f7e" stroke-width="1" stroke-dasharray="3 3"/><line x1="114.0" y1="50.0" x2="222.0" y2="-22.0" stroke="#b7791f" stroke-width="1.3"/><line x1="114.0" y1="50.0" x2="24.0" y2="110.0" stroke="#b7791f" stroke-width="1" stroke-dasharray="3 3"/><text x="44.0" y="64.0" font-size="8" fill="#12264d" font-weight="700" text-anchor="middle">objective</text><text x="174.0" y="78.0" font-size="8" fill="#12264d" font-weight="700" text-anchor="middle">eyepiece</text><text x="118.0" y="54.0" font-size="8" fill="#b7791f" font-weight="700" text-anchor="start">A′B′</text><text x="16.0" y="18.0" font-size="8" fill="#12264d" font-weight="700" text-anchor="middle">AB</text><text x="28.0" y="110.0" font-size="8" fill="#c53030" font-weight="700" text-anchor="start">final image A″B″ (at D)</text></svg><figcaption>Fig 9.13 · Compound microscope (final image at D)</figcaption></figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$m=\dfrac{L}{f_o}\left(1+\dfrac D{f_e}\right)$ (near point), &nbsp; $m=\dfrac{L}{f_o}\cdot\dfrac D{f_e}$ (infinity)</span></div>
+</div></div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">8</span></div>
+</div>
+
+<!-- ===================== PAGE 9 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 9 · Ray Optics and Optical Instruments</span></div>
+<div class="edge"></div>
+
+<div class="call exam"><span class="t">How marks are given</span>Labelled ray diagram (½) · $m_o=L/f_o$ (½) · $m_e=1+D/f_e$ (½) · $m_e=D/f_e$ (½) · $m=m_om_e$ and both results (1). Both $f_o$ and $f_e$ should be <b>small</b> for high magnifying power.</div>
+
+<h2><span class="sn">9.11</span>Telescopes</h2>
+<p>A telescope gives angular magnification of distant objects. In the <span class="k">astronomical (refracting) telescope</span>, the objective has a large focal length and a large aperture; the eyepiece has a small focal length. In <span class="k">normal adjustment</span> the final image is at infinity.</p>
+<div class="ex"><div class="hd">DERIVATION · MAGNIFYING POWER OF A TELESCOPE <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>$m=\dfrac{\beta}{\alpha}$, where $\alpha$ is the angle the object makes at the objective and $\beta$ the angle the final image makes at the eye.</li>
+  <li><span class="mk">½</span>The objective forms an image of height $h$ at its focus: $\alpha\approx\tan\alpha=\dfrac{h}{f_o}$.</li>
+  <li><span class="mk">½</span>Normal adjustment (image at the eyepiece's focus): $\beta\approx\dfrac{h}{f_e}$.</li>
+  <li><span class="mk">½</span>So $m=\dfrac{f_o}{f_e}$, and the tube length is $L=f_o+f_e$.</li>
+  <li><span class="mk">1</span>Final image at the near point: the eyepiece object distance $u_e$ satisfies $\dfrac{1}{u_e}=\dfrac1{f_e}\left(1+\dfrac{f_e}{D}\right)$ in magnitude, so $\beta=\dfrac h{u_e}$ and $m=\dfrac{f_o}{f_e}\left(1+\dfrac{f_e}{D}\right)$.</li>
+ </ol>
+ <figure style="text-align:center"><svg width="225" height="112" viewBox="0 0 225 112"><defs><marker id="g14t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0e8f7e"/></marker><marker id="g14r" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#c53030"/></marker></defs><line x1="4.0" y1="46.0" x2="222.0" y2="46.0" stroke="#c9d1e0" stroke-width="1.2"/><ellipse cx="26" cy="46" rx="6" ry="32" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/><ellipse cx="192" cy="46" rx="6" ry="26" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/><line x1="4.0" y1="24.5" x2="26.0" y2="28.0" stroke="#0e8f7e" stroke-width="1.3"/><line x1="26.0" y1="28.0" x2="158.0" y2="66.9" stroke="#0e8f7e" stroke-width="1.3"/><line x1="4.0" y1="42.5" x2="26.0" y2="46.0" stroke="#0e8f7e" stroke-width="1.3"/><line x1="26.0" y1="46.0" x2="158.0" y2="66.9" stroke="#0e8f7e" stroke-width="1.3"/><line x1="4.0" y1="60.5" x2="26.0" y2="64.0" stroke="#0e8f7e" stroke-width="1.3"/><line x1="26.0" y1="64.0" x2="158.0" y2="66.9" stroke="#0e8f7e" stroke-width="1.3"/><line x1="9.1" y1="43.3" x2="17.0" y2="44.6" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g14t)"/><line x1="158.0" y1="46.0" x2="158.0" y2="66.9" stroke="#c53030" stroke-width="2.2" marker-end="url(#g14r)"/><line x1="158.0" y1="66.9" x2="192.0" y2="38.0" stroke="#0e8f7e" stroke-width="1.3"/><line x1="192.0" y1="38.0" x2="222.0" y2="19.6" stroke="#0e8f7e" stroke-width="1.3"/><line x1="158.0" y1="66.9" x2="192.0" y2="46.0" stroke="#0e8f7e" stroke-width="1.3"/><line x1="192.0" y1="46.0" x2="222.0" y2="27.6" stroke="#0e8f7e" stroke-width="1.3"/><line x1="158.0" y1="66.9" x2="192.0" y2="66.0" stroke="#0e8f7e" stroke-width="1.3"/><line x1="192.0" y1="66.0" x2="222.0" y2="47.6" stroke="#0e8f7e" stroke-width="1.3"/><line x1="204.9" y1="38.1" x2="211.7" y2="33.9" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g14t)"/><text x="48.0" y="59.0" font-size="11" fill="#b7791f" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">α</text><text x="210.0" y="40.0" font-size="11" fill="#b7791f" font-weight="800" text-anchor="start" font-family="KaTeX_Math" font-style="italic">β</text><text x="158.0" y="40.0" font-size="8.5" fill="#12264d" font-weight="700" text-anchor="middle">Fₒ, Fₑ</text><line x1="26.0" y1="98.0" x2="158.0" y2="98.0" stroke="#6b7385" stroke-width="1"/><text x="92.0" y="108.0" font-size="10" fill="#6b7385" font-weight="800" text-anchor="middle" font-family="KaTeX_Math" font-style="italic">fₒ</text><line x1="158.0" y1="98.0" x2="192.0" y2="98.0" stroke="#6b7385" stroke-width="1"/><text x="175.0" y="108.0" font-size="10" fill="#6b7385" font-weight="800" text-anchor="middle" font-family="KaTeX_Math" font-style="italic">fₑ</text><line x1="26.0" y1="94.0" x2="26.0" y2="102.0" stroke="#6b7385" stroke-width="1"/><line x1="158.0" y1="94.0" x2="158.0" y2="102.0" stroke="#6b7385" stroke-width="1"/><line x1="192.0" y1="94.0" x2="192.0" y2="102.0" stroke="#6b7385" stroke-width="1"/></svg><figcaption>Fig 9.14 · Astronomical telescope in normal adjustment</figcaption></figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$m=\dfrac{f_o}{f_e}$ (normal), &nbsp; $m=\dfrac{f_o}{f_e}\left(1+\dfrac{f_e}{D}\right)$ (near point); final image inverted</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>Ray diagram for normal adjustment (½) · $m=\beta/\alpha$ (½) · $\alpha$ and $\beta$ in terms of $h$ (½) · $m=f_o/f_e$ (½) · the near-point form (1). A telescope needs a <b>large</b> $f_o$ and a <b>small</b> $f_e$, unlike a microscope.</div>
+<div class="call warn"><span class="t">Common mistake</span>Using $L=f_o+f_e$ for a compound microscope. That is the telescope's length in normal adjustment. In a microscope, $L$ is the given tube length between the inner focal points.</div>
+<div class="fig">
+ <div style="flex:1">
+  <p><span class="k">Reflecting telescope (Cassegrain):</span> a large concave (paraboloidal) primary mirror collects light and reflects it to a small convex secondary mirror, which sends it through a hole in the primary to the eyepiece.</p>
+  <ul class="pts">
+   <li>No chromatic aberration, because a mirror reflects all colours the same way.</li>
+   <li>A paraboloidal mirror removes spherical aberration.</li>
+   <li>A large mirror is lighter and easier to support than a large lens (it can be held over its whole back), and is cheaper to make.</li>
+  </ul>
+ </div>
+ <figure><svg width="225" height="110" viewBox="0 0 225 110"><defs><marker id="g15t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6.3" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#0e8f7e"/></marker></defs><line x1="4.0" y1="52.0" x2="222.0" y2="52.0" stroke="#c9d1e0" stroke-width="1.2"/><path d="M184 10 Q200 52 184 94" fill="none" stroke="#12264d" stroke-width="3"/><rect x="188" y="46" width="10" height="12" fill="#fff"/><path d="M92 38 Q100 52 92 66" fill="none" stroke="#12264d" stroke-width="3"/><line x1="6.0" y1="20.0" x2="189.0" y2="20.0" stroke="#0e8f7e" stroke-width="1.3"/><line x1="54.9" y1="20.0" x2="62.9" y2="20.0" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g15t)"/><line x1="189.0" y1="20.0" x2="95.0" y2="41.4" stroke="#0e8f7e" stroke-width="1.3"/><line x1="95.0" y1="41.4" x2="214.0" y2="51.4" stroke="#0e8f7e" stroke-width="1.3"/><line x1="6.0" y1="84.0" x2="189.0" y2="84.0" stroke="#0e8f7e" stroke-width="1.3"/><line x1="54.9" y1="84.0" x2="62.9" y2="84.0" stroke="#0e8f7e" stroke-width="1.6" marker-end="url(#g15t)"/><line x1="189.0" y1="84.0" x2="95.0" y2="62.6" stroke="#0e8f7e" stroke-width="1.3"/><line x1="95.0" y1="62.6" x2="214.0" y2="52.6" stroke="#0e8f7e" stroke-width="1.3"/><ellipse cx="212" cy="52" rx="6" ry="10" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/><text x="180.0" y="106.0" font-size="8" fill="#12264d" font-weight="700" text-anchor="end">primary (concave)</text><text x="96.0" y="31.0" font-size="8" fill="#12264d" font-weight="700" text-anchor="middle">secondary (convex)</text><text x="222.0" y="40.0" font-size="8" fill="#12264d" font-weight="700" text-anchor="end">eyepiece</text></svg><figcaption>Fig 9.15 · Cassegrain reflecting telescope</figcaption></figure>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">9</span></div>
+</div>
+
+<!-- ===================== PAGE 10 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 9 · Ray Optics and Optical Instruments</span></div>
+<div class="edge"></div>
+
+<table>
+ <tr><th style="width:22%">Compare</th><th style="width:39%">Compound microscope</th><th>Astronomical telescope</th></tr>
+ <tr><td><b>Objective</b></td><td>Small $f_o$, small aperture</td><td>Large $f_o$, large aperture</td></tr>
+ <tr><td><b>Eyepiece</b></td><td>Small $f_e$</td><td>Small $f_e$</td></tr>
+ <tr><td><b>Object</b></td><td>Tiny and close</td><td>Large and very far</td></tr>
+ <tr><td><b>m (normal use)</b></td><td>$\dfrac{L}{f_o}\cdot\dfrac{D}{f_e}$</td><td>$\dfrac{f_o}{f_e}$</td></tr>
+ <tr><td><b>Final image</b></td><td>Virtual, inverted, magnified</td><td>Inverted, at infinity</td></tr>
+</table>
+<div class="call tip"><span class="t">Board tip</span>Magnifying power rises with $f_o$, but a very long refracting telescope is clumsy and a large lens is hard to make and support. This is another reason big telescopes use mirrors.</div>
+<div class="call tip"><span class="t">Board tip</span>1-mark "why": a telescope objective has a <b>large aperture</b> so that it collects more light (a brighter image of faint stars) and resolves objects better.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 9.5 <span>2 marks</span></div><div class="bd">
+ An astronomical telescope has $f_o=100$ cm and $f_e=5.0$ cm. Find its magnifying power and tube length in normal adjustment, and its magnifying power with the final image at 25 cm.
+ <div class="sol">Normal: $m=\dfrac{f_o}{f_e}=\dfrac{100}{5}=20$, $L=f_o+f_e=105$ cm.<br>Near point: $m=20\left(1+\dfrac{5}{25}\right)=20\times1.2$<br>
+ <span class="ans">$m=20$, $L=105$ cm; $m=24$ at the near point</span></div>
+</div></div>
+<div class="card" style="margin-top:2.4mm"><h4>Signs at a glance · real objects, light from the left</h4>
+<table style="margin:1mm 0 0">
+ <tr><th style="width:20%">Quantity</th><th>Concave mirror</th><th>Convex mirror</th><th>Convex lens</th><th>Concave lens</th></tr>
+ <tr><td><b>$f$</b></td><td>−</td><td>+</td><td>+</td><td>−</td></tr>
+ <tr><td><b>$u$</b></td><td>−</td><td>−</td><td>−</td><td>−</td></tr>
+ <tr><td><b>$v$, real image</b></td><td>− (in front)</td><td>never real</td><td>+ (far side)</td><td>never real</td></tr>
+ <tr><td><b>$v$, virtual image</b></td><td>+ (behind)</td><td>+ (behind)</td><td>− (object side)</td><td>− (object side)</td></tr>
+ <tr><td><b>$m$</b></td><td>− real, + virtual</td><td>+, less than 1</td><td>− real, + virtual</td><td>+, less than 1</td></tr>
+</table></div>
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ Lenses of focal lengths 100 cm and 4 cm are available for a telescope. Which is the objective, and what is $m$ in normal adjustment?
+ <div class="mcq"><span>(a) 100 cm; $m=25$</span><span>(b) 4 cm; $m=25$</span><span>(c) 100 cm; $m=104$</span><span>(d) 4 cm; $m=0.04$</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (a). The objective needs the long focal length: $m=f_o/f_e=100/4=25$. (104 cm is the tube length, $f_o+f_e$.)</div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">10</span></div>
+</div>
+
+<!-- ===================== PAGE 11 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 9 · Ray Optics and Optical Instruments</span></div>
+<div class="edge"></div>
+
+<div class="sec-banner">CHAPTER SUMMARY <span>Read this the night before the exam</span></div>
+<table class="sum">
+ <tr><th style="width:27%">Result</th><th>Formula</th><th style="width:33%">Remember</th></tr>
+ <tr><td>Mirror: f and R</td><td>$f=\dfrac R2$</td><td>Small aperture</td></tr>
+ <tr><td>Mirror equation</td><td>$\dfrac1v+\dfrac1u=\dfrac1f,\ m=-\dfrac vu$</td><td>Concave $f\lt0$, convex $f\gt0$</td></tr>
+ <tr><td>Snell's law</td><td>$n_1\sin i=n_2\sin r,\ n_{21}=\dfrac{v_1}{v_2}$</td><td>Frequency unchanged</td></tr>
+ <tr><td>Apparent depth</td><td>$n=\dfrac{\text{real depth}}{\text{apparent depth}}$</td><td>Near-normal viewing</td></tr>
+ <tr><td>Critical angle</td><td>$\sin i_c=\dfrac1n$</td><td>Denser → rarer, $i\gt i_c$</td></tr>
+ <tr><td>Spherical surface</td><td>$\dfrac{n_2}{v}-\dfrac{n_1}{u}=\dfrac{n_2-n_1}{R}$</td><td>Step 1 of lens maker</td></tr>
+ <tr><td>Lens maker's formula</td><td>$\dfrac1f=(n_{21}-1)\left(\dfrac1{R_1}-\dfrac1{R_2}\right)$</td><td>Medium changes $f$</td></tr>
+ <tr><td>Thin lens formula</td><td>$\dfrac1v-\dfrac1u=\dfrac1f,\ m=\dfrac vu$</td><td>Convex $f\gt0$, concave $f\lt0$</td></tr>
+ <tr><td>Power</td><td>$P=\dfrac1f$ ($f$ in m)</td><td>Unit dioptre (D)</td></tr>
+ <tr><td>Lenses in contact</td><td>$\dfrac1F=\dfrac1{f_1}+\dfrac1{f_2},\ P=P_1+P_2$</td><td>$m=m_1m_2$</td></tr>
+ <tr><td>Prism</td><td>$A=r_1+r_2,\ \delta=i+e-A$</td><td>Min. deviation: $i=e$</td></tr>
+ <tr><td>Minimum deviation</td><td>$n=\dfrac{\sin\frac{A+D_m}{2}}{\sin\frac A2}$</td><td>Ray inside parallel to base</td></tr>
+ <tr><td>Thin prism</td><td>$\delta=(n-1)A$</td><td>Independent of $i$</td></tr>
+ <tr><td>Simple microscope</td><td>$m=1+\dfrac Df$; $\dfrac Df$</td><td>$D=25$ cm</td></tr>
+ <tr><td>Compound microscope</td><td>$m=\dfrac L{f_o}\left(1+\dfrac D{f_e}\right)$; $\dfrac L{f_o}\cdot\dfrac D{f_e}$</td><td>Small $f_o$, small $f_e$</td></tr>
+ <tr><td>Telescope</td><td>$m=\dfrac{f_o}{f_e}$; $\dfrac{f_o}{f_e}\left(1+\dfrac{f_e}D\right)$</td><td>$L=f_o+f_e$ (normal)</td></tr>
+</table>
+
+<div class="sec-banner" style="margin-top:4mm">BOARD QUESTIONS <span>Solved the way examiners mark them</span></div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>A convex lens of focal length 20 cm is placed in contact with a concave lens of focal length 30 cm. Find the focal length and power of the combination. Where is the image of an object placed 90 cm from it, and what is its nature?
+ <div class="sol"><ol class="steps">
+  <li>$\dfrac1F=\dfrac1{20}+\dfrac1{-30}=\dfrac1{60}$: $F=+60$ cm (converging); $P=\dfrac1{0.60}\approx+1.67$ D. <span class="mk">1</span></li>
+  <li>$u=-90$ cm: $\dfrac1v=\dfrac1F+\dfrac1u=\dfrac1{60}-\dfrac1{90}=\dfrac1{180}$, so $v=+180$ cm. <span class="mk">1</span></li>
+  <li>$m=\dfrac vu=\dfrac{180}{-90}=-2$: real, inverted, twice the size, 180 cm behind the lenses. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">11</span></div>
+</div>
+
+<!-- ===================== PAGE 12 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 9 · Ray Optics and Optical Instruments</span></div>
+<div class="edge"></div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 2 MARKS</span>State the principle of an optical fibre. Give the two conditions for total internal reflection.
+ <div class="sol"><ol class="steps">
+  <li>Principle: total internal reflection. Light inside the core strikes the core–cladding boundary at more than the critical angle and is reflected again and again along the fibre. <span class="mk">1</span></li>
+  <li>Conditions: light goes from a denser to a rarer medium (core $n$ > cladding $n$), and the angle of incidence exceeds the critical angle. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>A compound microscope has an objective of focal length 1.0 cm and an eyepiece of focal length 5.0 cm, with tube length 15 cm. Find its magnifying power when the final image is (a) at the near point (25 cm), (b) at infinity.
+ <div class="sol"><ol class="steps">
+  <li>$m_o=\dfrac{L}{f_o}=\dfrac{15}{1.0}=15$. <span class="mk">1</span></li>
+  <li>(a) $m=15\left(1+\dfrac{25}{5}\right)=15\times6=90$. <span class="mk">1</span></li>
+  <li>(b) $m=15\times\dfrac{25}{5}=75$. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="sec-banner" style="margin-top:4mm">PRACTICE SHEET <span>Try first · answers at the bottom</span></div>
+<ol class="prac">
+ <li><span class="m">1 mark</span>What is the sign of the focal length of a convex mirror in the Cartesian sign convention?</li>
+ <li><span class="m">1 mark</span>Name the SI unit of the power of a lens.</li>
+ <li><span class="m">1 mark</span>Find the critical angle for a medium of refractive index $\sqrt2$.</li>
+ <li><span class="m">1 mark</span>A convex glass lens is put in water. Does its focal length increase or decrease?</li>
+ <li><span class="m">2 marks</span>An object is 30 cm in front of a convex mirror ($f=20$ cm). Find the image position and magnification.</li>
+ <li><span class="m">2 marks</span>Lenses of +4.0 D and −1.5 D are in contact. Find the power and focal length of the pair.</li>
+ <li><span class="m">2 marks</span>A thin prism of angle 5° is made of glass with $n=1.6$. Find the deviation it produces.</li>
+ <li><span class="m">2 marks</span>Find the critical angle for glass of refractive index 1.5.</li>
+ <li><span class="m">3 marks</span>A biconvex lens ($n=1.5$) has radii 20 cm and 30 cm. Find its focal length and power.</li>
+ <li><span class="m">3 marks</span>A 4.0 cm object is 6.0 cm from a convex lens ($f=10$ cm). Find the image position, size and nature.</li>
+ <li><span class="m">3 marks</span>A telescope has $f_o=150$ cm and $f_e=6.0$ cm. Find $m$ and $L$ in normal adjustment, and $m$ at the near point.</li>
+ <li><span class="m">5 marks</span>(a) Derive the lens maker's formula. (b) A plano-convex lens ($n=1.5$) has $f=40$ cm. Find the radius of its curved face.</li>
+</ol>
+
+<div class="sec-banner" style="background:var(--navy);margin-top:4mm">ANSWER KEY <span>Check your working, not only the number</span></div>
+<div class="key">
+ <p><b>1.</b> Positive (F is behind the mirror).</p>
+ <p><b>2.</b> Dioptre (D): 1 D = 1 m⁻¹.</p>
+ <p><b>3.</b> $\sin i_c=1/\sqrt2$, so $i_c=45^\circ$.</p>
+ <p><b>4.</b> Increases (in water, $n_{21}-1$ is smaller).</p>
+ <p><b>5.</b> $u=-30$, $f=+20$: $1/v=1/20+1/30$, $v=+12$ cm (behind). $m=-v/u=+0.4$: virtual, erect, diminished.</p>
+ <p><b>6.</b> $P=4.0-1.5=+2.5$ D; $F=1/2.5$ m $=40$ cm.</p>
+ <p><b>7.</b> $\delta=(n-1)A=0.6\times5^\circ=3^\circ$</p>
+ <p><b>8.</b> $\sin i_c=1/1.5=0.667$, so $i_c\approx41.8^\circ$</p>
+ <p><b>9.</b> $R_1=+20$, $R_2=-30$: $1/f=0.5(1/20+1/30)=1/24$; $f=24$ cm; $P=1/0.24\approx+4.2$ D</p>
+ <p><b>10.</b> $u=-6$, $f=+10$: $1/v=1/10-1/6=-1/15$, $v=-15$ cm. $m=v/u=2.5$, $h'=+10$ cm: virtual, erect, magnified, on the object's side.</p>
+ <p><b>11.</b> Normal: $m=150/6=25$, $L=156$ cm. Near point: $m=25(1+6/25)=31$</p>
+ <p><b>12.</b> (a) As in 9.6. (b) $R_2=\infty$: $1/f=(n-1)/R_1$, so $R_1=(n-1)f=0.5\times40=20$ cm</p>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">12</span></div>
+</div>
+
+<script>
+renderMathInElement(document.body, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body></html>
