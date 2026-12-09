@@ -1,7 +1,7 @@
 # Class 12 Physics "exam 16 ko hai" reel: script v2 (Suraj's flow, tightened)
 Format: two voices, like the Science plan reel. F = Anika (panicking student) · M = Suraj clone (calm senior/friend).
 Keyword: **PDF**. Price in the reel: **₹99** (Suraj, 10 Dec). Landing page, handoff and checkout must say ₹99 too.
-~108 words ≈ 26–28 s at the Science reel's pace.
+~144 words ≈ 33 s at the Science reel's pace.
 
 | # | Voice | Line | On screen |
 |---|---|---|---|
