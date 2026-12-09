@@ -1,7 +1,7 @@
 # Class 12 Physics "exam 16 ko hai" reel: script v2 (Suraj's flow, tightened)
-Format: two voices, like the Science plan reel. F = Anika (panicking student) · M = Suraj clone (calm senior/friend).
+Format: dialogue, like the Science plan reel. F = Anika (student: panic → asks → curious) · M = Suraj clone (calm senior/friend). F speaks at the start, the middle and just before the CTA.
 Keyword: **PDF**. Price in the reel: **₹99** (Suraj, 10 Dec). Landing page, handoff and checkout must say ₹99 too.
-~144 words ≈ 33 s at the Science reel's pace.
+~142 words ≈ 33 s at the Science reel's pace.
 
 | # | Voice | Line | On screen |
 |---|---|---|---|
@@ -9,10 +9,11 @@ Keyword: **PDF**. Price in the reel: **₹99** (Suraj, 10 Dec). Landing page, ha
 | 2 | M | Ruk. Agar ab NCERT ke order mein chapter 1 se shuru kiya, toh bro, game over. | Chapter list 1 → 14 slides in, then cracks apart: **GAME OVER** (glass-crack SFX). |
 | 3 | M | Kyunki sabse zyada marks Optics mein hain: 18. Magnetism aur EMI mein 17, Electrostatics mein 16. | Unit bars grow: **Optics 18 · Magnetism + EMI 17 · Electrostatics 16**; the 18 bar glows yellow. |
 | 4 | M | Aur Modern Physics plus Semiconductors? 19 marks, aur sabse easy. | Two small bars merge: **12 + 7 = 19 EASY MARKS**. |
-| 5 | M | Toh pehle bade chapters, phir easy wale. Abhi kuch bigda nahi hai. Sahi strategy se Physics mein ache marks aaram se aa sakte hain. | Bars reorder into a plan strip: Optics → Magnetism + EMI → Electrostatics → Modern + Semi; a green tick lands; her face relaxes. |
-| 6 | M | Aur ye Physics Boards PDF follow kar. Saare 14 chapters, 50 se zyada important derivations, aur har step ke saath uske marks. | The real pack cover flips in on the chalkboard; a derivation page zooms in, ½-mark badges pop one by one; chips **14 CHAPTERS · 56 DERIVATIONS**. |
-| 7 | M | Saath mein 160 practice questions answers ke saath, bilkul board ki marking ke style mein, taaki poore marks milein. | Practice sheet + answer key pages flip; chip **160 PRACTICE Qs**; a red **70/70** stamp (drum hit). |
-| 8 | M | Bas 99 rupaye mein. Link chahiye? Comment karo "PDF", link seedha DM mein. | Price card **₹99**; end card **COMMENT "PDF" ↓** with a DM card showing the link button. |
+| 5 | F | Matlab pehle Optics? Par derivations ka kya, wahi toh yaad nahi hoti. | Back to the student, now sitting up, pen in hand; a thought bubble with a messy half-written derivation and a red "?". |
+| 6 | M | Haan, pehle bade chapters, phir easy wale. Abhi kuch bigda nahi hai. Aur derivations ke liye ye Physics Boards PDF follow kar. | Bars reorder into a plan strip: Optics → Magnetism + EMI → Electrostatics → Modern + Semi, green tick; the real pack cover flips in on the chalkboard. |
+| 7 | M | Saare 14 chapters, 50 se zyada important derivations, har step ke saath uske marks. Aur 160 practice questions answers ke saath, board ki marking ke style mein. | A derivation page zooms in, ½-mark badges pop one by one; chips **14 CHAPTERS · 56 DERIVATIONS · 160 PRACTICE Qs**; practice + answer-key pages flip; red **70/70** stamp (drum hit). |
+| 8 | F | Kitne ka hai? | Student leans toward the camera, eyebrows up (quick zoom). |
+| 9 | M | Bas 99 rupaye. Link chahiye? Comment karo "PDF", link seedha DM mein. | Price card **₹99**; end card **COMMENT "PDF" ↓** with a DM card showing the link button. |
 
 ## What changed from Suraj's draft, and why
 - Line 1 names the date fully ("16 February") so nobody thinks it's 16 December.
