@@ -1,0 +1,500 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script><script src="katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="pack.css">
+</head><body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 7 · Alternating Current</span></div>
+<div class="edge"></div>
+
+<div class="op">
+ <svg class="bg" width="300" height="200" viewBox="0 0 300 200"><g fill="none" stroke="#7fe0cf" stroke-width="2.4">
+  <circle cx="70" cy="100" r="55"/><line x1="70" y1="100" x2="115" y2="68"/>
+  <path d="M125 100 C145 30 165 30 185 100 C205 170 225 170 245 100 C265 30 285 30 300 80"/>
+ </g></svg>
+ <div class="no">CHAPTER 07 · UNIT IV EMI AND ALTERNATING CURRENTS</div>
+ <h1>Alternating<br>Current</h1>
+ <div class="chips"><span class="chip hot">Units III–IV carry 17 marks</span><span class="chip">NCERT Ch 7</span><span class="chip">Board 2027 · Paper on 16 Feb</span></div>
+</div>
+
+<div class="grid2">
+ <div class="card"><h4>In this chapter</h4><ol>
+  <li>AC voltage, rms values and phasors</li><li>AC through a resistor, inductor and capacitor</li><li>Series LCR circuit (phasor method)</li><li>Resonance</li><li>Power and power factor</li><li>Transformer</li></ol></div>
+ <div class="card"><h4>Most asked in boards</h4><ul>
+  <li>Current and phase in an inductor / capacitor (derivation)</li><li>Impedance of series LCR from the phasor diagram</li><li>Average power, power factor, wattless current</li><li>Transformer: working, ratios, losses</li></ul></div>
+</div>
+
+<h2><span class="sn">7.1</span>AC Voltage Applied to a Resistor</h2>
+<div class="split">
+ <div>
+  <p>An AC source gives a voltage that changes sinusoidally with time, $v=v_m\sin\omega t$, where $v_m$ is the peak value and $\omega=2\pi\nu$ is the angular frequency. Across a resistor $R$, Ohm's law gives $i=v/R$ at every instant:</p>
+  <div class="fbox"><span class="lab">Resistor</span><span>$i=i_m\sin\omega t,\quad i_m=\dfrac{v_m}{R}$</span></div>
+  <p>The current and voltage reach their peaks together: they are <span class="k">in phase</span>.</p>
+ </div>
+ <figure style="text-align:center">
+  <svg width="228" height="104" viewBox="0 0 228 104">
+   <line x1="10" y1="52" x2="222" y2="52" stroke="#c9d1e0" stroke-width="1.2"/><line x1="14" y1="8" x2="14" y2="96" stroke="#c9d1e0" stroke-width="1.2"/>
+   <polyline fill="none" stroke="#12264d" stroke-width="2.2" points="14.0,52.0 17.3,45.2 20.7,38.6 24.0,32.5 27.3,27.2 30.7,22.7 34.0,19.3 37.3,17.0 40.7,16.0 44.0,16.4 47.3,18.0 50.7,20.8 54.0,24.8 57.3,29.7 60.7,35.5 64.0,41.9 67.3,48.6 70.7,55.4 74.0,62.1 77.3,68.5 80.7,74.3 84.0,79.2 87.3,83.2 90.7,86.0 94.0,87.6 97.3,88.0 100.7,87.0 104.0,84.7 107.3,81.3 110.7,76.8 114.0,71.5 117.3,65.4 120.7,58.8 124.0,52.0 127.3,45.2 130.7,38.6 134.0,32.5 137.3,27.2 140.7,22.7 144.0,19.3 147.3,17.0 150.7,16.0 154.0,16.4 157.3,18.0 160.7,20.8 164.0,24.8 167.3,29.7 170.7,35.5 174.0,41.9 177.3,48.6 180.7,55.4 184.0,62.1 187.3,68.5 190.7,74.3 194.0,79.2 197.3,83.2 200.7,86.0 204.0,87.6 207.3,88.0 210.7,87.0 214.0,84.7"/>
+   <polyline fill="none" stroke="#0e8f7e" stroke-width="2.2" points="14.0,52.0 17.3,48.2 20.7,44.6 24.0,41.2 27.3,38.2 30.7,35.7 34.0,33.8 37.3,32.6 40.7,32.0 44.0,32.2 47.3,33.1 50.7,34.7 54.0,36.9 57.3,39.6 60.7,42.8 64.0,46.4 67.3,50.1 70.7,53.9 74.0,57.6 77.3,61.2 80.7,64.4 84.0,67.1 87.3,69.3 90.7,70.9 94.0,71.8 97.3,72.0 100.7,71.4 104.0,70.2 107.3,68.3 110.7,65.8 114.0,62.8 117.3,59.4 120.7,55.8 124.0,52.0 127.3,48.2 130.7,44.6 134.0,41.2 137.3,38.2 140.7,35.7 144.0,33.8 147.3,32.6 150.7,32.0 154.0,32.2 157.3,33.1 160.7,34.7 164.0,36.9 167.3,39.6 170.7,42.8 174.0,46.4 177.3,50.1 180.7,53.9 184.0,57.6 187.3,61.2 190.7,64.4 194.0,67.1 197.3,69.3 200.7,70.9 204.0,71.8 207.3,72.0 210.7,71.4 214.0,70.2"/>
+   <g font-size="12" font-family="KaTeX_Math" font-style="italic"><text x="44" y="12" fill="#12264d">v</text><text x="44" y="46" fill="#0e8f7e">i</text><text x="214" y="64" fill="#6b7385">t</text></g>
+  </svg>
+  <figcaption>Fig 7.1 · In a resistor, $v$ and $i$ are in phase</figcaption>
+ </figure>
+</div>
+
+<div class="ex"><div class="hd">DERIVATION · RMS CURRENT AND POWER IN A RESISTOR <span>2 marks</span></div><div class="bd">
+ <ol class="steps">
+  <li><span class="mk">½</span>Instantaneous power: $p=i^2R=i_m^2R\sin^2\omega t$.</li>
+  <li><span class="mk">½</span>$\sin^2\omega t=\dfrac12(1-\cos2\omega t)$, and the average of $\cos2\omega t$ over a cycle is zero, so $\overline{\sin^2\omega t}=\dfrac12$.</li>
+  <li><span class="mk">½</span>Average power: $\bar p=\dfrac12\,i_m^2R$.</li>
+  <li><span class="mk">½</span>Define the rms current $I$ as the steady current that gives the same power: $I^2R=\dfrac12 i_m^2R$, so $I=\dfrac{i_m}{\sqrt2}$.</li>
+ </ol>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$I=\dfrac{i_m}{\sqrt2}=0.707\,i_m,\quad V=\dfrac{v_m}{\sqrt2},\quad \bar P=I^2R=VI$</span></div>
+</div></div>
+<div class="call tip"><span class="t">Board tip</span>AC meters read <b>rms</b> values. The 220 V household supply has a peak of $220\sqrt2\approx311$ V. The average of a full sine wave is zero, which is why we use rms, not the average.</div>
+<div class="call tip"><span class="t">Board tip</span>1-mark "why": electric power is supplied as AC because transformers can step an AC voltage up or down easily. Power is sent at high voltage and low current, which cuts the $I^2R$ loss in the lines.</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">1</span></div>
+</div>
+
+<!-- ===================== PAGE 2 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 7 · Alternating Current</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">7.2</span>Phasors</h2>
+<div class="fig">
+ <div style="flex:1">
+  <p>A <span class="k">phasor</span> is a vector that rotates anticlockwise about the origin with angular speed $\omega$. Its length is the peak value ($v_m$ or $i_m$), and its <span class="k">projection on the vertical axis</span> gives the value at that instant, $v_m\sin\omega t$.</p>
+  <p>The angle between the V and I phasors is the <span class="k">phase difference</span> between voltage and current. For a resistor the two phasors point the same way.</p>
+ </div>
+ <figure>
+  <svg width="170" height="108" viewBox="0 0 170 108">
+   <defs><marker id="e2n" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="7" refY="4.5" orient="auto"><path d="M0 0 L10 4.5 L0 9 Z" fill="#12264d"/></marker><marker id="e2t" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="7" refY="4.5" orient="auto"><path d="M0 0 L10 4.5 L0 9 Z" fill="#0e8f7e"/></marker><marker id="e2m" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="5" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#6b7385"/></marker></defs>
+   <circle cx="60" cy="56" r="42" fill="none" stroke="#c9d1e0" stroke-width="1.2" stroke-dasharray="4 3"/>
+   <line x1="12" y1="56" x2="110" y2="56" stroke="#c9d1e0" stroke-width="1.2"/><line x1="60" y1="106" x2="60" y2="6" stroke="#c9d1e0" stroke-width="1.2"/>
+   <line x1="60" y1="56" x2="94.4" y2="31.9" stroke="#12264d" stroke-width="2.4" marker-end="url(#e2n)"/>
+   <line x1="60" y1="56" x2="79.7" y2="42.2" stroke="#0e8f7e" stroke-width="3" marker-end="url(#e2t)"/>
+   <line x1="94.4" y1="31.9" x2="60" y2="31.9" stroke="#12264d" stroke-width="1" stroke-dasharray="3 2"/>
+   <path d="M78 56 A18 18 0 0 0 74.7 45.7" fill="none" stroke="#b7791f" stroke-width="1.3"/><text x="86" y="53" font-size="10" fill="#b7791f" font-weight="700">ωt</text>
+   <path d="M118 30 A60 60 0 0 0 104 12" fill="none" stroke="#6b7385" stroke-width="1.2" marker-end="url(#e2m)"/><text x="122" y="24" font-size="10" fill="#6b7385" font-weight="700">ω</text>
+   <g font-size="12" font-weight="800"><text x="98" y="30" fill="#12264d">V</text><text x="68" y="38" fill="#0e8f7e">I</text></g>
+   <text x="30" y="28" font-size="9" fill="#12264d" font-weight="700">v</text>
+  </svg>
+  <figcaption>Fig 7.2 · Phasors for a resistor (in phase)</figcaption>
+ </figure>
+</div>
+
+<h2><span class="sn">7.3</span>AC Voltage Applied to an Inductor</h2>
+<p>An ideal inductor $L$ (no resistance) is connected to $v=v_m\sin\omega t$. The changing current produces a back emf $-L\,di/dt$.</p>
+<div class="ex"><div class="hd">DERIVATION · CURRENT IN AN INDUCTOR <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">1</span>Loop rule: $v-L\dfrac{di}{dt}=0$, so $\dfrac{di}{dt}=\dfrac{v_m}{L}\sin\omega t$.</li>
+  <li><span class="mk">1</span>Integrating: $i=-\dfrac{v_m}{\omega L}\cos\omega t+$ constant. The constant is zero, since the current does not have a steady part.</li>
+  <li><span class="mk">½</span>Using $-\cos\omega t=\sin\!\left(\omega t-\dfrac\pi2\right)$: $i=i_m\sin\!\left(\omega t-\dfrac\pi2\right)$, with $i_m=\dfrac{v_m}{\omega L}$.</li>
+  <li><span class="mk">½</span>$X_L=\omega L$ plays the part of resistance. The current <b>lags</b> the voltage by $\pi/2$.</li>
+ </ol>
+ <figure style="text-align:center">
+  <svg width="225" height="104" viewBox="0 0 225 104">
+   <defs><marker id="e3n" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="7" refY="4.5" orient="auto"><path d="M0 0 L10 4.5 L0 9 Z" fill="#12264d"/></marker><marker id="e3t" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="7" refY="4.5" orient="auto"><path d="M0 0 L10 4.5 L0 9 Z" fill="#0e8f7e"/></marker></defs>
+   <circle cx="50" cy="52" r="38" fill="none" stroke="#c9d1e0" stroke-width="1.1" stroke-dasharray="4 3"/>
+   <line x1="8" y1="52" x2="94" y2="52" stroke="#c9d1e0" stroke-width="1.1"/><line x1="50" y1="96" x2="50" y2="8" stroke="#c9d1e0" stroke-width="1.1"/>
+   <line x1="50" y1="52" x2="81.1" y2="30.2" stroke="#12264d" stroke-width="2.4" marker-end="url(#e3n)"/>
+   <line x1="50" y1="52" x2="64.9" y2="73.3" stroke="#0e8f7e" stroke-width="2.4" marker-end="url(#e3t)"/>
+   <path d="M60.3 44.8 L67.5 55.1 L57.2 62.3" fill="none" stroke="#b7791f" stroke-width="1.1"/>
+   <g font-size="12" font-weight="800"><text x="84" y="28" fill="#12264d">V</text><text x="68" y="86" fill="#0e8f7e">I</text></g>
+   <line x1="106" y1="52" x2="222" y2="52" stroke="#c9d1e0" stroke-width="1.1"/>
+   <polyline fill="none" stroke="#12264d" stroke-width="2" points="110.0,52.0 111.8,47.3 113.6,42.7 115.4,38.4 117.2,34.4 119.0,30.8 120.8,27.7 122.6,25.3 124.4,23.5 126.2,22.4 128.0,22.0 129.8,22.4 131.6,23.5 133.4,25.3 135.2,27.7 137.0,30.8 138.8,34.4 140.6,38.4 142.4,42.7 144.2,47.3 146.0,52.0 147.8,56.7 149.6,61.3 151.4,65.6 153.2,69.6 155.0,73.2 156.8,76.3 158.6,78.7 160.4,80.5 162.2,81.6 164.0,82.0 165.8,81.6 167.6,80.5 169.4,78.7 171.2,76.3 173.0,73.2 174.8,69.6 176.6,65.6 178.4,61.3 180.2,56.7 182.0,52.0 183.8,47.3 185.6,42.7 187.4,38.4 189.2,34.4 191.0,30.8 192.8,27.7 194.6,25.3 196.4,23.5 198.2,22.4 200.0,22.0 201.8,22.4 203.6,23.5 205.4,25.3 207.2,27.7 209.0,30.8 210.8,34.4 212.6,38.4 214.4,42.7 216.2,47.3 218.0,52.0"/>
+   <polyline fill="none" stroke="#0e8f7e" stroke-width="2" points="110.0,72.0 111.8,71.8 113.6,71.0 115.4,69.8 117.2,68.2 119.0,66.1 120.8,63.8 122.6,61.1 124.4,58.2 126.2,55.1 128.0,52.0 129.8,48.9 131.6,45.8 133.4,42.9 135.2,40.2 137.0,37.9 138.8,35.8 140.6,34.2 142.4,33.0 144.2,32.2 146.0,32.0 147.8,32.2 149.6,33.0 151.4,34.2 153.2,35.8 155.0,37.9 156.8,40.2 158.6,42.9 160.4,45.8 162.2,48.9 164.0,52.0 165.8,55.1 167.6,58.2 169.4,61.1 171.2,63.8 173.0,66.1 174.8,68.2 176.6,69.8 178.4,71.0 180.2,71.8 182.0,72.0 183.8,71.8 185.6,71.0 187.4,69.8 189.2,68.2 191.0,66.1 192.8,63.8 194.6,61.1 196.4,58.2 198.2,55.1 200.0,52.0 201.8,48.9 203.6,45.8 205.4,42.9 207.2,40.2 209.0,37.9 210.8,35.8 212.6,34.2 214.4,33.0 216.2,32.2 218.0,32.0"/>
+   <g font-size="11" font-family="KaTeX_Math" font-style="italic"><text x="122" y="17" fill="#12264d">v</text><text x="140" y="28" fill="#0e8f7e">i</text></g>
+  </svg>
+  <figcaption>Fig 7.3 · Inductor: $i$ lags $v$ by $90^\circ$</figcaption>
+ </figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$i=\dfrac{v_m}{X_L}\sin\!\left(\omega t-\dfrac\pi2\right),\quad X_L=\omega L$ &nbsp;(current lags by $\pi/2$)</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>Loop rule with back emf (1) · integration, constant = 0 (1) · writing $-\cos$ as $\sin(\omega t-\pi/2)$ (½) · $X_L=\omega L$ and "lags by $\pi/2$" (½). The phasor diagram is often asked as an extra ½ or 1 mark.</div>
+<ul class="pts">
+ <li><span class="k">Inductive reactance</span> $X_L=\omega L=2\pi\nu L$ (ohm). It grows with frequency, so an inductor lets low-frequency current through easily.</li>
+ <li><span class="k">Average power is zero.</span> Energy is stored in the magnetic field for a quarter cycle and returned in the next.</li>
+</ul>
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.1 <span>2 marks</span></div><div class="bd">
+ A pure inductor of 0.20 H is connected to a 220 V, 50 Hz supply. Find its reactance and the rms current.
+ <div class="sol">$X_L=2\pi\nu L=2\pi(50)(0.20)=62.8$ Ω; &nbsp; $I=\dfrac{V}{X_L}=\dfrac{220}{62.8}$ &nbsp; <span class="ans">$X_L\approx62.8$ Ω, $I\approx3.5$ A</span></div>
+</div></div>
+<div class="call tip"><span class="t">Board tip</span>A bulb in series with an inductor glows <b>dimmer</b> when a soft-iron rod is pushed into the coil. $L$ increases, so $X_L=\omega L$ rises and the current falls.</div>
+<div class="call warn"><span class="t">Common mistake</span>Thinking the current is largest when the voltage is largest. In a pure L (or C) they are 90° apart: the current is <b>zero</b> when the voltage is at its peak.</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">2</span></div>
+</div>
+
+<!-- ===================== PAGE 3 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 7 · Alternating Current</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">7.4</span>AC Voltage Applied to a Capacitor</h2>
+<p>A capacitor $C$ is connected to $v=v_m\sin\omega t$. Charge flows on and off the plates as the voltage changes, so a current flows in the circuit, although no charge crosses the gap.</p>
+<div class="ex"><div class="hd">DERIVATION · CURRENT IN A CAPACITOR <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>At every instant the capacitor's voltage equals the source voltage: $q=Cv=Cv_m\sin\omega t$.</li>
+  <li><span class="mk">1</span>Current $i=\dfrac{dq}{dt}=\omega Cv_m\cos\omega t$.</li>
+  <li><span class="mk">½</span>Using $\cos\omega t=\sin\!\left(\omega t+\dfrac\pi2\right)$: $i=i_m\sin\!\left(\omega t+\dfrac\pi2\right)$.</li>
+  <li><span class="mk">1</span>$i_m=\dfrac{v_m}{1/\omega C}=\dfrac{v_m}{X_C}$ with $X_C=\dfrac{1}{\omega C}$. The current <b>leads</b> the voltage by $\pi/2$.</li>
+ </ol>
+ <figure style="text-align:center">
+  <svg width="225" height="104" viewBox="0 0 225 104">
+   <defs><marker id="e4n" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="7" refY="4.5" orient="auto"><path d="M0 0 L10 4.5 L0 9 Z" fill="#12264d"/></marker><marker id="e4t" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="7" refY="4.5" orient="auto"><path d="M0 0 L10 4.5 L0 9 Z" fill="#0e8f7e"/></marker></defs>
+   <circle cx="50" cy="52" r="38" fill="none" stroke="#c9d1e0" stroke-width="1.1" stroke-dasharray="4 3"/>
+   <line x1="8" y1="52" x2="94" y2="52" stroke="#c9d1e0" stroke-width="1.1"/><line x1="50" y1="96" x2="50" y2="8" stroke="#c9d1e0" stroke-width="1.1"/>
+   <line x1="50" y1="52" x2="81.1" y2="30.2" stroke="#12264d" stroke-width="2.4" marker-end="url(#e4n)"/>
+   <line x1="50" y1="52" x2="35.1" y2="30.7" stroke="#0e8f7e" stroke-width="2.4" marker-end="url(#e4t)"/>
+   <path d="M57.2 41.8 L50 31.5 L39.7 38.7" fill="none" stroke="#b7791f" stroke-width="1.1"/>
+   <g font-size="12" font-weight="800"><text x="84" y="28" fill="#12264d">V</text><text x="22" y="28" fill="#0e8f7e">I</text></g>
+   <line x1="106" y1="52" x2="222" y2="52" stroke="#c9d1e0" stroke-width="1.1"/>
+   <polyline fill="none" stroke="#12264d" stroke-width="2" points="110.0,52.0 111.8,47.3 113.6,42.7 115.4,38.4 117.2,34.4 119.0,30.8 120.8,27.7 122.6,25.3 124.4,23.5 126.2,22.4 128.0,22.0 129.8,22.4 131.6,23.5 133.4,25.3 135.2,27.7 137.0,30.8 138.8,34.4 140.6,38.4 142.4,42.7 144.2,47.3 146.0,52.0 147.8,56.7 149.6,61.3 151.4,65.6 153.2,69.6 155.0,73.2 156.8,76.3 158.6,78.7 160.4,80.5 162.2,81.6 164.0,82.0 165.8,81.6 167.6,80.5 169.4,78.7 171.2,76.3 173.0,73.2 174.8,69.6 176.6,65.6 178.4,61.3 180.2,56.7 182.0,52.0 183.8,47.3 185.6,42.7 187.4,38.4 189.2,34.4 191.0,30.8 192.8,27.7 194.6,25.3 196.4,23.5 198.2,22.4 200.0,22.0 201.8,22.4 203.6,23.5 205.4,25.3 207.2,27.7 209.0,30.8 210.8,34.4 212.6,38.4 214.4,42.7 216.2,47.3 218.0,52.0"/>
+   <polyline fill="none" stroke="#0e8f7e" stroke-width="2" points="110.0,32.0 111.8,32.2 113.6,33.0 115.4,34.2 117.2,35.8 119.0,37.9 120.8,40.2 122.6,42.9 124.4,45.8 126.2,48.9 128.0,52.0 129.8,55.1 131.6,58.2 133.4,61.1 135.2,63.8 137.0,66.1 138.8,68.2 140.6,69.8 142.4,71.0 144.2,71.8 146.0,72.0 147.8,71.8 149.6,71.0 151.4,69.8 153.2,68.2 155.0,66.1 156.8,63.8 158.6,61.1 160.4,58.2 162.2,55.1 164.0,52.0 165.8,48.9 167.6,45.8 169.4,42.9 171.2,40.2 173.0,37.9 174.8,35.8 176.6,34.2 178.4,33.0 180.2,32.2 182.0,32.0 183.8,32.2 185.6,33.0 187.4,34.2 189.2,35.8 191.0,37.9 192.8,40.2 194.6,42.9 196.4,45.8 198.2,48.9 200.0,52.0 201.8,55.1 203.6,58.2 205.4,61.1 207.2,63.8 209.0,66.1 210.8,68.2 212.6,69.8 214.4,71.0 216.2,71.8 218.0,72.0"/>
+   <g font-size="11" font-family="KaTeX_Math" font-style="italic"><text x="124" y="17" fill="#12264d">v</text><text x="104" y="28" fill="#0e8f7e">i</text></g>
+  </svg>
+  <figcaption>Fig 7.4 · Capacitor: $i$ leads $v$ by $90^\circ$</figcaption>
+ </figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$i=\dfrac{v_m}{X_C}\sin\!\left(\omega t+\dfrac\pi2\right),\quad X_C=\dfrac{1}{\omega C}$ &nbsp;(current leads by $\pi/2$)</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>$q=Cv$ (½) · $i=dq/dt$ (1) · writing $\cos$ as $\sin(\omega t+\pi/2)$ (½) · $X_C=1/\omega C$ and "leads by $\pi/2$" (1). As with the inductor, the <b>average power is zero</b>.</div>
+<div class="fig">
+ <div style="flex:1">
+  <ul class="pts">
+   <li><span class="k">Capacitive reactance</span> $X_C=\dfrac{1}{\omega C}=\dfrac{1}{2\pi\nu C}$ (ohm). It <b>falls</b> as frequency rises.</li>
+   <li>For DC, $\nu=0$, so $X_C\to\infty$: a capacitor <b>blocks DC</b> but lets AC through. An inductor does the opposite: $X_L=0$ for DC.</li>
+  </ul>
+  <div class="call warn"><span class="t">Common mistake</span>Mixing up the two: in an inductor current <b>lags</b>, in a capacitor current <b>leads</b>. Memory aid "ELI the ICE man": in L, E comes before I; in C, I comes before E.</div>
+ </div>
+ <figure>
+  <svg width="225" height="118" viewBox="0 0 225 118">
+   <defs><marker id="e5a" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="5" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#6b7385"/></marker></defs>
+   <g stroke="#6b7385" stroke-width="1.2" marker-end="url(#e5a)"><line x1="30" y1="100" x2="218" y2="100"/><line x1="30" y1="100" x2="30" y2="6"/></g>
+   <line x1="30" y1="100" x2="210" y2="20" stroke="#12264d" stroke-width="2.4"/>
+   <polyline fill="none" stroke="#c53030" stroke-width="2.4" points="51.6,33.3 55.6,43.7 59.5,51.2 63.5,57.0 67.4,61.5 71.4,65.2 75.4,68.3 79.3,70.8 83.3,73.0 87.2,74.8 91.2,76.5 95.2,77.9 99.1,79.2 103.1,80.3 107.0,81.3 111.0,82.2 115.0,83.1 118.9,83.8 122.9,84.5 126.8,85.1 130.8,85.7 134.8,86.3 138.7,86.8 142.7,87.2 146.6,87.7 150.6,88.1 154.6,88.4 158.5,88.8 162.5,89.1 166.4,89.4 170.4,89.7 174.4,90.0 178.3,90.3 182.3,90.5 186.2,90.8 190.2,91.0 194.2,91.2 198.1,91.4 202.1,91.6 206.0,91.8 210.0,92.0"/>
+   <g font-size="11" font-weight="800"><text x="176" y="26" fill="#12264d">X<tspan font-size="8" dy="2">L</tspan></text><text x="58" y="28" fill="#c53030">X<tspan font-size="8" dy="2">C</tspan></text></g>
+   <g font-size="10" fill="#6b7385" font-weight="700"><text x="212" y="114">ν</text><text x="6" y="12">X</text></g>
+  </svg>
+  <figcaption>Fig 7.5 · $X_L\propto\nu$; $X_C\propto1/\nu$</figcaption>
+ </figure>
+</div>
+<div class="call tip"><span class="t">Board tip</span>A bulb in series with a capacitor glows <b>brighter</b> when a dielectric slab is put between the plates. $C$ increases, so $X_C=1/\omega C$ falls and the current rises.</div>
+<div class="call warn"><span class="t">Common mistake</span>Writing $X_C=1/(\nu C)$. With frequency $\nu$ in hertz, $X_C=\dfrac{1}{2\pi\nu C}$ and $X_L=2\pi\nu L$: don't drop the $2\pi$.</div>
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ A bulb in series with a capacitor is connected to an AC source. The frequency of the source is increased. The bulb:
+ <div class="mcq"><span>(a) glows brighter</span><span>(b) glows dimmer</span><span>(c) is unchanged</span><span>(d) goes off</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (a). $X_C=1/(2\pi\nu C)$ falls as $\nu$ rises, so the current rises.</div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">3</span></div>
+</div>
+
+<!-- ===================== PAGE 4 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 7 · Alternating Current</span></div>
+<div class="edge"></div>
+
+<table>
+ <tr><th style="width:24%">Compare</th><th style="width:22%">Resistor</th><th style="width:27%">Inductor</th><th>Capacitor</th></tr>
+ <tr><td><b>Opposition</b></td><td>$R$</td><td>$X_L=\omega L$</td><td>$X_C=\dfrac{1}{\omega C}$</td></tr>
+ <tr><td><b>Change with ν</b></td><td>None</td><td>$\propto\nu$</td><td>$\propto1/\nu$</td></tr>
+ <tr><td><b>Phase of $i$</b></td><td>In phase with $v$</td><td>Lags $v$ by $\pi/2$</td><td>Leads $v$ by $\pi/2$</td></tr>
+ <tr><td><b>Average power</b></td><td>$VI$</td><td>Zero</td><td>Zero</td></tr>
+ <tr><td><b>For DC</b> ($\nu=0$)</td><td>$R$</td><td>Zero (passes DC)</td><td>Infinite (blocks DC)</td></tr>
+</table>
+
+<h2><span class="sn">7.5</span>Series LCR Circuit</h2>
+<p>A resistor $R$, an inductor $L$ and a capacitor $C$ in series are connected to $v=v_m\sin\omega t$. We use the <span class="k">phasor diagram</span>. The <b>same current</b> $i=i_m\sin(\omega t+\phi)$ flows through all three, so the current phasor is the common reference.</p>
+<div class="ex"><div class="hd">DERIVATION · IMPEDANCE FROM THE PHASOR DIAGRAM <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>Draw the current phasor $\mathbf I$. Peak voltages: $V_{Rm}=i_mR$, $V_{Lm}=i_mX_L$, $V_{Cm}=i_mX_C$.</li>
+  <li><span class="mk">1</span>$\mathbf V_R$ is along $\mathbf I$; $\mathbf V_L$ <b>leads</b> $\mathbf I$ by 90°; $\mathbf V_C$ <b>lags</b> $\mathbf I$ by 90°. So $\mathbf V_L$ and $\mathbf V_C$ point in opposite directions (figure).</li>
+  <li><span class="mk">½</span>Their resultant $(V_{Cm}-V_{Lm})$ is perpendicular to $\mathbf V_R$, so $v_m^2=V_{Rm}^2+(V_{Cm}-V_{Lm})^2$.</li>
+  <li><span class="mk">½</span>Substituting: $v_m^2=i_m^2\left[R^2+(X_C-X_L)^2\right]$, so $i_m=\dfrac{v_m}{Z}$ with $Z$ below.</li>
+  <li><span class="mk">½</span>From the right-angled triangle, the angle $\phi$ between $\mathbf V$ and $\mathbf I$ is given by $\tan\phi=\dfrac{X_C-X_L}{R}$.</li>
+ </ol>
+ <figure style="text-align:center">
+  <svg width="225" height="150" viewBox="0 0 225 150">
+   <defs><marker id="e6n" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="7" refY="4.5" orient="auto"><path d="M0 0 L10 4.5 L0 9 Z" fill="#12264d"/></marker><marker id="e6t" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="7" refY="4.5" orient="auto"><path d="M0 0 L10 4.5 L0 9 Z" fill="#0e8f7e"/></marker><marker id="e6o" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="7" refY="4.5" orient="auto"><path d="M0 0 L10 4.5 L0 9 Z" fill="#b7791f"/></marker><marker id="e6r" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="7" refY="4.5" orient="auto"><path d="M0 0 L10 4.5 L0 9 Z" fill="#c53030"/></marker></defs>
+   <line x1="40" y1="62" x2="160" y2="62" stroke="#12264d" stroke-width="2.4" marker-end="url(#e6n)"/>
+   <line x1="40" y1="62" x2="96" y2="62" stroke="#0e8f7e" stroke-width="4" marker-end="url(#e6t)"/>
+   <line x1="40" y1="62" x2="40" y2="25" stroke="#b7791f" stroke-width="2.4" marker-end="url(#e6o)"/>
+   <line x1="40" y1="62" x2="40" y2="130" stroke="#c53030" stroke-width="2.4" marker-end="url(#e6r)"/>
+   <line x1="160" y1="62" x2="160" y2="93" stroke="#c53030" stroke-width="1.4" stroke-dasharray="4 3"/>
+   <line x1="40" y1="62" x2="158" y2="93" stroke="#12264d" stroke-width="2.6" stroke-dasharray="7 3" marker-end="url(#e6n)"/>
+   <path d="M80 62 A40 40 0 0 1 78.7 72.1" fill="none" stroke="#6b7385" stroke-width="1.4"/><text x="62" y="86" font-size="12" fill="#6b7385" font-family="KaTeX_Math" font-style="italic">φ</text>
+   <g font-size="11" font-weight="800"><text x="46" y="28" fill="#b7791f">V<tspan font-size="8" dy="2">L</tspan></text><text x="46" y="134" fill="#c53030">V<tspan font-size="8" dy="2">C</tspan></text><text x="140" y="56" fill="#12264d">V<tspan font-size="8" dy="2">R</tspan></text><text x="82" y="56" fill="#0e8f7e">I</text><text x="164" y="104" fill="#12264d">V</text><text x="166" y="82" fill="#c53030" font-size="9">V<tspan font-size="7" dy="2">C</tspan><tspan dy="-2"> − V</tspan><tspan font-size="7" dy="2">L</tspan></text></g>
+  </svg>
+  <figcaption>Fig 7.6 · Phasors for series LCR (here $X_C\gt X_L$)</figcaption>
+ </figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$Z=\sqrt{R^2+(X_C-X_L)^2},\qquad\tan\phi=\dfrac{X_C-X_L}{R}$</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>$\mathbf I$ as reference with $V_R$, $V_L$, $V_C$ in the right directions (1½) · Pythagoras step (½) · $Z$ (½) · $\tan\phi$ (½). A phasor diagram with $\mathbf V_L$ and $\mathbf V_C$ on the <b>same</b> side gets no marks for the figure.</div>
+<div class="fig">
+ <div style="flex:1">
+  <ul class="pts">
+   <li>If $X_C\gt X_L$, $\phi\gt0$: the current <b>leads</b> the voltage (capacitive circuit).</li>
+   <li>If $X_L\gt X_C$, $\phi\lt0$: the current <b>lags</b> the voltage (inductive circuit).</li>
+   <li>The <span class="k">impedance triangle</span> (Fig 7.7) has sides $R$ and $(X_C-X_L)$, and hypotenuse $Z$. It gives $\cos\phi=R/Z$, which is used for power.</li>
+  </ul>
+ </div>
+ <figure>
+  <svg width="215" height="92" viewBox="0 0 215 92">
+   <path d="M20 16 H150 V70 Z" fill="#eef3fb" stroke="none"/>
+   <line x1="20" y1="16" x2="150" y2="16" stroke="#12264d" stroke-width="2"/><line x1="150" y1="16" x2="150" y2="70" stroke="#c53030" stroke-width="2"/><line x1="20" y1="16" x2="150" y2="70" stroke="#0e8f7e" stroke-width="2.4"/>
+   <path d="M44 16 A24 24 0 0 1 42.2 25.2" fill="none" stroke="#6b7385" stroke-width="1.2"/><text x="48" y="30" font-size="11" fill="#6b7385" font-family="KaTeX_Math" font-style="italic">φ</text>
+   <g font-size="11" font-weight="800"><text x="80" y="11" fill="#12264d">R</text><text x="154" y="48" fill="#c53030">X<tspan font-size="8" dy="2">C</tspan><tspan dy="-2"> − X</tspan><tspan font-size="8" dy="2">L</tspan></text><text x="70" y="62" fill="#0e8f7e">Z</text></g>
+  </svg>
+  <figcaption>Fig 7.7 · Impedance triangle</figcaption>
+ </figure>
+</div>
+<div class="call warn"><span class="t">Common mistake</span>Adding rms voltages directly: $V\ne V_R+V_L+V_C$. They are out of phase, so add them as phasors: <span style="white-space:nowrap">$V=\sqrt{V_R^2+(V_C-V_L)^2}$.</span></div>
+<div class="call tip"><span class="t">Board tip</span>$Z\ge R$ always, since $(X_C-X_L)^2\ge0$. $Z=R$ only at resonance, where the circuit behaves like a pure resistor.</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">4</span></div>
+</div>
+
+<!-- ===================== PAGE 5 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 7 · Alternating Current</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">7.6</span>Resonance</h2>
+<p>As the source frequency changes, $X_L$ and $X_C$ change in opposite ways. At one frequency they become equal, and the current reaches its largest value. This is <span class="k">resonance</span>.</p>
+<div class="ex"><div class="hd">DERIVATION · RESONANCE FREQUENCY <span>2 marks</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>$i_m=\dfrac{v_m}{\sqrt{R^2+(X_C-X_L)^2}}$ is largest when $Z$ is smallest, i.e. when $X_L=X_C$.</li>
+  <li><span class="mk">½</span>$\omega_0L=\dfrac{1}{\omega_0C}$, so $\omega_0^2=\dfrac{1}{LC}$.</li>
+  <li><span class="mk">½</span>$\omega_0=\dfrac{1}{\sqrt{LC}}$, or $\nu_0=\dfrac{1}{2\pi\sqrt{LC}}$.</li>
+  <li><span class="mk">½</span>At resonance $Z=R$, $i_m=v_m/R$ (maximum) and $\phi=0$: current and voltage are in phase.</li>
+ </ol>
+ <figure style="text-align:center">
+  <svg width="225" height="114" viewBox="0 0 225 114">
+   <defs><marker id="e8a" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="5" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#6b7385"/></marker></defs>
+   <g stroke="#6b7385" stroke-width="1.2" marker-end="url(#e8a)"><line x1="30" y1="100" x2="218" y2="100"/><line x1="30" y1="100" x2="30" y2="6"/></g>
+   <line x1="92.4" y1="20" x2="92.4" y2="100" stroke="#c9d1e0" stroke-width="1.2" stroke-dasharray="4 3"/>
+   <polyline fill="none" stroke="#0e8f7e" stroke-width="2.4" points="30.0,95.7 32.2,94.8 34.5,93.8 36.8,92.8 39.0,91.8 41.2,90.7 43.5,89.6 45.8,88.4 48.0,87.1 50.2,85.7 52.5,84.2 54.8,82.6 57.0,80.8 59.2,78.8 61.5,76.7 63.8,74.3 66.0,71.6 68.2,68.6 70.5,65.2 72.8,61.4 75.0,57.0 77.2,52.1 79.5,46.6 81.8,40.6 84.0,34.5 86.2,28.6 88.5,23.7 90.8,20.7 93.0,20.1 95.3,21.8 97.5,25.2 99.7,29.7 102.0,34.5 104.2,39.2 106.5,43.6 108.7,47.6 111.0,51.2 113.3,54.4 115.5,57.2 117.8,59.7 120.0,62.0 122.2,64.0 124.5,65.8 126.7,67.4 129.0,68.9 131.2,70.3 133.5,71.5 135.8,72.6 138.0,73.6 140.2,74.6 142.5,75.5 144.8,76.3 147.0,77.0 149.3,77.8 151.5,78.4 153.8,79.0 156.0,79.6 158.2,80.2 160.5,80.7 162.8,81.2 165.0,81.6 167.3,82.1 169.5,82.5 171.8,82.9 174.0,83.3 176.2,83.6 178.5,84.0 180.7,84.3 183.0,84.6 185.2,84.9 187.5,85.2 189.8,85.5 192.0,85.7 194.2,86.0 196.5,86.2 198.8,86.5 201.0,86.7 203.2,86.9 205.5,87.1 207.8,87.3 210.0,87.5"/>
+   <g font-size="10" fill="#6b7385" font-weight="700"><text x="212" y="112">ω</text><text x="4" y="14">i<tspan font-size="7" dy="2">m</tspan></text><text x="86" y="112">ω<tspan font-size="7" dy="2">0</tspan></text></g>
+   <text x="100" y="18" font-size="9" fill="#0e8f7e" font-weight="700">peak at ω₀: Z = R</text>
+  </svg>
+  <figcaption>Fig 7.8 · Current amplitude against ω</figcaption>
+ </figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\omega_0=\dfrac{1}{\sqrt{LC}},\quad\nu_0=\dfrac{1}{2\pi\sqrt{LC}}$ &nbsp;($Z=R$, $\phi=0$)</span></div>
+</div></div>
+<div class="card" style="margin-top:0"><h4>Quick check · 1 mark</h4>
+ Why can a series circuit of only R and L <b>not</b> show resonance?
+ <div class="mcq"><span>(a) $X_L$ is never zero</span><span>(b) nothing cancels $X_L$</span><span>(c) $R$ changes with ω</span><span>(d) the current is always zero</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (b). Resonance needs $X_L=X_C$, so both L and C must be present. With R and L only, $Z=\sqrt{R^2+X_L^2}$ just keeps rising with ω.</div>
+</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.2 <span>3 marks</span></div><div class="bd">
+ A series circuit has $R=80$ Ω, $L=0.10$ H and $C=25\ \mu$F. It is connected to a 200 V (rms) source with $\omega=1000$ rad/s. Find $Z$, the rms current, the phase angle and the resonant frequency.
+ <div class="sol">$X_L=\omega L=100$ Ω; &nbsp; $X_C=\dfrac{1}{\omega C}=\dfrac{1}{(1000)(25\times10^{-6})}=40$ Ω; <br>$Z=\sqrt{80^2+(40-100)^2}=100$ Ω; &nbsp; $I=\dfrac VZ=\dfrac{200}{100}=2.0$ A.<br>
+ $\tan\phi=\dfrac{40-100}{80}=-0.75\Rightarrow\phi\approx-37^\circ$.<br>$\omega_0=\dfrac{1}{\sqrt{(0.10)(25\times10^{-6})}}\approx632$ rad/s, $\nu_0=\dfrac{\omega_0}{2\pi}$<br>
+ <span class="ans">$Z=100$ Ω, $I=2.0$ A, current lags by 37° (inductive), $\nu_0\approx101$ Hz</span></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.3 · A COMMON TRAP <span>2 marks</span></div><div class="bd">
+ The same L and C are used with $R=10$ Ω and a 20 V (rms) source tuned to resonance. Find the readings of voltmeters across L, across C, and across L and C together.
+ <div class="sol">At resonance $Z=R$, so $I=\dfrac{20}{10}=2.0$ A.<br>$X_L=X_C=\sqrt{L/C}=\sqrt{\dfrac{0.10}{25\times10^{-6}}}\approx63.2$ Ω, so $V_L=V_C=IX_L$.<br>
+ <span class="ans">$V_L=V_C\approx126$ V each; across L and C together: 0 V</span> &nbsp;<span style="font-size:8.4pt;color:var(--red)">Each is more than the 20 V supply, but they are opposite in phase and cancel.</span></div>
+</div></div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">5</span></div>
+</div>
+
+<!-- ===================== PAGE 6 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 7 · Alternating Current</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">7.7</span>Power in an AC Circuit</h2>
+<p>In a general AC circuit, $v=v_m\sin\omega t$ and $i=i_m\sin(\omega t+\phi)$. The power keeps changing, so we find its average over a cycle.</p>
+<div class="ex"><div class="hd">DERIVATION · AVERAGE POWER AND POWER FACTOR <span>3 marks · most asked</span></div><div class="bd">
+ <ol class="steps">
+  <li><span class="mk">½</span>Instantaneous power $p=vi=v_mi_m\sin\omega t\,\sin(\omega t+\phi)$.</li>
+  <li><span class="mk">1</span>Using $2\sin A\sin B=\cos(A-B)-\cos(A+B)$: $p=\dfrac{v_mi_m}{2}\left[\cos\phi-\cos(2\omega t+\phi)\right]$.</li>
+  <li><span class="mk">½</span>Over a full cycle the average of $\cos(2\omega t+\phi)$ is zero; $\cos\phi$ is constant.</li>
+  <li><span class="mk">½</span>$\bar P=\dfrac{v_mi_m}{2}\cos\phi=\dfrac{v_m}{\sqrt2}\cdot\dfrac{i_m}{\sqrt2}\cos\phi=VI\cos\phi$.</li>
+  <li><span class="mk">½</span>$\cos\phi$ is the <b>power factor</b>. From the impedance triangle, $\cos\phi=\dfrac RZ$.</li>
+ </ol>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\bar P=VI\cos\phi,\qquad \cos\phi=\dfrac{R}{Z}$ &nbsp;(power factor)</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>$p=vi$ with the phase (½) · product-to-sum step (1) · average of the $2\omega t$ term is zero (½) · $\bar P=VI\cos\phi$ with rms values (½) · power factor $=R/Z$ (½).</div>
+<table>
+ <tr><th style="width:26%">Circuit</th><th style="width:22%">Phase $\phi$</th><th style="width:20%">Power factor</th><th>Average power</th></tr>
+ <tr><td><b>Pure R</b></td><td>0</td><td>1</td><td>$VI$ (largest)</td></tr>
+ <tr><td><b>Pure L or pure C</b></td><td>$\pm90^\circ$</td><td>0</td><td>Zero</td></tr>
+ <tr><td><b>Series LCR</b></td><td>$\tan\phi=\dfrac{X_C-X_L}{R}$</td><td>$R/Z$</td><td>$VI\cos\phi=I^2R$</td></tr>
+ <tr><td><b>LCR at resonance</b></td><td>0</td><td>1</td><td>$VI=V^2/R$</td></tr>
+</table>
+<ul class="pts">
+ <li><span class="k">Wattless current:</span> split $I$ into $I\cos\phi$ (in phase with $V$) and $I\sin\phi$ (90° out of phase). The part $I\sin\phi$ gives zero average power, so it is called the wattless current.</li>
+ <li>A <span class="k">choke coil</span> (an inductor with very small resistance) is used to limit AC current, for example in a tube light. It wastes almost no power because $\cos\phi\approx0$.</li>
+</ul>
+<div class="call tip"><span class="t">Board tip</span>1-mark "why": a low power factor wastes power in transmission. For the same useful power $VI\cos\phi$, a small $\cos\phi$ needs a larger current, so the $I^2R$ loss in the lines is larger. Capacitors are added to raise the power factor.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.4 <span>2 marks</span></div><div class="bd">
+ For the circuit of Example 7.2, find the power factor, the average power and the wattless current.
+ <div class="sol">$\cos\phi=\dfrac RZ=\dfrac{80}{100}=0.8$; &nbsp; $\bar P=VI\cos\phi=(200)(2.0)(0.8)=320$ W (check: $I^2R=(2.0)^2(80)=320$ W).<br>$\sin\phi=0.6$, so the wattless current $=I\sin\phi=(2.0)(0.6)$.<br>
+ <span class="ans">$\cos\phi=0.8$, $\bar P=320$ W, wattless current $=1.2$ A</span></div>
+</div></div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">6</span></div>
+</div>
+
+<!-- ===================== PAGE 7 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 7 · Alternating Current</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">7.8</span>Transformer</h2>
+<p>A transformer changes an AC voltage to a higher or lower value. Two coils, the <span class="k">primary</span> ($N_p$ turns) and the <span class="k">secondary</span> ($N_s$ turns), are wound on a common laminated soft-iron core. It works on <span class="k">mutual induction</span>: the alternating current in the primary sets up a changing flux in the core, and this induces an emf in the secondary.</p>
+<div class="ex"><div class="hd">DERIVATION · TRANSFORMER EQUATIONS <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>Ideal transformer: no flux leaks out of the core and the coils have negligible resistance, so the same flux $\phi$ links every turn of both coils.</li>
+  <li><span class="mk">1</span>Induced emfs: $\varepsilon_s=-N_s\dfrac{d\phi}{dt}$ and $\varepsilon_p=-N_p\dfrac{d\phi}{dt}$.</li>
+  <li><span class="mk">½</span>With negligible resistance, $V_p=\varepsilon_p$ and $V_s=\varepsilon_s$. Dividing: $\dfrac{V_s}{V_p}=\dfrac{N_s}{N_p}$.</li>
+  <li><span class="mk">1</span>No energy loss: $V_pI_p=V_sI_s$, so $\dfrac{I_p}{I_s}=\dfrac{V_s}{V_p}=\dfrac{N_s}{N_p}$.</li>
+ </ol>
+ <figure style="text-align:center">
+  <svg width="225" height="128" viewBox="0 0 225 128">
+   <defs><marker id="e9m" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" refX="5" refY="3.5" orient="auto"><path d="M0 0 L8 3.5 L0 7 Z" fill="#6b7385"/></marker></defs>
+   <path d="M50 12 H175 V112 H50 Z M76 36 V88 H149 V36 Z" fill="#dfe4ee" fill-rule="evenodd" stroke="#12264d" stroke-width="1.2"/>
+   <path d="M63 24 H162 V100 H63 Z" fill="none" stroke="#6b7385" stroke-width="1.1" stroke-dasharray="4 3"/>
+   <line x1="112" y1="24" x2="122" y2="24" stroke="#6b7385" stroke-width="1.1" marker-end="url(#e9m)"/>
+   <g fill="none" stroke="#0e8f7e" stroke-width="2"><ellipse cx="63" cy="44" rx="18" ry="4"/><ellipse cx="63" cy="56" rx="18" ry="4"/><ellipse cx="63" cy="68" rx="18" ry="4"/><ellipse cx="63" cy="80" rx="18" ry="4"/></g>
+   <g fill="none" stroke="#b7791f" stroke-width="2"><ellipse cx="162" cy="34" rx="18" ry="4"/><ellipse cx="162" cy="43" rx="18" ry="4"/><ellipse cx="162" cy="52" rx="18" ry="4"/><ellipse cx="162" cy="61" rx="18" ry="4"/><ellipse cx="162" cy="70" rx="18" ry="4"/><ellipse cx="162" cy="79" rx="18" ry="4"/><ellipse cx="162" cy="88" rx="18" ry="4"/></g>
+   <path d="M45 44 H10 M45 80 H10" stroke="#0e8f7e" stroke-width="1.6"/><path d="M180 34 H215 M180 88 H215" stroke="#b7791f" stroke-width="1.6"/>
+   <g font-size="10" font-weight="800"><text x="6" y="66" fill="#0e8f7e">V<tspan font-size="7" dy="2">p</tspan></text><text x="200" y="66" fill="#b7791f">V<tspan font-size="7" dy="2">s</tspan></text><text x="22" y="100" fill="#0e8f7e">N<tspan font-size="7" dy="2">p</tspan></text><text x="154" y="124" fill="#b7791f">N<tspan font-size="7" dy="2">s</tspan></text></g>
+   <text x="112" y="64" font-size="8.5" fill="#6b7385" font-weight="700" text-anchor="middle">flux φ</text>
+  </svg>
+  <figcaption>Fig 7.9 · Step-up transformer <span style="white-space:nowrap">($N_s\gt N_p$)</span></figcaption>
+ </figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\dfrac{V_s}{V_p}=\dfrac{N_s}{N_p}=\dfrac{I_p}{I_s}$ &nbsp;(ideal transformer)</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>Ideal conditions, same flux per turn (½) · both induced emfs (1) · voltage ratio (½) · $V_pI_p=V_sI_s$ and the current ratio (1). <b>Step-up</b> ($N_s\gt N_p$): voltage rises and current falls; <b>step-down</b> is the reverse.</div>
+<p>A real transformer loses some energy, so its <span class="k">efficiency</span> $\eta=\dfrac{P_{out}}{P_{in}}=\dfrac{V_sI_s}{V_pI_p}$ is a little less than 1, often <span style="white-space:nowrap">above 95%.</span></p>
+<table>
+ <tr><th style="width:34%">Energy loss</th><th>How it is reduced</th></tr>
+ <tr><td><b>Flux leakage</b></td><td>Wind the primary and secondary one over the other</td></tr>
+ <tr><td><b>Resistance of the windings</b> (heating)</td><td>Use thick copper wire</td></tr>
+ <tr><td><b>Eddy currents</b> in the core</td><td>Use a laminated core</td></tr>
+ <tr><td><b>Hysteresis</b></td><td>Use a soft-iron core with a narrow hysteresis loop</td></tr>
+</table>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.5 <span>2 marks</span></div><div class="bd">
+ A phone charger's ideal transformer steps 220 V down to 11 V. The primary has 2000 turns, and the secondary supplies 2.0 A. Find the secondary turns and the primary current.
+ <div class="sol">$N_s=N_p\dfrac{V_s}{V_p}=2000\times\dfrac{11}{220}=100$; &nbsp; $I_p=I_s\dfrac{N_s}{N_p}=2.0\times\dfrac{100}{2000}$ &nbsp; <span class="ans">$N_s=100$, $I_p=0.10$ A</span></div>
+</div></div>
+
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ A transformer's primary is connected to a 12 V battery (steady DC). After switching on, the secondary voltage is:
+ <div class="mcq"><span>(a) 0</span><span>(b) 12 V</span><span>(c) $12N_s/N_p$ V</span><span>(d) very large</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (a). A steady current gives a steady flux, so no emf is induced in the secondary.</div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">7</span></div>
+</div>
+
+<!-- ===================== PAGE 8 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 7 · Alternating Current</span></div>
+<div class="edge"></div>
+
+<div class="sec-banner">CHAPTER SUMMARY <span>Read this the night before the exam</span></div>
+<table class="sum">
+ <tr><th style="width:27%">Result</th><th>Formula</th><th style="width:33%">Remember</th></tr>
+ <tr><td>AC voltage</td><td>$v=v_m\sin\omega t,\ \omega=2\pi\nu$</td><td>Phasor projection</td></tr>
+ <tr><td>rms values</td><td>$I=\dfrac{i_m}{\sqrt2},\ V=\dfrac{v_m}{\sqrt2}$</td><td>Meters read rms</td></tr>
+ <tr><td>Resistor</td><td>$i_m=\dfrac{v_m}{R}$, $\phi=0$</td><td>In phase; $\bar P=I^2R$</td></tr>
+ <tr><td>Inductor</td><td>$X_L=\omega L$, $i$ lags by $\pi/2$</td><td>$\bar P=0$; $X_L=0$ for DC</td></tr>
+ <tr><td>Capacitor</td><td>$X_C=\dfrac{1}{\omega C}$, $i$ leads by $\pi/2$</td><td>$\bar P=0$; blocks DC</td></tr>
+ <tr><td>Series LCR</td><td>$Z=\sqrt{R^2+(X_C-X_L)^2}$</td><td>Phasor method</td></tr>
+ <tr><td>Phase angle</td><td>$\tan\phi=\dfrac{X_C-X_L}{R}$</td><td>$X_L\gt X_C$: current lags</td></tr>
+ <tr><td>Resonance</td><td>$\omega_0=\dfrac{1}{\sqrt{LC}},\ \nu_0=\dfrac{1}{2\pi\sqrt{LC}}$</td><td>$Z=R$, current largest</td></tr>
+ <tr><td>Average power</td><td>$\bar P=VI\cos\phi$</td><td>$=I^2R$</td></tr>
+ <tr><td>Power factor</td><td>$\cos\phi=\dfrac RZ$</td><td>1 at resonance; 0 for pure L, C</td></tr>
+ <tr><td>Wattless current</td><td>$I\sin\phi$</td><td>Choke coil: $\cos\phi\approx0$</td></tr>
+ <tr><td>Transformer</td><td>$\dfrac{V_s}{V_p}=\dfrac{N_s}{N_p}=\dfrac{I_p}{I_s}$</td><td>Works on AC only</td></tr>
+ <tr><td>Efficiency</td><td>$\eta=\dfrac{P_{out}}{P_{in}}$</td><td>Laminated core cuts eddy loss</td></tr>
+</table>
+
+<div class="sec-banner" style="margin-top:4mm">BOARD QUESTIONS <span>Solved the way examiners mark them</span></div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>A series circuit with $R=60$ Ω, $L=0.24$ H and $C=10\ \mu$F is connected to a 220 V (rms) source of angular frequency 500 rad/s. Find the impedance, the rms current, the power factor and the average power. Does the current lead or lag?
+ <div class="sol"><ol class="steps">
+  <li>$X_L=\omega L=120$ Ω, $X_C=\dfrac{1}{(500)(10\times10^{-6})}=200$ Ω; $Z=\sqrt{60^2+80^2}=100$ Ω. <span class="mk">1</span></li>
+  <li>$I=\dfrac{220}{100}=2.2$ A; $\cos\phi=\dfrac{60}{100}=0.6$. $X_C\gt X_L$, so the current <b>leads</b> (by about 53°). <span class="mk">1</span></li>
+  <li>$\bar P=VI\cos\phi=(220)(2.2)(0.6)=290.4$ W; check: $I^2R=(2.2)^2(60)=290.4$ W. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 2 MARKS</span>Why is the core of a transformer laminated? Name one other energy loss and how it is reduced.
+ <div class="sol"><ol class="steps">
+  <li>A laminated core (thin insulated sheets) reduces the energy lost as eddy currents in the core. <span class="mk">1</span></li>
+  <li>For example, heating of the windings is reduced by using thick copper wire (or: flux leakage is reduced by winding the coils one over the other). <span class="mk">1</span></li>
+ </ol></div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">8</span></div>
+</div>
+
+<!-- ===================== PAGE 9 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 7 · Alternating Current</span></div>
+<div class="edge"></div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>A step-up transformer changes 220 V to 3300 V. Its primary has 200 turns. (a) Find the number of secondary turns. (b) If its efficiency is 90% and the secondary current is 0.30 A, find the primary current.
+ <div class="sol"><ol class="steps">
+  <li>(a) $N_s=N_p\dfrac{V_s}{V_p}=200\times\dfrac{3300}{220}=3000$ turns. <span class="mk">1</span></li>
+  <li>(b) $P_{out}=V_sI_s=3300\times0.30=990$ W; $P_{in}=\dfrac{P_{out}}{\eta}=\dfrac{990}{0.90}=1100$ W. <span class="mk">1</span></li>
+  <li>$I_p=\dfrac{P_{in}}{V_p}=\dfrac{1100}{220}=5.0$ A. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="sec-banner" style="margin-top:4mm">PRACTICE SHEET <span>Try first · answers at the bottom</span></div>
+<ol class="prac">
+ <li><span class="m">1 mark</span>The household supply is 220 V (rms). What is its peak value?</li>
+ <li><span class="m">1 mark</span>What is the reactance of a capacitor for a steady (DC) current?</li>
+ <li><span class="m">1 mark</span>What is the power factor of a series LCR circuit at resonance?</li>
+ <li><span class="m">1 mark</span>What is meant by wattless current?</li>
+ <li><span class="m">2 marks</span>A 10 μF capacitor is connected to a 220 V, 50 Hz supply. Find $X_C$ and the rms current.</li>
+ <li><span class="m">2 marks</span>An AC current is $i=5\sin(100\pi t)$ A. Find its rms value and its frequency.</li>
+ <li><span class="m">2 marks</span>Find the resonant angular frequency and frequency for $L=0.50$ H and $C=8.0\ \mu$F.</li>
+ <li><span class="m">2 marks</span>A transformer changes 220 V to 12 V. The primary has 1100 turns. How many turns has the secondary?</li>
+ <li><span class="m">3 marks</span>In a series LCR circuit, $R=30$ Ω, $X_L=70$ Ω, $X_C=30$ Ω, $V=100$ V (rms). Find $Z$, $I$, $\cos\phi$; does $I$ lead or lag?</li>
+ <li><span class="m">3 marks</span>A 100 W, 200 V lamp is joined in series with a pure inductor across a 220 V, 50 Hz supply. Find $L$ so the lamp works normally.</li>
+ <li><span class="m">3 marks</span>A 90% efficient transformer takes 4.0 kW at 100 V and gives its output at 200 V. Find both currents.</li>
+ <li><span class="m">5 marks</span>(a) Using a phasor diagram, derive $Z$ and $\tan\phi$ for a series LCR circuit. (b) For R&nbsp;=&nbsp;8&nbsp;Ω, $X_L=12$&nbsp;Ω, $X_C=6$&nbsp;Ω and 100&nbsp;V (rms), find $Z$, $I$, the power factor and the average power.</li>
+</ol>
+
+<div class="sec-banner" style="background:var(--navy);margin-top:4mm">ANSWER KEY <span>Check your working, not only the number</span></div>
+<div class="key">
+ <p><b>1.</b> $v_m=\sqrt2\times220\approx311$ V</p>
+ <p><b>2.</b> Infinite: $X_C=1/(\omega C)$ and $\omega=0$ for DC.</p>
+ <p><b>3.</b> 1, since $Z=R$ and $\phi=0$.</p>
+ <p><b>4.</b> The part $I\sin\phi$ of the current, 90° out of phase with the voltage; it gives zero average power.</p>
+ <p><b>5.</b> $X_C=1/(2\pi\times50\times10^{-5})\approx318$ Ω; $I=220/318\approx0.69$ A</p>
+ <p><b>6.</b> $I=5/\sqrt2\approx3.5$ A; $\omega=100\pi$, so $\nu=50$ Hz</p>
+ <p><b>7.</b> $\omega_0=1/\sqrt{(0.50)(8.0\times10^{-6})}=500$ rad/s; $\nu_0=500/2\pi\approx80$ Hz</p>
+ <p><b>8.</b> $N_s=1100\times12/220=60$</p>
+ <p><b>9.</b> $Z=\sqrt{30^2+40^2}=50$ Ω; $I=100/50=2.0$ A; $\cos\phi=30/50=0.6$. $X_L\gt X_C$, so the current <b>lags</b> (by 53°).</p>
+ <p><b>10.</b> Lamp: $R=200^2/100=400$ Ω, $I=100/200=0.5$ A. $V_L=\sqrt{220^2-200^2}\approx91.7$ V; $X_L=91.7/0.5\approx183$ Ω; $L=X_L/(2\pi\times50)\approx0.58$ H</p>
+ <p><b>11.</b> $I_p=4000/100=40$ A. $P_{out}=0.90\times4000=3600$ W, so $I_s=3600/200=18$ A</p>
+ <p><b>12.</b> (a) As in 7.5. (b) $Z=\sqrt{8^2+(6-12)^2}=10$ Ω; $I=10$ A; $\cos\phi=8/10=0.8$; $\bar P=I^2R=800$ W (current lags).</p>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">9</span></div>
+</div>
+
+<script>
+renderMathInElement(document.body, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body></html>

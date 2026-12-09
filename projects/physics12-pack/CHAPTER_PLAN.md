@@ -33,6 +33,16 @@ About 120 pages in all, plus a cover, contents page and the free 10-minute sheet
 - Derivations of: fringe width (Ch 10), Bohr radius (Ch 12), energy stored in a capacitor (Ch 2) — the *results* can be stated and used, the derivations are not needed
 - Spectral series of hydrogen (Ch 12)
 
+- Ch 6: eddy currents; quantitative "energy consideration" (6.7)
+- Ch 7: analytical solution of series LCR, sharpness of resonance / Q factor, LC oscillations
+- Ch 8: ether discussion; Examples 8.1, 8.4, 8.5
+- Ch 9: advanced sunrise / delayed sunset, mirage, diamond, rainbow and scattering of sunlight
+- Ch 10: Doppler effect, YDSE fringe-width derivation (results kept), diffraction beyond qualitative, resolving power, validity of ray optics, polarisation by scattering / reflection
+- Ch 11: de Broglie wavelength derivation for an accelerated electron, Heisenberg's uncertainty principle, Davisson–Germer experiment
+- Ch 12: spectral series, derivation of Bohr radius (result kept), line spectra only qualitative
+- Ch 13: radioactivity: decay law, alpha, beta, gamma decay; nuclear reactor
+- Ch 14: special-purpose diodes, logic gates
+
 If you are unsure whether a topic is in the syllabus, leave it out and add a note for Suraj.
 
 ## Who makes what
