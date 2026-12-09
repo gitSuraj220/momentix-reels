@@ -1,0 +1,502 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script><script src="katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="pack.css">
+</head><body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 2 · Electrostatic Potential and Capacitance</span></div>
+<div class="edge"></div>
+
+<div class="op">
+ <svg class="bg" width="300" height="200" viewBox="0 0 300 200"><g fill="none" stroke="#7fe0cf" stroke-width="2">
+  <circle cx="150" cy="100" r="14" fill="#7fe0cf"/><circle cx="150" cy="100" r="40"/><circle cx="150" cy="100" r="70"/><circle cx="150" cy="100" r="105"/>
+ </g></svg>
+ <div class="no">CHAPTER 02 · UNIT I ELECTROSTATICS</div>
+ <h1>Electrostatic Potential<br>and Capacitance</h1>
+ <div class="chips"><span class="chip hot">Units I–II carry 16 marks</span><span class="chip">NCERT Ch 2</span><span class="chip">Board 2027 · Paper on 16 Feb</span></div>
+</div>
+
+<div class="grid2">
+ <div class="card"><h4>In this chapter</h4><ol>
+  <li>Electric potential: point charge, dipole, system</li><li>Equipotential surfaces and $E=-dV/dr$</li><li>Potential energy of charges and dipoles</li><li>Conductors and dielectrics</li><li>Capacitors: parallel plate, combinations, energy</li></ol></div>
+ <div class="card"><h4>Most asked in boards</h4><ul>
+  <li>Capacitance of a parallel-plate capacitor (with and without a dielectric)</li><li>Series and parallel combinations (numericals)</li><li>Properties of equipotential surfaces</li><li>Dielectric inserted with battery on / off</li></ul></div>
+</div>
+
+<h2><span class="sn">2.1</span>Electric Potential</h2>
+<p>The <span class="k">electric potential</span> at a point is the work done by an external force in bringing a unit positive charge from infinity to that point, slowly (without acceleration). Potential is a <span class="k">scalar</span>; SI unit volt (1 V = 1 J/C).</p>
+<div class="fbox"><span class="lab">Potential difference</span>$V_B-V_A=\dfrac{W_{AB}}{q}$</div>
+<p>The electrostatic force is <span class="k">conservative</span>: the work done between two points does not depend on the path. That is why a potential can be defined at each point.</p>
+
+<h2><span class="sn">2.2</span>Potential due to a Point Charge</h2>
+<div class="ex"><div class="hd">DERIVATION · POTENTIAL OF A POINT CHARGE <span>2 marks</span></div><div class="bd">
+ <ol class="steps">
+  <li>The field of charge $q$ at distance $r'$ is $E=\dfrac{kq}{r'^2}$, along $\hat r$. To bring a unit positive charge in from infinity, the external force must balance it. <span class="mk">½</span></li>
+  <li>Work done per unit charge: $V=-\displaystyle\int_\infty^{r}\vec E\cdot d\vec r'=-\int_\infty^{r}\dfrac{kq}{r'^2}\,dr'$. <span class="mk">½</span></li>
+  <li>$V=-kq\left[-\dfrac{1}{r'}\right]_\infty^{r}=\dfrac{kq}{r}$. <span class="mk">1</span></li>
+ </ol>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$V=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r}$ &nbsp;($V\propto 1/r$, sign of $q$ included)</span></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 2.1 <span>2 marks</span></div><div class="bd">
+ Find the potential 15 cm from a 5 nC charge, and the work needed to bring a 2 nC charge from infinity to that point.
+ <div class="sol">$V=\dfrac{kq}{r}=\dfrac{(9\times10^9)(5\times10^{-9})}{0.15}$ &nbsp;<span class="ans">$V=300$ V</span> &nbsp; $W=qV=(2\times10^{-9})(300)$ &nbsp;<span class="ans">$W=6\times10^{-7}$ J</span></div>
+</div></div>
+
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">1</span></div>
+</div>
+
+<!-- ===================== PAGE 2 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 2 · Electrostatic Potential and Capacitance</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">2.3</span>Potential due to an Electric Dipole</h2>
+<div class="ex"><div class="hd">DERIVATION · POTENTIAL AT ANY POINT <span>3 marks</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 210px;gap:4mm">
+ <ol class="steps">
+  <li>Dipole: $-q$ and $+q$ at distance $2a$, centre O. Point P is at distance $r$ from O, with OP at angle $\theta$ to $\vec p$. Let $r_1$, $r_2$ be its distances from $+q$ and $-q$. <span class="mk">½</span></li>
+  <li>Potential is a scalar, so just add: $V=kq\left(\dfrac{1}{r_1}-\dfrac{1}{r_2}\right)$. <span class="mk">½</span></li>
+  <li>For $r\gg a$: $r_1\approx r-a\cos\theta$, $r_2\approx r+a\cos\theta$, so $\dfrac{1}{r_1}-\dfrac{1}{r_2}=\dfrac{2a\cos\theta}{r^2-a^2\cos^2\theta}\approx\dfrac{2a\cos\theta}{r^2}$. <span class="mk">1</span></li>
+  <li>$V=\dfrac{kq(2a)\cos\theta}{r^2}=\dfrac{kp\cos\theta}{r^2}$. <span class="mk">1</span></li>
+ </ol>
+ <svg width="210" height="140" viewBox="0 0 210 140">
+  <defs><marker id="dp" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#b7791f"/></marker></defs>
+  <line x1="10" y1="110" x2="200" y2="110" stroke="#c9d1e0" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <line x1="40" y1="110" x2="160" y2="28" stroke="#c53030" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="100" y1="110" x2="160" y2="28" stroke="#0e8f7e" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="70" y1="110" x2="160" y2="28" stroke="#12264d" stroke-width="1.6"/>
+  <path d="M95 110 A25 25 0 0 0 90.5 96" fill="none" stroke="#b7791f" stroke-width="1.5"/><text x="98" y="102" font-size="11" fill="#b7791f" font-family="KaTeX_Math" font-style="italic">θ</text>
+  <circle cx="40" cy="110" r="9" fill="#c53030"/><text x="40" y="114" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">−</text>
+  <circle cx="100" cy="110" r="9" fill="#0e8f7e"/><text x="100" y="114" fill="#fff" font-size="11" font-weight="800" text-anchor="middle">+</text>
+  <circle cx="70" cy="110" r="2.5" fill="#12264d"/><text x="70" y="128" font-size="10" fill="#12264d" text-anchor="middle" font-weight="700">O</text>
+  <circle cx="160" cy="28" r="3.5" fill="#12264d"/><text x="168" y="26" font-size="11" fill="#12264d" font-weight="800">P</text>
+  <text x="104" y="74" font-size="11" fill="#12264d" font-family="KaTeX_Math" font-style="italic">r</text>
+  <text x="138" y="76" font-size="11" fill="#0e8f7e" font-family="KaTeX_Math" font-style="italic">r₁</text><text x="78" y="68" font-size="11" fill="#c53030" font-family="KaTeX_Math" font-style="italic">r₂</text>
+  <line x1="120" y1="128" x2="170" y2="128" stroke="#b7791f" stroke-width="2.2" marker-end="url(#dp)"/><text x="145" y="122" font-size="12" fill="#b7791f" text-anchor="middle" font-family="KaTeX_Math" font-style="italic">p</text>
+ </svg>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$V=\dfrac{1}{4\pi\varepsilon_0}\dfrac{p\cos\theta}{r^2}$</span></div>
+</div></div>
+
+<ul class="pts">
+ <li><span class="k">Axial line</span> ($\theta=0^\circ$): $V=\dfrac{kp}{r^2}$. <span class="k">Equatorial line</span> ($\theta=90^\circ$): $V=0$ everywhere, though $E\ne0$ there.</li>
+ <li>A dipole's potential falls as $1/r^2$; a point charge's falls as $1/r$.</li>
+</ul>
+
+<h2><span class="sn">2.4</span>Potential due to a System of Charges</h2>
+<p>By superposition, add the potentials of the charges, <span class="k">with their signs</span>: &nbsp;$V=k\left(\dfrac{q_1}{r_1}+\dfrac{q_2}{r_2}+\dots\right)$. No vector addition is needed, which makes potential easier than field.</p>
+<p>For a uniformly charged <span class="k">spherical shell</span> of radius $R$: outside, $V=\dfrac{kq}{r}$; inside and on the shell, $V=\dfrac{kq}{R}$ (constant, because $E=0$ inside).</p>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 2.2 <span>3 marks</span></div><div class="bd">
+ Charges $+4$ nC and $-2$ nC are 12 cm apart. Find the points on the line joining them where the potential is zero.
+ <div class="sol">Let the point be $x$ from $+4$ nC. <b>Between</b> the charges: $\dfrac{4}{x}=\dfrac{2}{0.12-x}\Rightarrow x=0.08$ m. <b>Beyond</b> $-2$ nC: $\dfrac{4}{x}=\dfrac{2}{x-0.12}\Rightarrow x=0.24$ m.<br>
+ <span class="ans">8 cm and 24 cm from the $+4$ nC charge</span> &nbsp;<span style="color:var(--muted);font-size:8.6pt">(on the side of the smaller charge only)</span></div>
+</div></div>
+
+<div class="call warn"><span class="t">Common mistake</span>$V=0$ at a point does <b>not</b> mean $E=0$ there. On the equatorial line of a dipole, $V=0$ but $E=kp/r^3$.</div>
+
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ Charges $+q$, $-q$, $+q$, $-q$ sit in order at the corners of a square. At its centre:
+ <div class="mcq"><span>(a) $V=0$, $E=0$</span><span>(b) $V=0$, $E\ne0$</span><span>(c) $V\ne0$, $E=0$</span><span>(d) $V\ne0$, $E\ne0$</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (a). The four potentials cancel in sign; opposite corners hold like charges, so their fields at the centre cancel in pairs.</div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">2</span></div>
+</div>
+
+<!-- ===================== PAGE 3 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 2 · Electrostatic Potential and Capacitance</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">2.5</span>Equipotential Surfaces</h2>
+<p>A surface on which the potential is the same at every point is an <span class="k">equipotential surface</span>.</p>
+<div class="fig">
+ <div style="flex:1">
+  <h3 style="margin-top:0">Properties (2–3 marks)</h3>
+  <ul class="pts">
+   <li><span class="k">No work</span> is done in moving a charge along it: $W=q(V_B-V_A)=0$.</li>
+   <li>The field is always <span class="k">perpendicular</span> to it. If $\vec E$ had a component along the surface, moving a charge along it would need work.</li>
+   <li>Two equipotential surfaces <span class="k">never intersect</span>: the point of crossing would have two potentials.</li>
+   <li>They are <span class="k">closer together</span> where the field is stronger.</li>
+  </ul>
+ </div>
+ <figure>
+  <svg width="250" height="120" viewBox="0 0 250 120">
+   <defs><marker id="qa" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#0e8f7e"/></marker></defs>
+   <g fill="none" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="4 3"><circle cx="60" cy="60" r="20"/><circle cx="60" cy="60" r="35"/><circle cx="60" cy="60" r="50"/></g>
+   <g stroke="#0e8f7e" stroke-width="1.5" marker-end="url(#qa)"><line x1="68" y1="60" x2="116" y2="60"/><line x1="52" y1="60" x2="4" y2="60"/><line x1="60" y1="52" x2="60" y2="4"/><line x1="60" y1="68" x2="60" y2="116"/></g>
+   <circle cx="60" cy="60" r="7" fill="#0e8f7e"/><text x="60" y="64" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">+</text>
+   <g stroke="#b7791f" stroke-width="1.4" stroke-dasharray="4 3"><line x1="160" y1="10" x2="160" y2="110"/><line x1="190" y1="10" x2="190" y2="110"/><line x1="220" y1="10" x2="220" y2="110"/></g>
+   <g stroke="#0e8f7e" stroke-width="1.5" marker-end="url(#qa)"><line x1="145" y1="35" x2="240" y2="35"/><line x1="145" y1="60" x2="240" y2="60"/><line x1="145" y1="85" x2="240" y2="85"/></g>
+  </svg>
+  <figcaption>Fig 2.1 · Equipotentials (dashed): point charge, uniform field</figcaption>
+ </figure>
+</div>
+
+<h2><span class="sn">2.6</span>Relation between Field and Potential</h2>
+<div class="ex"><div class="hd">DERIVATION · E = −dV/dl <span>2 marks</span></div><div class="bd">
+ <ol class="steps">
+  <li>Take two close equipotential surfaces with potentials $V$ and $V+\delta V$, a distance $\delta l$ apart, with $\vec E$ perpendicular to them. <span class="mk">½</span></li>
+  <li>Work done by an external force in moving a unit positive charge from the first to the second against the field: $-E\,\delta l$. This work equals the change in potential: $-E\,\delta l=\delta V$. <span class="mk">1</span></li>
+  <li>So $E=-\dfrac{\delta V}{\delta l}$. <span class="mk">½</span></li>
+ </ol>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$E=-\dfrac{dV}{dl}$ &nbsp;(along the direction of steepest fall of $V$)</span></div>
+</div></div>
+<ul class="pts">
+ <li>The field points in the direction in which the potential <span class="k">decreases</span> fastest.</li>
+ <li>Its size is the change in potential per unit distance <span class="k">perpendicular</span> to the equipotential surface. So V/m is also a unit of $E$.</li>
+ <li>In a uniform field, $E=\dfrac{V}{d}$ (used for parallel plates).</li>
+</ul>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 2.3 <span>2 marks</span></div><div class="bd">
+ The potential along the x-axis is $V=5x^2+3$ volt ($x$ in metres). Find the electric field at $x=2$ m.
+ <div class="sol">$E_x=-\dfrac{dV}{dx}=-10x$. At $x=2$ m: <span class="ans">$E=-20$ V/m, i.e. 20 V/m along $-x$</span></div>
+</div></div>
+
+<div class="call tip"><span class="t">Board tip</span>A constant added to $V$ (the "+3" above) never changes $E$. Only <b>differences</b> in potential matter.</div>
+
+<div class="call warn"><span class="t">Common mistake</span>Dropping the minus sign in $E=-dV/dx$ reverses the direction of the field. The field always points from high potential to low potential.</div>
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ The equipotential surfaces of a uniform electric field are:
+ <div class="mcq"><span>(a) concentric spheres</span><span>(b) planes perpendicular to the field</span><span>(c) planes parallel to the field</span><span>(d) coaxial cylinders</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (b). Concentric spheres (a) belong to a point charge, coaxial cylinders (d) to a long line charge.</div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">3</span></div>
+</div>
+
+<!-- ===================== PAGE 4 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 2 · Electrostatic Potential and Capacitance</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">2.7</span>Potential Energy of a System of Charges</h2>
+<p>The potential energy of a system is the work done in bringing its charges from infinity to their positions. Bring $q_1$ first (no work, no field yet), then bring $q_2$ against the field of $q_1$:</p>
+<div class="fbox"><span class="lab">Two charges</span>$U=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r_{12}}$</div>
+<div class="fbox"><span class="lab">Three charges</span>$U=\dfrac{1}{4\pi\varepsilon_0}\left(\dfrac{q_1q_2}{r_{12}}+\dfrac{q_1q_3}{r_{13}}+\dfrac{q_2q_3}{r_{23}}\right)$</div>
+<ul class="pts">
+ <li>One term for <span class="k">every pair</span>. Put in the signs of the charges.</li>
+ <li>$U\gt0$ for like charges (they had to be pushed together); $U\lt0$ for unlike charges (work is needed to pull them apart).</li>
+</ul>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 2.4 <span>2 marks</span></div><div class="bd">
+ Charges $+3\ \mu$C and $-2\ \mu$C are 30 cm apart. Find the potential energy of the system and the work needed to separate them completely.
+ <div class="sol">$U=\dfrac{kq_1q_2}{r}=\dfrac{(9\times10^9)(3\times10^{-6})(-2\times10^{-6})}{0.3}$ &nbsp;<span class="ans">$U=-0.18$ J</span> &nbsp; Work to separate $=0-U$ &nbsp;<span class="ans">$+0.18$ J</span></div>
+</div></div>
+
+<h2><span class="sn">2.8</span>Potential Energy in an External Field</h2>
+<table>
+ <tr><th style="width:34%">System</th><th>Potential energy</th></tr>
+ <tr><td>Single charge $q$ at a point of potential $V$</td><td>$U=qV$</td></tr>
+ <tr><td>Two charges in an external field</td><td>$U=q_1V(\vec r_1)+q_2V(\vec r_2)+\dfrac{kq_1q_2}{r_{12}}$</td></tr>
+ <tr><td>Dipole in a uniform field</td><td>$U(\theta)=-pE\cos\theta=-\vec p\cdot\vec E$</td></tr>
+</table>
+
+<div class="ex"><div class="hd">DERIVATION · POTENTIAL ENERGY OF A DIPOLE <span>2 marks</span></div><div class="bd">
+ <ol class="steps">
+  <li>The torque on the dipole is $\tau=pE\sin\theta$. To turn it slowly by $d\theta$, an external torque does work $dW=pE\sin\theta\,d\theta$. <span class="mk">½</span></li>
+  <li>From $\theta_0$ to $\theta_1$: $W=\displaystyle\int_{\theta_0}^{\theta_1}pE\sin\theta\,d\theta=pE(\cos\theta_0-\cos\theta_1)$. <span class="mk">1</span></li>
+  <li>Take $U=0$ at $\theta_0=90^\circ$. Then $U(\theta)=-pE\cos\theta$. <span class="mk">½</span></li>
+ </ol>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$U=-\vec p\cdot\vec E$: minimum $-pE$ at $0^\circ$ (stable), maximum $+pE$ at $180^\circ$ (unstable)</span></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 2.5 <span>2 marks</span></div><div class="bd">
+ A dipole with $p=2\times10^{-8}$ C m is aligned with a uniform field of $4\times10^4$ N/C. Find the work needed to turn it through 180°.
+ <div class="sol">$W=pE(\cos0^\circ-\cos180^\circ)=2pE=2(2\times10^{-8})(4\times10^4)$ &nbsp;<span class="ans">$W=1.6\times10^{-3}$ J</span></div>
+</div></div>
+
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">4</span></div>
+</div>
+
+<!-- ===================== PAGE 5 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 2 · Electrostatic Potential and Capacitance</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">2.9</span>Electrostatics of Conductors</h2>
+<p>In a conductor, free electrons move until the charges settle. In this <span class="k">electrostatic</span> (steady) state:</p>
+<table>
+ <tr><th style="width:42%">Property</th><th>Why</th></tr>
+ <tr><td>1. $E=0$ inside the conductor</td><td>Any field inside would keep the free electrons moving.</td></tr>
+ <tr><td>2. $\vec E$ is normal to the surface, just outside</td><td>A part along the surface would move charges along it.</td></tr>
+ <tr><td>3. No excess charge inside; it sits on the surface</td><td>A Gaussian surface just inside has $E=0$, so $q_{\text{enc}}=0$.</td></tr>
+ <tr><td>4. $V$ is the same everywhere in and on it</td><td>$E=0$ inside and no tangential $E$ on the surface.</td></tr>
+ <tr><td>5. Just outside the surface, $E=\dfrac{\sigma}{\varepsilon_0}$</td><td>Gauss's law on a small pillbox through the surface.</td></tr>
+ <tr><td>6. $E=0$ in an empty cavity inside it</td><td>True whatever the charges outside: <span class="k">electrostatic shielding</span>.</td></tr>
+</table>
+<div class="call tip"><span class="t">Board tip · shielding</span>During a thunderstorm the safest place is inside a car or a metal-framed building: the metal body keeps the field inside it zero.</div>
+
+<h2><span class="sn">2.10</span>Dielectrics and Polarisation</h2>
+<p>Dielectrics are insulators. They have no free charges, but an external field can still shift their charges slightly.</p>
+<div class="grid2" style="margin-top:1.4mm">
+ <div class="card"><h4>Non-polar molecules</h4>Centres of $+$ and $-$ charge coincide, so no dipole moment of their own (O₂, H₂, N₂). A field pulls the centres apart and <span class="k">induces</span> a dipole moment.</div>
+ <div class="card"><h4>Polar molecules</h4>Each has a permanent dipole moment (H₂O, HCl), but they point randomly, so the net is zero. A field <span class="k">lines them up</span> partly.</div>
+</div>
+<div class="fig">
+ <div style="flex:1">
+  <p>Either way the dielectric gets a net dipole moment per unit volume, the <span class="k">polarisation</span> $\vec P=\chi_e\vec E$ ($\chi_e$: electric susceptibility). The surfaces of the slab carry bound charges $\pm\sigma_p$ whose field opposes $\vec E_0$, so the field inside is reduced.</p>
+  <div class="fbox"><span class="lab">Dielectric constant</span>$K=\dfrac{E_0}{E}=1+\dfrac{\chi_e}{\varepsilon_0}$</div>
+  <p style="font-size:8.8pt;color:var(--muted)">$K=1$ for vacuum, about 80 for water; $K\to\infty$ for a metal.</p>
+ </div>
+ <figure>
+  <svg width="200" height="120" viewBox="0 0 200 120">
+   <defs><marker id="pa" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#9aa6bd"/></marker><marker id="pb" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#c53030"/></marker></defs>
+   <g stroke="#9aa6bd" stroke-width="1.2" marker-end="url(#pa)"><line x1="5" y1="30" x2="195" y2="30"/><line x1="5" y1="90" x2="195" y2="90"/></g>
+   <rect x="60" y="10" width="80" height="100" fill="rgba(14,143,126,.12)" stroke="#0e8f7e" stroke-width="1.4"/>
+   <g font-size="11" font-weight="800" text-anchor="middle"><text x="67" y="45" fill="#c53030">−</text><text x="67" y="65" fill="#c53030">−</text><text x="67" y="85" fill="#c53030">−</text><text x="133" y="45" fill="#0e8f7e">+</text><text x="133" y="65" fill="#0e8f7e">+</text><text x="133" y="85" fill="#0e8f7e">+</text></g>
+   <line x1="120" y1="60" x2="82" y2="60" stroke="#c53030" stroke-width="2" marker-end="url(#pb)"/>
+   <text x="100" y="54" font-size="9" fill="#c53030" text-anchor="middle" font-weight="800">Eₚ</text>
+   <text x="20" y="24" font-size="10" fill="#6b7385" font-weight="800">E₀</text>
+  </svg>
+  <figcaption>Fig 2.2 · Bound charges oppose E₀</figcaption>
+ </figure>
+</div>
+
+<div class="call tip"><span class="t">Board tip</span>This is why Coulomb's force in a medium is $F/K$: the bound charges of the medium partly cancel the field of each charge.</div>
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ A dielectric slab of constant $K$ is placed in a uniform field $E_0$. The field inside the slab is:
+ <div class="mcq"><span>(a) $E_0$</span><span>(b) $KE_0$</span><span>(c) $E_0/K$</span><span>(d) zero</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (c). Inside a <b>metal</b> slab it would be (d), zero.</div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">5</span></div>
+</div>
+
+<!-- ===================== PAGE 6 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 2 · Electrostatic Potential and Capacitance</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">2.11</span>Capacitors and Capacitance</h2>
+<p>A <span class="k">capacitor</span> is two conductors separated by an insulator. When charged, they carry $+Q$ and $-Q$ with a potential difference $V$ between them. $Q$ is proportional to $V$:</p>
+<div class="fbox"><span class="lab">Capacitance</span>$C=\dfrac{Q}{V}$ &nbsp;(SI unit farad, 1 F = 1 C/V)</div>
+<p>$C$ depends only on the size, shape and separation of the conductors and on the medium between them, not on $Q$ or $V$. One farad is very large; practical values are μF (10⁻⁶ F) and pF (10⁻¹² F).</p>
+
+<h2><span class="sn">2.12</span>Parallel-Plate Capacitor</h2>
+<div class="ex"><div class="hd">DERIVATION · CAPACITANCE OF A PARALLEL-PLATE CAPACITOR <span>2 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 200px;gap:4mm">
+ <ol class="steps">
+  <li>Two plates of area $A$ a distance $d$ apart carry $\pm Q$, so $\sigma=\dfrac{Q}{A}$. Between them the fields of the two sheets add (Chapter 1): $E=\dfrac{\sigma}{\varepsilon_0}=\dfrac{Q}{\varepsilon_0A}$. <span class="mk">½</span></li>
+  <li>The field is uniform, so $V=Ed=\dfrac{Qd}{\varepsilon_0A}$. <span class="mk">½</span></li>
+  <li>$C=\dfrac{Q}{V}=\dfrac{\varepsilon_0A}{d}$. <span class="mk">1</span></li>
+ </ol>
+ <svg width="200" height="120" viewBox="0 0 200 120">
+  <defs><marker id="ca" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#0e8f7e"/></marker></defs>
+  <rect x="55" y="10" width="8" height="100" fill="#0e8f7e"/><rect x="137" y="10" width="8" height="100" fill="#c53030"/>
+  <text x="59" y="8" font-size="11" fill="#0e8f7e" text-anchor="middle" font-weight="800">+Q</text><text x="141" y="8" font-size="11" fill="#c53030" text-anchor="middle" font-weight="800">−Q</text>
+  <g stroke="#0e8f7e" stroke-width="1.4" marker-end="url(#ca)"><line x1="66" y1="30" x2="133" y2="30"/><line x1="66" y1="50" x2="133" y2="50"/><line x1="66" y1="70" x2="133" y2="70"/><line x1="66" y1="90" x2="133" y2="90"/></g>
+  <text x="100" y="45" font-size="10" fill="#0e8f7e" text-anchor="middle" font-weight="800">E</text>
+  <line x1="63" y1="116" x2="137" y2="116" stroke="#6b7385"/><text x="100" y="113" font-size="10" fill="#6b7385" text-anchor="middle" font-weight="700">d</text>
+  <text x="6" y="64" font-size="10" fill="#6b7385" font-weight="700">area A</text>
+ </svg>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$C_0=\dfrac{\varepsilon_0A}{d}$ &nbsp;(air or vacuum between the plates)</span></div>
+</div></div>
+
+<h3>With a dielectric filling the gap</h3>
+<p>The dielectric reduces the field to $E=\dfrac{E_0}{K}$, so $V=\dfrac{E_0d}{K}$ for the same $Q$, and the capacitance rises $K$ times:</p>
+<div class="fbox"><span class="lab">With dielectric</span>$C=\dfrac{K\varepsilon_0A}{d}=KC_0$</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 2.6 <span>3 marks</span></div><div class="bd">
+ A parallel-plate capacitor has plates of area 200 cm² placed 1 mm apart in air. (a) Find its capacitance. (b) Find the charge on it at 100 V. (c) What is its capacitance if the gap is filled with a dielectric of $K=4$?
+ <div class="sol">(a) $C_0=\dfrac{\varepsilon_0A}{d}=\dfrac{(8.854\times10^{-12})(0.02)}{10^{-3}}$ &nbsp;<span class="ans">$C_0\approx177$ pF</span><br>
+ (b) $Q=C_0V=(1.77\times10^{-10})(100)$ &nbsp;<span class="ans">$Q\approx1.8\times10^{-8}$ C</span> &nbsp; (c) $C=KC_0$ &nbsp;<span class="ans">$C\approx708$ pF</span></div>
+</div></div>
+
+<div class="call warn"><span class="t">Common mistake</span>Convert the area to m² first: 200 cm² $=200\times10^{-4}$ m² $=0.02$ m², not 2 m².</div>
+
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">6</span></div>
+</div>
+
+<!-- ===================== PAGE 7 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 2 · Electrostatic Potential and Capacitance</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">2.13</span>Combination of Capacitors</h2>
+<div class="grid2" style="margin-top:1mm">
+ <div class="ex" style="margin:0"><div class="hd">DERIVATION · SERIES <span>2 marks</span></div><div class="bd">
+  <svg width="290" height="62" viewBox="0 0 290 62">
+   <g stroke="#12264d" stroke-width="2"><line x1="5" y1="26" x2="45" y2="26"/><line x1="55" y1="26" x2="125" y2="26"/><line x1="135" y1="26" x2="205" y2="26"/><line x1="215" y1="26" x2="285" y2="26"/></g>
+   <g stroke="#0e8f7e" stroke-width="3"><line x1="45" y1="10" x2="45" y2="42"/><line x1="55" y1="10" x2="55" y2="42"/><line x1="125" y1="10" x2="125" y2="42"/><line x1="135" y1="10" x2="135" y2="42"/><line x1="205" y1="10" x2="205" y2="42"/><line x1="215" y1="10" x2="215" y2="42"/></g>
+   <g font-size="10" fill="#12264d" text-anchor="middle" font-weight="800"><text x="50" y="58">C₁</text><text x="130" y="58">C₂</text><text x="210" y="58">C₃</text></g>
+   <g font-size="9" fill="#6b7385" text-anchor="middle" font-weight="700"><text x="50" y="8">±Q</text><text x="130" y="8">±Q</text><text x="210" y="8">±Q</text></g>
+  </svg>
+  <ol class="steps">
+   <li>In series every capacitor carries the <span class="k">same charge</span> $Q$. <span class="mk">½</span></li>
+   <li>The voltages add: $V=V_1+V_2+V_3=Q\left(\dfrac{1}{C_1}+\dfrac{1}{C_2}+\dfrac{1}{C_3}\right)$. <span class="mk">1</span></li>
+   <li>With $V=Q/C$: <span class="mk">½</span></li>
+  </ol>
+  <div class="fbox" style="margin-bottom:0"><span class="lab">Series</span>$\dfrac{1}{C}=\dfrac{1}{C_1}+\dfrac{1}{C_2}+\dfrac{1}{C_3}$</div>
+ </div></div>
+ <div class="ex" style="margin:0"><div class="hd">DERIVATION · PARALLEL <span>2 marks</span></div><div class="bd">
+  <svg width="290" height="66" viewBox="0 0 290 66">
+   <g stroke="#12264d" stroke-width="2" fill="none"><line x1="5" y1="34" x2="80" y2="34"/><line x1="210" y1="34" x2="285" y2="34"/><line x1="80" y1="12" x2="80" y2="56"/><line x1="210" y1="12" x2="210" y2="56"/>
+    <line x1="80" y1="12" x2="140" y2="12"/><line x1="150" y1="12" x2="210" y2="12"/><line x1="80" y1="34" x2="140" y2="34"/><line x1="150" y1="34" x2="210" y2="34"/><line x1="80" y1="56" x2="140" y2="56"/><line x1="150" y1="56" x2="210" y2="56"/></g>
+   <g stroke="#0e8f7e" stroke-width="3"><line x1="140" y1="5" x2="140" y2="19"/><line x1="150" y1="5" x2="150" y2="19"/><line x1="140" y1="27" x2="140" y2="41"/><line x1="150" y1="27" x2="150" y2="41"/><line x1="140" y1="49" x2="140" y2="63"/><line x1="150" y1="49" x2="150" y2="63"/></g>
+   <g font-size="9" fill="#12264d" font-weight="800"><text x="156" y="9">C₁</text><text x="156" y="31">C₂</text><text x="156" y="53">C₃</text></g>
+  </svg>
+  <ol class="steps">
+   <li>In parallel every capacitor has the <span class="k">same voltage</span> $V$. <span class="mk">½</span></li>
+   <li>The charges add: $Q=Q_1+Q_2+Q_3=(C_1+C_2+C_3)V$. <span class="mk">1</span></li>
+   <li>With $Q=CV$: <span class="mk">½</span></li>
+  </ol>
+  <div class="fbox" style="margin-bottom:0"><span class="lab">Parallel</span>$C=C_1+C_2+C_3$</div>
+ </div></div>
+</div>
+
+<div class="call tip"><span class="t">Board tip</span>Capacitors combine the opposite way to resistors: series capacitors use the $1/C$ rule, parallel ones simply add. In series the total is <b>smaller than the smallest</b>; in parallel it is <b>larger than the largest</b>.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 2.7 <span>3 marks</span></div><div class="bd">
+ Capacitors of 2 μF, 3 μF and 6 μF are joined in series across a 12 V battery. Find (a) the total capacitance, (b) the charge on each, (c) the voltage across each. (d) What would the total be in parallel?
+ <div class="sol">(a) $\dfrac{1}{C}=\dfrac12+\dfrac13+\dfrac16=1$ &nbsp;<span class="ans">$C=1\ \mu$F</span> &nbsp; (b) $Q=CV=1\times12$ &nbsp;<span class="ans">$12\ \mu$C on each</span><br>
+ (c) $V=Q/C_i$: &nbsp;<span class="ans">6 V, 4 V, 2 V</span> &nbsp;(they add up to 12 V ✓) &nbsp; (d) $2+3+6$ &nbsp;<span class="ans">$11\ \mu$F</span></div>
+</div></div>
+
+<div class="call warn"><span class="t">Common mistake</span>In series the <b>smallest</b> capacitor takes the <b>largest</b> voltage ($V=Q/C$ with the same $Q$), not the other way round.</div>
+
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ Two identical capacitors, each of capacitance $C$, are joined in series. The combination is:
+ <div class="mcq"><span>(a) $2C$</span><span>(b) $C$</span><span>(c) $C/2$</span><span>(d) $C/4$</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (c), since $1/C_s=1/C+1/C=2/C$. In parallel it would be $2C$.</div>
+</div>
+
+<div class="call tip"><span class="t">Board tip · $n$ identical capacitors</span>$n$ equal capacitors $C$: in series the total is $C/n$, in parallel it is $nC$. So $C_{\text{parallel}}/C_{\text{series}}=n^2$, a favourite 1-mark question.</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">7</span></div>
+</div>
+
+<!-- ===================== PAGE 8 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 2 · Electrostatic Potential and Capacitance</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">2.14</span>Energy Stored in a Capacitor</h2>
+<p>Charging a capacitor means moving charge against the growing voltage between its plates. That work is stored as energy in the electric field between the plates. <span style="color:var(--muted)">(The derivation is not in the 2026-27 syllabus; learn and use the results.)</span></p>
+<div class="fbox"><span class="lab">Energy stored</span>$U=\dfrac{Q^2}{2C}=\dfrac12CV^2=\dfrac12QV$</div>
+<div class="fbox"><span class="lab">Energy density</span>$u=\dfrac12\varepsilon_0E^2$ &nbsp;(energy per unit volume of the field)</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 2.8 <span>1 mark</span></div><div class="bd">
+ A 10 μF capacitor is charged to 100 V. Find the energy stored in it.
+ <div class="sol">$U=\dfrac12CV^2=\dfrac12(10\times10^{-6})(100)^2$ &nbsp;<span class="ans">$U=0.05$ J</span></div>
+</div></div>
+
+<h3>Inserting a dielectric: battery connected or disconnected?</h3>
+<p>This is asked almost every year. Decide first what stays fixed: with the battery <span class="k">connected</span>, $V$ stays the same; once it is <span class="k">disconnected</span>, $Q$ stays the same.</p>
+<table>
+ <tr><th>Quantity</th><th>Battery connected ($V$ fixed)</th><th>Battery disconnected ($Q$ fixed)</th></tr>
+ <tr><td>Capacitance $C$</td><td>$KC_0$</td><td>$KC_0$</td></tr>
+ <tr><td>Charge $Q$</td><td>$KQ_0$ (more charge flows in)</td><td>$Q_0$</td></tr>
+ <tr><td>Voltage $V$</td><td>$V_0$</td><td>$V_0/K$</td></tr>
+ <tr><td>Field $E$ between plates</td><td>$E_0$ (since $E=V/d$)</td><td>$E_0/K$</td></tr>
+ <tr><td>Energy $U$</td><td>$KU_0$ (from $\tfrac12CV^2$)</td><td>$U_0/K$ (from $Q^2/2C$)</td></tr>
+</table>
+
+<div class="call exam"><span class="t">How marks are given</span>State which quantity stays constant (½), then use the formula that holds that quantity fixed for each change (½ each). Writing only "increases / decreases" without the factor $K$ loses marks.</div>
+
+<div class="call warn"><span class="t">Common mistake</span>Using $U=\tfrac12CV^2$ for the disconnected case gives the wrong answer ($KU_0$). When $Q$ is fixed, use $U=Q^2/2C$, which gives $U_0/K$.</div>
+
+<div class="card" style="margin-top:2.4mm;border-color:#f3dca8;background:var(--amber-l)"><h4 style="color:var(--amber)">Exam-day list · derivations from this chapter</h4>
+ <div class="mcq" style="font-size:8.8pt"><span>✓ Potential of a point charge (p. 1)</span><span>✓ Potential of a dipole at any point (p. 2)</span><span>✓ Relation $E=-dV/dl$ (p. 3)</span><span>✓ Potential energy of a dipole (p. 4)</span><span>✓ Parallel-plate capacitance, with dielectric (p. 6)</span><span>✓ Series and parallel combinations (p. 7)</span></div>
+</div>
+
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">8</span></div>
+</div>
+
+<!-- ===================== PAGE 9 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 2 · Electrostatic Potential and Capacitance</span></div>
+<div class="edge"></div>
+
+<div class="sec-banner">CHAPTER SUMMARY <span>Read this the night before the exam</span></div>
+<table class="sum">
+ <tr><th style="width:30%">Result</th><th>Formula</th><th style="width:30%">Remember</th></tr>
+ <tr><td>Potential difference</td><td>$V_B-V_A=W_{AB}/q$</td><td>Scalar; unit volt</td></tr>
+ <tr><td>Point charge</td><td>$V=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r}$</td><td>Keep the sign of $q$</td></tr>
+ <tr><td>Dipole</td><td>$V=\dfrac{1}{4\pi\varepsilon_0}\dfrac{p\cos\theta}{r^2}$</td><td>$V=0$ on the equatorial line</td></tr>
+ <tr><td>Field from potential</td><td>$E=-\dfrac{dV}{dl}$; uniform: $E=V/d$</td><td>$\vec E$ points to falling $V$</td></tr>
+ <tr><td>Two charges</td><td>$U=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r_{12}}$</td><td>One term per pair</td></tr>
+ <tr><td>Dipole in uniform $\vec E$</td><td>$U=-pE\cos\theta$; $W_{0\to180^\circ}=2pE$</td><td>Stable at $0^\circ$</td></tr>
+ <tr><td>Conductor surface</td><td>$E=\sigma/\varepsilon_0$; $E=0$ inside</td><td>Charge on the surface only</td></tr>
+ <tr><td>Dielectric constant</td><td>$K=E_0/E=1+\chi_e/\varepsilon_0$</td><td>Reduces the field</td></tr>
+ <tr><td>Parallel plate</td><td>$C=\dfrac{K\varepsilon_0A}{d}$</td><td>$K=1$ for air</td></tr>
+ <tr><td>Series / parallel</td><td>$\dfrac1C=\sum\dfrac1{C_i}$ / $C=\sum C_i$</td><td>Same $Q$ / same $V$</td></tr>
+ <tr><td>Energy</td><td>$U=\dfrac{Q^2}{2C}=\dfrac12CV^2$; $u=\dfrac12\varepsilon_0E^2$</td><td>Pick the form with the fixed quantity</td></tr>
+</table>
+
+<div class="sec-banner" style="margin-top:3mm">BOARD QUESTIONS <span>Solved the way examiners mark them</span></div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 2 MARKS</span>Show that no work is done in moving a charge on an equipotential surface. Hence explain why the field is perpendicular to it.
+ <div class="sol"><ol class="steps">
+  <li>All points on the surface have the same $V$, so $W=q(V_B-V_A)=0$. <span class="mk">1</span></li>
+  <li>If $\vec E$ had a component along the surface, a force $q\vec E$ would act along the motion and do work. Since $W=0$, that component must be zero: $\vec E$ is perpendicular. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>$C_1=C_2=4\ \mu$F are joined in series, and this pair is joined in parallel with $C_3=2\ \mu$F. The network is connected to a 6 V battery. Find the total capacitance and the charge on $C_3$.
+ <div class="sol"><ol class="steps">
+  <li>$C_1$ and $C_2$ in series: $\dfrac{1}{C_s}=\dfrac14+\dfrac14\Rightarrow C_s=2\ \mu$F. <span class="mk">1</span></li>
+  <li>With $C_3$ in parallel: $C=2+2=4\ \mu$F. <span class="mk">1</span></li>
+  <li>$C_3$ has the full 6 V across it: $Q_3=C_3V=2\times6=12\ \mu$C. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">9</span></div>
+</div>
+
+<!-- ===================== PAGE 10 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 2 · Electrostatic Potential and Capacitance</span></div>
+<div class="edge"></div>
+
+<div class="pyq" style="margin-top:2mm"><span class="tag">BOARD-STYLE · 5 MARKS</span>(a) Derive the capacitance of a parallel-plate capacitor with a dielectric of constant $K$ filling the gap. (b) A 400 pF capacitor is charged by a 300 V supply, disconnected, and connected to an uncharged 400 pF capacitor. Find the energy lost.
+ <div class="sol"><ol class="steps">
+  <li>(a) Without the dielectric $E_0=\dfrac{Q}{\varepsilon_0A}$; the dielectric reduces it to $E=\dfrac{E_0}{K}$. <span class="mk">1</span></li>
+  <li>$V=Ed=\dfrac{Qd}{K\varepsilon_0A}$, so $C=\dfrac QV=\dfrac{K\varepsilon_0A}{d}$. <span class="mk">1</span></li>
+  <li>(b) Initial energy $U_1=\tfrac12CV^2=\tfrac12(400\times10^{-12})(300)^2=1.8\times10^{-5}$ J. <span class="mk">1</span></li>
+  <li>The charge is shared equally: total $C=800$ pF, common $V=150$ V, $U_2=\tfrac12(800\times10^{-12})(150)^2=9\times10^{-6}$ J. <span class="mk">1</span></li>
+  <li>Energy lost $=U_1-U_2=9\times10^{-6}$ J (as heat and radiation while charge flows). <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="sec-banner" style="margin-top:3mm">PRACTICE SHEET <span>Try first · answers at the bottom</span></div>
+<ol class="prac">
+ <li><span class="m">1 mark</span>How much work is done in moving 2 μC between two points on a 10 V equipotential surface?</li>
+ <li><span class="m">1 mark</span>Write the SI unit of capacitance.</li>
+ <li><span class="m">1 mark</span>What is the electric field inside a charged conductor?</li>
+ <li><span class="m">1 mark</span>Can two equipotential surfaces intersect? Why?</li>
+ <li><span class="m">1 mark</span>What is the potential at a point on the equatorial line of a dipole?</li>
+ <li><span class="m">2 marks</span>Find the potential 10 cm and 20 cm from a 2 nC charge, and the work to move 1 μC from 20 cm to 10 cm.</li>
+ <li><span class="m">2 marks</span>Three charges of 1 μC each sit at the corners of an equilateral triangle of side 10 cm. Find the potential energy of the system.</li>
+ <li><span class="m">2 marks</span>$V=2x^3$ volt along the x-axis. Find the field at $x=2$ m.</li>
+ <li><span class="m">2 marks</span>Plates of area 0.05 m² are 2 mm apart in air. Find $C$, and $C$ with a dielectric of $K=3$.</li>
+ <li><span class="m">3 marks</span>4 μF and 12 μF are joined in series across 20 V. Find the total capacitance, the charge and the voltage across each.</li>
+ <li><span class="m">3 marks</span>A charged capacitor is disconnected from the battery and a dielectric of $K=4$ is slid in. How do $Q$, $V$, $E$ and $U$ change?</li>
+ <li><span class="m">5 marks</span>A dipole with $p=5\times10^{-9}$ C m sits at 60° to a field of $2\times10^5$ N/C. Find its potential energy, the torque on it, and the work to turn it from 0° to 90°.</li>
+</ol>
+
+<div class="sec-banner" style="background:var(--navy);margin-top:3mm">ANSWER KEY <span>Check your working, not only the number</span></div>
+<div class="key">
+ <p><b>1.</b> Zero ($V_B=V_A$).</p>
+ <p><b>2.</b> Farad (F) $=$ C/V.</p>
+ <p><b>3.</b> Zero.</p>
+ <p><b>4.</b> No: the crossing point would have two potentials.</p>
+ <p><b>5.</b> Zero.</p>
+ <p><b>6.</b> 180 V and 90 V; $W=q\,\Delta V=10^{-6}\times90=9\times10^{-5}$ J.</p>
+ <p><b>7.</b> $U=3kq^2/a=3(9\times10^9)(10^{-12})/0.1=0.27$ J.</p>
+ <p><b>8.</b> $E=-6x^2=-24$ V/m, i.e. 24 V/m along $-x$.</p>
+ <p><b>9.</b> $C_0\approx221$ pF; with $K=3$, $\approx664$ pF.</p>
+ <p><b>10.</b> $C=3\ \mu$F; $Q=60\ \mu$C on each; 15 V across 4 μF, 5 V across 12 μF.</p>
+ <p><b>11.</b> $Q$ same; $V\to V/4$; $E\to E/4$; $U\to U/4$.</p>
+ <p><b>12.</b> $U=-pE\cos60^\circ=-5\times10^{-4}$ J; $\tau=pE\sin60^\circ\approx8.7\times10^{-4}$ N m; $W=pE=1\times10^{-3}$ J.</p>
+</div>
+
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">10</span></div>
+</div>
+
+<script>
+renderMathInElement(document.body, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body></html>

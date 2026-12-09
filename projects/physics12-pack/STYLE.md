@@ -5,6 +5,7 @@ Two reference files show the approved look — copy from them, never invent a ne
 
 - `kit/sample.html` — chapter opener + notes pages (Chapter 1, pages 1–2). **Approved by Suraj, 9 Dec 2026.**
 - `kit/template.html` — end-of-chapter pages: summary table, board questions, practice sheet, answer key.
+- `kit/ch01.html`, `kit/ch02.html` — the two finished reference chapters (9 and 10 pages). When in doubt, do what these do.
 
 All styles live in `kit/pack.css`. Do not add inline colours or new fonts. If a new component is truly needed, add it to `pack.css` and note it at the bottom of this file.
 
