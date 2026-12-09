@@ -1,0 +1,202 @@
+<!-- TITLE: Chapter 7 · Coordinate Geometry -->
+<div class="op">
+ <svg class="bg" width="300" height="200" viewBox="0 0 300 200"><g fill="none" stroke="#7fe0cf" stroke-width="2.4"><line x1="20" y1="170" x2="290" y2="170"/><line x1="40" y1="190" x2="40" y2="10"/><line x1="80" y1="140" x2="250" y2="40"/><circle cx="80" cy="140" r="6"/><circle cx="250" cy="40" r="6"/><circle cx="165" cy="90" r="6"/></g></svg>
+ <div class="no">CHAPTER 07 · UNIT III COORDINATE GEOMETRY</div>
+ <h1>Coordinate Geometry</h1>
+ <div class="chips"><span class="chip hot">Unit III carries 6 marks</span><span class="chip">NCERT Ch 7</span><span class="chip">Board 2027 · Paper on 17 Feb</span></div>
+</div>
+
+<div class="grid2">
+ <div class="card"><h4>In this chapter</h4><ol>
+  <li>Distance formula</li><li>Using distance: square, rhombus, isosceles, right triangle</li><li>Collinearity using distances</li><li>Section formula (internal division)</li><li>Mid-point, trisection points, ratio by an axis</li></ol></div>
+ <div class="card"><h4>Most asked in boards</h4><ul>
+  <li>Point on an axis equidistant from two points: 2–3 marks</li><li>Ratio in which a point / axis divides a segment: 2–3 marks</li><li>Missing vertex of a parallelogram: 3 marks</li><li>Case study on a grid / map: 4 marks</li></ul></div>
+</div>
+<div class="call tip" style="margin-top:2mm"><span class="t">Syllabus note · 2026-27</span>Area of a triangle from coordinates is deleted. Only the distance formula and section formula (with the mid-point formula) are in the syllabus. Small chapter, easy 6 marks: do not skip it.</div>
+
+<h2><span class="sn">7.1</span>Distance Formula</h2>
+<div class="fig">
+ <div style="flex:1">
+  <div class="fbox" style="margin-top:0"><span class="lab">Distance</span><span>$PQ=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$</span></div>
+  <p>It is just Pythagoras on the right triangle with legs $x_2-x_1$ and $y_2-y_1$. The order of subtraction does not matter because each difference is squared.</p>
+  <div class="fbox"><span class="lab">From the origin</span><span>$OP=\sqrt{x^2+y^2}$</span></div>
+ </div>
+ <figure>
+  <svg width="230" height="170" viewBox="0 0 230 170">
+   <line x1="15" y1="150" x2="220" y2="150" stroke="#12264d" stroke-width="1.4"/><line x1="25" y1="160" x2="25" y2="8" stroke="#12264d" stroke-width="1.4"/>
+   <line x1="60" y1="125" x2="190" y2="35" stroke="#0e8f7e" stroke-width="2.2"/>
+   <line x1="60" y1="125" x2="190" y2="125" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="190" y1="125" x2="190" y2="35" stroke="#b7791f" stroke-width="1.4" stroke-dasharray="4 3"/>
+   <circle cx="60" cy="125" r="3.5" fill="#12264d"/><circle cx="190" cy="35" r="3.5" fill="#12264d"/>
+   <g font-size="11" font-weight="700" fill="#12264d"><text x="30" y="142">P(x₁, y₁)</text><text x="140" y="26">Q(x₂, y₂)</text></g>
+   <g font-size="10" fill="#b7791f" font-weight="700"><text x="108" y="140">x₂ − x₁</text><text x="196" y="85">y₂ − y₁</text></g>
+  </svg>
+  <figcaption>Fig 7.1 · $PQ$ is the hypotenuse</figcaption>
+ </figure>
+</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.1 <span>1 mark</span></div><div class="bd">
+ Find the distance between $(2,3)$ and $(4,1)$.
+ <div class="sol">$\sqrt{(4-2)^2+(1-3)^2}=\sqrt{4+4}=\sqrt8$ &nbsp;<span class="ans">$2\sqrt2$ units</span></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.2 · SQUARE <span>3 marks</span></div><div class="bd">
+ Show that $A(1,7)$, $B(4,2)$, $C(-1,-1)$ and $D(-4,4)$ are the vertices of a square.
+ <div class="sol"><ol class="steps">
+  <li>$AB^2=9+25=34$, $BC^2=25+9=34$, $CD^2=9+25=34$, $DA^2=25+9=34$: all four sides equal. <span class="mk">1½</span></li>
+  <li>Diagonals: $AC^2=4+64=68$, $BD^2=64+4=68$: diagonals equal. <span class="mk">1</span></li>
+  <li>Equal sides and equal diagonals, so $ABCD$ is a square. <span class="mk">½</span></li>
+ </ol></div>
+</div></div>
+
+<div class="call exam"><span class="t">Which figure is it?</span><b>Square:</b> 4 equal sides + equal diagonals · <b>Rhombus:</b> 4 equal sides, diagonals not equal · <b>Rectangle:</b> opposite sides equal + equal diagonals · <b>Parallelogram:</b> opposite sides equal (or diagonals bisect each other). Always write the conclusion line with the reason.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.3 · EQUIDISTANT POINT <span>3 marks</span></div><div class="bd">
+ Find a point on the x-axis which is equidistant from $(2,-5)$ and $(-2,9)$.
+ <div class="sol"><ol class="steps">
+  <li>A point on the x-axis is $P(x,0)$. Equate squares of distances. <span class="mk">½</span></li>
+  <li>$(x-2)^2+25=(x+2)^2+81$. <span class="mk">1</span></li>
+  <li>$-4x+29=4x+85\Rightarrow-8x=56\Rightarrow x=-7$. <span class="mk">1</span></li>
+ </ol><span class="ans">$(-7,0)$</span> <span class="mk">½</span></div>
+</div></div>
+
+<div class="call warn"><span class="t">Common mistake</span>On the x-axis the point is $(x,0)$; on the y-axis it is $(0,y)$. Students swap these and get the whole question wrong. Also square both distances before comparing; never equate the square roots term by term.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.4 · COLLINEAR <span class="lvl">STANDARD</span><span>3 marks</span></div><div class="bd">
+ Check whether $A(1,5)$, $B(2,3)$ and $C(-2,11)$ are collinear.
+ <div class="sol"><ol class="steps">
+  <li>$AB=\sqrt{1+4}=\sqrt5$, $AC=\sqrt{9+36}=3\sqrt5$, $BC=\sqrt{16+64}=4\sqrt5$. <span class="mk">1½</span></li>
+  <li>$AB+AC=\sqrt5+3\sqrt5=4\sqrt5=BC$. <span class="mk">1</span></li>
+  <li>The sum of two distances equals the third, so the points are collinear. <span class="mk">½</span></li>
+ </ol></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.5 <span class="lvl">STANDARD</span><span>2 marks</span></div><div class="bd">
+ The distance between $P(2,-3)$ and $Q(10,y)$ is 10 units. Find $y$.
+ <div class="sol">$64+(y+3)^2=100\Rightarrow(y+3)^2=36\Rightarrow y+3=\pm6$ &nbsp;<span class="ans">$y=3$ or $y=-9$</span><br>Keep both values unless the question rules one out.</div>
+</div></div>
+
+<h2><span class="sn">7.2</span>Section Formula</h2>
+<div class="fig">
+ <div style="flex:1">
+  <p>The point $P(x,y)$ that divides the join of $A(x_1,y_1)$ and $B(x_2,y_2)$ <b>internally</b> in the ratio $m_1:m_2$ is:</p>
+  <div class="fbox" style="margin-top:1mm"><span class="lab">Section formula</span><span>$P=\left(\dfrac{m_1x_2+m_2x_1}{m_1+m_2},\ \dfrac{m_1y_2+m_2y_1}{m_1+m_2}\right)$</span></div>
+  <div class="fbox"><span class="lab">Mid-point (1 : 1)</span><span>$\left(\dfrac{x_1+x_2}{2},\ \dfrac{y_1+y_2}{2}\right)$</span></div>
+ </div>
+ <figure>
+  <svg width="220" height="90" viewBox="0 0 220 90">
+   <line x1="15" y1="50" x2="205" y2="50" stroke="#12264d" stroke-width="2"/>
+   <circle cx="15" cy="50" r="4" fill="#12264d"/><circle cx="205" cy="50" r="4" fill="#12264d"/><circle cx="129" cy="50" r="4.5" fill="#0e8f7e"/>
+   <g font-size="11" font-weight="800" fill="#12264d"><text x="8" y="36">A</text><text x="199" y="36">B</text><text x="124" y="36" fill="#0e8f7e">P</text></g>
+   <g font-size="10" font-weight="700" fill="#b7791f"><text x="62" y="72">m₁</text><text x="160" y="72">m₂</text></g>
+  </svg>
+  <figcaption>Fig 7.2 · $AP:PB=m_1:m_2$</figcaption>
+ </figure>
+</div>
+<div class="call tip"><span class="t">Memory trick</span>Cross-multiply: $m_1$ goes with the <b>far</b> point $B$, $m_2$ with the <b>near</b> point $A$. When the ratio is unknown, take it as $k:1$; this gives one unknown instead of two.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.6 <span>2 marks</span></div><div class="bd">
+ Find the point that divides the join of $(4,-3)$ and $(8,5)$ internally in the ratio $3:1$.
+ <div class="sol">$x=\dfrac{3(8)+1(4)}{4}=7,\quad y=\dfrac{3(5)+1(-3)}{4}=3$ &nbsp;<span class="ans">$(7,3)$</span></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.7 · RATIO BY AN AXIS <span>3 marks</span></div><div class="bd">
+ In what ratio does the y-axis divide the join of $(5,-6)$ and $(-1,-4)$? Also find the point of division.
+ <div class="sol"><ol class="steps">
+  <li>Let the ratio be $k:1$. On the y-axis, $x=0$: $\dfrac{k(-1)+5}{k+1}=0$. <span class="mk">1</span></li>
+  <li>$-k+5=0\Rightarrow k=5$, so the ratio is $5:1$. <span class="mk">1</span></li>
+  <li>$y=\dfrac{5(-4)+1(-6)}{6}=-\dfrac{26}{6}=-\dfrac{13}3$. Point: $\left(0,-\frac{13}3\right)$. <span class="mk">1</span></li>
+ </ol></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.8 · TRISECTION <span class="lvl">STANDARD</span><span>3 marks</span></div><div class="bd">
+ Find the points of trisection of the segment joining $A(2,-2)$ and $B(-7,4)$.
+ <div class="sol"><ol class="steps">
+  <li>$P$ divides $AB$ in $1:2$: $P=\left(\dfrac{-7+4}{3},\dfrac{4-4}{3}\right)=(-1,0)$. <span class="mk">1½</span></li>
+  <li>$Q$ divides $AB$ in $2:1$: $Q=\left(\dfrac{-14+2}{3},\dfrac{8-2}{3}\right)=(-4,2)$. <span class="mk">1½</span></li>
+ </ol></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 7.9 · PARALLELOGRAM <span>3 marks</span></div><div class="bd">
+ $(1,2)$, $(4,y)$, $(x,6)$ and $(3,5)$, taken in order, are the vertices of a parallelogram. Find $x$ and $y$.
+ <div class="sol"><ol class="steps">
+  <li>Diagonals of a parallelogram bisect each other, so the mid-points of $AC$ and $BD$ are the same. <span class="mk">1</span></li>
+  <li>$\left(\dfrac{1+x}{2},\dfrac{2+6}{2}\right)=\left(\dfrac{4+3}{2},\dfrac{y+5}{2}\right)$. <span class="mk">1</span></li>
+  <li>$1+x=7\Rightarrow x=6$; $\;8=y+5\Rightarrow y=3$. <span class="mk">1</span></li>
+ </ol></div>
+</div></div>
+
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ The mid-point of the segment joining $(-2,6)$ and $(4,-2)$ is:
+ <div class="mcq"><span>(a) $(1,2)$</span><span>(b) $(2,4)$</span><span>(c) $(3,4)$</span><span>(d) $(-1,2)$</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (a). $\left(\frac{-2+4}2,\frac{6-2}2\right)=(1,2)$.</div>
+</div>
+
+<div class="card" style="margin-top:3mm;border-color:#f3dca8;background:var(--amber-l)"><h4 style="color:var(--amber)">Exam-day list · what to know from this chapter</h4>
+ <div class="mcq" style="font-size:8.8pt"><span>✓ Distance formula + from origin</span><span>✓ x-axis point $(x,0)$, y-axis $(0,y)$</span><span>✓ Square / rhombus / rectangle tests</span><span>✓ Collinear: two distances add to third</span><span>✓ Section formula, unknown ratio $k:1$</span><span>✓ Parallelogram: equal mid-points of diagonals</span></div>
+</div>
+
+<div class="sec-banner" style="margin-top:3mm">CHAPTER SUMMARY <span>Read this the night before the exam</span></div>
+<table class="sum">
+ <tr><th style="width:28%">Result</th><th>Formula</th><th style="width:34%">Remember</th></tr>
+ <tr><td>Distance</td><td>$\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}$</td><td>Order of subtraction doesn't matter</td></tr>
+ <tr><td>From origin</td><td>$\sqrt{x^2+y^2}$</td><td>1-mark favourite</td></tr>
+ <tr><td>Section (internal)</td><td>$\left(\dfrac{m_1x_2+m_2x_1}{m_1+m_2},\dfrac{m_1y_2+m_2y_1}{m_1+m_2}\right)$</td><td>$m_1$ with the far point</td></tr>
+ <tr><td>Mid-point</td><td>$\left(\dfrac{x_1+x_2}2,\dfrac{y_1+y_2}2\right)$</td><td>Ratio $1:1$</td></tr>
+ <tr><td>Unknown ratio</td><td>Take $k:1$</td><td>Use $x=0$ or $y=0$ for an axis</td></tr>
+ <tr><td>Collinear</td><td>$AB+BC=AC$</td><td>Largest distance = sum of other two</td></tr>
+ <tr><td>Parallelogram</td><td>Mid-point of $AC$ = mid-point of $BD$</td><td>Vertices taken in order</td></tr>
+</table>
+
+<div class="sec-banner" style="margin-top:3mm">BOARD QUESTIONS <span>Solved the way examiners mark them</span></div>
+<div class="pyq"><span class="tag">BOARD-STYLE · 2 MARKS</span>Find the ratio in which the point $(-4,6)$ divides the line segment joining $A(-6,10)$ and $B(3,-8)$.
+ <div class="sol"><ol class="steps">
+  <li>Let the ratio be $k:1$: $\dfrac{3k-6}{k+1}=-4\Rightarrow3k-6=-4k-4\Rightarrow k=\frac27$. <span class="mk">1½</span></li>
+  <li>Ratio $2:7$ (check $y$: $\frac{2(-8)+7(10)}{9}=6$ ✓). <span class="mk">½</span></li>
+ </ol></div>
+</div>
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>Find a point on the y-axis which is equidistant from $A(6,5)$ and $B(-4,3)$.
+ <div class="sol"><ol class="steps">
+  <li>Let the point be $P(0,y)$; $PA^2=PB^2$. <span class="mk">½</span></li>
+  <li>$36+(y-5)^2=16+(y-3)^2\Rightarrow61-10y=25-6y$. <span class="mk">1½</span></li>
+  <li>$4y=36\Rightarrow y=9$. Point $(0,9)$. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+<div class="pyq"><span class="tag">CASE STUDY · 4 MARKS</span>In an exam hall, desks are on a grid. Ria sits at $A(3,1)$, Kabir at $B(6,4)$ and Sana at $C(8,6)$.
+ <div class="sol"><ol class="steps">
+  <li>(i) Distance between Ria and Kabir: $\sqrt{9+9}=3\sqrt2$ units. <span class="mk">1</span></li>
+  <li>(ii) $BC=\sqrt{4+4}=2\sqrt2$, $AC=\sqrt{25+25}=5\sqrt2=AB+BC$: the three sit in a straight line. <span class="mk">1</span></li>
+  <li>(iii) The point dividing $AC$ in $3:2$: $\left(\frac{3(8)+2(3)}5,\frac{3(6)+2(1)}5\right)=(6,4)$, which is Kabir's desk. <span class="mk">2</span></li>
+ </ol></div>
+</div>
+
+<div class="sec-banner" style="margin-top:3mm">PRACTICE SHEET <span>Try first · answers at the bottom</span></div>
+<ol class="prac">
+ <li><span class="m">1 mark</span>Find the distance of the point $(-6,8)$ from the origin.</li>
+ <li><span class="m">1 mark</span>Find the mid-point of the segment joining $(2,-3)$ and $(-6,7)$.</li>
+ <li><span class="m">1 mark</span>Find the distance between $(a,b)$ and $(-a,-b)$.</li>
+ <li><span class="m">2 marks</span>Find $x$ if the distance between $(x,-1)$ and $(3,2)$ is 5.</li>
+ <li><span class="m">2 marks</span>Is the triangle with vertices $(5,-2)$, $(6,4)$ and $(7,-2)$ isosceles?</li>
+ <li><span class="m">2 marks</span>Find the point dividing the join of $(-1,7)$ and $(4,-3)$ in the ratio $2:3$.</li>
+ <li><span class="m">2 marks</span>In what ratio does the x-axis divide the join of $(1,-5)$ and $(-4,5)$? Find the point.</li>
+ <li><span class="m">3 marks</span>$A(-2,-1)$, $B(a,0)$, $C(4,b)$, $D(1,2)$ are vertices of a parallelogram $ABCD$. Find $a$ and $b$.</li>
+ <li><span class="m">3 marks</span>Find the points that divide the join of $(-2,2)$ and $(2,8)$ into four equal parts. <span class="lvl">STANDARD</span></li>
+ <li><span class="m">3 marks</span>Show that $(7,10)$, $(-2,5)$ and $(3,-4)$ are the vertices of an isosceles right triangle.</li>
+ <li><span class="m">3 marks</span>Find a point on the x-axis equidistant from $(-3,4)$ and $(1,-4)$.</li>
+ <li><span class="m">3 marks</span>Find a relation between $x$ and $y$ such that $(x,y)$ is equidistant from $(3,6)$ and $(-3,4)$. <span class="lvl">STANDARD</span></li>
+</ol>
+
+<div class="sec-banner" style="background:var(--navy);margin-top:3mm">ANSWER KEY <span>Check your working, not only the number</span></div>
+<div class="key">
+ <p><b>1.</b> 10 units</p>
+ <p><b>2.</b> $(-2,2)$</p>
+ <p><b>3.</b> $2\sqrt{a^2+b^2}$</p>
+ <p><b>4.</b> $(x-3)^2=16$: $x=7$ or $x=-1$</p>
+ <p><b>5.</b> Two sides $\sqrt{37}$, third 2: yes</p>
+ <p><b>6.</b> $(1,3)$</p>
+ <p><b>7.</b> $1:1$; point $\left(-\frac32,0\right)$</p>
+ <p><b>8.</b> Equal mid-points of $AC$, $BD$: $a=1$, $b=3$</p>
+ <p><b>9.</b> $\left(-1,\frac72\right)$, $(0,5)$, $\left(1,\frac{13}2\right)$</p>
+ <p><b>10.</b> Squares 106, 106, 212: two equal sides and $106+106=212$</p>
+ <p><b>11.</b> $(-1,0)$</p>
+ <p><b>12.</b> $3x+y=5$</p>
+</div>
