@@ -1,0 +1,143 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#222;font-family:P}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.rays{position:absolute;left:-600px;top:-400px;width:2280px;height:2720px;transform-origin:50% 50%}
+.dots{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.12) 2.2px,transparent 2.6px);background-size:22px 22px;mix-blend-mode:multiply;opacity:.55}
+.e{position:absolute;transform-origin:50% 50%}
+.burst text{font-family:A}
+.ink{border:7px solid #1d1a16;box-shadow:9px 9px 0 #1d1a16}
+.cap{position:absolute;left:90px;right:90px;top:1430px;background:rgba(8,24,52,.88);border:3px solid #7fdcff;border-radius:18px;box-shadow:0 0 30px rgba(127,220,255,.45);padding:20px 30px;text-align:center;font:800 50px/1.25 P;color:#eaf7ff;z-index:50}
+.cap b{color:#ffd166}
+.tag{font:800 44px P;background:#ffd166;border:6px solid #1d1a16;border-radius:16px;padding:8px 26px;box-shadow:6px 6px 0 #1d1a16;white-space:nowrap}
+.stampx{font:400 96px/1 A;color:#fff;background:#2e9e5b;border:7px solid #1d1a16;border-radius:16px;padding:10px 30px;box-shadow:8px 8px 0 #1d1a16;white-space:nowrap}
+.page{background:#fff;border:6px solid #1d1a16;box-shadow:10px 10px 0 #1d1a16;overflow:hidden}
+.page img{display:block;width:100%}
+.bpbg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#123a72 0%,#0a2350 55%,#061634 100%)}
+.grid{position:absolute;inset:-60px;background-image:linear-gradient(rgba(127,220,255,.13) 2px,transparent 2px),linear-gradient(90deg,rgba(127,220,255,.13) 2px,transparent 2px),linear-gradient(rgba(127,220,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(127,220,255,.06) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.glow{font:400 96px/1 A;color:#eaf7ff;letter-spacing:3px;text-shadow:0 0 18px rgba(127,220,255,.9),0 0 40px rgba(127,220,255,.5)}
+.chip{font:800 46px P;color:#0a2350;background:#7fdcff;border-radius:14px;padding:8px 24px;box-shadow:0 0 26px rgba(127,220,255,.7);white-space:nowrap}
+.bpage{background:#fff;border:4px solid #7fdcff;border-radius:10px;box-shadow:0 0 40px rgba(127,220,255,.55);overflow:hidden}.bpage img{display:block;width:100%}
+.stampb{font:400 92px/1 A;color:#fff;border:6px solid #fff;border-radius:14px;padding:10px 30px;white-space:nowrap;letter-spacing:3px}
+</style></head><body>
+<div id="root"></div>
+<div class="cap" id="cap"></div>
+<script src="chars.js"></script>
+<script>
+let T, CAPS, BX;
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = k => 1 - Math.pow(1 - k, 3), eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2,
+  back = k => { const c = 2.2; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2) }, lerp = (a, b, k) => a + (b - a) * k;
+const rays = (c1, c2) => `<div class="rays" style="background:repeating-conic-gradient(from 0deg at 50% 50%,${c1} 0deg 9deg,${c2} 9deg 18deg)"></div><div class="dots"></div>`;
+function burst(txt, fill, w = 640, h = 300, fs = 110, rot = -6) {
+  const n = 18, pts = []; for (let i = 0; i < n * 2; i++) { const a = i / (n * 2) * Math.PI * 2, r = i % 2 ? .78 : 1; pts.push(`${(w / 2 + Math.cos(a) * w / 2 * r).toFixed(1)},${(h / 2 + Math.sin(a) * h / 2 * r).toFixed(1)}`) }
+  const lines = txt.split('|'); return `<svg class="burst" width="${w}" height="${h}" style="overflow:visible;transform:rotate(${rot}deg)"><polygon points="${pts.join(' ')}" fill="#1d1a16" transform="translate(10 10)"/><polygon points="${pts.join(' ')}" fill="${fill}" stroke="#1d1a16" stroke-width="7" stroke-linejoin="round"/>${lines.map((l, i) => `<text x="${w / 2}" y="${h / 2 + (i - (lines.length - 1) / 2) * fs * .95 + fs * .36}" font-size="${fs}" text-anchor="middle" fill="#1d1a16" stroke="#fff" stroke-width="10" paint-order="stroke" letter-spacing="2">${l}</text>`).join('')}</svg>`
+}
+const mImg = (pose, h) => `<img src="art/momo_${pose}.png" style="height:${h}px;display:block;filter:drop-shadow(8px 10px 0 rgba(0,0,0,.35))">`;
+const pg = (src, w) => `<div class="page" style="width:${w}px"><img src="art/${src}.png"></div>`;
+let S = [], E = [];
+function scene(a, b, html) { S.push({ a, b, html }); return S.length - 1 }
+function el(si, html, x, y, a, b, an = 'pop', extra = '') { E.push({ si, html, x, y, a, b, an, extra }) }
+const bg = () => `<div class="bpbg"></div><div class="grid"></div>`;
+const bpg = (src, w) => `<div class="bpage" style="width:${w}px"><img src="art/${src}.png"></div>`;
+const NPG = 15;
+function build() {
+  const k = T;
+  // S0 hook: calendar, booklet, timer
+  let s = scene(0, k.elec - .1, bg());
+  el(s, `<div style="width:560px;background:#eaf7ff;border-radius:22px;overflow:hidden;box-shadow:0 0 50px rgba(127,220,255,.6);text-align:center"><div style="background:#ff4d6d;color:#fff;font:400 70px/1.4 A;letter-spacing:6px">FEBRUARY 2027</div><div style="position:relative;font:400 230px/1.05 A;color:#0a2350">16<svg id="circ" width="300" height="250" style="position:absolute;left:130px;top:10px;overflow:visible"><ellipse cx="150" cy="125" rx="130" ry="110" fill="none" stroke="#ff4d6d" stroke-width="12" stroke-linecap="round" stroke-dasharray="760" stroke-dashoffset="760" transform="rotate(-8 150 125)"/></svg></div><div style="background:#0a2350;color:#ffd166;font:800 56px/1.6 P">PHYSICS · 1st PAPER</div></div>`, 260, 200, .1, k.poori + .2, 'slam');
+  el(s, `<div id="stack" style="position:relative;width:520px;height:700px;transform-origin:50% 100%">${Array.from({ length: 10 }, (_, j) => `<div style="position:absolute;left:${(j % 3) * 18}px;bottom:${j * 68}px;width:470px;height:64px;border:4px solid #7fdcff;border-radius:8px;background:rgba(127,220,255,${.12 + (j % 3) * .08});box-shadow:0 0 14px rgba(127,220,255,.5)"></div>`).join('')}</div>`, 280, 560, k.poori - .4, k.poori + .4, 'up');
+  el(s, `<div id="booklet" style="width:560px;position:relative">${bpg('p-1', 560)}<div style="position:absolute;left:-40px;right:-40px;top:-50px;text-align:center"><span class="chip" style="font-size:52px">CLASS 12 PHYSICS · ${NPG} PAGES</span></div></div>`, 260, 520, k.poori + .25, 99, 'pop');
+  el(s, `<div id="timer" style="font:400 140px/1 A;color:#ff4d6d;background:#050d1f;border:5px solid #ff4d6d;border-radius:20px;padding:8px 34px;box-shadow:0 0 30px rgba(255,77,109,.7);letter-spacing:6px;text-shadow:0 0 26px rgba(255,77,109,.9)">10:00</div>`, 600, 300, k.ten - .1, 99, 'slam');
+  el(s, `<div class="stampb glow" style="font-size:110px;background:rgba(255,77,109,.18);border-color:#ff4d6d;transform:rotate(-6deg)">10 MIN REVISE!</div>`, 110, 1150, k.revise - .15, 99, 'slam');
+  // S1 pages fan + chapter chips
+  s = scene(k.elec - .1, k.plus - .1, bg());
+  el(s, `<div id="fan" style="position:relative;width:1080px;height:900px;margin-top:40px;isolation:isolate">${Array.from({ length: NPG }, (_, i) => `<div class="fanp" style="position:absolute;left:310px;top:120px;transform-origin:50% 140%">${bpg('p-' + (i + 1), 400)}</div>`).join('')}</div>`, 0, 80, k.elec - .1, 99, 'none');
+  const ch = ['ELECTROSTATICS', 'CURRENT', 'MAGNETISM', 'EMI & AC', 'OPTICS', 'MODERN PHYSICS']; const ct = [k.elec, k.elec + .45, k.elec + .85, k.semi, k.semi + .4, k.semi + .8];
+  ch.forEach((n, i) => el(s, `<span class="chip" style="font-size:44px">${n}</span>`, [60, 560, 60, 560, 60, 470][i], [1060, 1080, 1160, 1180, 1260, 1280][i], ct[i], 99, 'slam'));
+  el(s, `<div class="glow" style="font-size:100px;text-align:center;width:1000px">HAR CHAPTER KE<br><span style="color:#ffd166">FORMULAS</span></div>`, 40, 40, k.har - .05, 99, 'slam');
+  // S2 derivation zoom with steps ticking
+  s = scene(k.plus - .1, k.aur2 - .1, bg());
+  el(s, `<div id="zoomA" style="width:900px;height:1260px;position:relative"><div class="bpage" id="zpA" style="position:absolute;left:0;top:0;width:900px"><img src="art/p-1.png"></div><div id="hlA" style="position:absolute;border:10px solid #ffd166;border-radius:18px;box-shadow:0 0 0 2000px rgba(4,14,34,.55),0 0 40px rgba(255,209,102,.8)"></div><div id="ticks" style="position:absolute;inset:0"></div></div>`, 90, 140, k.plus - .1, 99, 'pop');
+  el(s, `<div class="glow" style="font-size:96px">DERIVATIONS</div>`, 250, 40, k.deriv - .1, 99, 'drop');
+  el(s, `<div class="stampb" style="background:#ff4d6d;border-color:#fff;transform:rotate(-7deg);box-shadow:0 0 40px rgba(255,77,109,.8)">MOST ASKED ★</div>`, 180, 1180, k.baar - .05, 99, 'slam');
+  // S3 diagrams draw themselves
+  s = scene(k.aur2 - .1, k.trap - .1, bg());
+  el(s, `<svg id="ray" width="980" height="560" viewBox="0 0 980 560" style="overflow:visible">
+    <line class="dr" x1="20" y1="280" x2="960" y2="280" stroke="#7fdcff" stroke-width="4" opacity=".7"/>
+    <path class="dr" d="M490 60 Q 540 280 490 500 Q 440 280 490 60 Z" fill="rgba(127,220,255,.15)" stroke="#eaf7ff" stroke-width="6"/>
+    <line class="dr" x1="200" y1="280" x2="200" y2="150" stroke="#ffd166" stroke-width="10"/>
+    <line class="dr" x1="200" y1="150" x2="490" y2="150" stroke="#ff4d6d" stroke-width="6"/>
+    <line class="dr" x1="490" y1="150" x2="850" y2="440" stroke="#ff4d6d" stroke-width="6"/>
+    <line class="dr" x1="200" y1="150" x2="850" y2="440" stroke="#5dffb0" stroke-width="6"/>
+    <line class="dr" x1="780" y1="280" x2="780" y2="408" stroke="#7fdcff" stroke-width="10"/>
+    <circle cx="660" cy="280" r="9" fill="#eaf7ff"/><circle cx="320" cy="280" r="9" fill="#eaf7ff"/>
+    <text x="660" y="330" fill="#eaf7ff" font-family="A" font-size="44" text-anchor="middle">F</text><text x="320" y="330" fill="#eaf7ff" font-family="A" font-size="44" text-anchor="middle">F</text></svg>`, 50, 240, k.diag - .1, k.pn - .15, 'pop');
+  el(s, `<div class="glow" style="font-size:100px">RAY DIAGRAM</div>`, 230, 110, k.ray - .1, k.pn - .15, 'drop');
+  el(s, `<svg id="pn" width="940" height="480" viewBox="0 0 940 480" style="overflow:visible">
+    <rect class="dr" x="40" y="80" width="860" height="300" rx="10" fill="none" stroke="#eaf7ff" stroke-width="6"/>
+    <rect x="390" y="84" width="160" height="292" fill="rgba(255,209,102,.3)"/>
+    <line class="dr" x1="470" y1="80" x2="470" y2="380" stroke="#ffd166" stroke-width="5" stroke-dasharray="14 10"/>
+    ${[120, 200, 280, 330].map((x, i) => [150, 230, 310].map(y => `<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#ff4d6d" stroke-width="5"/>`).join('')).join('')}
+    ${[610, 690, 770, 840].map(x => [150, 230, 310].map(y => `<circle cx="${x}" cy="${y}" r="12" fill="#7fdcff"/>`).join('')).join('')}
+    <text x="200" y="50" fill="#ff4d6d" font-family="A" font-size="56" text-anchor="middle">P</text><text x="740" y="50" fill="#7fdcff" font-family="A" font-size="56" text-anchor="middle">N</text>
+    <text x="470" y="450" fill="#ffd166" font-family="P" font-weight="800" font-size="40" text-anchor="middle">depletion layer</text></svg>`, 70, 380, k.pn - .1, 99, 'pop');
+  el(s, `<div class="glow" style="font-size:100px">P-N JUNCTION</div>`, 220, 150, k.pn - .1, 99, 'drop');
+  el(s, `<div class="stampb" style="background:#2fb36b;transform:rotate(-6deg);box-shadow:0 0 40px rgba(47,179,107,.8)">DIAGRAMS ✓</div>`, 250, 1000, k.ready - .1, 99, 'slam');
+  // S4 trap
+  s = scene(k.trap - .1, k.sheet - .1, bg());
+  el(s, `<div style="width:820px;background:#fff0f4;border:8px dashed #ff4d6d;border-radius:28px;padding:40px 46px;box-shadow:0 0 60px rgba(255,77,109,.55)"><div style="display:inline-block;background:#ff4d6d;color:#fff;font:400 84px/1.2 A;padding:6px 30px;border-radius:14px;letter-spacing:4px">TRAP ⚠</div><div style="font:800 64px/1.35 P;color:#5a1027;margin-top:30px">Concave lens:<br><span style="color:#ff4d6d;font-size:96px">f &lt; 0</span><br><span style="font-size:44px;color:#8a3550">(Cartesian sign convention)</span></div></div>`, 90, 260, k.trap - .1, 99, 'pop');
+  el(s, `<div class="chip" style="font-size:58px;background:#ffd166">SIGN CONVENTION</div>`, 230, 1010, k.sign - .1, 99, 'slam');
+  el(s, `<div class="glow" style="font-size:130px;color:#ff4d6d;text-shadow:0 0 30px rgba(255,77,109,.9)">−MARKS ✗</div>`, 300, 1180, k.marks - .05, 99, 'slam');
+  // S5 free
+  s = scene(k.sheet - .1, k.comment - .4, bg());
+  el(s, `<div style="position:relative;width:640px;height:820px">${['p-9', 'p-4', 'p-1'].map((p, i) => `<div style="position:absolute;left:${i * 60}px;top:${i * 40}px;transform:rotate(${-8 + i * 7}deg)">${bpg(p, 470)}</div>`).join('')}</div>`, 200, 330, k.sheet - .05, 99, 'up');
+  el(s, `<div style="font:400 240px/1 A;color:#fff;background:#ff4d6d;border:8px solid #fff;border-radius:30px;padding:10px 60px;box-shadow:0 0 60px rgba(255,77,109,.8);transform:rotate(-12deg);letter-spacing:8px">FREE</div>`, 230, 580, k.free - .05, 99, 'slam');
+  // S6 CTA
+  s = scene(k.comment - .4, 99, bg());
+  el(s, `<div class="glow" style="font-size:150px;text-align:center;width:1000px">COMMENT<br><span style="color:#ffd166">"PHYSICS"</span></div>`, 40, 150, k.comment - .4, 99, "slam");
+  el(s, `<div style="width:840px;height:118px;background:#eaf7ff;border-radius:60px;box-shadow:0 0 30px rgba(127,220,255,.6);display:flex;align-items:center;padding:0 30px;gap:24px"><div style="width:64px;height:64px;border-radius:50%;background:#2fb36b"></div><div id="typed" style="flex:1;font:800 52px P;color:#0a2350"></div><div id="sendb" style="width:78px;height:78px;border-radius:50%;background:#1c7ed6;color:#fff;font:800 44px/78px P;text-align:center">➤</div></div>`, 120, 560, k.comment - .2, 99, 'up');
+  el(s, `<div style="width:760px;background:rgba(8,24,52,.92);border:3px solid #7fdcff;border-radius:30px 30px 30px 8px;box-shadow:0 0 40px rgba(127,220,255,.5);padding:26px 30px;font:800 42px/1.3 P;color:#eaf7ff">DM mein aa gaya:<div style="margin-top:16px;display:flex;gap:20px;align-items:center;background:#eaf7ff;border-radius:16px;padding:14px 18px;color:#0a2350">${bpg('p-1', 120)}<div style="font-size:38px;line-height:1.25">Class 12 Physics<br>Last 10 Min Sheet<br><span style="color:#ff4d6d">PDF · ${NPG} pages</span></div></div></div>`, 160, 780, k.pdf - .3, 99, 'left');
+}
+function render() {
+  const root = document.getElementById('root');
+  root.innerHTML = S.map((x, i) => `<div class="scene" id="s${i}">${x.html}</div>`).join('');
+  E.forEach((e, i) => { const d = document.createElement('div'); d.className = 'e'; d.style.left = e.x + 'px'; d.style.top = e.y + 'px'; d.innerHTML = e.html; document.getElementById('s' + e.si).appendChild(d); e.d = d });
+}
+function zoomTo(zp, hl, b, z, W) { const [, bx, by, bw, bh] = b; const H = W * 1522 / 1076;
+  const sc = lerp(1, Math.min(2.0, 860 / (bw * W)), z); const cx = (bx + bw / 2) * W, cy = (by + bh / 2) * H; const tx = lerp(0, 450 - cx * sc, z), ty = lerp(0, 600 - cy * sc, z);
+  zp.style.transformOrigin = '0 0'; zp.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`;
+  hl.style.left = (tx + bx * W * sc - 10) + 'px'; hl.style.top = (ty + by * H * sc - 10) + 'px'; hl.style.width = (bw * W * sc + 20) + 'px'; hl.style.height = (bh * H * sc + 20) + 'px'; return [tx, ty, sc, H] }
+function renderAt(t) {
+  const k = T;
+  S.forEach((x, i) => { const d = document.getElementById('s' + i); const on = t >= x.a && t < x.b; d.style.display = on ? 'block' : 'none';
+    if (on) { const kk = lin(t, x.a, x.a + .22); d.style.transform = `scale(${1.08 - .08 * eo(kk)})`; const g = d.querySelector('.grid'); if (g) g.style.transform = `translate(${(t * 12) % 120}px,${(t * 18) % 120}px)` } });
+  E.forEach(e => { const k1 = lin(t, e.a, e.a + (e.an === 'slam' ? .22 : .35)), out = e.b < 99 ? lin(t, e.b - .15, e.b) : 0; let tr = '', o = k1 * (1 - out);
+    if (e.an === 'pop') tr = `scale(${k1 > 0 ? back(k1) : 0})`;
+    else if (e.an === 'slam') tr = `scale(${k1 < 1 ? 2.4 - 1.4 * eo(k1) : 1 + Math.sin((t - e.a) * 9) * .015}) rotate(${(1 - k1) * 10}deg)`;
+    else if (e.an === 'drop') tr = `translateY(${-(1 - eo(k1)) * 700}px)`;
+    else if (e.an === 'up') tr = `translateY(${(1 - eo(k1)) * 500}px)`;
+    else if (e.an === 'left') tr = `translateX(${-(1 - eo(k1)) * 900}px) rotate(${-(1 - k1) * 8}deg)`;
+    else if (e.an === 'right') tr = `translateX(${(1 - eo(k1)) * 900}px) rotate(${(1 - k1) * 8}deg)`;
+    else if (e.an === 'none') o = t >= e.a && t < e.b ? 1 : 0;
+    const bob = e.an !== 'none' && k1 >= 1 ? ` translateY(${Math.sin(t * 3 + e.x * .01) * 5}px)` : '';
+    e.d.style.opacity = o; e.d.style.transform = tr + bob });
+  const ci = document.querySelector('#circ ellipse'); if (ci) ci.style.strokeDashoffset = 760 * (1 - eo(lin(t, k.phys - .1, k.phys + .5)));
+  const st = document.getElementById('stack'); if (st) { const q = eio(lin(t, k.poori - .05, k.poori + .4)); st.style.transform = `scale(${1 - .85 * q})` }
+  const tm = document.getElementById('timer'); if (tm) { const sec = Math.max(0, 600 - Math.floor(Math.max(0, t - k.ten) * 2)); tm.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}` }
+  document.querySelectorAll('.fanp').forEach((p, i) => { const a0 = k.elec + i * .14; const q = eo(lin(t, a0, a0 + .45)); const ang = (i - (NPG - 1) / 2) * 7.5 * q; p.style.transform = `rotate(${ang}deg) translateY(${(1 - q) * 900}px)`; p.style.opacity = q > 0 ? 1 : 0; p.style.zIndex = i });
+  const zA = document.getElementById('zpA'); if (zA) { const b = BX['Derivation: E on axial line of a dipole']; const z = eio(lin(t, k.plus, k.plus + .6)); const [tx, ty, sc, H] = zoomTo(zA, document.getElementById('hlA'), b, z, 900);
+    const tk = document.getElementById('ticks'); const st = b[5]; const tt = [k.deriv, k.deriv + .45, k.steps, k.steps + .4];
+    tk.innerHTML = st.map((y, i) => t > tt[i] ? `<div style="position:absolute;left:${tx + (b[1] + .01) * 900 * sc - 74}px;top:${ty + y[0] * H * sc - 10}px;width:60px;height:60px;border-radius:50%;background:#2fb36b;color:#fff;font:800 40px/60px P;text-align:center;box-shadow:0 0 20px rgba(47,179,107,.9);transform:scale(${back(lin(t, tt[i], tt[i] + .3))})">✓</div>` : '').join('') }
+  document.querySelectorAll('#ray .dr').forEach((p, i) => { const L = p.getTotalLength ? p.getTotalLength() : 1000; p.style.strokeDasharray = L; p.style.strokeDashoffset = L * (1 - eo(lin(t, k.diag + i * .22, k.diag + i * .22 + .45))) });
+  document.querySelectorAll('#pn .dr').forEach((p, i) => { const L = p.getTotalLength ? p.getTotalLength() : 1000; if (!p.getAttribute('stroke-dasharray')) { p.style.strokeDasharray = L; p.style.strokeDashoffset = L * (1 - eo(lin(t, k.pn + i * .2, k.pn + i * .2 + .5))) } else p.style.opacity = lin(t, k.pn + .3, k.pn + .6) });
+  const ty2 = document.getElementById('typed'); if (ty2) { const n = Math.floor(lin(t, k.kw - .2, k.kw + .4) * 7); ty2.textContent = n > 0 ? 'PHYSICS'.slice(0, n) : 'Add a comment…'; ty2.style.color = n > 0 ? '#0a2350' : '#7a8aa8';
+    document.getElementById('sendb').style.transform = `scale(${t > k.kw + .5 && t < k.kw + .85 ? 1.25 : 1})` }
+  const cap = CAPS.find(c => t >= c[0] && t < c[1]); const ce = document.getElementById('cap'); ce.style.display = cap ? 'block' : 'none'; ce.innerHTML = cap ? cap[2].replace(/\b(Physics|10|formulas|derivations|diagrams|trap|free|DM|PDF|marks)\b/gi, '<b>$1</b>') : '';
+}
+(async () => { const TL = await (await fetch('timeline.json')).json(); T = TL.T; CAPS = TL.caps; BX = TL.boxes; build(); render();
+  await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
+  renderAt(0); window.READY = true })();
+</script></body></html>
