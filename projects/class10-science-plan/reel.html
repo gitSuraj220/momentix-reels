@@ -1,0 +1,175 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#111;font-family:P}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.e{position:absolute;transform-origin:50% 50%}
+.bgimg{position:absolute;left:-20px;top:-30px;width:1120px;height:1990px;object-fit:cover;transform-origin:50% 60%}
+.dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,26,.55) 0%,rgba(10,14,26,.35) 45%,rgba(10,14,26,.75) 100%)}
+.cap{position:absolute;left:80px;right:80px;top:1500px;background:#fffdf6;border:5px solid #13213b;border-radius:22px;box-shadow:8px 8px 0 #13213b;padding:18px 28px;text-align:center;font:800 54px/1.25 P;color:#13213b;z-index:50}
+.cap b{color:#e8434b}
+.big{font:400 150px/1 A;color:#fff;letter-spacing:3px;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+.tag{font:800 50px P;color:#13213b;background:#ffd24a;border:6px solid #13213b;border-radius:18px;padding:10px 30px;box-shadow:7px 7px 0 #13213b;white-space:nowrap}
+.warn{font:800 58px P;color:#fff;background:#e8434b;border:6px solid #fff;border-radius:18px;padding:12px 34px;box-shadow:0 10px 30px rgba(232,67,75,.6);white-space:nowrap}
+.stamp{font:400 120px/1 A;color:#e8434b;border:10px solid #e8434b;border-radius:24px;padding:10px 34px;letter-spacing:4px;background:rgba(255,255,255,.85)}
+.note{width:920px;background:#fffdf6;border-radius:18px;box-shadow:0 30px 60px rgba(0,0,0,.45);position:relative;overflow:hidden;
+  background-image:linear-gradient(#fffdf6 0 0),repeating-linear-gradient(180deg,transparent 0 62px,#c9dcf5 62px 64px);background-size:100% 120px,100% 100%;background-repeat:no-repeat,repeat}
+.note:before{content:'';position:absolute;left:96px;top:0;bottom:0;width:3px;background:#f2a3a3}
+.rx{font:700 46px/1 P;color:#13213b;white-space:nowrap;position:absolute;left:120px}
+.month{font:400 64px/1 A;color:#fff;border-radius:14px;padding:12px 26px;letter-spacing:3px;display:inline-block}
+.mini{width:190px;height:260px;background:#fff;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.4);padding:14px;box-sizing:border-box;overflow:hidden}
+.mini h5{margin:0 0 10px;font:800 22px/1.1 P;color:#fff;border-radius:6px;padding:6px 8px}
+.mini i{display:block;height:9px;border-radius:5px;background:#dfe6f1;margin:9px 0}
+</style></head><body>
+<div id="root"></div>
+<div class="cap" id="cap"></div>
+<script>
+let T, CAPS;
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = k => 1 - Math.pow(1 - k, 3), eio = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2,
+  back = k => { const c = 2.2; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2) }, lerp = (a, b, k) => a + (b - a) * k;
+let S = [], E = [];
+function scene(a, b, html) { S.push({ a, b, html }); return S.length - 1 }
+function el(si, html, x, y, a, b, an = 'pop') { E.push({ si, html, x, y, a, b, an }) }
+const lab = () => `<img class="bgimg" src="photos/lab.png"><div class="dim"></div>`;
+const COL = { chem: '#3ccf6e', bio: '#ff5fa2', phy: '#3aa0ff', env: '#ffb340' };
+// beaker: liquid level set by JS via data-lv / data-k
+function beaker(id, col, w = 230, h = 330) {
+  const p = `M${w * .14} 10 L${w * .14} ${h * .72} Q${w * .14} ${h - 6} ${w * .3} ${h - 6} L${w * .7} ${h - 6} Q${w * .86} ${h - 6} ${w * .86} ${h * .72} L${w * .86} 10`;
+  return `<svg id="${id}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible"><defs><clipPath id="${id}c"><path d="${p} Z"/></clipPath></defs>
+  <g clip-path="url(#${id}c)"><rect class="liq" x="0" y="${h}" width="${w}" height="${h}" fill="${col}" opacity=".85"/><rect class="liqtop" x="0" y="${h}" width="${w}" height="14" fill="#fff" opacity=".35"/>
+  ${Array.from({ length: 6 }, (_, i) => `<circle class="bub" cx="${w * (.25 + i * .1)}" cy="${h}" r="${5 + i % 3 * 3}" fill="#fff" opacity=".5"/>`).join('')}</g>
+  <path d="${p}" fill="rgba(255,255,255,.12)" stroke="#e9f4ff" stroke-width="7" stroke-linejoin="round"/><line x1="${w * .06}" y1="10" x2="${w * .94}" y2="10" stroke="#e9f4ff" stroke-width="7" stroke-linecap="round"/>
+  ${[.3, .5, .7].map(f => `<line x1="${w * .14}" y1="${h * f}" x2="${w * .3}" y2="${h * f}" stroke="#e9f4ff" stroke-width="4" opacity=".7"/>`).join('')}</svg>`;
+}
+function tube(id, col, w = 120, h = 420) {
+  const p = `M${w * .2} 6 L${w * .2} ${h - w * .3} A${w * .3} ${w * .3} 0 0 0 ${w * .8} ${h - w * .3} L${w * .8} 6`;
+  return `<svg id="${id}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="overflow:visible"><defs><clipPath id="${id}c"><path d="${p} Z"/></clipPath></defs>
+  <g clip-path="url(#${id}c)"><rect class="liq" x="0" y="${h}" width="${w}" height="${h}" fill="${col}" opacity=".9"/></g>
+  <path d="${p}" fill="rgba(255,255,255,.14)" stroke="#e9f4ff" stroke-width="6"/><line x1="${w * .1}" y1="6" x2="${w * .9}" y2="6" stroke="#e9f4ff" stroke-width="6" stroke-linecap="round"/></svg>`;
+}
+function setLevel(id, f) { const s = document.getElementById(id); if (!s) return; const h = +s.getAttribute('height'); const y = h - f * (h - 20);
+  s.querySelector('.liq').setAttribute('y', y); const top = s.querySelector('.liqtop'); if (top) top.setAttribute('y', y - 2) }
+function build() {
+  const k = T;
+  // S0 hook: student
+  let s = scene(0, k.paper - .12, `<img class="bgimg" id="stu" src="photos/student.png"><div class="dim" style="background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(10,14,26,.6) 100%)"></div><div id="flash" style="position:absolute;inset:0;background:#fff;opacity:0"></div>`);
+  el(s, `<div style="width:520px;background:#fffdf6;border:6px solid #13213b;border-radius:20px;box-shadow:9px 9px 0 #13213b;overflow:hidden"><div style="background:#13213b;color:#ffd24a;font:400 54px/1.5 A;letter-spacing:4px;text-align:center">REPORT CARD 2027</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:22px 34px;font:800 56px P;color:#13213b">SCIENCE<span id="mk80" style="font:400 110px/1 A;color:#e8434b">00</span></div></div>`, 60, 960, k.assi - .15, 99, 'up');
+  el(s, `<svg width="300" height="260" viewBox="0 0 300 260" style="overflow:visible"><g transform="rotate(-12 150 130)"><ellipse cx="150" cy="60" rx="110" ry="34" fill="#f6d28a" stroke="#13213b" stroke-width="8"/><path d="M40 60 L60 200 Q150 240 240 200 L260 60" fill="#e8434b" stroke="#13213b" stroke-width="8"/><ellipse cx="150" cy="210" rx="90" ry="26" fill="#f6d28a" stroke="#13213b" stroke-width="8"/>
+    ${[70, 110, 150, 190, 230].map(x => `<line x1="${x}" y1="76" x2="${x}" y2="218" stroke="#ffd24a" stroke-width="7"/>`).join('')}<line x1="230" y1="0" x2="300" y2="-40" stroke="#13213b" stroke-width="12" stroke-linecap="round"/></g>
+    <text x="150" y="-30" font-family="A" font-size="84" text-anchor="middle" fill="#ffd24a" stroke="#13213b" stroke-width="10" paint-order="stroke">DHAM!</text></svg>`, 700, 760, k.band - .05, 99, 'slam');
+  el(s, `<div class="stamp" style="transform:rotate(-14deg)">80/80</div>`, 560, 1080, k.band + .12, 99, 'slam');
+  el(s, `<div class="tag" style="font-size:54px">CLASS 10 · SCIENCE</div>`, 250, 120, k.suno - .1, k.galti - .1, 'drop');
+  el(s, `<div class="warn">⚠ YE GALTI MAT KARNA</div>`, 150, 230, k.galti - .1, 99, 'drop');
+  // S1 calendar + countdown
+  s = scene(k.paper - .12, k.agar - .12, lab());
+  el(s, `<div style="width:600px;background:#fffdf6;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5);text-align:center"><div style="background:#e8434b;color:#fff;font:400 74px/1.45 A;letter-spacing:6px">FEBRUARY 2027</div>
+    <div style="display:grid;grid-template-columns:repeat(7,1fr);padding:16px 20px;font:700 34px/62px P;color:#13213b">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(d => `<span style="color:#8a94a8">${d}</span>`).join('')}${Array.from({ length: 28 }, (_, i) => `<span style="position:relative${i + 1 === 22 ? ';color:#e8434b;font-weight:800' : ''}">${i + 1}${i + 1 === 22 ? '<svg id="circ" width="110" height="90" style="position:absolute;left:-14px;top:-14px;overflow:visible"><ellipse cx="55" cy="45" rx="48" ry="38" fill="none" stroke="#e8434b" stroke-width="8" stroke-linecap="round" stroke-dasharray="290" stroke-dashoffset="290" transform="rotate(-10 55 45)"/></svg>' : ''}</span>`).join('')}</div>
+    <div style="background:#13213b;color:#ffd24a;font:800 50px/1.6 P">SCIENCE PAPER · 22 FEB</div></div>`, 240, 170, k.paper - .1, 99, 'slam');
+  el(s, `<div style="display:flex;align-items:flex-end;gap:22px"><div id="flip" style="font:400 300px/1 A;color:#13213b;background:#ffd24a;border:8px solid #13213b;border-radius:28px;padding:10px 40px;box-shadow:10px 10px 0 #13213b;min-width:340px;text-align:center">80</div><div class="big" style="font-size:170px">DIN</div></div>`, 190, 1010, k.tih - .35, 99, 'up');
+  // S2 equal tubes + crack
+  s = scene(k.agar - .12, k.chem - .15, lab() + `<div id="redf" style="position:absolute;inset:0;background:#e8434b;opacity:0"></div>`);
+  el(s, `<div class="tag">BARABAR TIME? ✗</div>`, 250, 200, k.barabar - .1, 99, 'drop');
+  [['chem', 'CHEM'], ['bio', 'BIO'], ['phy', 'PHY'], ['env', 'ENV']].forEach(([c, n], i) => el(s, `<div style="text-align:center">${tube('t' + c, COL[c])}<div style="font:800 40px P;color:#fff;margin-top:8px">${n}</div></div>`, 130 + i * 220, 470, k.agar - .14 + i * .07, 99, 'up'));
+  el(s, `<div id="crackw" style="position:relative">${beaker('bcrack', '#9fb6d6', 380, 520)}<svg id="crack" width="380" height="520" style="position:absolute;left:0;top:0;overflow:visible">
+     <polyline class="ck" points="190,30 170,120 215,190 165,280 205,360 180,470" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>
+     <polyline class="ck" points="215,190 290,230 320,300" fill="none" stroke="#fff" stroke-width="5"/><polyline class="ck" points="165,280 90,310 60,380" fill="none" stroke="#fff" stroke-width="5"/>
+     <polyline class="ck" points="205,360 270,420" fill="none" stroke="#fff" stroke-width="4"/></svg>
+     ${Array.from({ length: 9 }, (_, i) => `<div class="shard" style="position:absolute;left:${150 + (i % 3) * 40}px;top:${200 + Math.floor(i / 3) * 60}px;width:${20 + i % 3 * 10}px;height:${14 + i % 2 * 12}px;background:rgba(233,244,255,.9);clip-path:polygon(0 0,100% 30%,60% 100%)"></div>`).join('')}</div>`, 350, 1020, k.game - .35, 99, 'pop');
+  el(s, `<div class="big" style="font-size:190px;color:#e8434b;-webkit-text-stroke:6px #fff;transform:rotate(-6deg)">GAME OVER</div>`, 130, 1150, k.game + .05, 99, 'slam');
+  // S3 weightage beakers
+  s = scene(k.chem - .15, k.toh - .1, lab());
+  [['chem', 'CHEMISTRY', k.chem], ['bio', 'BIOLOGY', k.bio], ['phy', 'PHYSICS', k.phy]].forEach(([c, n, a], i) => {
+    el(s, `<div style="text-align:center;width:300px"><div style="font:800 44px P;color:${COL[c]};text-shadow:0 3px 0 #13213b">${n}</div><div style="font:700 32px P;color:#fff;margin-bottom:10px">4 chapters</div>${beaker('b' + c, COL[c], 250, 380)}<div id="n${c}" style="font:400 130px/1 A;color:#fff;margin-top:6px">0</div></div>`, 40 + i * 340, 330, a - .1, 99, 'up') });
+  el(s, `<div style="display:flex;align-items:center;gap:30px;background:rgba(19,33,59,.85);border:4px solid ${COL.env};border-radius:24px;padding:16px 34px">${tube('tenv2', COL.env, 90, 260)}<div><div style="font:800 52px P;color:#fff">OUR ENVIRONMENT</div><div style="font:700 36px P;color:#cfd8e6">1 chapter</div></div><div id="nenv" style="font:400 150px/1 A;color:${COL.env}">5</div></div>`, 110, 1050, k.env - .2, 99, 'left');
+  el(s, `<div class="tag" style="font-size:56px">TOTAL = 80 MARKS</div>`, 250, 140, k.paanch, 99, 'slam');
+  // S4 notebook: December chemistry
+  s = scene(k.toh - .1, k.jan - .1, lab());
+  el(s, `<div class="note" id="nb1" style="height:1180px"><div style="position:absolute;left:120px;top:36px;font:400 92px/1 A;color:#13213b;letter-spacing:3px">73-DAY PLAN</div>
+    <div id="m1" style="position:absolute;left:120px;top:160px"><span class="month" style="background:${COL.chem}">DEC 11–31 · CHEMISTRY</span></div>
+    ${['2Mg + O₂ → 2MgO', 'Zn + H₂SO₄ → ZnSO₄ + H₂↑', 'CaCO₃ → CaO + CO₂', 'Fe + CuSO₄ → FeSO₄ + Cu', 'NaOH + HCl → NaCl + H₂O'].map((r, i) => `<div class="rx" id="rx${i}" style="top:${310 + i * 124}px"><span style="color:${COL.chem};font-weight:800">${i + 1}.</span> ${r}</div>`).join('')}
+    <div id="hand" style="position:absolute;width:70px;height:12px;background:#ffd24a;border:3px solid #13213b;border-radius:6px;transform:rotate(-35deg)"></div></div>`, 80, 140, k.toh - .05, 99, 'up');
+  el(s, `<div class="tag" style="font-size:56px;background:${COL.chem}">5 REACTIONS / DIN</div>`, 330, 1370, k.react - .05, 99, 'slam');
+  el(s, `<div class="stamp" style="transform:rotate(-10deg);color:#1f9d55;border-color:#1f9d55">25 PAKKE ✓</div>`, 300, 1130, k.p4, 99, 'slam');
+  // S5 notebook: January biology + neuron draws
+  s = scene(k.jan - .1, k.poora - .1, lab());
+  el(s, `<div class="note" style="height:1180px"><div style="position:absolute;left:120px;top:36px;font:400 92px/1 A;color:#13213b;letter-spacing:3px">73-DAY PLAN</div>
+    <div style="position:absolute;left:120px;top:160px"><span class="month" style="background:${COL.bio}">JAN 1–14 · BIOLOGY</span></div>
+    <svg id="neuron" width="760" height="620" viewBox="0 0 760 620" style="position:absolute;left:120px;top:300px;overflow:visible">
+      <g fill="none" stroke="#13213b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+      <path class="dr" d="M140 250 C 100 200 80 160 40 140"/><path class="dr" d="M150 230 C 140 160 150 110 120 60"/><path class="dr" d="M190 225 C 210 160 250 120 270 70"/><path class="dr" d="M120 290 C 70 300 40 330 20 380"/><path class="dr" d="M170 330 C 160 390 130 430 110 480"/>
+      <path class="dr" d="M165 280 m -70 0 a 70 62 0 1 0 140 0 a 70 62 0 1 0 -140 0"/>
+      <path class="dr" d="M235 290 L 620 360"/>
+      <path class="dr" d="M620 360 C 660 330 690 320 720 300 M620 360 C 670 370 700 380 730 400 M620 360 C 650 400 670 430 690 470"/></g>
+      <g id="myel" fill="${COL.bio}" stroke="#13213b" stroke-width="4" opacity="0">${[0, 1, 2, 3, 4].map(i => `<rect x="${270 + i * 68}" y="${294 + i * 12}" width="54" height="26" rx="13" transform="rotate(10 ${297 + i * 68} ${307 + i * 12})"/>`).join('')}</g>
+      <circle id="nuc" cx="165" cy="280" r="20" fill="${COL.bio}" stroke="#13213b" stroke-width="5" opacity="0"/>
+      <g font-family="P" font-weight="800" font-size="30" fill="#e8434b" id="lbls" opacity="0"><text x="250" y="200">Cell body</text><text x="20" y="40">Dendrites</text><text x="400" y="440">Axon</text><text x="560" y="510">Nerve endings</text></g></svg></div>`, 80, 140, k.jan - .05, 99, 'up');
+  el(s, `<div class="tag" style="font-size:56px;background:${COL.bio}">ROZ 1 DIAGRAM</div>`, 400, 1370, k.roz - .05, 99, 'slam');
+  el(s, `<div class="stamp" style="transform:rotate(-12deg);color:${COL.bio};border-color:${COL.bio}">+25</div>`, 700, 1040, k.p5, 99, 'slam');
+  // S6 locked rest + sheet pages
+  s = scene(k.poora - .1, k.comment - .35, lab());
+  el(s, `<div class="note" style="height:760px;filter:blur(0)"><div style="position:absolute;left:120px;top:36px;font:400 80px/1 A;color:#13213b">BAAKI PLAN…</div>
+    ${[['JAN 15–31 · PHYSICS', COL.phy], ['FEB 1–7 · REVISION', COL.env], ['FEB 8–21 · SAMPLE PAPERS', '#7a5cff']].map(([m, c], i) => `<div style="position:absolute;left:120px;top:${170 + i * 180}px;filter:blur(9px)"><span class="month" style="background:${c}">${m}</span></div>`).join('')}
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="background:#13213b;color:#ffd24a;font:800 54px P;border-radius:20px;padding:20px 40px;box-shadow:0 20px 40px rgba(0,0,0,.4)">🔒 SHEET MEIN</div></div></div>`, 80, 120, k.poora - .05, 99, 'up');
+  [['73-DAY PLAN', '#13213b', k.poora + .3], ['REACTIONS', COL.chem, k.react2], ['FORMULAS', COL.phy, k.formulas], ['DIAGRAMS', COL.bio, k.diagrams]].forEach(([n, c, a], i) =>
+    el(s, `<div class="mini" style="transform:rotate(${-9 + i * 6}deg)"><h5 style="background:${c}">${n}</h5>${'<i></i>'.repeat(9)}</div>`, 70 + i * 240, 980 + (i % 2) * 40, a - .05, 99, 'pop'));
+  // S7 CTA
+  s = scene(k.comment - .35, 99, lab());
+  el(s, `<div class="big" style="font-size:150px;text-align:center;width:1000px">COMMENT<br><span style="color:#ffd24a">"SCIENCE"</span></div>`, 40, 150, k.comment - .35, 99, 'slam');
+  el(s, `<div style="width:840px;height:118px;background:#fffdf6;border-radius:60px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:flex;align-items:center;padding:0 30px;gap:24px"><div style="width:64px;height:64px;border-radius:50%;background:${COL.bio}"></div><div id="typed" style="flex:1;font:800 52px P;color:#13213b"></div><div id="sendb" style="width:78px;height:78px;border-radius:50%;background:#1c7ed6;color:#fff;font:800 44px/78px P;text-align:center">➤</div></div>`, 120, 560, k.comment - .15, 99, 'up');
+  el(s, `<div style="width:780px;background:rgba(19,33,59,.94);border:4px solid #ffd24a;border-radius:30px 30px 30px 8px;box-shadow:0 20px 40px rgba(0,0,0,.45);padding:26px 30px;font:800 42px/1.3 P;color:#fff">DM mein aa gaya:<div style="margin-top:16px;display:flex;gap:22px;align-items:center;background:#fffdf6;border-radius:16px;padding:14px 18px;color:#13213b"><div class="mini" style="width:110px;height:150px;padding:8px"><h5 style="background:${COL.chem};font-size:14px">SCIENCE</h5>${'<i style="height:6px;margin:6px 0"></i>'.repeat(8)}</div><div style="font-size:38px;line-height:1.25">Class 10 Science<br>73-Day Plan + Sheet<br><span style="color:#e8434b">PDF · FREE</span></div></div></div>`, 150, 780, k.dm - .5, 99, 'left');
+}
+function render() {
+  const root = document.getElementById('root');
+  root.innerHTML = S.map((x, i) => `<div class="scene" id="s${i}">${x.html}</div>`).join('');
+  E.forEach((e, i) => { const d = document.createElement('div'); d.className = 'e'; d.style.left = e.x + 'px'; d.style.top = e.y + 'px'; d.innerHTML = e.html; document.getElementById('s' + e.si).appendChild(d); e.d = d });
+}
+function renderAt(t) {
+  const k = T;
+  S.forEach((x, i) => { const d = document.getElementById('s' + i); const on = t >= x.a && t < x.b; d.style.display = on ? 'block' : 'none';
+    if (on) { const kk = lin(t, x.a, x.a + .22); d.style.transform = `scale(${1.08 - .08 * eo(kk)})`; const bi = d.querySelector('.bgimg'); if (bi) bi.style.transform = `scale(${1 + (t - x.a) * .012}) translateX(${Math.sin(t * .6) * 8}px)` } });
+  E.forEach(e => { const k1 = lin(t, e.a, e.a + (e.an === 'slam' ? .22 : .35)), out = e.b < 99 ? lin(t, e.b - .15, e.b) : 0; let tr = '', o = k1 * (1 - out);
+    if (e.an === 'pop') tr = `scale(${k1 > 0 ? back(k1) : 0})`;
+    else if (e.an === 'slam') tr = `scale(${k1 < 1 ? 2.4 - 1.4 * eo(k1) : 1 + Math.sin((t - e.a) * 9) * .015}) rotate(${(1 - k1) * 10}deg)`;
+    else if (e.an === 'drop') tr = `translateY(${-(1 - eo(k1)) * 700}px)`;
+    else if (e.an === 'up') tr = `translateY(${(1 - eo(k1)) * 600}px)`;
+    else if (e.an === 'left') tr = `translateX(${-(1 - eo(k1)) * 900}px) rotate(${-(1 - k1) * 8}deg)`;
+    const bob = k1 >= 1 ? ` translateY(${Math.sin(t * 3 + e.x * .01) * 5}px)` : '';
+    e.d.style.opacity = o; e.d.style.transform = tr + bob });
+  // hook: student push-in, report card counter, flash on band
+  const stu = document.getElementById('stu'); if (stu && t < k.paper) stu.style.transform = `scale(${1.02 + t * .02 + (t > k.band && t < k.band + .25 ? .04 * (1 - lin(t, k.band, k.band + .25)) : 0)})`;
+  const m80 = document.getElementById('mk80'); if (m80) m80.textContent = String(Math.round(80 * eo(lin(t, k.assi, k.cbse + .3)))).padStart(2, '0');
+  const fl = document.getElementById('flash'); if (fl) fl.style.opacity = t > k.band && t < k.band + .2 ? .55 * (1 - lin(t, k.band, k.band + .2)) : 0;
+  // calendar circle + flip counter
+  const ci = document.querySelector('#circ ellipse'); if (ci) ci.style.strokeDashoffset = 290 * (1 - eo(lin(t, k.baais, k.baais + .45)));
+  const fp = document.getElementById('flip'); if (fp) fp.textContent = Math.round(lerp(80, 73, eio(lin(t, k.tih - .3, k.tih + .3))));
+  // equal tubes fill, crack
+  ['chem', 'bio', 'phy', 'env'].forEach(c => setLevel('t' + c, .6 * eo(lin(t, k.barabar, k.barabar + .7))));
+  setLevel('bcrack', .55 * (1 - lin(t, k.game + .1, k.over + .4)));
+  document.querySelectorAll('#crack .ck').forEach((p, i) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L * (1 - eo(lin(t, k.game + i * .06, k.game + .15 + i * .06))) });
+  document.querySelectorAll('.shard').forEach((d, i) => { const q = lin(t, k.game + .1, k.game + .9); const a = i * 0.7; d.style.transform = `translate(${Math.cos(a) * 260 * q}px,${(Math.sin(a) * 160 - 40) * q + 500 * q * q}px) rotate(${q * 400 * (i % 2 ? 1 : -1)}deg)`; d.style.opacity = q > 0 ? 1 - q * .6 : 0 });
+  const cw = document.getElementById('crackw'); if (cw) { const q = t > k.game && t < k.game + .35 ? 1 - lin(t, k.game, k.game + .35) : 0; cw.style.transform = `translate(${Math.sin(t * 90) * 14 * q}px,${Math.cos(t * 77) * 8 * q}px)` }
+  const rf = document.getElementById('redf'); if (rf) rf.style.opacity = t > k.game && t < k.game + .3 ? .35 * (1 - lin(t, k.game, k.game + .3)) : 0;
+  // weightage beakers count to 25
+  [['chem', k.chem, k.p1], ['bio', k.bio, k.p2], ['phy', k.phy, k.p3]].forEach(([c, a, p]) => { const q = eo(lin(t, a, p + .2)); setLevel('b' + c, .78 * q); const n = document.getElementById('n' + c); if (n) n.textContent = Math.round(25 * q);
+    const s2 = document.getElementById('b' + c); if (s2) s2.querySelectorAll('.bub').forEach((b, i) => { const ph = ((t * .9 + i * .23) % 1); b.setAttribute('cy', 380 - ph * 380 * q); b.setAttribute('opacity', q > .05 ? .5 * (1 - ph) : 0) }) });
+  setLevel('tenv2', .25 * eo(lin(t, k.env, k.paanch + .2)));
+  // reactions write in with a moving pencil
+  let hx = 0, hy = 0;
+  for (let i = 0; i < 5; i++) { const r = document.getElementById('rx' + i); if (!r) break; const a = k.react - .1 + i * .32; const q = lin(t, a, a + .35); r.style.clipPath = `inset(0 ${100 - q * 100}% 0 0)`; if (q > 0 && q < 1) { hx = 120 + q * r.offsetWidth; hy = 310 + i * 124 } }
+  const hd = document.getElementById('hand'); if (hd) { hd.style.display = hx ? 'block' : 'none'; hd.style.left = hx + 'px'; hd.style.top = (hy + 30) + 'px' }
+  // neuron draws itself
+  document.querySelectorAll('#neuron .dr').forEach((p, i) => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L * (1 - eo(lin(t, k.bio2 + i * .16, k.bio2 + i * .16 + .4))) });
+  const my = document.getElementById('myel'); if (my) { my.style.opacity = lin(t, k.diag, k.diag + .3); document.getElementById('nuc').style.opacity = lin(t, k.bio2 + .9, k.bio2 + 1.1); document.getElementById('lbls').style.opacity = lin(t, k.diag + .3, k.diag + .6) }
+  // typing
+  const ty = document.getElementById('typed'); if (ty) { const n = Math.floor(lin(t, k.kw - .2, k.kw + .4) * 7); ty.textContent = n > 0 ? 'SCIENCE'.slice(0, n) : 'Add a comment…'; ty.style.color = n > 0 ? '#13213b' : '#8a94a8';
+    document.getElementById('sendb').style.transform = `scale(${t > k.kw + .5 && t < k.kw + .85 ? 1.25 : 1})` }
+  const cap = CAPS.find(c => t >= c[0] && t < c[1]); const ce = document.getElementById('cap'); ce.style.display = cap ? 'block' : 'none';
+  ce.innerHTML = cap ? cap[2].replace(/\b(80|73|22|25|5|4|2|Chemistry|Biology|Physics|SCIENCE|DM|diagram|reactions|game over)\b/g, '<b>$1</b>') : '';
+}
+(async () => { const TL = await (await fetch('timeline.json')).json(); T = TL.T; CAPS = TL.caps; build(); render();
+  await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
+  renderAt(0); window.READY = true })();
+</script></body></html>
