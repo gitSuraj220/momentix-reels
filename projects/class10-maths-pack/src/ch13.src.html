@@ -1,0 +1,170 @@
+<!-- TITLE: Chapter 13 · Statistics -->
+<div class="op">
+ <svg class="bg" width="300" height="200" viewBox="0 0 300 200"><g fill="none" stroke="#7fe0cf" stroke-width="2.4"><line x1="20" y1="180" x2="290" y2="180"/><rect x="40" y="130" width="40" height="50"/><rect x="80" y="100" width="40" height="80"/><rect x="120" y="50" width="40" height="130"/><rect x="160" y="70" width="40" height="110"/><rect x="200" y="120" width="40" height="60"/></g></svg>
+ <div class="no">CHAPTER 13 · UNIT VII STATISTICS &amp; PROBABILITY</div>
+ <h1>Statistics</h1>
+ <div class="chips"><span class="chip hot">Unit VII (Statistics &amp; Probability) carries 11 marks</span><span class="chip">NCERT Ch 13</span><span class="chip">Board 2027 · Paper on 17 Feb</span></div>
+</div>
+
+<div class="grid2">
+ <div class="card"><h4>In this chapter</h4><ol>
+  <li>Mean of grouped data: direct, assumed mean, step-deviation</li><li>Mode of grouped data</li><li>Median of grouped data</li><li>Missing frequency problems</li><li>Empirical relation between mean, median and mode</li></ol></div>
+ <div class="card"><h4>Most asked in boards</h4><ul>
+  <li>Mean / median / mode of a table: 3 marks each</li><li>Find a missing frequency from the mean or median: 3–5 marks</li><li>Two of the three averages together: 5 marks</li><li>Modal class / median class: 1 mark</li></ul></div>
+</div>
+<div class="call tip" style="margin-top:2mm"><span class="t">Syllabus note · 2026-27</span>Cumulative frequency graphs (ogives) are deleted. Mean, median and mode of grouped data (bimodal situations avoided) stay. These are the most "scoring" 3-mark questions in the paper: the method is fixed, only arithmetic can go wrong.</div>
+
+<div class="call exam"><span class="t">One table for the whole chapter</span>We use the same data for mean, mode and median so you can see how the three differ. Marks of 50 students:</div>
+<table>
+ <tr><th>Marks</th><th>0–10</th><th>10–20</th><th>20–30</th><th>30–40</th><th>40–50</th><th>Total</th></tr>
+ <tr><td><b>Students $f_i$</b></td><td>7</td><td>8</td><td>12</td><td>13</td><td>10</td><td>50</td></tr>
+</table>
+
+<h2><span class="sn">13.1</span>Mean of Grouped Data</h2>
+<p>Each class is represented by its <span class="k">class mark</span> $x_i=\frac{\text{lower limit}+\text{upper limit}}2$.</p>
+<div class="fbox"><span class="lab">Direct method</span><span>$\bar x=\dfrac{\sum f_ix_i}{\sum f_i}$</span></div>
+<div class="fbox"><span class="lab">Assumed mean</span><span>$\bar x=a+\dfrac{\sum f_id_i}{\sum f_i},\quad d_i=x_i-a$</span></div>
+<div class="fbox"><span class="lab">Step-deviation</span><span>$\bar x=a+h\cdot\dfrac{\sum f_iu_i}{\sum f_i},\quad u_i=\dfrac{x_i-a}{h}$</span></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 13.1 · DIRECT METHOD <span>3 marks</span></div><div class="bd">
+ Find the mean marks of the 50 students in the table above.
+ <table>
+  <tr><th>Class</th><th>$f_i$</th><th>$x_i$</th><th>$f_ix_i$</th></tr>
+  <tr><td>0–10</td><td>7</td><td>5</td><td>35</td></tr>
+  <tr><td>10–20</td><td>8</td><td>15</td><td>120</td></tr>
+  <tr><td>20–30</td><td>12</td><td>25</td><td>300</td></tr>
+  <tr><td>30–40</td><td>13</td><td>35</td><td>455</td></tr>
+  <tr><td>40–50</td><td>10</td><td>45</td><td>450</td></tr>
+  <tr><td><b>Total</b></td><td><b>50</b></td><td></td><td><b>1360</b></td></tr>
+ </table>
+ <div class="sol">Table with class marks and $f_ix_i$ <span class="mk">2</span> · $\bar x=\dfrac{1360}{50}$ <span class="ans">27.2 marks</span> <span class="mk">1</span></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 13.2 · STEP-DEVIATION <span>3 marks</span></div><div class="bd">
+ Daily wages (₹) of 50 workers: 100–120: 12, 120–140: 14, 140–160: 8, 160–180: 6, 180–200: 10. Find the mean wage.
+ <div class="sol"><ol class="steps">
+  <li>Class marks 110, 130, 150, 170, 190. Take $a=150$, $h=20$: $u_i=-2,-1,0,1,2$. <span class="mk">1</span></li>
+  <li>$\sum f_iu_i=-24-14+0+6+20=-12$, $\sum f_i=50$. <span class="mk">1</span></li>
+  <li>$\bar x=150+20\times\dfrac{-12}{50}=150-4.8=145.2$. &nbsp;<span class="ans">₹145.20</span> <span class="mk">1</span></li>
+ </ol></div>
+</div></div>
+
+<div class="call tip"><span class="t">Which method to choose?</span>All three give the same answer. Use <b>direct</b> when numbers are small, <b>step-deviation</b> when class marks are large and equally spaced (less arithmetic, fewer mistakes). Pick $a$ as a middle class mark.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 13.3 · MISSING FREQUENCY <span>3 marks</span></div><div class="bd">
+ The mean of the following distribution is 25. Find $x$. &nbsp;0–10: 5, 10–20: $x$, 20–30: 10, 30–40: 6, 40–50: 4.
+ <div class="sol"><ol class="steps">
+  <li>$\sum f_i=25+x$; $\sum f_ix_i=25+15x+250+210+180=665+15x$. <span class="mk">1½</span></li>
+  <li>$\dfrac{665+15x}{25+x}=25\Rightarrow665+15x=625+25x$. <span class="mk">1</span></li>
+  <li>$10x=40$. &nbsp;<span class="ans">$x=4$</span> <span class="mk">½</span></li>
+ </ol></div>
+</div></div>
+
+<h2><span class="sn">13.2</span>Mode of Grouped Data</h2>
+<p>The <span class="k">modal class</span> is the class with the highest frequency $f_1$; $f_0$ is the frequency of the class before it and $f_2$ of the class after it.</p>
+<div class="fbox"><span class="lab">Mode</span><span>$\text{Mode}=l+\left(\dfrac{f_1-f_0}{2f_1-f_0-f_2}\right)\times h$</span></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 13.4 · MODE <span>3 marks</span></div><div class="bd">
+ Find the mode of the marks table.
+ <div class="sol"><ol class="steps">
+  <li>Highest frequency 13, so modal class 30–40: $l=30$, $h=10$, $f_1=13$, $f_0=12$, $f_2=10$. <span class="mk">1</span></li>
+  <li>Mode $=30+\dfrac{13-12}{26-12-10}\times10=30+\dfrac14\times10$. <span class="mk">1½</span></li>
+  <li><span class="ans">32.5 marks</span> <span class="mk">½</span></li>
+ </ol></div>
+</div></div>
+
+<h2><span class="sn">13.3</span>Median of Grouped Data</h2>
+<p>Find $\frac n2$. The <span class="k">median class</span> is the first class whose cumulative frequency is greater than or equal to $\frac n2$.</p>
+<div class="fbox"><span class="lab">Median</span><span>$\text{Median}=l+\left(\dfrac{\frac n2-cf}{f}\right)\times h$</span></div>
+<p>Here $l$ = lower limit of the median class, $cf$ = cumulative frequency of the class <b>before</b> it, $f$ = frequency of the median class, $h$ = class size.</p>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 13.5 · MEDIAN <span>3 marks</span></div><div class="bd">
+ Find the median of the marks table.
+ <div class="sol"><ol class="steps">
+  <li>Cumulative frequencies: 7, 15, 27, 40, 50. $\frac n2=25$. <span class="mk">1</span></li>
+  <li>First $cf\ge25$ is 27, so median class 20–30: $l=20$, $cf=15$, $f=12$, $h=10$. <span class="mk">1</span></li>
+  <li>Median $=20+\dfrac{25-15}{12}\times10=20+8.33$. &nbsp;<span class="ans">28.33 marks</span> <span class="mk">1</span></li>
+ </ol></div>
+</div></div>
+
+<div class="call warn"><span class="t">Common mistakes</span>Using the $cf$ <b>of</b> the median class instead of the class before it. Taking $f_0$, $f_2$ from the wrong neighbours. If classes are written as 10–19, 20–29, …, make them continuous first (9.5–19.5, …) before using $l$.</div>
+
+<div class="fbox"><span class="lab">Empirical relation</span><span>$3\,\text{Median}=\text{Mode}+2\,\text{Mean}$</span></div>
+<p>Check with our table: $3(28.33)=85$ and $32.5+2(27.2)=86.9$: close, as expected for a moderately skewed distribution.</p>
+
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ For a distribution, mean $=18$ and mode $=12$. Its median is:
+ <div class="mcq"><span>(a) 15</span><span>(b) 16</span><span>(c) 14</span><span>(d) 17</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (b). $3\,\text{Median}=12+36=48$.</div>
+</div>
+
+<div class="card" style="margin-top:3mm;border-color:#f3dca8;background:var(--amber-l)"><h4 style="color:var(--amber)">Exam-day list · what to know from this chapter</h4>
+ <div class="mcq" style="font-size:8.8pt"><span>✓ Class mark = average of limits</span><span>✓ Three mean formulas</span><span>✓ Mode: $f_1$, $f_0$, $f_2$ from the modal class</span><span>✓ Median: $cf$ of the class before</span><span>✓ $3\,\text{Median}=\text{Mode}+2\,\text{Mean}$</span><span>✓ Draw the full table: it carries 1–2 marks</span></div>
+</div>
+
+<div class="sec-banner" style="margin-top:3mm">CHAPTER SUMMARY <span>Read this the night before the exam</span></div>
+<table class="sum">
+ <tr><th style="width:24%">Measure</th><th>Formula</th><th style="width:36%">Remember</th></tr>
+ <tr><td>Mean (direct)</td><td>$\dfrac{\sum f_ix_i}{\sum f_i}$</td><td>$x_i$ = class mark</td></tr>
+ <tr><td>Mean (assumed)</td><td>$a+\dfrac{\sum f_id_i}{\sum f_i}$</td><td>$d_i=x_i-a$</td></tr>
+ <tr><td>Mean (step-dev.)</td><td>$a+h\dfrac{\sum f_iu_i}{\sum f_i}$</td><td>$u_i=\dfrac{x_i-a}h$</td></tr>
+ <tr><td>Mode</td><td>$l+\dfrac{f_1-f_0}{2f_1-f_0-f_2}h$</td><td>Modal class = highest $f$</td></tr>
+ <tr><td>Median</td><td>$l+\dfrac{n/2-cf}{f}h$</td><td>First class with $cf\ge\dfrac n2$</td></tr>
+ <tr><td>Relation</td><td>$3\,\text{Median}=\text{Mode}+2\,\text{Mean}$</td><td>Empirical, approximate</td></tr>
+</table>
+
+<div class="sec-banner" style="margin-top:3mm">BOARD QUESTIONS <span>Solved the way examiners mark them</span></div>
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>Find the mode: 0–20: 6, 20–40: 10, 40–60: 12, 60–80: 32, 80–100: 20, 100–120: 10.
+ <div class="sol"><ol class="steps">
+  <li>Modal class 60–80: $l=60$, $f_1=32$, $f_0=12$, $f_2=20$, $h=20$. <span class="mk">1</span></li>
+  <li>Mode $=60+\dfrac{32-12}{64-12-20}\times20=60+\dfrac{20}{32}\times20$. <span class="mk">1½</span></li>
+  <li>$=60+12.5=72.5$. <span class="mk">½</span></li>
+ </ol></div>
+</div>
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span><span class="lvl">STANDARD</span> The median of the distribution is 28.5 and $n=60$. Find $x$ and $y$: 0–10: 5, 10–20: $x$, 20–30: 20, 30–40: 15, 40–50: $y$, 50–60: 5.
+ <div class="sol"><ol class="steps">
+  <li>$5+x+20+15+y+5=60\Rightarrow x+y=15$. <span class="mk">½</span></li>
+  <li>Median 28.5 lies in 20–30: $l=20$, $cf=5+x$, $f=20$, $\frac n2=30$. <span class="mk">1</span></li>
+  <li>$28.5=20+\dfrac{30-5-x}{20}\times10\Rightarrow\dfrac{25-x}2=8.5\Rightarrow x=8$, $y=7$. <span class="mk">1½</span></li>
+ </ol></div>
+</div>
+<div class="pyq"><span class="tag">BOARD-STYLE · 5 MARKS</span>Lifetimes (hours) of 225 lamps: 0–20: 10, 20–40: 35, 40–60: 52, 60–80: 61, 80–100: 38, 100–120: 29. Find the mean and the median lifetime.
+ <div class="sol"><ol class="steps">
+  <li>Class marks 10, 30, 50, 70, 90, 110; $\sum f_ix_i=100+1050+2600+4270+3420+3190=14630$. <span class="mk">1½</span></li>
+  <li>Mean $=\frac{14630}{225}\approx65.02$ hours. <span class="mk">1</span></li>
+  <li>$cf$: 10, 45, 97, 158, 196, 225; $\frac n2=112.5$, median class 60–80 ($cf=97$, $f=61$). <span class="mk">1</span></li>
+  <li>Median $=60+\dfrac{112.5-97}{61}\times20=60+5.08\approx65.08$ hours. <span class="mk">1½</span></li>
+ </ol></div>
+</div>
+
+<div class="sec-banner" style="margin-top:3mm">PRACTICE SHEET <span>Try first · answers at the bottom</span></div>
+<ol class="prac">
+ <li><span class="m">1 mark</span>Find the class mark of the class 10–25.</li>
+ <li><span class="m">1 mark</span>If median $=22$ and mean $=20$, find the mode using the empirical relation.</li>
+ <li><span class="m">1 mark</span>Find the median class: 0–10: 8, 10–20: 16, 20–30: 36, 30–40: 34, 40–50: 6.</li>
+ <li><span class="m">1 mark</span>What is $\sum f_i(x_i-\bar x)$ for any distribution?</li>
+ <li><span class="m">2 marks</span>Find the mean: 0–10: 3, 10–20: 5, 20–30: 9, 30–40: 5, 40–50: 3.</li>
+ <li><span class="m">2 marks</span>Find the mode: 0–10: 4, 10–20: 7, 20–30: 15, 30–40: 10, 40–50: 4.</li>
+ <li><span class="m">2 marks</span>Find the median of the distribution in Q3.</li>
+ <li><span class="m">2 marks</span>Find the mode: 10–25: 2, 25–40: 3, 40–55: 7, 55–70: 6, 70–85: 6, 85–100: 6.</li>
+ <li><span class="m">3 marks</span>The mean of 0–20: 17, 20–40: $f_1$, 40–60: 32, 60–80: $f_2$, 80–100: 19 is 50, and $\sum f=120$. Find $f_1$ and $f_2$. <span class="lvl">STANDARD</span></li>
+ <li><span class="m">3 marks</span>Find the median weekly wage (₹): 65–85: 4, 85–105: 5, 105–125: 13, 125–145: 20, 145–165: 14, 165–185: 8, 185–205: 4.</li>
+ <li><span class="m">3 marks</span>Find the mean of the wage data in Q10 by the step-deviation method.</li>
+ <li><span class="m">3 marks</span>For the marks table at the start of this chapter, verify the empirical relation roughly, and say which average is the largest. <span class="lvl">STANDARD</span></li>
+</ol>
+
+<div class="sec-banner" style="background:var(--navy);margin-top:3mm">ANSWER KEY <span>Check your working, not only the number</span></div>
+<div class="key">
+ <p><b>1.</b> 17.5</p>
+ <p><b>2.</b> $3(22)-2(20)=26$</p>
+ <p><b>3.</b> $\frac n2=50$; $cf$ 8, 24, 60: class 20–30</p>
+ <p><b>4.</b> 0</p>
+ <p><b>5.</b> Symmetric: 25</p>
+ <p><b>6.</b> $20+\frac{8}{13}\times10\approx26.15$</p>
+ <p><b>7.</b> $20+\frac{50-24}{36}\times10\approx27.22$</p>
+ <p><b>8.</b> $40+\frac{4}{5}\times15=52$</p>
+ <p><b>9.</b> $f_1+f_2=52$, $3f_1+7f_2=252$: $f_1=28$, $f_2=24$</p>
+ <p><b>10.</b> $n=68$; median class 125–145: $125+\frac{34-22}{20}\times20=137$</p>
+ <p><b>11.</b> $a=135$, $h=20$: $\sum f_iu_i=7$; $\bar x=135+20\cdot\frac{7}{68}\approx137.06$</p>
+ <p><b>12.</b> Mean 27.2, median 28.33, mode 32.5: $85\approx86.9$; mode is largest</p>
+</div>
