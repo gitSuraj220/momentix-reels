@@ -82,6 +82,14 @@ Complete CBSE Class 12 Physics for the 2027 board exam: all 14 chapters, every d
 
 ---
 
+## 4b. Landing page (ready)
+
+- Live page (private until Suraj shares it): https://claude.ai/artifact/UoTRYwqJpVLVyVEApaF9kS
+- Sections: hero with cover and punch line · "Answer aata hai, phir bhi marks kat-te hain?" with a red-pen marked answer sheet · what's inside (stats) · page preview gallery · all 14 chapters with page numbers · 3-pass plan · launch price card with countdown to 31 Dec 11:59 PM IST · free sample link · FAQ · final CTA · sticky buy bar on phones.
+- **The buy button is switched off** ("Checkout opens soon") until the checkout link exists. When the SuperProfile product is live, put its checkout link in the page: in the script, `const BUY_URL = '';` → paste the link between the quotes and republish (read the artifact by its URL first, then publish to the same URL).
+- No testimonials on purpose. Add only real student messages later, with permission.
+- If Suraj prefers the page on SuperProfile's own product page, reuse the same copy and section order there.
+
 ## 5. Where to put it live (suggested flow)
 
 1. **SuperProfile digital product** (creator already uses SuperProfile):
