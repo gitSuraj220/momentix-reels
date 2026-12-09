@@ -1,0 +1,304 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script><script src="katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="pack.css">
+</head><body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 8 · Electromagnetic Waves</span></div>
+<div class="edge"></div>
+
+<div class="op">
+ <svg class="bg" width="300" height="200" viewBox="0 0 300 200"><g fill="none" stroke="#7fe0cf" stroke-width="2.4">
+  <path d="M20 100 C45 40 70 40 95 100 S145 160 170 100 S220 40 245 100 S280 140 290 120"/>
+  <path d="M20 100 C45 130 70 130 95 100 S145 70 170 100 S220 130 245 100" stroke-dasharray="5 4"/><line x1="10" y1="100" x2="295" y2="100"/>
+ </g></svg>
+ <div class="no">CHAPTER 08 · UNIT V ELECTROMAGNETIC WAVES</div>
+ <h1>Electromagnetic<br>Waves</h1>
+ <div class="chips"><span class="chip hot">Units V–VI carry 18 marks</span><span class="chip">NCERT Ch 8</span><span class="chip">Board 2027 · Paper on 16 Feb</span></div>
+</div>
+
+<div class="grid2">
+ <div class="card"><h4>In this chapter</h4><ol>
+  <li>Displacement current</li><li>Ampere–Maxwell law</li><li>Electromagnetic waves: source and nature</li><li>Speed $c=1/\sqrt{\mu_0\varepsilon_0}$, $E_0=cB_0$</li><li>The electromagnetic spectrum</li></ol></div>
+ <div class="card"><h4>Most asked in boards</h4><ul>
+  <li>Need for displacement current (charging capacitor)</li><li>Properties of EM waves; $E_0/B_0=c$</li><li>Spectrum: order, production, uses</li><li>"Which radiation is used for …?" (1 mark)</li></ul></div>
+</div>
+
+<h2><span class="sn">8.1</span>Displacement Current</h2>
+<div class="fig">
+ <div style="flex:1">
+  <p>Ampere's law, $\oint\vec B\cdot d\vec l=\mu_0 i$, fails while a capacitor is charging. Take a loop around the wire. A flat surface through the loop is crossed by the current $i$, but a pot-shaped surface that passes <span class="k">between the plates</span> is crossed by no conduction current. The same loop would give two different answers.</p>
+  <p>Maxwell's fix: between the plates the <span class="k">electric flux changes</span>, and a changing electric flux acts like a current. He called it the <span class="k">displacement current</span>.</p>
+ </div>
+ <figure>
+  <svg width="230" height="150" viewBox="0 0 230 150">
+   <defs><marker id="w1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#0e8f7e"/></marker><marker id="w2" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#b7791f"/></marker></defs>
+   <line x1="5" y1="75" x2="105" y2="75" stroke="#12264d" stroke-width="3"/><line x1="135" y1="75" x2="225" y2="75" stroke="#12264d" stroke-width="3"/>
+   <rect x="103" y="25" width="6" height="100" fill="#0e8f7e"/><rect x="131" y="25" width="6" height="100" fill="#c53030"/>
+   <line x1="30" y1="65" x2="70" y2="65" stroke="#0e8f7e" stroke-width="2.2" marker-end="url(#w1)"/><text x="48" y="58" font-size="11" fill="#0e8f7e" font-weight="800">i</text>
+   <g stroke="#b7791f" stroke-width="1.6" marker-end="url(#w2)"><line x1="112" y1="45" x2="128" y2="45"/><line x1="112" y1="65" x2="128" y2="65"/><line x1="112" y1="85" x2="128" y2="85"/><line x1="112" y1="105" x2="128" y2="105"/></g>
+   <text x="120" y="142" font-size="10" fill="#b7791f" text-anchor="middle" font-weight="800">E changing → i_d</text>
+   <ellipse cx="60" cy="75" rx="8" ry="30" fill="none" stroke="#6b7385" stroke-width="1.2" stroke-dasharray="3 3"/>
+   <path d="M60 45 C 100 10, 150 10, 150 75 C 150 140, 100 140, 60 105" fill="none" stroke="#6b7385" stroke-width="1.2" stroke-dasharray="3 3"/>
+   <text x="38" y="120" font-size="9" fill="#6b7385" font-weight="700">loop</text><text x="160" y="30" font-size="9" fill="#6b7385" font-weight="700">pot surface</text>
+  </svg>
+  <figcaption>Fig 8.1 · Charging capacitor: no conduction current between the plates</figcaption>
+ </figure>
+</div>
+
+<div class="ex"><div class="hd">DERIVATION · DISPLACEMENT CURRENT IN A CAPACITOR <span>2 marks · most asked</span></div><div class="bd">
+ <ol class="steps">
+  <li>When the plates carry charge $q$, the field between them is $E=\dfrac{q}{\varepsilon_0A}$, so the electric flux through the gap is $\Phi_E=EA=\dfrac{q}{\varepsilon_0}$. <span class="mk">½</span></li>
+  <li>Differentiating: $\varepsilon_0\dfrac{d\Phi_E}{dt}=\dfrac{dq}{dt}=i$. <span class="mk">½</span></li>
+  <li>So the quantity $i_d=\varepsilon_0\dfrac{d\Phi_E}{dt}$ between the plates equals the conduction current $i$ in the wires: the current is continuous through the whole circuit. <span class="mk">1</span></li>
+ </ol>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$i_d=\varepsilon_0\dfrac{d\Phi_E}{dt}$ &nbsp;(equal to $i$ in the leads)</span></div>
+</div></div>
+
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ A displacement current exists between the plates of a capacitor only when the electric field between them:
+ <div class="mcq"><span>(a) is zero</span><span>(b) is constant</span><span>(c) changes with time</span><span>(d) is uniform</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (c). $i_d=\varepsilon_0\,d\Phi_E/dt$ is zero for a steady field, as with a fully charged capacitor on DC.</div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">1</span></div>
+</div>
+
+<!-- ===================== PAGE 2 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 8 · Electromagnetic Waves</span></div>
+<div class="edge"></div>
+
+<h3 style="margin-top:1mm">Ampere–Maxwell law</h3>
+<div class="fbox"><span class="lab">Ampere–Maxwell</span>$\displaystyle\oint\vec B\cdot d\vec l=\mu_0\left(i_c+\varepsilon_0\dfrac{d\Phi_E}{dt}\right)=\mu_0(i_c+i_d)$</div>
+<ul class="pts">
+ <li>Outside the capacitor only $i_c$ is present; between the plates only $i_d$. The total current $i_c+i_d$ is the same everywhere in the circuit.</li>
+ <li>Meaning: a changing magnetic field produces an electric field (Faraday), and a <span class="k">changing electric field produces a magnetic field</span> (Maxwell). Together these make an electromagnetic wave possible.</li>
+ <li>For a steady (DC) state, $d\Phi_E/dt=0$, so $i_d=0$ and the law reduces to Ampere's law.</li>
+</ul>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 8.1 <span>2 marks</span></div><div class="bd">
+ A 1 nF capacitor is being charged so that the voltage across it rises at $5\times10^6$ V/s. Find the displacement current between its plates.
+ <div class="sol">$q=CV\Rightarrow i=C\dfrac{dV}{dt}$, and $i_d=i$: $\ i_d=(1\times10^{-9})(5\times10^{6})$ &nbsp;<span class="ans">$i_d=5\times10^{-3}$ A $=5$ mA</span></div>
+</div></div>
+
+<div class="call warn"><span class="t">Common mistake</span>"Displacement current is a flow of charge across the gap." It is not: no charge crosses the gap. It is the name for $\varepsilon_0\,d\Phi_E/dt$, which produces a magnetic field just like a real current.</div>
+
+<h2><span class="sn">8.2</span>Electromagnetic Waves</h2>
+<h3>Source</h3>
+<p>A charge at rest makes only an electric field; a charge moving steadily also makes a steady magnetic field. An <span class="k">accelerated (oscillating) charge</span> makes electric and magnetic fields that change with time and keep regenerating each other: an electromagnetic wave. A charge oscillating with frequency $\nu$ produces a wave of the same frequency.</p>
+
+<div class="fig">
+ <div style="flex:1">
+  <h3 style="margin-top:0">Nature of EM waves</h3>
+  <ul class="pts">
+   <li>$\vec E$ and $\vec B$ oscillate <span class="k">in phase</span>, perpendicular to each other and to the direction of travel: the waves are <span class="k">transverse</span>.</li>
+   <li>For a wave along $z$: $E_x=E_0\sin(kz-\omega t)$, $B_y=B_0\sin(kz-\omega t)$, with $k=\dfrac{2\pi}{\lambda}$ and $\omega=2\pi\nu$.</li>
+   <li>They need <span class="k">no medium</span>: they travel through vacuum at speed $c$.</li>
+   <li>The direction of travel is along $\vec E\times\vec B$.</li>
+  </ul>
+ </div>
+ <figure>
+  <svg width="250" height="170" viewBox="0 0 250 170">
+   <defs><marker id="w3" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#12264d"/></marker></defs>
+   <line x1="10" y1="95" x2="240" y2="95" stroke="#12264d" stroke-width="1.6" marker-end="url(#w3)"/><text x="232" y="112" font-size="11" fill="#12264d" font-family="KaTeX_Math" font-style="italic">z</text>
+   <path d="M15 95 C 40 15, 70 15, 95 95 S 150 175, 175 95 S 215 30, 230 60" fill="rgba(197,48,48,.10)" stroke="#c53030" stroke-width="2.4"/>
+   <path d="M15 95 C 30 125, 75 140, 95 95 S 145 60, 175 95 S 215 130, 230 115" fill="rgba(14,143,126,.12)" stroke="#0e8f7e" stroke-width="2.4"/>
+   <g stroke="#c53030" stroke-width="1.2" opacity=".7"><line x1="55" y1="95" x2="55" y2="36"/><line x1="135" y1="95" x2="135" y2="154"/></g>
+   <g stroke="#0e8f7e" stroke-width="1.2" opacity=".7"><line x1="55" y1="95" x2="45" y2="126"/><line x1="135" y1="95" x2="145" y2="66"/></g>
+   <text x="58" y="30" font-size="12" fill="#c53030" font-weight="800">E (x)</text><text x="22" y="140" font-size="12" fill="#0e8f7e" font-weight="800">B (y)</text>
+   <line x1="95" y1="10" x2="175" y2="10" stroke="#6b7385" stroke-width="1"/><text x="135" y="22" font-size="11" fill="#6b7385" text-anchor="middle" font-family="KaTeX_Math" font-style="italic">λ</text>
+  </svg>
+  <figcaption>Fig 8.2 · E and B: in phase, perpendicular, transverse</figcaption>
+ </figure>
+</div>
+
+<div class="call tip"><span class="t">Board tip</span>"Does a charge moving with constant velocity radiate EM waves?" No. Only an <b>accelerated</b> charge radiates. In an antenna the charges oscillate, so they are always accelerating.</div>
+<div class="card" style="margin-top:2.4mm"><h4>Also know · who showed it</h4>Hertz (1887) first produced and detected EM waves in the lab, with wavelengths of a few metres. J.C. Bose produced much shorter waves (a few mm), and Marconi used EM waves to send signals over long distances, the start of radio communication.</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">2</span></div>
+</div>
+
+<!-- ===================== PAGE 3 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 8 · Electromagnetic Waves</span></div>
+<div class="edge"></div>
+
+<div class="fbox"><span class="lab">Speed in vacuum</span><span>$c=\dfrac{1}{\sqrt{\mu_0\varepsilon_0}}\approx3\times10^8$ m/s</span></div>
+<div class="fbox"><span class="lab">Field amplitudes</span><span>$\dfrac{E_0}{B_0}=c$, &nbsp; $c=\nu\lambda=\dfrac{\omega}{k}$</span></div>
+<ul class="pts">
+ <li>In a medium of permittivity $\varepsilon$ and permeability $\mu$, the speed is $v=\dfrac{1}{\sqrt{\mu\varepsilon}}$, which is less than $c$.</li>
+ <li>Maxwell found that $1/\sqrt{\mu_0\varepsilon_0}$ equals the measured speed of light: <span class="k">light is an electromagnetic wave</span>.</li>
+ <li>EM waves carry <span class="k">energy</span> and <span class="k">momentum</span>; this is how sunlight warms the Earth and why light can exert a small pressure on a surface.</li>
+ <li>All EM waves have the same speed in vacuum. They differ only in frequency (and so in wavelength).</li>
+</ul>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 8.2 <span>2 marks</span></div><div class="bd">
+ A plane EM wave of frequency $2.0\times10^{10}$ Hz has an electric field amplitude of 48 V/m. Find its wavelength and the amplitude of its magnetic field. In which part of the spectrum is it?
+ <div class="sol">$\lambda=\dfrac c\nu=\dfrac{3\times10^8}{2.0\times10^{10}}$ &nbsp;<span class="ans">$\lambda=1.5$ cm</span>; &nbsp; $B_0=\dfrac{E_0}{c}=\dfrac{48}{3\times10^8}$ &nbsp;<span class="ans">$B_0=1.6\times10^{-7}$ T</span> &nbsp;→ <b>microwave</b></div>
+</div></div>
+
+<div class="call tip"><span class="t">Board tip</span>$B_0=E_0/c$ is tiny ($10^{-7}$ T here) because $c$ is so large. That is why the magnetic field of light is rarely noticed, though it carries as much energy as the electric field.</div>
+
+<div class="call warn"><span class="t">Common mistake</span>"EM waves need a medium, like sound." No: they travel through empty space (sunlight crosses the vacuum between the Sun and Earth). Sound is a mechanical, longitudinal wave; EM waves are transverse and self-sustaining.</div>
+
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ In a plane EM wave travelling along $+z$, the electric field is along $+x$. The magnetic field at that point is along:
+ <div class="mcq"><span>(a) $+x$</span><span>(b) $+y$</span><span>(c) $-y$</span><span>(d) $+z$</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (b). The direction of travel is $\vec E\times\vec B$, and $\hat x\times\hat y=\hat z$.</div>
+</div>
+
+<h2><span class="sn">8.3</span>The Electromagnetic Spectrum</h2>
+<p>Arranged by wavelength, from longest to shortest (frequency increases down the list):</p>
+<figure style="text-align:center;margin:1mm 0 2mm">
+ <svg width="620" height="70" viewBox="0 0 620 70">
+  <defs><linearGradient id="sp" x1="0" x2="1"><stop offset="0" stop-color="#7a5cff"/><stop offset=".3" stop-color="#3aa0ff"/><stop offset=".48" stop-color="#3ccf6e"/><stop offset=".5" stop-color="#ffd24a"/><stop offset=".52" stop-color="#ff5f5f"/><stop offset=".7" stop-color="#c53030"/><stop offset="1" stop-color="#12264d"/></linearGradient></defs>
+  <rect x="10" y="10" width="600" height="26" rx="6" fill="url(#sp)"/>
+  <g font-size="10" font-weight="800" fill="#12264d" text-anchor="middle"><text x="50" y="52">Radio</text><text x="130" y="52">Micro</text><text x="215" y="52">IR</text><text x="300" y="52">Visible</text><text x="380" y="52">UV</text><text x="470" y="52">X-rays</text><text x="565" y="52">Gamma</text></g>
+  <g font-size="9" fill="#6b7385" font-weight="700"><text x="10" y="66">long λ, low ν</text><text x="610" y="66" text-anchor="end">short λ, high ν</text></g>
+ </svg>
+</figure>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 8.3 <span>3 marks</span></div><div class="bd">
+ An EM wave in vacuum has $E_x=50\sin\left(2\times10^{7}z-6\times10^{15}t\right)$ (SI units). Find its wavelength, frequency, speed and $B_0$.
+ <div class="sol">$k=2\times10^7$ m⁻¹ → $\lambda=\dfrac{2\pi}{k}\approx3.1\times10^{-7}$ m; &nbsp; $\omega=6\times10^{15}$ rad/s → $\nu=\dfrac{\omega}{2\pi}\approx9.5\times10^{14}$ Hz<br>
+ $v=\dfrac{\omega}{k}=3\times10^8$ m/s ✓; &nbsp; $B_0=\dfrac{E_0}{c}=\dfrac{50}{3\times10^8}$ &nbsp;<span class="ans">$\lambda\approx310$ nm (UV), $B_0\approx1.7\times10^{-7}$ T along $y$</span></div>
+</div></div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">3</span></div>
+</div>
+
+<!-- ===================== PAGE 4 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 8 · Electromagnetic Waves</span></div>
+<div class="edge"></div>
+
+<table>
+ <tr><th style="width:12%">Type</th><th style="width:16%">Wavelength</th><th style="width:22%">Produced by</th><th style="width:20%">Detected by</th><th>Uses</th></tr>
+ <tr><td><b>Radio</b></td><td>&gt; 0.1 m</td><td>Accelerated electrons in aerials</td><td>Receiver aerials</td><td>Radio, TV broadcasting, mobile phones</td></tr>
+ <tr><td><b>Microwave</b></td><td>0.1 m – 1 mm</td><td>Klystron, magnetron, Gunn diode</td><td>Point-contact diodes</td><td>Radar (aircraft navigation), microwave ovens</td></tr>
+ <tr><td><b>Infrared</b></td><td>1 mm – 700 nm</td><td>Hot bodies; vibrating molecules</td><td>Thermopiles, bolometer, infrared film</td><td>TV remotes, physiotherapy, night vision; keeps the Earth warm (greenhouse effect)</td></tr>
+ <tr><td><b>Visible</b></td><td>700 – 400 nm</td><td>Electrons changing energy levels in atoms</td><td>The eye, photocells, film</td><td>Seeing; photography</td></tr>
+ <tr><td><b>Ultraviolet</b></td><td>400 nm – 1 nm</td><td>The Sun, special lamps, very hot bodies</td><td>Photocells, photographic film</td><td>Sterilising water and tools, LASIK eye surgery; mostly absorbed by the ozone layer</td></tr>
+ <tr><td><b>X-rays</b></td><td>1 nm – $10^{-3}$ nm</td><td>X-ray tubes (fast electrons hitting a metal target)</td><td>Photographic film, Geiger tubes, ionisation chamber</td><td>Medical diagnosis, treating some cancers, airport security</td></tr>
+ <tr><td><b>Gamma</b></td><td>&lt; $10^{-3}$ nm</td><td>Nuclear reactions, radioactive nuclei</td><td>Photographic film, Geiger tubes</td><td>Cancer treatment, sterilising medical equipment</td></tr>
+</table>
+<p style="font-size:8.6pt;color:var(--muted);margin-top:1mm">The ranges overlap; the boundaries are not sharp. What decides the type is how the wave is produced and detected, not just its wavelength.</p>
+
+<div class="call exam"><span class="t">How marks are given</span>"Name the radiation used for … and write one way it is produced" carries 1 mark each: ½ for the name and ½ for the source or use. Learn the table <b>across</b> each row, not just the names in order.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 8.4 <span>2 marks</span></div><div class="bd">
+ (a) Find the frequency of green light of wavelength 500 nm. (b) Name the radiation used (i) in radar, (ii) to kill germs in water, (iii) in a TV remote.
+ <div class="sol">(a) $\nu=\dfrac c\lambda=\dfrac{3\times10^8}{500\times10^{-9}}$ &nbsp;<span class="ans">$\nu=6\times10^{14}$ Hz</span> &nbsp; (b) <span class="ans">(i) microwaves (ii) ultraviolet (iii) infrared</span></div>
+</div></div>
+
+<div class="call tip"><span class="t">Board tip · memory line</span>Radio → Micro → IR → Visible → UV → X → Gamma: "<b>R</b>aja <b>M</b>ahendra <b>I</b>n <b>V</b>illage <b>U</b>se <b>X</b>-ray <b>G</b>un". Down this order, $\lambda$ falls and $\nu$ (and photon energy) rises.</div>
+
+<div class="grid2" style="margin-top:2mm">
+ <div class="card"><h4>Why the ozone layer matters</h4>Ozone in the upper atmosphere absorbs most of the Sun's UV. Too much UV causes sunburn and damages skin cells, so loss of ozone is a health risk.</div>
+ <div class="card"><h4>Greenhouse effect</h4>The Earth's surface re-radiates as infrared. Gases such as CO₂ and water vapour trap this IR, keeping the Earth warm. More of these gases means more warming.</div>
+</div>
+
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ Arrange in increasing order of frequency: X-rays, microwaves, infrared, ultraviolet.
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: microwaves &lt; infrared &lt; ultraviolet &lt; X-rays.</div>
+</div>
+
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">4</span></div>
+</div>
+
+<!-- ===================== PAGE 5 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 8 · Electromagnetic Waves</span></div>
+<div class="edge"></div>
+
+<div class="card" style="margin-top:0;border-color:#f3dca8;background:var(--amber-l)"><h4 style="color:var(--amber)">Exam-day list · what to know from this chapter</h4>
+ <div class="mcq" style="font-size:8.8pt"><span>✓ Why displacement current is needed (p. 1)</span><span>✓ $i_d=\varepsilon_0\,d\Phi_E/dt$ (p. 1)</span><span>✓ Ampere–Maxwell law (p. 2)</span><span>✓ Properties of EM waves (p. 2–3)</span><span>✓ $c=1/\sqrt{\mu_0\varepsilon_0}$, $E_0=cB_0$ (p. 3)</span><span>✓ Spectrum table, row by row (p. 4)</span></div>
+</div>
+
+<div class="sec-banner" style="margin-top:3mm">CHAPTER SUMMARY <span>Read this the night before the exam</span></div>
+<table class="sum">
+ <tr><th style="width:30%">Result</th><th>Formula</th><th style="width:34%">Remember</th></tr>
+ <tr><td>Displacement current</td><td>$i_d=\varepsilon_0\dfrac{d\Phi_E}{dt}$</td><td>Equals $i$ in the leads</td></tr>
+ <tr><td>Ampere–Maxwell law</td><td>$\oint\vec B\cdot d\vec l=\mu_0(i_c+i_d)$</td><td>Changing $E$ makes $B$</td></tr>
+ <tr><td>Source</td><td>Accelerated / oscillating charge</td><td>Wave has the charge's frequency</td></tr>
+ <tr><td>Fields</td><td>$E_x=E_0\sin(kz-\omega t)$, $B_y=B_0\sin(kz-\omega t)$</td><td>In phase, $\perp$, transverse</td></tr>
+ <tr><td>Direction</td><td>Along $\vec E\times\vec B$</td><td>No medium needed</td></tr>
+ <tr><td>Speed in vacuum</td><td>$c=\dfrac{1}{\sqrt{\mu_0\varepsilon_0}}=3\times10^8$ m/s</td><td>Same for all EM waves</td></tr>
+ <tr><td>In a medium</td><td>$v=\dfrac{1}{\sqrt{\mu\varepsilon}}$</td><td>$v\lt c$</td></tr>
+ <tr><td>Amplitudes</td><td>$E_0=cB_0$; $c=\nu\lambda=\omega/k$</td><td>Carry energy and momentum</td></tr>
+ <tr><td>Spectrum</td><td>Radio, micro, IR, visible, UV, X, gamma</td><td>$\lambda$ falls, $\nu$ rises</td></tr>
+</table>
+
+<div class="sec-banner" style="margin-top:3mm">BOARD QUESTIONS <span>Solved the way examiners mark them</span></div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 2 MARKS</span>Why did Maxwell need to add displacement current to Ampere's law? Write the modified law.
+ <div class="sol"><ol class="steps">
+  <li>For a charging capacitor, Ampere's law gives different values of $\oint\vec B\cdot d\vec l$ for a surface through the wire and a surface between the plates, where there is no conduction current. So the law is inconsistent. <span class="mk">1</span></li>
+  <li>Maxwell added $i_d=\varepsilon_0\,d\Phi_E/dt$: $\oint\vec B\cdot d\vec l=\mu_0\left(i_c+\varepsilon_0\dfrac{d\Phi_E}{dt}\right)$. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>A plane EM wave of frequency $5\times10^7$ Hz travels in vacuum along $+x$. At a point, its electric field is 60 V/m along $+y$. Find (a) its wavelength, (b) the magnetic field at that point, with direction.
+ <div class="sol"><ol class="steps">
+  <li>(a) $\lambda=\dfrac{c}{\nu}=\dfrac{3\times10^8}{5\times10^7}=6$ m. <span class="mk">1</span></li>
+  <li>(b) $B=\dfrac{E}{c}=\dfrac{60}{3\times10^8}=2\times10^{-7}$ T. <span class="mk">1</span></li>
+  <li>Travel is along $\vec E\times\vec B$: $\hat y\times\hat z=\hat x$, so $\vec B$ is along $+z$. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">5</span></div>
+</div>
+
+<!-- ===================== PAGE 6 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 8 · Electromagnetic Waves</span></div>
+<div class="edge"></div>
+
+<div class="pyq" style="margin-top:2mm"><span class="tag">BOARD-STYLE · 3 MARKS</span>Name the parts of the EM spectrum that are (a) used to kill germs in water, (b) used in radar, (c) produced by a hot iron rod before it glows. Give one way each is produced.
+ <div class="sol"><ol class="steps">
+  <li>(a) Ultraviolet; from the Sun or special UV lamps. <span class="mk">1</span></li>
+  <li>(b) Microwaves; from a klystron or magnetron. <span class="mk">1</span></li>
+  <li>(c) Infrared; from the vibration of atoms and molecules in hot bodies. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="sec-banner" style="margin-top:3mm">PRACTICE SHEET <span>Try first · answers at the bottom</span></div>
+<ol class="prac">
+ <li><span class="m">1 mark</span>Write the expression for displacement current.</li>
+ <li><span class="m">1 mark</span>Which EM radiation is used in a TV remote control?</li>
+ <li><span class="m">1 mark</span>What is the speed of EM waves in vacuum, in terms of $\mu_0$ and $\varepsilon_0$?</li>
+ <li><span class="m">1 mark</span>Which radiation has the shortest wavelength?</li>
+ <li><span class="m">1 mark</span>Why are EM waves called transverse?</li>
+ <li><span class="m">2 marks</span>Find the wavelength of a 1 MHz radio wave. To which band does it belong?</li>
+ <li><span class="m">2 marks</span>The magnetic field amplitude of a wave is $2\times10^{-8}$ T. Find the electric field amplitude.</li>
+ <li><span class="m">2 marks</span>Find the frequency of an EM wave of wavelength 1 mm. Name the region.</li>
+ <li><span class="m">2 marks</span>Arrange in decreasing order of wavelength: gamma rays, visible light, radio waves, UV.</li>
+ <li><span class="m">3 marks</span>A parallel-plate capacitor of plate area 0.02 m² has the field between its plates changing at $10^{12}$ V m⁻¹ s⁻¹. Find the displacement current.</li>
+ <li><span class="m">3 marks</span>State three properties of EM waves.</li>
+ <li><span class="m">3 marks</span>How are X-rays produced? Give two uses and one way to detect them.</li>
+</ol>
+
+<div class="sec-banner" style="background:var(--navy);margin-top:3mm">ANSWER KEY <span>Check your working, not only the number</span></div>
+<div class="key">
+ <p><b>1.</b> $i_d=\varepsilon_0\,d\Phi_E/dt$</p>
+ <p><b>2.</b> Infrared</p>
+ <p><b>3.</b> $c=1/\sqrt{\mu_0\varepsilon_0}$</p>
+ <p><b>4.</b> Gamma rays</p>
+ <p><b>5.</b> $\vec E$ and $\vec B$ oscillate perpendicular to the direction of travel.</p>
+ <p><b>6.</b> $\lambda=c/\nu=300$ m; radio waves</p>
+ <p><b>7.</b> $E_0=cB_0=6$ V/m</p>
+ <p><b>8.</b> $\nu=3\times10^{11}$ Hz; microwave (boundary with infrared)</p>
+ <p><b>9.</b> Radio &gt; visible &gt; UV &gt; gamma</p>
+ <p><b>10.</b> $i_d=\varepsilon_0A\,dE/dt=(8.85\times10^{-12})(0.02)(10^{12})\approx0.18$ A</p>
+ <p><b>11.</b> Any three: transverse; $\vec E\perp\vec B$ and in phase; no medium needed; speed $c$ in vacuum; carry energy and momentum.</p>
+ <p><b>12.</b> Fast electrons hit a metal target in an X-ray tube. Uses: medical diagnosis, cancer treatment. Detected by photographic film or a Geiger tube.</p>
+</div>
+
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">6</span></div>
+</div>
+
+<script>
+renderMathInElement(document.body, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body></html>
