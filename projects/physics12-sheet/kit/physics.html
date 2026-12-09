@@ -1,0 +1,421 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="sheet.css">
+<script src="katex/katex.min.js"></script><script src="katex/auto-render.min.js"></script><script src="sketch.js"></script><script src="paginate.js"></script>
+</head><body>
+
+<!-- 1 ELECTRIC CHARGES & FIELDS -->
+<div class="pg">
+<div class="hd"><h1>Last 10 Min <span>Sheet</span><br>Class 12 Physics</h1><p>Formulas · full derivations · must-draw diagrams · traps. CBSE / NCERT 2026-27.</p></div>
+<div class="band"><span class="pill">CH 1</span><span class="t">Electric Charges &amp; Fields</span></div>
+<div class="cols">
+ <div class="box"><div class="n">1</div><h2>Key Formulas</h2>
+  <div class="m">$F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r^2},\quad k=\dfrac1{4\pi\varepsilon_0}=9\times10^9\ \mathrm{N\,m^2\,C^{-2}}$</div>
+  <div class="m">$E=\dfrac{kq}{r^2},\qquad \vec F=q\vec E$</div>
+  <div class="m">Dipole moment $p=q\,(2a)$, direction $-q\to+q$</div>
+  <div class="m">Axial: $E=\dfrac{2kp}{r^3}$ · Equatorial: $E=\dfrac{kp}{r^3}$ (opposite to $\vec p$)</div>
+  <div class="m">Torque $\vec\tau=\vec p\times\vec E$, $\ U=-\vec p\cdot\vec E$</div>
+  <div class="m">Gauss: $\oint\vec E\cdot d\vec A=\dfrac{q_{\text{enc}}}{\varepsilon_0}$</div>
+  <div class="m">Line: $\dfrac{\lambda}{2\pi\varepsilon_0r}$ · Sheet: $\dfrac{\sigma}{2\varepsilon_0}$ · Shell: $\dfrac{kQ}{r^2}$ outside, $0$ inside</div>
+  <div class="trap"><b>TRAP</b>Equatorial field points <b>opposite</b> to $\vec p$, axial field along $\vec p$.</div></div>
+ <div class="box star"><div class="n">2</div><h2>Derivation: E on axial line of a dipole <span class="hot">MOST ASKED</span></h2>
+  <div class="dg" data-dg="dipoleAxial"></div>
+  <div class="dv">
+   <div class="s">Charges $-q$ and $+q$ are $2a$ apart. Point P is on the axis, distance $r$ from the centre (nearer to $+q$).</div>
+   <div class="s">$E_{+q}=\dfrac{kq}{(r-a)^2}$ (away from $+q$), $\ E_{-q}=\dfrac{kq}{(r+a)^2}$ (towards $-q$).</div>
+   <div class="s">They act in opposite directions: $E=kq\left[\dfrac1{(r-a)^2}-\dfrac1{(r+a)^2}\right]=\dfrac{kq\cdot4ar}{(r^2-a^2)^2}$</div>
+   <div class="s">With $p=2qa$: $E=\dfrac{2kpr}{(r^2-a^2)^2}$, along $\vec p$.</div>
+  </div><div class="res">For $r\gg a$: $\ E_{\text{axial}}=\dfrac{1}{4\pi\varepsilon_0}\dfrac{2p}{r^3}$</div></div>
+ <div class="box"><div class="n">3</div><h2>Derivation: E on equatorial line</h2>
+  <div class="dv">
+   <div class="s">P is at distance $r$ on the perpendicular bisector. Both charges are $\sqrt{r^2+a^2}$ away, so $|E_{+}|=|E_{-}|=\dfrac{kq}{r^2+a^2}$.</div>
+   <div class="s">Components along the bisector cancel; components parallel to the axis add (pointing from $+q$ to $-q$).</div>
+   <div class="s">$E=2\cdot\dfrac{kq}{r^2+a^2}\cos\theta,\ \ \cos\theta=\dfrac{a}{\sqrt{r^2+a^2}}$</div>
+  </div><div class="res">$E=\dfrac{kp}{(r^2+a^2)^{3/2}}\ \to\ \dfrac{1}{4\pi\varepsilon_0}\dfrac{p}{r^3}$ (for $r\gg a$), opposite to $\vec p$</div></div>
+ <div class="box"><div class="n">4</div><h2>Derivation: Torque on a dipole</h2>
+  <div class="dv">
+   <div class="s">In uniform $\vec E$, forces $+q\vec E$ and $-q\vec E$ are equal and opposite → net force $=0$.</div>
+   <div class="s">They form a couple. Perpendicular distance between them $=2a\sin\theta$.</div>
+   <div class="s">$\tau=qE\cdot2a\sin\theta=pE\sin\theta$</div>
+  </div><div class="res">$\vec\tau=\vec p\times\vec E$; max when $\theta=90^\circ$, zero when $\theta=0^\circ$ (stable)</div></div>
+ <div class="box star"><div class="n">5</div><h2>Derivation: Infinite line charge (Gauss) <span class="hot">MOST ASKED</span></h2>
+  <div class="dg" data-dg="lineCharge"></div>
+  <div class="dv">
+   <div class="s">Take a cylindrical Gaussian surface of radius $r$, length $l$, coaxial with the wire.</div>
+   <div class="s">$\vec E$ is radial: flux through the flat ends $=0$; through the curved surface $=E\cdot2\pi rl$.</div>
+   <div class="s">Charge enclosed $=\lambda l$. Gauss: $E\cdot2\pi rl=\dfrac{\lambda l}{\varepsilon_0}$</div>
+  </div><div class="res">$E=\dfrac{\lambda}{2\pi\varepsilon_0 r}$, so $E\propto\dfrac1r$</div></div>
+ <div class="box"><div class="n">6</div><h2>Derivation: Infinite plane sheet (Gauss)</h2>
+  <div class="dv">
+   <div class="s">Take a cylinder (pillbox) of cross-section $A$ crossing the sheet; $\vec E$ is normal on both sides.</div>
+   <div class="s">Flux only through the two flat faces: $EA+EA=2EA$. Charge enclosed $=\sigma A$.</div>
+   <div class="s">$2EA=\dfrac{\sigma A}{\varepsilon_0}$</div>
+  </div><div class="res">$E=\dfrac{\sigma}{2\varepsilon_0}$, independent of distance</div></div>
+</div><div class="foot"></div></div>
+
+<!-- 2 POTENTIAL & CAPACITANCE -->
+<div class="pg">
+<div class="band"><span class="pill">CH 2</span><span class="t">Electrostatic Potential &amp; Capacitance</span></div>
+<div class="cols">
+ <div class="box"><div class="n">7</div><h2>Key Formulas</h2>
+  <div class="m">$V=\dfrac{kq}{r},\quad U=\dfrac{kq_1q_2}{r},\quad E=-\dfrac{dV}{dr}$</div>
+  <div class="m">Dipole: $V=\dfrac{kp\cos\theta}{r^2}$ (zero on the equatorial line)</div>
+  <div class="m">$C=\dfrac QV,\quad C_{\text{parallel plate}}=\dfrac{\varepsilon_0A}{d},\quad C_{\text{dielectric}}=\dfrac{K\varepsilon_0A}{d}$</div>
+  <div class="m">Slab of thickness $t$: $C=\dfrac{\varepsilon_0A}{d-t+\frac tK}$</div>
+  <div class="m">Series: $\dfrac1C=\dfrac1{C_1}+\dfrac1{C_2}$ · Parallel: $C=C_1+C_2$</div>
+  <div class="m">Energy: $U=\dfrac{Q^2}{2C}=\dfrac12CV^2=\dfrac12QV$ · density $u=\dfrac12\varepsilon_0E^2$</div>
+  <div class="r">Equipotential surfaces are always perpendicular to $\vec E$; no work is done moving a charge along them.</div>
+  <div class="trap"><b>TRAP</b>Inside a charged conductor $E=0$ but $V$ is constant (equal to the surface value), <b>not</b> zero.</div></div>
+ <div class="box"><div class="n">8</div><h2>Derivation: Potential due to a dipole</h2>
+  <div class="dv">
+   <div class="s">P is at distance $r$ from the centre, at angle $\theta$ to $\vec p$. Distances: $r_1$ from $+q$, $r_2$ from $-q$.</div>
+   <div class="s">$V=kq\left(\dfrac1{r_1}-\dfrac1{r_2}\right)=kq\,\dfrac{r_2-r_1}{r_1r_2}$</div>
+   <div class="s">For $r\gg a$: $r_2-r_1\approx2a\cos\theta,\ \ r_1r_2\approx r^2$</div>
+  </div><div class="res">$V=\dfrac{1}{4\pi\varepsilon_0}\dfrac{p\cos\theta}{r^2}$</div></div>
+ <div class="box star"><div class="n">9</div><h2>Derivation: Parallel plate capacitor <span class="hot">MOST ASKED</span></h2>
+  <div class="dg" data-dg="capacitor"></div>
+  <div class="dv">
+   <div class="s">Plates of area $A$ carry $\pm Q$, so $\sigma=\dfrac QA$. Separation $d$.</div>
+   <div class="s">Field between the plates (from both sheets): $E=\dfrac{\sigma}{2\varepsilon_0}+\dfrac{\sigma}{2\varepsilon_0}=\dfrac{\sigma}{\varepsilon_0}$; outside it is zero.</div>
+   <div class="s">$V=Ed=\dfrac{\sigma d}{\varepsilon_0}=\dfrac{Qd}{\varepsilon_0A}$</div>
+   <div class="s">$C=\dfrac QV=\dfrac{\varepsilon_0A}{d}$. With a dielectric filling the gap, $E$ drops by $K$, so $C$ rises by $K$.</div>
+  </div><div class="res">$C_0=\dfrac{\varepsilon_0A}{d},\qquad C=KC_0$</div></div>
+ <div class="box"><div class="n">10</div><h2>Derivation: Capacitors in series &amp; parallel</h2>
+  <div class="dv">
+   <div class="s"><b>Series:</b> the same charge $Q$ on each. $V=V_1+V_2=\dfrac Q{C_1}+\dfrac Q{C_2}$</div>
+   <div class="s">$\dfrac QC=\dfrac Q{C_1}+\dfrac Q{C_2}\Rightarrow\dfrac1C=\dfrac1{C_1}+\dfrac1{C_2}$</div>
+   <div class="s"><b>Parallel:</b> the same $V$ across each. $Q=Q_1+Q_2=C_1V+C_2V$</div>
+   <div class="s">$CV=(C_1+C_2)V\Rightarrow C=C_1+C_2$</div>
+  </div></div>
+</div><div class="foot"></div></div>
+
+<!-- 3 CURRENT ELECTRICITY -->
+<div class="pg">
+<div class="band"><span class="pill">CH 3</span><span class="t">Current Electricity</span></div>
+<div class="cols">
+ <div class="box"><div class="n">11</div><h2>Key Formulas</h2>
+  <div class="m">$I=neAv_d,\quad v_d=\dfrac{eE\tau}{m},\quad \mu=\dfrac{v_d}{E}=\dfrac{e\tau}{m}$</div>
+  <div class="m">$R=\dfrac{\rho l}{A},\quad \rho=\dfrac{m}{ne^2\tau},\quad \vec j=\sigma\vec E$</div>
+  <div class="m">$\rho_T=\rho_0[1+\alpha(T-T_0)]$</div>
+  <div class="m">$P=VI=I^2R=\dfrac{V^2}{R}$</div>
+  <div class="m">Cell: $V=\varepsilon-Ir$ (discharging) · $I=\dfrac{\varepsilon}{R+r}$</div>
+  <div class="m">Series cells: $\varepsilon_{eq}=\varepsilon_1+\varepsilon_2,\ r_{eq}=r_1+r_2$</div>
+  <div class="m">Parallel cells: $\varepsilon_{eq}=\dfrac{\varepsilon_1r_2+\varepsilon_2r_1}{r_1+r_2},\ \dfrac1{r_{eq}}=\dfrac1{r_1}+\dfrac1{r_2}$</div>
+  <div class="r">Kirchhoff: junction rule $\sum I=0$ (charge conservation) · loop rule $\sum \Delta V=0$ (energy conservation)</div>
+  <div class="trap"><b>TRAP</b>Terminal voltage is $\varepsilon$ only when no current flows. While discharging $V\lt\varepsilon$.</div></div>
+ <div class="box star"><div class="n">12</div><h2>Derivation: Drift velocity &amp; $\rho=\frac{m}{ne^2\tau}$ <span class="hot">MOST ASKED</span></h2>
+  <div class="dv">
+   <div class="s">Free electron in field $E$: acceleration $a=-\dfrac{eE}{m}$.</div>
+   <div class="s">Average over relaxation time $\tau$: $v_d=-\dfrac{eE}{m}\tau$, magnitude $\dfrac{eE\tau}{m}$.</div>
+   <div class="s">In time $\Delta t$, electrons in volume $Av_d\Delta t$ cross area $A$: charge $=neAv_d\Delta t$, so $I=neAv_d$.</div>
+   <div class="s">Substitute $v_d$: $I=\dfrac{ne^2\tau A}{m}E$, and $E=\dfrac Vl$ gives $I=\dfrac{ne^2\tau A}{ml}V$.</div>
+   <div class="s">Compare with $V=IR$: $R=\dfrac{m}{ne^2\tau}\cdot\dfrac lA=\rho\dfrac lA$</div>
+  </div><div class="res">$\rho=\dfrac{m}{ne^2\tau}$ (depends on material and temperature, not on size)</div></div>
+ <div class="box"><div class="n">13</div><h2>Derivation: Wheatstone bridge balance</h2>
+  <div class="dg" data-dg="wheat"></div>
+  <div class="dv">
+   <div class="s">Arms: P (A–B), Q (A–D), R (B–C), S (D–C); galvanometer between B and D.</div>
+   <div class="s">Balanced bridge: $I_g=0$, so $V_B=V_D$. Current $I_1$ flows through P then R; $I_2$ through Q then S.</div>
+   <div class="s">Loop A–B–D–A: $I_1P-I_2Q=0\Rightarrow I_1P=I_2Q$</div>
+   <div class="s">Loop B–C–D–B: $I_1R-I_2S=0\Rightarrow I_1R=I_2S$</div>
+   <div class="s">Divide the two equations.</div>
+  </div><div class="res">$\dfrac PQ=\dfrac RS$ (balance condition)</div></div>
+</div><div class="foot"></div></div>
+
+<!-- 4 MAGNETISM -->
+<div class="pg">
+<div class="band"><span class="pill">CH 4–5</span><span class="t">Moving Charges &amp; Magnetism · Magnetism &amp; Matter</span></div>
+<div class="cols">
+ <div class="box"><div class="n">14</div><h2>Key Formulas</h2>
+  <div class="m">$\vec F=q(\vec v\times\vec B)$ · $r=\dfrac{mv}{qB}$ · $T=\dfrac{2\pi m}{qB}$ (independent of $v$)</div>
+  <div class="m">Biot–Savart: $d\vec B=\dfrac{\mu_0}{4\pi}\dfrac{I\,d\vec l\times\hat r}{r^2}$</div>
+  <div class="m">Loop centre: $\dfrac{\mu_0NI}{2R}$ · straight wire: $\dfrac{\mu_0I}{2\pi r}$ · solenoid: $\mu_0nI$</div>
+  <div class="m">$\vec F=I\vec l\times\vec B$ · $\tau=NIAB\sin\theta$ · $\vec m=NI\vec A$</div>
+  <div class="m">Galvanometer → ammeter: shunt $S=\dfrac{I_gG}{I-I_g}$ · → voltmeter: series $R=\dfrac V{I_g}-G$</div>
+  <div class="m">Bar magnet: axial $\dfrac{\mu_0}{4\pi}\dfrac{2m}{r^3}$, equatorial $\dfrac{\mu_0}{4\pi}\dfrac{m}{r^3}$ · $\vec\tau=\vec m\times\vec B$, $U=-\vec m\cdot\vec B$</div>
+  <div class="m">$\vec B=\mu_0(\vec H+\vec M)=\mu_0\mu_r\vec H,\quad \mu_r=1+\chi$</div>
+  <table><tr><th></th><th>Dia</th><th>Para</th><th>Ferro</th></tr><tr><td>$\chi$</td><td>small, $-$ve</td><td>small, $+$ve</td><td>large, $+$ve</td></tr><tr><td>$\mu_r$</td><td>$\lt1$</td><td>$\gt1$</td><td>$\gg1$</td></tr><tr><td>e.g.</td><td>Bi, Cu, water</td><td>Al, Na, O₂</td><td>Fe, Ni, Co</td></tr></table>
+  <div class="trap"><b>TRAP</b>The magnetic force is ⟂ to $\vec v$, so it does <b>no work</b>; speed stays constant. For $\vec v\parallel\vec B$, $F=0$.</div></div>
+ <div class="box star"><div class="n">15</div><h2>Derivation: B on axis of a circular loop <span class="hot">MOST ASKED</span></h2>
+  <div class="dg" data-dg="loopAxis"></div>
+  <div class="dv">
+   <div class="s">Each element $dl$ is at distance $\sqrt{x^2+R^2}$ from P, and $d\vec l\perp\hat r$: $dB=\dfrac{\mu_0}{4\pi}\dfrac{I\,dl}{x^2+R^2}$</div>
+   <div class="s">By symmetry the components ⟂ to the axis cancel; the axial components add: $dB_x=dB\cdot\dfrac{R}{\sqrt{x^2+R^2}}$</div>
+   <div class="s">$B=\dfrac{\mu_0IR}{4\pi(x^2+R^2)^{3/2}}\oint dl=\dfrac{\mu_0IR\cdot2\pi R}{4\pi(x^2+R^2)^{3/2}}$</div>
+  </div><div class="res">$B=\dfrac{\mu_0IR^2}{2(x^2+R^2)^{3/2}}$; at the centre ($x=0$): $\dfrac{\mu_0I}{2R}$</div></div>
+ <div class="box"><div class="n">16</div><h2>Derivation: Ampère's law (wire &amp; solenoid)</h2>
+  <div class="dv">
+   <div class="s">$\oint\vec B\cdot d\vec l=\mu_0I_{\text{enc}}$. <b>Wire:</b> circle of radius $r$, $B$ constant and tangential: $B\cdot2\pi r=\mu_0I\Rightarrow B=\dfrac{\mu_0I}{2\pi r}$</div>
+   <div class="s"><b>Solenoid:</b> rectangular loop with one side $h$ inside (field $B$), outside field $\approx0$, the vertical sides ⟂ $B$.</div>
+   <div class="s">$Bh=\mu_0(nh)I\Rightarrow B=\mu_0nI$ ($n$ = turns per unit length)</div>
+  </div></div>
+ <div class="box"><div class="n">17</div><h2>Derivation: Force between parallel currents</h2>
+  <div class="dg" data-dg="parallelWires"></div>
+  <div class="dv">
+   <div class="s">Field of wire 1 at wire 2: $B_1=\dfrac{\mu_0I_1}{2\pi d}$ (⟂ to wire 2).</div>
+   <div class="s">Force on length $L$ of wire 2: $F=I_2LB_1=\dfrac{\mu_0I_1I_2L}{2\pi d}$</div>
+  </div><div class="res">$\dfrac FL=\dfrac{\mu_0I_1I_2}{2\pi d}$: same direction → attract, opposite → repel</div>
+  <div class="r">1 ampere: the current that gives $2\times10^{-7}$ N/m between two wires 1 m apart.</div></div>
+ <div class="box"><div class="n">18</div><h2>Derivation: Torque on a current loop</h2>
+  <div class="dv">
+   <div class="s">Rectangular loop with sides $a$, $b$ in uniform $\vec B$; its normal makes angle $\theta$ with $\vec B$.</div>
+   <div class="s">The forces on the two sides of length $b$ cancel (same line). The forces on the sides of length $a$ are $IaB$, equal and opposite, $b\sin\theta$ apart → a couple.</div>
+   <div class="s">$\tau=IaB\cdot b\sin\theta=IAB\sin\theta$; for $N$ turns multiply by $N$.</div>
+  </div><div class="res">$\vec\tau=\vec m\times\vec B,\quad m=NIA$</div></div>
+</div><div class="foot"></div></div>
+
+<!-- 5 EMI -->
+<div class="pg">
+<div class="band"><span class="pill">CH 6</span><span class="t">Electromagnetic Induction</span></div>
+<div class="cols">
+ <div class="box"><div class="n">19</div><h2>Key Formulas</h2>
+  <div class="m">$\Phi=BA\cos\theta$ (Wb) · Faraday: $\varepsilon=-N\dfrac{d\Phi}{dt}$</div>
+  <div class="m">Motional emf: $\varepsilon=Blv$</div>
+  <div class="m">Self-induction: $\varepsilon=-L\dfrac{dI}{dt}$, $\ U=\dfrac12LI^2$</div>
+  <div class="m">Long solenoid: $L=\mu_0n^2Al$ · Mutual: $M=\mu_0n_1n_2\pi r_1^2l$</div>
+  <div class="m">AC generator: $\varepsilon=NBA\omega\sin\omega t$, $\ \varepsilon_0=NBA\omega$</div>
+  <div class="r">Lenz's law: the induced current opposes the <b>change</b> that produces it (energy conservation).</div>
+  <div class="trap"><b>TRAP</b>Lenz opposes the <b>change in flux</b>, not the flux. Flux increasing → induced field opposite; decreasing → same direction.</div></div>
+ <div class="box star"><div class="n">20</div><h2>Derivation: Motional emf <span class="hot">MOST ASKED</span></h2>
+  <div class="dg" data-dg="motional"></div>
+  <div class="dv">
+   <div class="s">Rod of length $l$ slides on rails with speed $v$ in a uniform $\vec B$ (into the page). Let $x$ = length of the enclosed area.</div>
+   <div class="s">Flux through the loop: $\Phi=Blx$. As the rod moves, $x$ changes at the rate $\left|\dfrac{dx}{dt}\right|=v$, so $\left|\dfrac{d\Phi}{dt}\right|=Blv$.</div>
+   <div class="s">Faraday: $|\varepsilon|=\left|\dfrac{d\Phi}{dt}\right|$</div>
+   <div class="s">Check via Lorentz force: each charge feels $qvB$ along the rod; work per unit charge over $l$ = $vBl$.</div>
+  </div><div class="res">$\varepsilon=Blv$</div></div>
+ <div class="box"><div class="n">21</div><h2>Derivation: Self-inductance of a long solenoid</h2>
+  <div class="dv">
+   <div class="s">Inside: $B=\mu_0nI$. Flux through one turn: $BA=\mu_0nIA$.</div>
+   <div class="s">Total turns $N=nl$. Flux linkage $N\Phi=(nl)(\mu_0nIA)=\mu_0n^2AlI$.</div>
+   <div class="s">$N\Phi=LI$</div>
+  </div><div class="res">$L=\mu_0n^2Al$ (with a core: $\mu_r\mu_0n^2Al$)</div></div>
+ <div class="box"><div class="n">22</div><h2>Derivation: Mutual inductance of two coaxial solenoids</h2>
+  <div class="dv">
+   <div class="s">Inner solenoid: radius $r_1$, $n_1$ turns/length. Outer: $n_2$ turns/length, length $l$, current $I_2$.</div>
+   <div class="s">Field inside the outer solenoid: $B_2=\mu_0n_2I_2$. Flux linked with the inner solenoid: $N_1\Phi_1=(n_1l)(\pi r_1^2)(\mu_0n_2I_2)$</div>
+   <div class="s">$N_1\Phi_1=M_{12}I_2$</div>
+  </div><div class="res">$M=\mu_0n_1n_2\pi r_1^2l$ (and $M_{12}=M_{21}$)</div></div>
+ <div class="box"><div class="n">23</div><h2>Derivation: AC generator emf</h2>
+  <div class="dv">
+   <div class="s">A coil of $N$ turns, area $A$, rotates with angular speed $\omega$ in a uniform $\vec B$: the angle between normal and $\vec B$ is $\theta=\omega t$.</div>
+   <div class="s">$\Phi=NBA\cos\omega t$</div>
+   <div class="s">$\varepsilon=-\dfrac{d\Phi}{dt}=NBA\omega\sin\omega t$</div>
+  </div><div class="res">$\varepsilon=\varepsilon_0\sin\omega t,\quad \varepsilon_0=NBA\omega$</div></div>
+</div><div class="foot"></div></div>
+
+<!-- 6 AC + EM WAVES -->
+<div class="pg">
+<div class="band"><span class="pill">CH 7–8</span><span class="t">Alternating Current · EM Waves</span></div>
+<div class="cols">
+ <div class="box"><div class="n">24</div><h2>AC: Key Formulas</h2>
+  <div class="m">$V_{rms}=\dfrac{V_0}{\sqrt2},\quad I_{rms}=\dfrac{I_0}{\sqrt2}$</div>
+  <div class="m">$X_L=\omega L,\quad X_C=\dfrac1{\omega C}$</div>
+  <div class="m">$Z=\sqrt{R^2+(X_L-X_C)^2},\quad \tan\phi=\dfrac{X_L-X_C}{R}$</div>
+  <div class="m">Resonance: $X_L=X_C\Rightarrow\omega_0=\dfrac1{\sqrt{LC}}$, $Z=R$ (minimum), current maximum</div>
+  <div class="m">$P_{avg}=V_{rms}I_{rms}\cos\phi,\quad \cos\phi=\dfrac RZ$</div>
+  <div class="m">Transformer (ideal): $\dfrac{V_s}{V_p}=\dfrac{N_s}{N_p}=\dfrac{I_p}{I_s}$</div>
+  <table><tr><th>Circuit</th><th>Phase of V vs I</th><th>Power</th></tr><tr><td>R</td><td>in phase</td><td>$V_{rms}I_{rms}$</td></tr><tr><td>L</td><td>V leads by $90^\circ$</td><td>0</td></tr><tr><td>C</td><td>V lags by $90^\circ$</td><td>0</td></tr></table>
+  <div class="trap"><b>TRAP</b>Pure L or pure C: average power $=0$ (wattless current). Use rms values, not peak, in power.</div></div>
+ <div class="box star"><div class="n">25</div><h2>Derivation: Impedance of series LCR (phasor) <span class="hot">MOST ASKED</span></h2>
+  <div class="dg" data-dg="phasor"></div>
+  <div class="dv">
+   <div class="s">The same current $i=i_m\sin\omega t$ flows through R, L and C (series).</div>
+   <div class="s">$V_R=i_mR$ in phase with $i$; $V_L=i_mX_L$ leads by $90^\circ$; $V_C=i_mX_C$ lags by $90^\circ$.</div>
+   <div class="s">$V_L$ and $V_C$ are opposite: net reactive voltage $V_L-V_C$, ⟂ to $V_R$.</div>
+   <div class="s">Phasor sum: $V_m^2=V_R^2+(V_L-V_C)^2=i_m^2\left[R^2+(X_L-X_C)^2\right]$</div>
+  </div><div class="res">$Z=\dfrac{V_m}{i_m}=\sqrt{R^2+(X_L-X_C)^2},\quad \tan\phi=\dfrac{X_L-X_C}{R}$</div></div>
+ <div class="box"><div class="n">26</div><h2>EM Waves</h2>
+  <div class="m">Displacement current: $I_d=\varepsilon_0\dfrac{d\Phi_E}{dt}$</div>
+  <div class="m">$c=\dfrac1{\sqrt{\mu_0\varepsilon_0}}=3\times10^8$ m/s · $\dfrac{E_0}{B_0}=c$</div>
+  <div class="r">$\vec E$, $\vec B$ and direction of travel are mutually ⟂ (transverse). No medium needed.</div>
+  <div class="r">Wavelength decreasing: Radio → Microwave → IR → Visible → UV → X-rays → $\gamma$-rays</div>
+  <div class="r">Uses: microwave → radar/oven · IR → remote, heating · UV → sterilisation · X-ray → medical imaging · $\gamma$ → cancer treatment</div>
+  <div class="trap"><b>TRAP</b>Higher frequency = shorter wavelength = more energy. $\gamma$ has the highest energy, radio the lowest.</div></div>
+</div><div class="foot"></div></div>
+
+<!-- 7 RAY OPTICS -->
+<div class="pg">
+<div class="band"><span class="pill">CH 9</span><span class="t">Ray Optics &amp; Optical Instruments</span></div>
+<div class="cols">
+ <div class="box"><div class="n">27</div><h2>Key Formulas</h2>
+  <div class="m">Mirror: $\dfrac1v+\dfrac1u=\dfrac1f,\ f=\dfrac R2,\ m=-\dfrac vu$</div>
+  <div class="m">Lens: $\dfrac1v-\dfrac1u=\dfrac1f,\ m=\dfrac vu$ · Power $P=\dfrac1{f\,(\mathrm m)}$ D</div>
+  <div class="m">Combination: $P=P_1+P_2,\ \dfrac1f=\dfrac1{f_1}+\dfrac1{f_2}$</div>
+  <div class="m">$n=\dfrac cv$ · Snell: $n_1\sin i=n_2\sin r$ · TIR: $\sin C=\dfrac1n$</div>
+  <div class="m">Real/apparent depth: $n=\dfrac{\text{real depth}}{\text{apparent depth}}$</div>
+  <div class="m">Spherical surface: $\dfrac{n_2}{v}-\dfrac{n_1}{u}=\dfrac{n_2-n_1}{R}$</div>
+  <div class="m">Lens maker: $\dfrac1f=(n_{21}-1)\left(\dfrac1{R_1}-\dfrac1{R_2}\right)$</div>
+  <div class="m">Prism: $n=\dfrac{\sin\frac{A+\delta_m}2}{\sin\frac A2}$ · thin prism: $\delta=(n-1)A$</div>
+  <div class="m">Microscope: $m\approx\dfrac{L}{f_o}\cdot\dfrac{D}{f_e}$ (final image at infinity)</div>
+  <div class="m">Telescope (normal adjustment): $m=-\dfrac{f_o}{f_e},\ L=f_o+f_e$</div>
+  <div class="trap"><b>TRAP</b>Cartesian signs: concave mirror $f\lt0$, convex mirror $f\gt0$; convex lens $f\gt0$, <b>concave lens $f\lt0$</b>. Distances measured against the incident light are negative.</div></div>
+ <div class="box"><div class="n">28</div><h2>Must-draw: Convex lens image</h2>
+  <div class="dg" data-dg="convexRay"></div>
+  <div class="r">Object beyond $2F$: image real, inverted, diminished, between $F$ and $2F$.</div></div>
+ <div class="box star"><div class="n">29</div><h2>Derivation: Refraction at a spherical surface <span class="hot">MOST ASKED</span></h2>
+  <div class="dv">
+   <div class="s">Object O in medium $n_1$, convex surface (centre C, radius $R$) into medium $n_2$, image I. A ray hits the surface at N; NM is ⟂ to the axis.</div>
+   <div class="s">Small angles: $\tan\alpha\approx\alpha=\dfrac{MN}{OM},\ \gamma=\dfrac{MN}{MC},\ \beta=\dfrac{MN}{MI}$</div>
+   <div class="s">From the triangles: $i=\alpha+\gamma,\ r=\gamma-\beta$</div>
+   <div class="s">Snell (small angles): $n_1i=n_2r\Rightarrow n_1(\alpha+\gamma)=n_2(\gamma-\beta)$</div>
+   <div class="s">$\dfrac{n_1}{OM}+\dfrac{n_2}{MI}=\dfrac{n_2-n_1}{MC}$; signs: $OM=-u,\ MI=+v,\ MC=+R$</div>
+  </div><div class="res">$\dfrac{n_2}{v}-\dfrac{n_1}{u}=\dfrac{n_2-n_1}{R}$</div></div>
+ <div class="box star"><div class="n">30</div><h2>Derivation: Lens maker's formula <span class="hot">MOST ASKED</span></h2>
+  <div class="dv">
+   <div class="s">Surface 1 (radius $R_1$) forms image $I_1$ at $v_1$: $\dfrac{n_2}{v_1}-\dfrac{n_1}{u}=\dfrac{n_2-n_1}{R_1}$</div>
+   <div class="s">$I_1$ acts as the object for surface 2 (radius $R_2$), going from $n_2$ back to $n_1$: $\dfrac{n_1}{v}-\dfrac{n_2}{v_1}=\dfrac{n_1-n_2}{R_2}$</div>
+   <div class="s">Add (thin lens, $v_1$ cancels): $\dfrac{n_1}{v}-\dfrac{n_1}{u}=(n_2-n_1)\left(\dfrac1{R_1}-\dfrac1{R_2}\right)$</div>
+   <div class="s">Divide by $n_1$ and put $u=\infty$, $v=f$:</div>
+  </div><div class="res">$\dfrac1f=(n_{21}-1)\left(\dfrac1{R_1}-\dfrac1{R_2}\right)$ and $\dfrac1v-\dfrac1u=\dfrac1f$</div></div>
+ <div class="box"><div class="n">31</div><h2>Derivation: Prism formula</h2>
+  <div class="dg" data-dg="prism"></div>
+  <div class="dv">
+   <div class="s">Geometry of the prism: $r_1+r_2=A$. Deviation: $\delta=(i-r_1)+(e-r_2)=i+e-A$</div>
+   <div class="s">At minimum deviation the ray passes symmetrically: $i=e,\ r_1=r_2=r$, so $2r=A\Rightarrow r=\dfrac A2$</div>
+   <div class="s">$\delta_m=2i-A\Rightarrow i=\dfrac{A+\delta_m}{2}$. Snell: $n=\dfrac{\sin i}{\sin r}$</div>
+  </div><div class="res">$n=\dfrac{\sin\left(\frac{A+\delta_m}{2}\right)}{\sin\frac A2}$</div></div>
+</div><div class="foot"></div></div>
+
+<!-- 8 INSTRUMENTS -->
+<div class="pg">
+<div class="band"><span class="pill">CH 9</span><span class="t">Optical Instruments: Must-draw Diagrams</span></div>
+<div class="cols">
+ <div class="box star"><div class="n">32</div><h2>Compound Microscope <span class="hot">MUST DRAW</span></h2>
+  <div class="dg big" data-dg="microscope"></div>
+  <div class="r">Objective (small $f_o$) forms a real, inverted, magnified image A′B′ just inside $f_e$ of the eyepiece; the eyepiece acts as a simple magnifier.</div>
+  <div class="m">$m=m_om_e=\dfrac{v_o}{u_o}\left(1+\dfrac D{f_e}\right)$ (image at D) · $\ m\approx\dfrac{L}{f_o}\dfrac{D}{f_e}$ (at infinity)</div>
+  <div class="trap"><b>TRAP</b>Higher magnification needs <b>small</b> $f_o$ and <b>small</b> $f_e$.</div></div>
+ <div class="box star"><div class="n">33</div><h2>Astronomical Telescope <span class="hot">MUST DRAW</span></h2>
+  <div class="dg big" data-dg="telescope"></div>
+  <div class="r">Normal adjustment: the final image is at infinity; parallel rays enter and leave.</div>
+  <div class="m">$m=-\dfrac{f_o}{f_e}$ (at infinity) · $m=-\dfrac{f_o}{f_e}\left(1+\dfrac{f_e}{D}\right)$ (image at D)</div>
+  <div class="trap"><b>TRAP</b>Telescope: <b>large</b> $f_o$, small $f_e$ (opposite of the microscope for $f_o$).</div></div>
+ <div class="box"><div class="n">34</div><h2>Simple Microscope &amp; TIR uses</h2>
+  <div class="m">Simple microscope: $m=1+\dfrac Df$ (image at D) · $m=\dfrac Df$ (image at infinity), $D=25$ cm</div>
+  <div class="r">TIR conditions: light goes from denser → rarer medium, and $i\gt C$.</div>
+  <div class="r">Uses: optical fibres, totally reflecting prisms (90° and 180° deviation).</div></div>
+</div><div class="foot"></div></div>
+
+<!-- 9 WAVE OPTICS -->
+<div class="pg">
+<div class="band"><span class="pill">CH 10</span><span class="t">Wave Optics</span></div>
+<div class="cols">
+ <div class="box"><div class="n">35</div><h2>Key Formulas</h2>
+  <div class="m">Fringe width $\beta=\dfrac{\lambda D}{d}$</div>
+  <div class="m">Bright: path difference $=n\lambda$ · Dark: $(2n-1)\dfrac\lambda2$</div>
+  <div class="m">Bright fringe position $y_n=\dfrac{n\lambda D}{d}$</div>
+  <div class="m">Intensity: $I=4I_0\cos^2\dfrac\phi2$, phase $\phi=\dfrac{2\pi}{\lambda}\times$ path difference</div>
+  <div class="m">Single slit: minima at $a\sin\theta=n\lambda$ · central maximum width $=\dfrac{2\lambda D}{a}$</div>
+  <div class="r">Coherent sources: same frequency and constant phase difference (needed for sustained interference).</div>
+  <div class="trap"><b>TRAP</b>Whole YDSE in water: $\lambda\to\lambda/n$, so $\beta\to\beta/n$ (fringes come closer).</div></div>
+ <div class="box"><div class="n">36</div><h2>Must-draw: Young's Double Slit</h2>
+  <div class="dg" data-dg="ydse"></div>
+  <div class="r">$\beta$ increases with $\lambda$ and $D$, decreases with $d$. White light → central white fringe, coloured fringes on both sides.</div></div>
+ <div class="box star"><div class="n">37</div><h2>Derivation: Snell's law by Huygens' principle <span class="hot">MOST ASKED</span></h2>
+  <div class="dv">
+   <div class="s">Plane wavefront AB hits surface PP′ at angle $i$. Speeds: $v_1$ in medium 1, $v_2$ in medium 2.</div>
+   <div class="s">In time $\tau$, point B reaches C: $BC=v_1\tau$. Meanwhile a secondary wavelet from A spreads into medium 2 with radius $AE=v_2\tau$.</div>
+   <div class="s">The tangent CE from C to this wavelet is the refracted wavefront.</div>
+   <div class="s">Triangles ABC and AEC: $\sin i=\dfrac{BC}{AC}=\dfrac{v_1\tau}{AC},\ \ \sin r=\dfrac{AE}{AC}=\dfrac{v_2\tau}{AC}$</div>
+  </div><div class="res">$\dfrac{\sin i}{\sin r}=\dfrac{v_1}{v_2}=\dfrac{n_2}{n_1}$ (Snell's law)</div></div>
+ <div class="box"><div class="n">38</div><h2>Huygens' principle</h2>
+  <div class="r">1. Every point on a wavefront is a source of secondary wavelets.</div>
+  <div class="r">2. The new wavefront is the forward envelope (common tangent) of these wavelets.</div>
+  <div class="r">Wavefronts: point source → spherical · line source → cylindrical · far away → plane.</div></div>
+</div><div class="foot"></div></div>
+
+<!-- 10 DUAL NATURE + ATOMS -->
+<div class="pg">
+<div class="band"><span class="pill">CH 11–12</span><span class="t">Dual Nature · Atoms</span></div>
+<div class="cols">
+ <div class="box star"><div class="n">39</div><h2>Photoelectric Effect <span class="hot">MOST ASKED</span></h2>
+  <div class="m">$E=h\nu=\dfrac{hc}\lambda,\quad hc\approx1240\ \mathrm{eV\,nm}$</div>
+  <div class="m">Einstein: $K_{max}=h\nu-\phi_0=eV_0$</div>
+  <div class="m">Threshold: $\nu_0=\dfrac{\phi_0}{h},\ \lambda_0=\dfrac{hc}{\phi_0}$</div>
+  <div class="dg" data-dg="photo"></div>
+  <div class="r">$K_{max}$ vs $\nu$: straight line, slope $=h$, x-intercept $=\nu_0$. Same slope for every metal.</div>
+  <div class="r">Photocurrent ∝ intensity. Stopping potential depends on frequency only.</div>
+  <div class="trap"><b>TRAP</b>Increasing <b>intensity</b> increases current, <b>not</b> $K_{max}$ or $V_0$. Below $\nu_0$, no emission at any intensity.</div></div>
+ <div class="box"><div class="n">40</div><h2>de Broglie waves</h2>
+  <div class="m">$\lambda=\dfrac hp=\dfrac h{mv}=\dfrac{h}{\sqrt{2mK}}$</div>
+  <div class="m">Electron through potential $V$: $K=eV$ → $\lambda=\dfrac{h}{\sqrt{2meV}}=\dfrac{1.227}{\sqrt V}$ nm</div>
+  <div class="r">Same $K$: lighter particle → longer $\lambda$.</div></div>
+ <div class="box"><div class="n">41</div><h2>Atoms: Bohr model</h2>
+  <div class="m">$mvr=\dfrac{nh}{2\pi}$ (angular momentum quantised)</div>
+  <div class="m">$r_n=0.529\,\dfrac{n^2}{Z}$ Å · $E_n=-\dfrac{13.6\,Z^2}{n^2}$ eV · $v_n\propto\dfrac Zn$</div>
+  <div class="m">Photon: $h\nu=E_i-E_f$</div>
+  <div class="m">Closest approach ($\alpha$ particle): $r_0=\dfrac{1}{4\pi\varepsilon_0}\dfrac{2Ze^2}{K}$</div>
+  <div class="r">Total energy $=-$KE, PE $=2\times$ total energy. Ionisation energy of H $=13.6$ eV.</div>
+  <div class="trap"><b>TRAP</b>$E_n$ is negative: higher orbit = <b>less negative</b> = more energy. $E_2=-3.4$ eV is higher than $E_1=-13.6$ eV.</div></div>
+</div><div class="foot"></div></div>
+
+<!-- 11 NUCLEI + SEMICONDUCTORS -->
+<div class="pg">
+<div class="band"><span class="pill">CH 13–14</span><span class="t">Nuclei · Semiconductor Electronics</span></div>
+<div class="cols">
+ <div class="box"><div class="n">42</div><h2>Nuclei</h2>
+  <div class="m">$R=R_0A^{1/3},\ R_0\approx1.2$ fm → nuclear density is the same for all nuclei ($\approx2.3\times10^{17}$ kg/m³)</div>
+  <div class="m">Mass defect: $\Delta m=[Zm_p+(A-Z)m_n]-M$</div>
+  <div class="m">$E_b=\Delta m\,c^2$, $\ 1\,\mathrm u=931.5$ MeV/$c^2$</div>
+  <div class="r">BE per nucleon peaks near $A\approx56$ (Fe, about 8.75 MeV) → heavy nuclei split (fission), light nuclei join (fusion); both release energy.</div>
+  <div class="r">Nuclear force: strongest, short-range (a few fm), charge-independent.</div>
+  <div class="trap"><b>TRAP</b>More binding energy <b>per nucleon</b> = more stable, not total BE.</div></div>
+ <div class="box"><div class="n">43</div><h2>Semiconductors</h2>
+  <div class="m">Intrinsic: $n_e=n_h=n_i$ · Extrinsic: $n_en_h=n_i^2$</div>
+  <div class="r">n-type: pentavalent dopant (P, As, Sb), electrons majority. p-type: trivalent (B, Al, Ga, In), holes majority.</div>
+  <div class="r">Energy gap: conductor overlap · semiconductor small ($\lt3$ eV) · insulator large ($\gt3$ eV).</div></div>
+ <div class="box star"><div class="n">44</div><h2>p-n Junction <span class="hot">MUST DRAW</span></h2>
+  <div class="dg" data-dg="pn"></div>
+  <div class="r">Diffusion of majority carriers leaves immobile ions → depletion layer and barrier potential.</div>
+  <div class="r">Forward bias (p to +): barrier and depletion width <b>decrease</b> → large current. Reverse bias: both <b>increase</b> → tiny current (µA).</div>
+  <div class="trap"><b>TRAP</b>Depletion layer <b>widens</b> in reverse bias, narrows in forward bias.</div></div>
+ <div class="box star"><div class="n">45</div><h2>Full-wave Rectifier <span class="hot">MOST ASKED</span></h2>
+  <div class="dg" data-dg="fullwave"></div>
+  <div class="dv">
+   <div class="s">The centre-tapped transformer gives two voltages in opposite phase to diodes D₁ and D₂.</div>
+   <div class="s">Positive half-cycle: D₁ forward biased, conducts; D₂ reverse biased.</div>
+   <div class="s">Negative half-cycle: D₂ conducts, D₁ off. Current through $R_L$ is in the <b>same direction</b> both times.</div>
+  </div><div class="res">Output frequency: full-wave $=2f$, half-wave $=f$</div></div>
+</div><div class="foot"></div></div>
+
+<!-- 12 UNITS + CHECKLIST -->
+<div class="pg">
+<div class="band"><span class="pill">FINAL</span><span class="t">Units, Dimensions &amp; 10-Minute Plan</span></div>
+<div class="cols">
+ <div class="box"><div class="n">46</div><h2>Units &amp; Dimensions</h2>
+  <table><tr><th>Quantity</th><th>SI unit</th><th>Dimensions</th></tr>
+  <tr><td>$\varepsilon_0$</td><td>C² N⁻¹ m⁻²</td><td>$[M^{-1}L^{-3}T^4A^2]$</td></tr>
+  <tr><td>$\mu_0$</td><td>T m A⁻¹</td><td>$[MLT^{-2}A^{-2}]$</td></tr>
+  <tr><td>$E$</td><td>N/C = V/m</td><td>$[MLT^{-3}A^{-1}]$</td></tr>
+  <tr><td>$V$</td><td>volt</td><td>$[ML^2T^{-3}A^{-1}]$</td></tr>
+  <tr><td>$C$</td><td>farad</td><td>$[M^{-1}L^{-2}T^4A^2]$</td></tr>
+  <tr><td>$R$</td><td>ohm</td><td>$[ML^2T^{-3}A^{-2}]$</td></tr>
+  <tr><td>$B$</td><td>tesla</td><td>$[MT^{-2}A^{-1}]$</td></tr>
+  <tr><td>$\Phi_B$</td><td>weber</td><td>$[ML^2T^{-2}A^{-1}]$</td></tr>
+  <tr><td>$L$</td><td>henry</td><td>$[ML^2T^{-2}A^{-2}]$</td></tr>
+  <tr><td>$h$</td><td>J s</td><td>$[ML^2T^{-1}]$</td></tr>
+  <tr><td>Power of lens</td><td>dioptre (m⁻¹)</td><td>$[L^{-1}]$</td></tr></table>
+  <div class="r">Useful: $e=1.6\times10^{-19}$ C · $m_e=9.1\times10^{-31}$ kg · $h=6.63\times10^{-34}$ J s · $1$ eV $=1.6\times10^{-19}$ J</div></div>
+ <div class="box star"><div class="n">47</div><h2>Most-asked derivations checklist</h2>
+  <div class="r">☐ E on axial / equatorial line of a dipole (2, 3)</div>
+  <div class="r">☐ Gauss: line charge, plane sheet (5, 6)</div>
+  <div class="r">☐ Parallel plate capacitor, combinations (9, 10)</div>
+  <div class="r">☐ Drift velocity → $\rho=\frac{m}{ne^2\tau}$ (12) · Wheatstone (13)</div>
+  <div class="r">☐ B on axis of a loop (15) · force between wires (17)</div>
+  <div class="r">☐ Motional emf (20) · self-inductance (21)</div>
+  <div class="r">☐ Series LCR impedance (25)</div>
+  <div class="r">☐ Spherical surface, lens maker, prism (29–31)</div>
+  <div class="r">☐ Snell's law by Huygens (37) · full-wave rectifier (45)</div></div>
+ <div class="box"><div class="n">✓</div><h2>10-Minute Plan</h2>
+  <div class="r">☐ Min 1–3: all <b>MOST ASKED</b> boxes, read the final results</div>
+  <div class="r">☐ Min 4–6: all <b>TRAP</b> boxes, sign conventions especially</div>
+  <div class="r">☐ Min 7–10: redraw one diagram from memory (microscope / telescope / p-n / rectifier)</div>
+  <div class="tip">10 minutes every morning. Physics is the first paper, so revise it first!</div></div>
+</div><div class="foot"></div></div>
+
+<script>
+drawAll();
+renderMathInElement(document.body, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+document.fonts.ready.then(() => { paginate('Momentix · Last 10 Min Sheet · Class 12 Physics · CBSE/NCERT 2026-27 · revision aid, match with your NCERT'); window.READY = true; });
+</script>
+</body></html>
