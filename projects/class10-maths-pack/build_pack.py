@@ -1,6 +1,6 @@
 """Build the full Class 10 Maths Complete Board Pack PDF.
 
-Cover + how-to + contents (pages 1-3), then the 14 chapters with continuous
+Cover + how-to + contents (pages 1-3), the 14 chapters, a bonus divider and the formula sheet, with continuous
 page numbers (in-text "p. N" references shifted to match). Page numbers equal
 PDF page numbers.
 """
@@ -13,6 +13,7 @@ KIT, BUILD = 'kit', 'build'
 os.makedirs(BUILD, exist_ok=True)
 OUT = 'final/Maths_Complete_Board_Pack.pdf'
 FRONT = 3
+BONUS = '../class10-maths-plan/final/Class10_Maths_Formula_Sheet.pdf'
 
 UNIT = {1: 'I · Number Systems', 2: 'II · Algebra', 3: 'II · Algebra', 4: 'II · Algebra', 5: 'II · Algebra',
         6: 'IV · Geometry', 7: 'III · Coord. Geometry', 8: 'V · Trigonometry', 9: 'V · Trigonometry',
@@ -24,7 +25,9 @@ title = {n: re.sub(r'\s+', ' ', re.search(r'<h1>(.*?)</h1>', src[n], re.S).group
 start, p = {}, FRONT + 1
 for n in range(1, 15):
     start[n] = p; p += pages[n]
-total = p - 1
+P_BONUS = p
+bonus_n = len(PdfReader(BONUS).pages)
+total = P_BONUS + bonus_n
 
 REF = re.compile(r'\b(pp?)\. (\d+)(?:([–-])(\d+))?')
 for n in src:
@@ -43,9 +46,10 @@ for n in src:
 cnt = lambda pat: sum(len(re.findall(pat, src[n])) for n in src)
 prac = sum(len(re.findall(r'<li', m.group(1))) for n in src for m in re.finditer(r'<ol class="prac"[^>]*>(.*?)</ol>', src[n], re.S))
 vals = {'N_EX': cnt(r'>SOLVED EXAMPLE'), 'N_PYQ': cnt(r'class="pyq"'), 'N_PRAC': prac, 'N_QC': cnt(r'Quick check ·'),
-        'N_LVL': cnt(r'class="lvl"'), 'N_PAGES': total}
+        'N_LVL': cnt(r'class="lvl"'), 'N_PAGES': total, 'N_BONUS': bonus_n, 'P_BONUS': P_BONUS}
 rows = [f'<tr><td class="n">Ch {n}</td><td class="t">{title[n]}</td><td class="u">Unit {UNIT[n]}</td>'
         f'<td class="np">{pages[n]} pages</td><td class="pp">{start[n]}</td></tr>' for n in range(1, 15)]
+rows.append(f'<tr class="bonus"><td class="n">Bonus</td><td class="t">Formula Sheet</td><td class="u">All units</td><td class="np">{bonus_n} pages</td><td class="pp">{P_BONUS}</td></tr>')
 vals['TOC'] = '\n'.join(rows)
 for name in ['front', 'cover']:
     f = open(f'{KIT}/{name}.tpl.html').read()
@@ -86,12 +90,16 @@ if bad: print('PROBLEMS', bad); sys.exit(1)
 
 w = PdfWriter()
 w.add_page(PdfReader(f'{BUILD}/cover.pdf').pages[0])
-for pgx in PdfReader(f'{BUILD}/front.pdf').pages: w.add_page(pgx)
+fr = PdfReader(f'{BUILD}/front.pdf')
+for i in range(FRONT - 1): w.add_page(fr.pages[i])
 for n in range(1, 15):
     for pgx in PdfReader(f'{BUILD}/ch{n:02d}.pdf').pages: w.add_page(pgx)
+w.add_page(fr.pages[FRONT - 1])
+for pgx in PdfReader(BONUS).pages: w.add_page(pgx)
 assert len(w.pages) == total, (len(w.pages), total)
 w.add_outline_item('Cover', 0); w.add_outline_item('How to use this pack', 1); w.add_outline_item('Contents', 2)
 for n in range(1, 15): w.add_outline_item(f'Ch {n} · {title[n]}', start[n] - 1)
+w.add_outline_item('Bonus · Formula Sheet', P_BONUS - 1)
 w.add_metadata({'/Title': 'Maths Complete Board Pack · CBSE Class 10 · 2026-27', '/Author': 'Momentix'})
 w.page_mode = '/UseOutlines'
 with open(OUT, 'wb') as fh: w.write(fh)
