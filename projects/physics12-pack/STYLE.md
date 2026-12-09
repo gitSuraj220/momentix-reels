@@ -52,7 +52,7 @@ python3 mk.py ch03.html final/ch03.pdf
    - Diagram on the right (`.split` with `grid-template-columns:1fr 225px`).
    - Final `.fbox` labelled RESULT, with direction if it is a vector.
    - Follow it with a `.call.exam` "How marks are given" box for the most-asked derivations.
-5. **Solved examples** in `.ex` with header `SOLVED EXAMPLE N.M` + marks. One line of question, the working, and the answer in `.ans`. Aim for 2–4 per chapter.
+5. **Solved examples** in `.ex` with header `SOLVED EXAMPLE N.M` + marks. One line of question, the working, and the answer in `.ans`. Aim for 2–4 per chapter; a 5th is fine when it covers a common trap (e.g. a negative Kirchhoff current).
 6. **Call-out boxes** — use each where it helps, not on every page:
    - `.call.tip` "Board tip" — a 1-mark "why" or a shortcut.
    - `.call.warn` "Common mistake" — what students actually get wrong.

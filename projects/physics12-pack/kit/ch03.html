@@ -1,0 +1,636 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script><script src="katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="pack.css">
+</head><body>
+
+<!-- ===================== PAGE 1 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 3 · Current Electricity</span></div>
+<div class="edge"></div>
+
+<div class="op">
+ <svg class="bg" width="300" height="200" viewBox="0 0 300 200"><g fill="none" stroke="#7fe0cf" stroke-width="2.4">
+  <path d="M128 50 H60 V150 H125 L130 160 L140 140 L150 160 L160 140 L170 160 L180 140 L185 150 H240 V50 H142"/>
+  <path d="M128 32 V68 M142 40 V60" stroke-width="4"/>
+ </g></svg>
+ <div class="no">CHAPTER 03 · UNIT II CURRENT ELECTRICITY</div>
+ <h1>Current<br>Electricity</h1>
+ <div class="chips"><span class="chip hot">Units I–II carry 16 marks</span><span class="chip">NCERT Ch 3</span><span class="chip">Board 2027 · Paper on 16 Feb</span></div>
+</div>
+
+<div class="grid2">
+ <div class="card"><h4>In this chapter</h4><ol>
+  <li>Electric current and drift of electrons</li><li>Ohm's law, resistivity and mobility</li><li>Temperature dependence of resistivity</li><li>Electrical energy and power</li><li>Cells: emf, internal resistance, combinations</li><li>Kirchhoff's rules and Wheatstone bridge</li></ol></div>
+ <div class="card"><h4>Most asked in boards</h4><ul>
+  <li>Drift velocity and $I=neAv_d$ (derivation)</li><li>$\rho=\dfrac{m}{ne^2\tau}$ and the effect of temperature</li><li>Cells in series and in parallel (derivation)</li><li>Kirchhoff network; Wheatstone bridge balance</li></ul></div>
+</div>
+
+<h2><span class="sn">3.1</span>Electric Current</h2>
+<div class="split">
+ <div>
+  <p>Electric current is the <span class="k">rate of flow of charge</span> through a cross-section of a conductor. If a net charge $\Delta q$ crosses in time $\Delta t$, the average current is $\Delta q/\Delta t$. Taking $\Delta t\to0$ gives the current at an instant:</p>
+  <div class="fbox"><span class="lab">Electric current</span>$I=\dfrac{dq}{dt}$</div>
+  <p>SI unit: ampere, 1 A = 1 C/s. A current that does not change with time is a <span class="k">steady current</span>.</p>
+ </div>
+ <figure style="text-align:center">
+  <svg width="240" height="112" viewBox="0 0 240 112">
+   <defs><marker id="c1n" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#12264d"/></marker><marker id="c1t" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#0e8f7e"/></marker><marker id="c1r" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#c53030"/></marker></defs>
+   <line x1="70" y1="16" x2="170" y2="16" stroke="#12264d" stroke-width="2.6" marker-end="url(#c1n)"/><text x="182" y="20" font-size="13" fill="#12264d" font-family="KaTeX_Math" font-style="italic">E</text>
+   <rect x="15" y="32" width="210" height="44" rx="10" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/>
+   <g fill="#c53030"><circle cx="55" cy="46" r="6"/><circle cx="110" cy="62" r="6"/><circle cx="165" cy="46" r="6"/><circle cx="200" cy="62" r="6"/></g>
+   <g fill="#fff" font-size="10" font-weight="800" text-anchor="middle"><text x="55" y="50">−</text><text x="110" y="66">−</text><text x="165" y="50">−</text><text x="200" y="66">−</text></g>
+   <g stroke="#c53030" stroke-width="1.8" marker-end="url(#c1r)"><line x1="47" y1="46" x2="31" y2="46"/><line x1="102" y1="62" x2="86" y2="62"/><line x1="157" y1="46" x2="141" y2="46"/><line x1="192" y1="62" x2="176" y2="62"/></g>
+   <line x1="70" y1="92" x2="170" y2="92" stroke="#0e8f7e" stroke-width="2.6" marker-end="url(#c1t)"/><text x="182" y="96" font-size="11" fill="#0e8f7e" font-weight="800">I</text>
+   <text x="15" y="107" font-size="9" fill="#c53030" font-weight="700">electrons drift against E</text>
+  </svg>
+  <figcaption>Fig 3.1 · Current flows along $\vec E$; electrons drift the other way</figcaption>
+ </figure>
+</div>
+<ul class="pts">
+ <li><span class="k">Direction:</span> the conventional current is the direction in which positive charge would flow. In a metal the carriers are electrons, so they move opposite to $I$.</li>
+ <li>In electrolytes both positive and negative ions carry the current.</li>
+</ul>
+<div class="call tip"><span class="t">Board tip</span>1-mark "why": current has a direction but is a <b>scalar</b>, because currents meeting at a junction add algebraically, not by the law of vector addition.</div>
+
+<h2><span class="sn">3.2</span>Current Density</h2>
+<p>Current density is the current per unit area of a cross-section held normal to the flow. It is a <span class="k">vector</span> along the flow of positive charge, i.e. along $\vec E$ in a conductor.</p>
+<div class="fbox"><span class="lab">Current density</span><span>$j=\dfrac{I}{A}$ &nbsp;(A/m²), &nbsp; $\vec j=\sigma\vec E$</span></div>
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ A steady current of 2 A flows in a wire for 5 minutes. How many electrons cross a section of the wire?
+ <div class="mcq"><span>(a) $3.75\times10^{21}$</span><span>(b) $6.25\times10^{18}$</span><span>(c) $1.25\times10^{19}$</span><span>(d) $3.75\times10^{18}$</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (a). $q=It=2\times300=600$ C, so $n=q/e=600/(1.6\times10^{-19})$.</div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">1</span></div>
+</div>
+
+<!-- ===================== PAGE 2 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 3 · Current Electricity</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">3.3</span>Ohm's Law and Resistivity</h2>
+<p><span class="k">Ohm's law:</span> at a fixed temperature (and other physical conditions unchanged), the current through a metallic conductor is directly proportional to the potential difference across it.</p>
+<div class="fbox"><span class="lab">Ohm's law</span>$V=IR$</div>
+<div class="fig">
+ <div style="flex:1">
+  <p>The constant $R$ is the <span class="k">resistance</span> (unit ohm, 1 Ω = 1 V/A). For a uniform wire, $R$ grows with length $l$ and falls as the area $A$ grows:</p>
+  <div class="fbox"><span class="lab">Resistance</span>$R=\rho\,\dfrac{l}{A}$</div>
+  <p>$\rho$ is the <span class="k">resistivity</span> (Ω m). It depends only on the material and its temperature, not on the shape. Its inverse is the <span class="k">conductivity</span> $\sigma=1/\rho$ (S/m).</p>
+ </div>
+ <figure>
+  <svg width="215" height="105" viewBox="0 0 215 105">
+   <defs><marker id="c2t" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#0e8f7e"/></marker><marker id="c2m" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6b7385"/></marker></defs>
+   <path d="M45 22 H170 M45 66 H170" stroke="#12264d" stroke-width="1.4"/>
+   <ellipse cx="170" cy="44" rx="10" ry="22" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/>
+   <ellipse cx="45" cy="44" rx="10" ry="22" fill="#e6f5f2" stroke="#0e8f7e" stroke-width="1.6"/>
+   <text x="45" y="49" font-size="13" fill="#0e8f7e" text-anchor="middle" font-family="KaTeX_Math" font-style="italic">A</text>
+   <line x1="5" y1="44" x2="30" y2="44" stroke="#0e8f7e" stroke-width="2.4" marker-end="url(#c2t)"/><text x="10" y="38" font-size="11" fill="#0e8f7e" font-weight="800">I</text>
+   <line x1="105" y1="84" x2="45" y2="84" stroke="#6b7385" stroke-width="1.2" marker-end="url(#c2m)"/><line x1="110" y1="84" x2="170" y2="84" stroke="#6b7385" stroke-width="1.2" marker-end="url(#c2m)"/>
+   <text x="108" y="100" font-size="13" fill="#6b7385" text-anchor="middle" font-family="KaTeX_Math" font-style="italic">l</text>
+  </svg>
+  <figcaption>Fig 3.2 · A uniform wire of length $l$ and area $A$</figcaption>
+ </figure>
+</div>
+<div class="call tip"><span class="t">Board tip</span>A wire stretched to $n$ times its length keeps its volume, so $A\to A/n$ and <b>$R\to n^2R$</b>. Its resistivity does <b>not</b> change: same material, same temperature.</div>
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ Wires A and B are of the same material. A has twice the length and twice the radius of B. Then $R_A/R_B$ is:
+ <div class="mcq"><span>(a) 1/2</span><span>(b) 2</span><span>(c) 1/4</span><span>(d) 1</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (a). $R\propto l/r^2$, so $R_A/R_B=2/2^2=1/2$.</div>
+</div>
+
+<h2><span class="sn">3.4</span>Drift of Electrons</h2>
+<p>A metal contains a huge number of <span class="k">free electrons</span> moving randomly at high speed. With no field their velocities average to zero, so there is no net current. When a field $\vec E$ is applied, each electron is accelerated opposite to $\vec E$ between collisions with the ions. The average time between two collisions is the <span class="k">relaxation time</span> $\tau$ (about $10^{-14}$ s in metals). The small average velocity the electrons gain is the <span class="k">drift velocity</span> $v_d$.</p>
+
+<div class="ex"><div class="hd">DERIVATION · DRIFT VELOCITY <span>2 marks</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>The force on an electron is $-e\vec E$, so $\vec a=-\dfrac{e\vec E}{m}$.</li>
+  <li><span class="mk">½</span>Electron $i$ had velocity $\vec u_i$ just after its last collision and $t_i$ is the time since then: $\vec v_i=\vec u_i-\dfrac{e\vec E}{m}t_i$.</li>
+  <li><span class="mk">½</span>Average over all $N$ electrons. The $\vec u_i$ are random, so their average is zero; the average of $t_i$ is $\tau$.</li>
+  <li><span class="mk">½</span>So $\vec v_d=\overline{\vec v_i}=0-\dfrac{e\vec E}{m}\tau$.</li>
+ </ol>
+ <figure style="text-align:center">
+ <svg width="225" height="100" viewBox="0 0 225 100">
+  <defs><marker id="c3n" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#12264d"/></marker><marker id="c3r" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#c53030"/></marker></defs>
+  <line x1="70" y1="12" x2="160" y2="12" stroke="#12264d" stroke-width="2.4" marker-end="url(#c3n)"/><text x="170" y="16" font-size="13" fill="#12264d" font-family="KaTeX_Math" font-style="italic">E</text>
+  <g fill="#12264d" opacity=".35"><circle cx="190" cy="40" r="4"/><circle cx="150" cy="66" r="4"/><circle cx="118" cy="34" r="4"/><circle cx="80" cy="62" r="4"/><circle cx="40" cy="40" r="4"/></g>
+  <polyline points="205,55 190,40 168,62 150,66 132,40 118,34 96,58 80,62 58,36 40,40 22,58" fill="none" stroke="#c53030" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <circle cx="205" cy="55" r="4" fill="#c53030"/><circle cx="22" cy="58" r="4" fill="#c53030"/>
+  <line x1="160" y1="86" x2="70" y2="86" stroke="#c53030" stroke-width="2.4" marker-end="url(#c3r)"/>
+  <text x="115" y="81" font-size="10" fill="#c53030" text-anchor="middle" font-weight="700">net drift v<tspan font-size="8" dy="2">d</tspan></text>
+ </svg>
+ <figcaption>Fig 3.3 · Random path with a slow drift against $\vec E$</figcaption>
+ </figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\vec v_d=-\dfrac{e\tau}{m}\vec E$ &nbsp;opposite to $\vec E$</span></div>
+</div></div>
+<div class="call warn"><span class="t">Common mistake</span>"Electrons drift at only about a millimetre per second, so a bulb should take hours to light." Wrong: the <b>field</b> is set up along the whole wire almost at once, so electrons everywhere start drifting together.</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">2</span></div>
+</div>
+
+<!-- ===================== PAGE 3 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 3 · Current Electricity</span></div>
+<div class="edge"></div>
+
+<div class="ex"><div class="hd">DERIVATION · CURRENT AND DRIFT VELOCITY <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>Take a conductor of cross-section $A$ with $n$ free electrons per unit volume, all drifting with speed $v_d$ (draw the figure).</li>
+  <li><span class="mk">1</span>In time $\Delta t$ each electron moves $v_d\,\Delta t$. All electrons inside the shaded length $v_d\,\Delta t$ cross the face $A$: their volume is $Av_d\,\Delta t$.</li>
+  <li><span class="mk">1</span>Number crossing $=nAv_d\,\Delta t$, so the charge crossing is $\Delta q=neAv_d\,\Delta t$.</li>
+  <li><span class="mk">½</span>$I=\dfrac{\Delta q}{\Delta t}=neAv_d$, and so $j=\dfrac IA=nev_d$.</li>
+ </ol>
+ <figure style="text-align:center">
+ <svg width="225" height="118" viewBox="0 0 225 118">
+  <defs><marker id="c4n" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#12264d"/></marker><marker id="c4r" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#c53030"/></marker><marker id="c4m" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6b7385"/></marker></defs>
+  <line x1="60" y1="10" x2="150" y2="10" stroke="#12264d" stroke-width="2.4" marker-end="url(#c4n)"/><text x="160" y="14" font-size="13" fill="#12264d" font-family="KaTeX_Math" font-style="italic">E</text>
+  <rect x="45" y="30" width="55" height="52" fill="#e6f5f2"/>
+  <path d="M25 30 H185 M25 82 H185" stroke="#12264d" stroke-width="1.4"/>
+  <ellipse cx="185" cy="56" rx="11" ry="26" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/>
+  <ellipse cx="45" cy="56" rx="11" ry="26" fill="#e6f5f2" stroke="#0e8f7e" stroke-width="1.8"/>
+  <ellipse cx="100" cy="56" rx="11" ry="26" fill="none" stroke="#0e8f7e" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <text x="45" y="61" font-size="13" fill="#0e8f7e" text-anchor="middle" font-family="KaTeX_Math" font-style="italic">A</text>
+  <g fill="#c53030"><circle cx="68" cy="44" r="4"/><circle cx="82" cy="66" r="4"/><circle cx="125" cy="48" r="4"/><circle cx="150" cy="68" r="4"/><circle cx="165" cy="42" r="4"/></g>
+  <line x1="190" y1="100" x2="140" y2="100" stroke="#c53030" stroke-width="2.4" marker-end="url(#c4r)"/><text x="196" y="104" font-size="10" fill="#c53030" font-weight="700">v<tspan font-size="8" dy="2">d</tspan></text>
+  <line x1="70" y1="98" x2="45" y2="98" stroke="#6b7385" stroke-width="1.1" marker-end="url(#c4m)"/><line x1="76" y1="98" x2="100" y2="98" stroke="#6b7385" stroke-width="1.1" marker-end="url(#c4m)"/>
+  <text x="73" y="114" font-size="10" fill="#6b7385" text-anchor="middle" font-weight="700">v<tspan font-size="8" dy="2">d</tspan><tspan dy="-2"> Δt</tspan></text>
+ </svg>
+ <figcaption>Fig 3.4 · Electrons in the shaded part cross $A$ in $\Delta t$</figcaption>
+ </figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$I=neAv_d$ &nbsp;($I$ along $\vec E$, electrons drift opposite)</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>Figure with $A$ and length $v_d\Delta t$ (½) · volume of electrons crossing (1) · charge crossing in $\Delta t$ (1) · $I=neAv_d$ (½). A bare formula without the "cylinder of length $v_d\Delta t$" idea gets at most 1 mark.</div>
+
+<h2><span class="sn">3.5</span>Mobility and the Origin of Resistivity</h2>
+<p><span class="k">Mobility</span> $\mu$ is the drift speed per unit electric field. It tells how easily a carrier moves through the material.</p>
+<div class="fbox"><span class="lab">Mobility</span><span>$\mu=\dfrac{|v_d|}{E}=\dfrac{e\tau}{m}$ &nbsp; (m² V⁻¹ s⁻¹)</span></div>
+
+<div class="ex"><div class="hd">DERIVATION · RESISTIVITY IN TERMS OF τ <span>3 marks</span></div><div class="bd">
+ <ol class="steps">
+  <li><span class="mk">1</span>From 3.4, $I=neAv_d$ with $v_d=\dfrac{e\tau}{m}E$. So $I=\dfrac{ne^2\tau A}{m}E$.</li>
+  <li><span class="mk">½</span>For a wire of length $l$ with potential difference $V$ across it, $E=\dfrac Vl$. So $I=\dfrac{ne^2\tau A}{ml}V$.</li>
+  <li><span class="mk">1</span>Rearranging, $V=\left(\dfrac{m\,l}{ne^2\tau A}\right)I$, which is Ohm's law $V=IR$ with $R=\dfrac{m}{ne^2\tau}\cdot\dfrac lA$.</li>
+  <li><span class="mk">½</span>Comparing with $R=\rho\,\dfrac lA$ gives $\rho$ below, and $\sigma=\dfrac{ne^2\tau}{m}$, so $\vec j=\sigma\vec E$.</li>
+ </ol>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\rho=\dfrac{m}{ne^2\tau}$ &nbsp; ($\rho$ depends on $n$ and $\tau$)</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>$I$ in terms of $E$ (1) · $E=V/l$ (½) · comparing with $V=IR$ (1) · $\rho=\dfrac{m}{ne^2\tau}$ (½). A common follow-up: "$\rho$ depends on $n$ and $\tau$ only, not on $l$ or $A$."</div>
+<div class="ex"><div class="hd">SOLVED EXAMPLE 3.1 <span>2 marks</span></div><div class="bd">
+ A copper wire of cross-section 2.0 mm² carries 3.2 A. Copper has $8.0\times10^{28}$ free electrons per m³. Find the drift speed.
+ <div class="sol">$v_d=\dfrac{I}{neA}=\dfrac{3.2}{(8.0\times10^{28})(1.6\times10^{-19})(2.0\times10^{-6})}=\dfrac{3.2}{2.56\times10^{4}}$ &nbsp; <span class="ans">$v_d=1.25\times10^{-4}$ m/s</span></div>
+</div></div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">3</span></div>
+</div>
+
+<!-- ===================== PAGE 4 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 3 · Current Electricity</span></div>
+<div class="edge"></div>
+
+<h2><span class="sn">3.6</span>Limitations of Ohm's Law</h2>
+<p>Ohm's law is not a law of nature. Materials and devices for which $V$ is not proportional to $I$ are called <span class="k">non-ohmic</span>. They break the law in three ways:</p>
+<ul class="pts">
+ <li>$V$ stops being proportional to $I$: the V–I graph is <span class="k">not a straight line</span>.</li>
+ <li>The relation <span class="k">depends on the sign of $V$</span>: reversing $V$ changes the size of $I$, not just its direction (a diode).</li>
+ <li>The relation is <span class="k">not unique</span>: the same current occurs at more than one voltage (e.g. GaAs).</li>
+</ul>
+<figure style="text-align:center;margin:2mm 0">
+ <svg width="520" height="112" viewBox="0 0 520 112">
+  <defs><marker id="c5a" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6b7385"/></marker></defs>
+  <g stroke="#6b7385" stroke-width="1.2" marker-end="url(#c5a)">
+   <line x1="30" y1="85" x2="150" y2="85"/><line x1="30" y1="85" x2="30" y2="8"/>
+   <line x1="200" y1="85" x2="340" y2="85"/><line x1="270" y1="98" x2="270" y2="8"/>
+   <line x1="380" y1="85" x2="510" y2="85"/><line x1="380" y1="85" x2="380" y2="8"/>
+  </g>
+  <g font-size="10" fill="#6b7385" font-weight="700"><text x="150" y="99">V</text><text x="18" y="14">I</text><text x="336" y="99">V</text><text x="258" y="14">I</text><text x="506" y="99">V</text><text x="368" y="14">I</text></g>
+  <line x1="30" y1="85" x2="135" y2="20" stroke="#12264d" stroke-width="2.4"/>
+  <path d="M205 84 H270 C290 84 298 80 304 64 C309 50 312 34 316 14" fill="none" stroke="#c53030" stroke-width="2.4"/>
+  <path d="M380 85 C410 60 425 30 440 30 C455 30 460 62 472 62 C484 62 492 40 500 14" fill="none" stroke="#b7791f" stroke-width="2.4"/>
+  <line x1="380" y1="48" x2="505" y2="48" stroke="#c9d1e0" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <g font-size="10" font-weight="700" text-anchor="middle"><text x="90" y="110" fill="#12264d">(a) ohmic: straight line</text><text x="270" y="110" fill="#c53030">(b) diode: depends on sign of V</text><text x="445" y="110" fill="#b7791f">(c) GaAs: one I, many V</text></g>
+ </svg>
+ <figcaption>Fig 3.5 · V–I graphs: an ohmic conductor and two non-ohmic devices</figcaption>
+</figure>
+
+<h2><span class="sn">3.7</span>Resistivity of Various Materials</h2>
+<p>Materials are grouped by resistivity. The ranges below are rough orders of magnitude at room temperature.</p>
+<table>
+ <tr><th style="width:24%">Group</th><th style="width:26%">Resistivity (Ω m)</th><th>Examples and use</th></tr>
+ <tr><td><b>Conductors</b></td><td>about $10^{-8}$ to $10^{-6}$</td><td>Copper, aluminium: connecting wires. Alloys (nichrome, manganin): heaters, standard resistors</td></tr>
+ <tr><td><b>Semiconductors</b></td><td>in between</td><td>Silicon, germanium: $\rho$ falls as temperature rises or impurities are added</td></tr>
+ <tr><td><b>Insulators</b></td><td>about $10^{10}$ or more</td><td>Glass, rubber, mica: very many times the resistivity of metals</td></tr>
+</table>
+<div class="call tip"><span class="t">Board tip</span>Alloys such as manganin and constantan are chosen for <b>standard resistors</b> because their resistivity is high and changes very little with temperature.</div>
+
+<h2><span class="sn">3.8</span>Temperature Dependence of Resistivity</h2>
+<p>Over a limited range of temperature, the resistivity of a metal rises almost linearly with temperature:</p>
+<div class="fbox"><span class="lab">Resistivity at T</span>$\rho_T=\rho_0\left[1+\alpha\,(T-T_0)\right]$</div>
+<p>Here $\rho_0$ is the resistivity at a reference temperature $T_0$, and $\alpha$ is the <span class="k">temperature coefficient of resistivity</span> (unit K⁻¹ or °C⁻¹). For a given wire, resistance follows the same rule: $R_T=R_0[1+\alpha(T-T_0)]$.</p>
+<p>Use $\rho=\dfrac{m}{ne^2\tau}$ to explain the behaviour:</p>
+<ul class="pts">
+ <li><span class="k">Metals</span> ($\alpha\gt0$): $n$ hardly changes. Ions vibrate more when hot, collisions become more frequent and $\tau$ falls, so $\rho$ rises.</li>
+ <li><span class="k">Alloys</span> (nichrome, manganin): $\rho$ is high and $\alpha$ is very small, so the graph is nearly flat.</li>
+ <li><span class="k">Semiconductors</span> ($\alpha\lt0$): $n$ rises sharply with temperature. This outweighs the fall in $\tau$, so $\rho$ falls.</li>
+</ul>
+<figure style="text-align:center;margin:2mm 0">
+ <svg width="520" height="112" viewBox="0 0 520 112">
+  <defs><marker id="c6a" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6b7385"/></marker></defs>
+  <g stroke="#6b7385" stroke-width="1.2" marker-end="url(#c6a)">
+   <line x1="30" y1="85" x2="150" y2="85"/><line x1="30" y1="85" x2="30" y2="8"/>
+   <line x1="200" y1="85" x2="320" y2="85"/><line x1="200" y1="85" x2="200" y2="8"/>
+   <line x1="370" y1="85" x2="490" y2="85"/><line x1="370" y1="85" x2="370" y2="8"/>
+  </g>
+  <g font-size="10" fill="#6b7385" font-weight="700"><text x="146" y="99">T</text><text x="18" y="14">ρ</text><text x="316" y="99">T</text><text x="188" y="14">ρ</text><text x="486" y="99">T</text><text x="358" y="14">ρ</text></g>
+  <path d="M32 78 C60 78 70 74 80 64 L140 20" fill="none" stroke="#12264d" stroke-width="2.4"/>
+  <path d="M202 38 L310 30" fill="none" stroke="#0e8f7e" stroke-width="2.4"/>
+  <path d="M378 12 C392 50 410 68 440 74 C460 77 470 78 485 78" fill="none" stroke="#c53030" stroke-width="2.4"/>
+  <g font-size="10" font-weight="700" text-anchor="middle"><text x="90" y="110" fill="#12264d">(a) metal (copper)</text><text x="260" y="110" fill="#0e8f7e">(b) alloy (nichrome)</text><text x="430" y="110" fill="#c53030">(c) semiconductor</text></g>
+ </svg>
+ <figcaption>Fig 3.6 · How resistivity changes with temperature for three kinds of material</figcaption>
+</figure>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">4</span></div>
+</div>
+
+<!-- ===================== PAGE 5 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 3 · Current Electricity</span></div>
+<div class="edge"></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 3.2 <span>2 marks</span></div><div class="bd">
+ A wire has a resistance of 2.0 Ω at 25 °C and 2.4 Ω at 125 °C. Find $\alpha$, and the resistance at 75 °C.
+ <div class="sol">$\alpha=\dfrac{R_T-R_0}{R_0\,(T-T_0)}=\dfrac{2.4-2.0}{2.0\times100}=2.0\times10^{-3}$ °C⁻¹. &nbsp; At 75 °C: $R=2.0\,[1+(2.0\times10^{-3})(50)]=2.0\times1.1$<br>
+ <span class="ans">$\alpha=2.0\times10^{-3}$ °C⁻¹, &nbsp; $R_{75}=2.2$ Ω</span></div>
+</div></div>
+
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ When a copper wire is heated, its relaxation time:
+ <div class="mcq"><span>(a) increases</span><span>(b) decreases</span><span>(c) stays the same</span><span>(d) becomes zero</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (b). The ions vibrate more, so electrons collide more often.</div>
+</div>
+
+
+
+<h2><span class="sn">3.9</span>Electrical Energy and Power</h2>
+<p>When a charge $q$ moves through a potential drop $V$, it loses energy $qV$. In a resistor this energy becomes heat (<span class="k">Joule heating</span>). In time $t$ the charge is $It$, so the energy is $W=VIt$ and the power is:</p>
+<div class="fbox"><span class="lab">Power</span><span>$P=VI=I^2R=\dfrac{V^2}{R}$ &nbsp; (watt)</span></div>
+<p>The commercial unit of energy is the kilowatt hour: 1 kWh = 1000 W × 3600 s = 3.6 × 10⁶ J.</p>
+<h3>Power loss in transmission lines</h3>
+<p>A power station sends power $P$ at voltage $V$ through cables of resistance $R_c$. The current is $I=P/V$, so the power wasted as heat in the cables is $P_c=I^2R_c=\dfrac{P^2R_c}{V^2}$.</p>
+<div class="call tip"><span class="t">Board tip</span>1-mark "why": power is transmitted at <b>very high voltage</b> because the loss $P_c\propto1/V^2$. Doubling $V$ cuts the loss to one quarter.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 3.3 <span>2 marks</span></div><div class="bd">
+ A heater is rated 1000 W, 220 V. Find its resistance and the current it draws. What power does it give if the supply falls to 200 V? (Take $R$ as constant.)
+ <div class="sol">$R=\dfrac{V^2}{P}=\dfrac{220^2}{1000}=48.4$ Ω; &nbsp; $I=\dfrac PV=\dfrac{1000}{220}\approx4.5$ A; &nbsp; $P'=\dfrac{200^2}{48.4}=1000\left(\dfrac{200}{220}\right)^2$<br>
+ <span class="ans">$R=48.4$ Ω, $I\approx4.5$ A, $P'\approx826$ W</span></div>
+</div></div>
+
+<h2><span class="sn">3.10</span>Cells, emf and Internal Resistance</h2>
+<p>A cell keeps a steady potential difference between its terminals by chemical action. Its <span class="k">emf</span> $\varepsilon$ is the potential difference between the terminals when <span class="k">no current</span> is drawn. The electrolyte between the electrodes has its own resistance, the <span class="k">internal resistance</span> $r$.</p>
+<table>
+ <tr><th style="width:50%">emf $\varepsilon$</th><th>Terminal voltage $V$</th></tr>
+ <tr><td>P.d. between the terminals when no current is drawn</td><td>P.d. between the terminals while current flows</td></tr>
+ <tr><td>Set by the electrodes and electrolyte; fixed for a cell</td><td>Also depends on the current drawn: $V=\varepsilon-Ir$</td></tr>
+ <tr><td>The work done by the cell per unit charge it moves round the whole circuit</td><td>Less than $\varepsilon$ while discharging, more than $\varepsilon$ while charging</td></tr>
+</table>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">5</span></div>
+</div>
+
+<!-- ===================== PAGE 6 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 3 · Current Electricity</span></div>
+<div class="edge"></div>
+
+<div class="ex"><div class="hd">DERIVATION · TERMINAL VOLTAGE <span>2 marks</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>A cell ($\varepsilon$, $r$) is connected to an external resistor $R$. The total resistance in the circuit is $R+r$, so $I=\dfrac{\varepsilon}{R+r}$.</li>
+  <li><span class="mk">½</span>The terminal voltage is the drop across $R$: $V=IR$.</li>
+  <li><span class="mk">1</span>From step 1, $\varepsilon=IR+Ir$, so $V=\varepsilon-Ir$.</li>
+ </ol>
+ <figure style="text-align:center">
+ <svg width="225" height="100" viewBox="0 0 225 100">
+  <defs><marker id="c7t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="#0e8f7e"/></marker></defs>
+  <rect x="68" y="6" width="84" height="38" rx="4" fill="none" stroke="#c9d1e0" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M30 25 H82 M90 25 H106 M128 25 H195 V82 H128 M98 82 H30 Z" fill="none" stroke="#12264d" stroke-width="1.6"/>
+  <line x1="82" y1="12" x2="82" y2="38" stroke="#12264d" stroke-width="1.6"/><line x1="90" y1="18" x2="90" y2="32" stroke="#12264d" stroke-width="3.4"/>
+  <rect x="106" y="20" width="22" height="10" fill="#fff" stroke="#12264d" stroke-width="1.4"/>
+  <rect x="98" y="76" width="30" height="12" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/>
+  <text x="86" y="54" font-size="12" fill="#12264d" text-anchor="middle" font-family="KaTeX_Math" font-style="italic">ε</text>
+  <text x="117" y="54" font-size="12" fill="#12264d" text-anchor="middle" font-family="KaTeX_Math" font-style="italic">r</text>
+  <text x="113" y="100" font-size="12" fill="#12264d" text-anchor="middle" font-family="KaTeX_Math" font-style="italic">R</text>
+  <line x1="40" y1="38" x2="40" y2="70" stroke="#0e8f7e" stroke-width="2.2" marker-end="url(#c7t)"/><text x="46" y="60" font-size="11" fill="#0e8f7e" font-weight="800">I</text>
+  <text x="76" y="10" font-size="9" fill="#6b7385" font-weight="700">+</text><text x="94" y="14" font-size="10" fill="#6b7385" font-weight="700">−</text>
+ </svg>
+ <figcaption>Fig 3.7 · Cell (dashed box) driving current through $R$</figcaption>
+ </figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$V=\varepsilon-Ir$ &nbsp;(cell supplying current)</span></div>
+</div></div>
+
+
+
+<div class="fig">
+ <div style="flex:1">
+  <ul class="pts">
+   <li>Open circuit ($I=0$): $V=\varepsilon$. Terminal voltage is always less than emf <span class="k">while the cell supplies current</span>.</li>
+   <li>Short circuit ($R=0$): the largest current is $I_{\max}=\varepsilon/r$.</li>
+   <li>While a cell is being <span class="k">charged</span>, current enters its + terminal: $V=\varepsilon+Ir$.</li>
+   <li>A graph of $V$ against $I$ is a straight line: intercept $\varepsilon$, slope $-r$.</li>
+  </ul>
+ </div>
+ <figure>
+  <svg width="180" height="112" viewBox="0 0 180 112">
+   <defs><marker id="c8a" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#6b7385"/></marker></defs>
+   <g stroke="#6b7385" stroke-width="1.2" marker-end="url(#c8a)"><line x1="30" y1="90" x2="172" y2="90"/><line x1="30" y1="90" x2="30" y2="6"/></g>
+   <line x1="30" y1="22" x2="150" y2="90" stroke="#12264d" stroke-width="2.4"/>
+   <circle cx="30" cy="22" r="3" fill="#0e8f7e"/><circle cx="150" cy="90" r="3" fill="#c53030"/>
+   <text x="22" y="26" font-size="12" fill="#0e8f7e" text-anchor="end" font-family="KaTeX_Math" font-style="italic">ε</text>
+   <text x="150" y="106" font-size="10" fill="#c53030" text-anchor="middle" font-weight="700">ε/r</text>
+   <text x="100" y="48" font-size="10" fill="#12264d" font-weight="700">slope = −r</text>
+   <g font-size="10" fill="#6b7385" font-weight="700"><text x="168" y="104">I</text><text x="16" y="12">V</text></g>
+  </svg>
+  <figcaption>Fig 3.8 · V against I for a cell</figcaption>
+ </figure>
+</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 3.4 <span>2 marks</span></div><div class="bd">
+ A cell's terminal voltage is 1.4 V when it supplies 0.2 A, and 1.2 V when it supplies 0.6 A. Find its emf and internal resistance.
+ <div class="sol">$\varepsilon-0.2r=1.4$ and $\varepsilon-0.6r=1.2$. Subtracting: $0.4r=0.2\Rightarrow r=0.5$ Ω; then $\varepsilon=1.4+0.2(0.5)$ &nbsp; <span class="ans">$\varepsilon=1.5$ V, $r=0.5$ Ω</span></div>
+</div></div>
+
+<h2><span class="sn">3.11</span>Cells in Series and in Parallel</h2>
+<p>Cells are joined to get a larger emf (series) or a smaller internal resistance (parallel). In each case we replace the combination by <span class="k">one equivalent cell</span> ($\varepsilon_{eq}$, $r_{eq}$) with the same terminal voltage $V=\varepsilon_{eq}-Ir_{eq}$.</p>
+
+<div class="ex"><div class="hd">DERIVATION · CELLS IN SERIES <span>2 marks</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>The − terminal of cell 1 is joined to the + terminal of cell 2 at B. The same current $I$ flows through both.</li>
+  <li><span class="mk">½</span>$V_A-V_B=\varepsilon_1-Ir_1$ and $V_B-V_C=\varepsilon_2-Ir_2$.</li>
+  <li><span class="mk">½</span>Adding: $V_{AC}=(\varepsilon_1+\varepsilon_2)-I(r_1+r_2)$.</li>
+  <li><span class="mk">½</span>Compare with $V_{AC}=\varepsilon_{eq}-Ir_{eq}$.</li>
+ </ol>
+ <figure style="text-align:center">
+ <svg width="225" height="78" viewBox="0 0 225 78">
+  <defs><marker id="c9t" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#0e8f7e"/></marker></defs>
+  <path d="M12 34 H45 M51 34 H62 M82 34 H134 M140 34 H151 M171 34 H213" stroke="#12264d" stroke-width="1.6"/>
+  <line x1="45" y1="22" x2="45" y2="46" stroke="#12264d" stroke-width="1.6"/><line x1="51" y1="28" x2="51" y2="40" stroke="#12264d" stroke-width="3.4"/>
+  <line x1="134" y1="22" x2="134" y2="46" stroke="#12264d" stroke-width="1.6"/><line x1="140" y1="28" x2="140" y2="40" stroke="#12264d" stroke-width="3.4"/>
+  <rect x="62" y="29" width="20" height="10" fill="#fff" stroke="#12264d" stroke-width="1.4"/><rect x="151" y="29" width="20" height="10" fill="#fff" stroke="#12264d" stroke-width="1.4"/>
+  <g fill="#12264d"><circle cx="12" cy="34" r="3"/><circle cx="108" cy="34" r="3"/><circle cx="213" cy="34" r="3"/></g>
+  <g font-size="11" fill="#12264d" font-weight="800" text-anchor="middle"><text x="12" y="24">A</text><text x="108" y="24">B</text><text x="213" y="24">C</text></g>
+  <g font-size="11" fill="#6b7385" text-anchor="middle" font-family="KaTeX_Math" font-style="italic"><text x="48" y="15">ε₁</text><text x="72" y="58">r₁</text><text x="137" y="15">ε₂</text><text x="161" y="58">r₂</text></g>
+  <line x1="130" y1="68" x2="90" y2="68" stroke="#0e8f7e" stroke-width="2.4" marker-end="url(#c9t)"/><text x="138" y="72" font-size="11" fill="#0e8f7e" font-weight="800">I</text>
+ </svg>
+ <figcaption>Fig 3.9 · Two cells in series</figcaption>
+ </figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\varepsilon_{eq}=\varepsilon_1+\varepsilon_2,\quad r_{eq}=r_1+r_2$</span></div>
+</div></div>
+<p>If cell 2 is turned round so that its emf opposes cell 1 (− joined to −), $\varepsilon_{eq}=\varepsilon_1-\varepsilon_2$ but $r_{eq}$ is still $r_1+r_2$. For $n$ identical cells in series: $\varepsilon_{eq}=n\varepsilon$, $r_{eq}=nr$.</p>
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ A cell of emf 2 V and internal resistance 0.1 Ω is short-circuited by a thick copper wire. The terminal voltage is:
+ <div class="mcq"><span>(a) 2 V</span><span>(b) 0 V</span><span>(c) 1 V</span><span>(d) 20 V</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (b). $I=\varepsilon/r=20$ A, so $V=\varepsilon-Ir=2-20(0.1)=0$.</div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">6</span></div>
+</div>
+
+<!-- ===================== PAGE 7 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 3 · Current Electricity</span></div>
+<div class="edge"></div>
+
+<div class="ex"><div class="hd">DERIVATION · CELLS IN PARALLEL <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>Both + terminals are joined at B₁ and both − terminals at B₂. The current splits: $I=I_1+I_2$.</li>
+  <li><span class="mk">1</span>Both cells have the same terminal voltage $V$: $V=\varepsilon_1-I_1r_1$ and $V=\varepsilon_2-I_2r_2$, so $I_1=\dfrac{\varepsilon_1-V}{r_1}$, $I_2=\dfrac{\varepsilon_2-V}{r_2}$.</li>
+  <li><span class="mk">½</span>Adding: $I=\dfrac{\varepsilon_1}{r_1}+\dfrac{\varepsilon_2}{r_2}-V\left(\dfrac1{r_1}+\dfrac1{r_2}\right)$.</li>
+  <li><span class="mk">1</span>Solving for $V$: $V=\dfrac{\varepsilon_1r_2+\varepsilon_2r_1}{r_1+r_2}-I\,\dfrac{r_1r_2}{r_1+r_2}$. Compare with $V=\varepsilon_{eq}-Ir_{eq}$.</li>
+ </ol>
+ <figure style="text-align:center">
+ <svg width="225" height="118" viewBox="0 0 225 118">
+  <defs><marker id="c10t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="#0e8f7e"/></marker></defs>
+  <path d="M5 55 H35 M35 55 V18 H95 M101 18 H118 M138 18 H190 V55 M35 55 V92 H95 M101 92 H118 M138 92 H190 V55 M190 55 H220" fill="none" stroke="#12264d" stroke-width="1.6"/>
+  <line x1="95" y1="6" x2="95" y2="30" stroke="#12264d" stroke-width="1.6"/><line x1="101" y1="12" x2="101" y2="24" stroke="#12264d" stroke-width="3.4"/>
+  <line x1="95" y1="80" x2="95" y2="104" stroke="#12264d" stroke-width="1.6"/><line x1="101" y1="86" x2="101" y2="98" stroke="#12264d" stroke-width="3.4"/>
+  <rect x="118" y="13" width="20" height="10" fill="#fff" stroke="#12264d" stroke-width="1.4"/><rect x="118" y="87" width="20" height="10" fill="#fff" stroke="#12264d" stroke-width="1.4"/>
+  <g fill="#12264d"><circle cx="35" cy="55" r="3"/><circle cx="190" cy="55" r="3"/></g>
+  <g font-size="10" fill="#12264d" font-weight="800"><text x="40" y="52">B₁</text><text x="170" y="52">B₂</text></g>
+  <g font-size="11" fill="#6b7385" font-family="KaTeX_Math" font-style="italic"><text x="78" y="12">ε₁</text><text x="144" y="12">r₁</text><text x="78" y="114">ε₂</text><text x="144" y="114">r₂</text></g>
+  <g stroke="#0e8f7e" stroke-width="2.2" marker-end="url(#c10t)"><line x1="78" y1="18" x2="56" y2="18"/><line x1="78" y1="92" x2="56" y2="92"/><line x1="30" y1="65" x2="8" y2="65"/><line x1="220" y1="65" x2="198" y2="65"/></g>
+  <g font-size="10" fill="#0e8f7e" font-weight="800"><text x="58" y="32">I₁</text><text x="58" y="86">I₂</text><text x="12" y="78">I</text><text x="206" y="78">I</text></g>
+ </svg>
+ <figcaption>Fig 3.10 · Two cells in parallel</figcaption>
+ </figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\varepsilon_{eq}=\dfrac{\varepsilon_1r_2+\varepsilon_2r_1}{r_1+r_2},\quad r_{eq}=\dfrac{r_1r_2}{r_1+r_2}$</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>Figure with $I=I_1+I_2$ (½) · both terminal-voltage equations (1) · adding the currents (½) · final $\varepsilon_{eq}$ and $r_{eq}$ (1). In the form $\dfrac{\varepsilon_{eq}}{r_{eq}}=\dfrac{\varepsilon_1}{r_1}+\dfrac{\varepsilon_2}{r_2}$ and $\dfrac1{r_{eq}}=\dfrac1{r_1}+\dfrac1{r_2}$ the answer gets full marks too.</div>
+<div class="call warn"><span class="t">Common mistake</span>Writing $\varepsilon_{eq}=\varepsilon_1+\varepsilon_2$ for parallel cells. In parallel, two identical cells give the <b>same</b> emf $\varepsilon$, with half the internal resistance.</div>
+
+<h2><span class="sn">3.12</span>Kirchhoff's Rules</h2>
+<p>For circuits that cannot be reduced to one loop, we use two rules. Mark a current (with an assumed direction) in every branch first.</p>
+<div class="fig">
+ <div style="flex:1">
+ <ul class="pts">
+ <li><span class="k">Junction rule:</span> at any junction, the sum of currents entering equals the sum leaving, $\sum I=0$. It follows from <span class="k">conservation of charge</span>.</li>
+ <li><span class="k">Loop rule:</span> around any closed loop, the algebraic sum of the emfs and the potential changes across resistors is zero, $\sum\varepsilon-\sum IR=0$. It follows from <span class="k">conservation of energy</span>.</li>
+ <li><span class="k">Signs while going round a loop:</span> across a resistor in the direction of the current, $-IR$ (against it, $+IR$). Across a cell from − to +, $+\varepsilon$ (from + to −, $-\varepsilon$).</li>
+</ul>
+ </div>
+ <figure>
+  <svg width="190" height="104" viewBox="0 0 190 104">
+   <defs><marker id="c11t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="#0e8f7e"/></marker><marker id="c11o" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="#b7791f"/></marker></defs>
+   <path d="M8 26 H55 M95 26 H130 M8 76 H62 M70 76 H130" stroke="#12264d" stroke-width="1.6"/>
+   <rect x="55" y="21" width="40" height="10" fill="#fff" stroke="#12264d" stroke-width="1.4"/>
+   <line x1="62" y1="68" x2="62" y2="84" stroke="#12264d" stroke-width="3.4"/><line x1="70" y1="62" x2="70" y2="90" stroke="#12264d" stroke-width="1.6"/>
+   <text x="58" y="60" font-size="10" fill="#6b7385" font-weight="700" text-anchor="middle">−</text><text x="76" y="60" font-size="10" fill="#6b7385" font-weight="700">+</text>
+   <line x1="60" y1="10" x2="90" y2="10" stroke="#0e8f7e" stroke-width="2.2" marker-end="url(#c11t)"/><text x="96" y="14" font-size="10" fill="#0e8f7e" font-weight="800">I</text>
+   <g stroke="#b7791f" stroke-width="2" stroke-dasharray="4 2" marker-end="url(#c11o)"><line x1="50" y1="44" x2="100" y2="44"/><line x1="44" y1="98" x2="94" y2="98"/></g>
+   <g font-size="12" font-weight="800" fill="#12264d"><text x="140" y="31">−IR</text><text x="140" y="81">+ε</text></g>
+  </svg>
+  <figcaption>Fig 3.11 · Signs when going round a loop (dashed arrow)</figcaption>
+ </figure>
+</div>
+<div class="card" style="margin-top:2.4mm"><h4>Method · solving a network</h4><ol>
+ <li>Draw an arrow for the current in every branch. Use the junction rule at once, so there are as few unknowns as possible.</li>
+ <li>Choose one loop for each unknown left. Go round each loop in one direction and apply the sign rules.</li>
+ <li>Solve the equations. A <b>negative</b> answer only means the current flows opposite to your arrow: keep the sign and say so.</li>
+ <li>Check: put the answers into a loop you did not use.</li></ol></div>
+<div class="call tip"><span class="t">Board tip</span>A circuit with $n$ junctions gives only $n-1$ independent junction equations. The last one follows from the others, so it adds nothing new.</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">7</span></div>
+</div>
+
+<!-- ===================== PAGE 8 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 3 · Current Electricity</span></div>
+<div class="edge"></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 3.5 <span>3 marks</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <div>In the circuit, find the current in each branch. The cells have no internal resistance.
+ <div class="sol">Junction A: $I_3=I_1+I_2$.<br>
+ Left loop: $8-2I_1-4I_3=0\Rightarrow3I_1+2I_2=4$.<br>
+ Right loop: $4-4I_2-4I_3=0\Rightarrow I_1+2I_2=1$.<br>
+ Subtracting: $2I_1=3$, so $I_1=1.5$ A, $I_2=-0.25$ A, $I_3=1.25$ A.<br>
+ <span class="ans">$I_1=1.5$ A, $I_3=1.25$ A; 0.25 A flows <b>down</b> through the 4 V cell</span><br>
+ <span style="font-size:8.4pt;color:var(--muted)">Check: $V_{AB}=4I_3=5$ V. This is more than 4 V, so the 4 V cell is being charged.</span></div></div>
+ <figure style="text-align:center">
+ <svg width="225" height="132" viewBox="0 0 225 132">
+  <defs><marker id="c12t" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" refX="6" refY="4" orient="auto"><path d="M0 0 L9 4 L0 8 Z" fill="#0e8f7e"/></marker></defs>
+  <path d="M30 20 H195 M30 115 H195 M30 20 V47 M30 53 V66 M30 98 V115 M112 20 V52 M112 84 V115 M195 20 V47 M195 53 V66 M195 98 V115" fill="none" stroke="#12264d" stroke-width="1.6"/>
+  <line x1="18" y1="47" x2="42" y2="47" stroke="#12264d" stroke-width="1.6"/><line x1="24" y1="53" x2="36" y2="53" stroke="#12264d" stroke-width="3.4"/>
+  <line x1="183" y1="47" x2="207" y2="47" stroke="#12264d" stroke-width="1.6"/><line x1="189" y1="53" x2="201" y2="53" stroke="#12264d" stroke-width="3.4"/>
+  <rect x="25" y="66" width="10" height="32" fill="#fff" stroke="#12264d" stroke-width="1.4"/><rect x="107" y="52" width="10" height="32" fill="#eef3fb" stroke="#12264d" stroke-width="1.4"/><rect x="190" y="66" width="10" height="32" fill="#fff" stroke="#12264d" stroke-width="1.4"/>
+  <g font-size="10" fill="#12264d" font-weight="700"><text x="0" y="40">8 V</text><text x="2" y="86">2 Ω</text><text x="122" y="72">4 Ω</text><text x="206" y="86">4 Ω</text><text x="206" y="40">4 V</text></g>
+  <g fill="#12264d"><circle cx="112" cy="20" r="3"/><circle cx="112" cy="115" r="3"/></g>
+  <g font-size="10" fill="#12264d" font-weight="800"><text x="108" y="13">A</text><text x="108" y="129">B</text></g>
+  <g stroke="#0e8f7e" stroke-width="2.2" marker-end="url(#c12t)"><line x1="52" y1="20" x2="80" y2="20"/><line x1="172" y1="20" x2="144" y2="20"/><line x1="100" y1="88" x2="100" y2="108"/></g>
+  <g font-size="10" fill="#0e8f7e" font-weight="800"><text x="60" y="33">I₁</text><text x="150" y="33">I₂</text><text x="86" y="104">I₃</text></g>
+ </svg>
+ <figcaption>Fig 3.12 · Two-loop circuit</figcaption>
+ </figure>
+ </div>
+</div></div>
+
+<h2><span class="sn">3.13</span>Wheatstone Bridge</h2>
+<p>Four resistors P, Q, R, S form a loop ABCD. A cell is connected across A and C, and a galvanometer G across B and D. The bridge is <span class="k">balanced</span> when no current flows through G. It is used to find an unknown resistance: P, Q and R are known and adjusted until G reads zero.</p>
+<div class="ex"><div class="hd">DERIVATION · BALANCE CONDITION <span>3 marks · most asked</span></div><div class="bd">
+ <div class="split" style="grid-template-columns:1fr 225px;gap:4mm">
+ <ol class="steps">
+  <li><span class="mk">½</span>At balance $I_g=0$. By the junction rule at B and D, the current $I_1$ in P also flows through Q, and $I_2$ in R also flows through S.</li>
+  <li><span class="mk">1</span>Loop ABDA (no drop across G): $-I_1P+I_2R=0\Rightarrow I_1P=I_2R$.</li>
+  <li><span class="mk">1</span>Loop BCDB: $-I_1Q+I_2S=0\Rightarrow I_1Q=I_2S$.</li>
+  <li><span class="mk">½</span>Dividing the two equations gives the balance condition.</li>
+ </ol>
+ <figure style="text-align:center">
+ <svg width="225" height="150" viewBox="0 0 225 150">
+  <path d="M30 70 L112 20 L195 70 L112 120 Z M112 20 V60 M112 80 V120 M30 70 V140 H107 M113 140 H195 V70" fill="none" stroke="#12264d" stroke-width="1.6"/>
+  <line x1="107" y1="130" x2="107" y2="150" stroke="#12264d" stroke-width="1.6"/><line x1="113" y1="134" x2="113" y2="146" stroke="#12264d" stroke-width="3.4"/>
+  <g fill="#fff" stroke="#12264d" stroke-width="1.4">
+   <rect x="-13" y="-5" width="26" height="10" transform="translate(71 45) rotate(-31.4)"/><rect x="-13" y="-5" width="26" height="10" transform="translate(153.5 45) rotate(31.4)"/>
+   <rect x="-13" y="-5" width="26" height="10" transform="translate(71 95) rotate(31.4)"/><rect x="-13" y="-5" width="26" height="10" transform="translate(153.5 95) rotate(-31.4)"/>
+  </g>
+  <circle cx="112" cy="70" r="10" fill="#e6f5f2" stroke="#0e8f7e" stroke-width="1.6"/><text x="112" y="74" font-size="11" fill="#0e8f7e" font-weight="800" text-anchor="middle">G</text>
+  <g font-size="11" fill="#12264d" font-weight="800" text-anchor="middle"><text x="18" y="74">A</text><text x="112" y="13">B</text><text x="207" y="74">C</text><text x="128" y="128">D</text></g>
+  <g font-size="12" fill="#6b7385" font-family="KaTeX_Math" font-style="italic" text-anchor="middle"><text x="58" y="34">P</text><text x="168" y="34">Q</text><text x="58" y="116">R</text><text x="168" y="116">S</text></g>
+  <g font-size="9" fill="#0e8f7e" font-weight="800"><text x="78" y="64">I₁</text><text x="78" y="86">I₂</text></g>
+ </svg>
+ <figcaption>Fig 3.13 · Wheatstone bridge</figcaption>
+ </figure>
+ </div>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\dfrac PQ=\dfrac RS$ &nbsp;(no current through G)</span></div>
+</div></div>
+<div class="call exam"><span class="t">How marks are given</span>Bridge with $I_1$, $I_2$ and $I_g=0$ (½) · loop ABDA (1) · loop BCDB (1) · ratio (½). Writing the loops without first saying $I_g=0$ costs the first ½.</div>
+<div class="call tip"><span class="t">Board tip</span>At balance, the G branch can be removed: the bridge is just $(P+Q)$ in parallel with $(R+S)$. Reminder: in series $R_{eq}=R_1+R_2$; in parallel $R_{eq}=\dfrac{R_1R_2}{R_1+R_2}$.</div>
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ In a balanced Wheatstone bridge, the cell and the galvanometer are interchanged. The bridge now:
+ <div class="mcq"><span>(a) stays balanced</span><span>(b) becomes unbalanced</span><span>(c) balances only if P = Q</span><span>(d) shows twice the current</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (a). The new condition $P/R=Q/S$ is the same as $P/Q=R/S$.</div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">8</span></div>
+</div>
+
+<!-- ===================== PAGE 9 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 3 · Current Electricity</span></div>
+<div class="edge"></div>
+
+<div class="sec-banner">CHAPTER SUMMARY <span>Read this the night before the exam</span></div>
+<table class="sum">
+ <tr><th style="width:30%">Result</th><th>Formula</th><th style="width:34%">Remember</th></tr>
+ <tr><td>Current</td><td>$I=\dfrac{dq}{dt}$</td><td>Scalar; 1 A = 1 C/s</td></tr>
+ <tr><td>Current density</td><td>$j=\dfrac IA=nev_d,\ \vec j=\sigma\vec E$</td><td>Vector, along $\vec E$</td></tr>
+ <tr><td>Ohm's law; resistance</td><td>$V=IR,\ R=\rho\dfrac lA$</td><td>Stretch $n$ times: $R\to n^2R$</td></tr>
+ <tr><td>Drift velocity</td><td>$\vec v_d=-\dfrac{e\tau}{m}\vec E$</td><td>Opposite to $\vec E$; about $10^{-4}$ m/s</td></tr>
+ <tr><td>Current and drift</td><td>$I=neAv_d$</td><td>Most asked derivation</td></tr>
+ <tr><td>Mobility</td><td>$\mu=\dfrac{v_d}{E}=\dfrac{e\tau}{m}$</td><td>Unit m² V⁻¹ s⁻¹</td></tr>
+ <tr><td>Resistivity</td><td>$\rho=\dfrac{m}{ne^2\tau},\ \sigma=\dfrac1\rho$</td><td>Depends on $n$ and $\tau$</td></tr>
+ <tr><td>Temperature</td><td>$\rho_T=\rho_0[1+\alpha(T-T_0)]$</td><td>$\alpha\gt0$ metals, $\alpha\lt0$ semiconductors</td></tr>
+ <tr><td>Power</td><td>$P=VI=I^2R=\dfrac{V^2}{R}$</td><td>1 kWh = 3.6 × 10⁶ J</td></tr>
+ <tr><td>Transmission loss</td><td>$P_c=\dfrac{P^2R_c}{V^2}$</td><td>High $V$, low loss</td></tr>
+ <tr><td>Terminal voltage</td><td>$V=\varepsilon-Ir$ (charging: $\varepsilon+Ir$)</td><td>$I=\dfrac{\varepsilon}{R+r}$, $I_{\max}=\dfrac{\varepsilon}{r}$</td></tr>
+ <tr><td>Cells in series</td><td>$\varepsilon_{eq}=\varepsilon_1+\varepsilon_2,\ r_{eq}=r_1+r_2$</td><td>Reversed cell: $\varepsilon_1-\varepsilon_2$</td></tr>
+ <tr><td>Cells in parallel</td><td>$\varepsilon_{eq}=\dfrac{\varepsilon_1r_2+\varepsilon_2r_1}{r_1+r_2},\ r_{eq}=\dfrac{r_1r_2}{r_1+r_2}$</td><td>Identical cells: emf stays $\varepsilon$</td></tr>
+ <tr><td>Kirchhoff's rules</td><td>$\sum I=0;\ \sum\varepsilon-\sum IR=0$</td><td>Charge; energy conservation</td></tr>
+ <tr><td>Wheatstone bridge</td><td>$\dfrac PQ=\dfrac RS$</td><td>Balanced: $I_g=0$</td></tr>
+</table>
+
+<div class="sec-banner" style="margin-top:4mm">BOARD QUESTIONS <span>Solved the way examiners mark them</span></div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>Define drift velocity. Derive the relation between the current in a conductor and the drift velocity of its electrons. Define mobility.
+ <div class="sol"><ol class="steps">
+  <li>Drift velocity: the average velocity with which free electrons move opposite to an applied field. <span class="mk">½</span></li>
+  <li>Electrons in a length $v_d\Delta t$ of the wire (volume $Av_d\Delta t$) cross area $A$ in time $\Delta t$; charge crossing $=neAv_d\Delta t$. <span class="mk">1</span></li>
+  <li>$I=\dfrac{\Delta q}{\Delta t}=neAv_d$. <span class="mk">½</span></li>
+  <li>Mobility: drift speed per unit field, $\mu=\dfrac{v_d}{E}=\dfrac{e\tau}{m}$; unit m² V⁻¹ s⁻¹. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 2 MARKS</span>The resistivity of copper rises with temperature, but that of silicon falls. Explain why.
+ <div class="sol"><ol class="steps">
+  <li>$\rho=\dfrac{m}{ne^2\tau}$. In copper, $n$ is nearly fixed; hotter ions vibrate more, so $\tau$ falls and $\rho$ rises. <span class="mk">1</span></li>
+  <li>In silicon, $n$ rises sharply with temperature. This outweighs the fall in $\tau$, so $\rho$ falls. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">9</span></div>
+</div>
+
+<!-- ===================== PAGE 10 ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 3 · Current Electricity</span></div>
+<div class="edge"></div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>Cells of 6 V (1 Ω) and 3 V (1 Ω) are joined in parallel, + to +, across a 4 Ω resistor. Find the current in the resistor, the terminal voltage and the current in each cell.
+ <div class="sol"><ol class="steps">
+  <li>$\varepsilon_{eq}=\dfrac{6(1)+3(1)}{1+1}=4.5$ V, $r_{eq}=\dfrac{1\times1}{1+1}=0.5$ Ω. <span class="mk">1</span></li>
+  <li>$I=\dfrac{\varepsilon_{eq}}{R+r_{eq}}=\dfrac{4.5}{4.5}=1$ A; terminal voltage $V=IR=4$ V. <span class="mk">1</span></li>
+  <li>$I_1=\dfrac{6-4}{1}=2$ A, $I_2=\dfrac{3-4}{1}=-1$ A: the 3 V cell is being <b>charged</b> ($2-1=1$ A ✓). <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="sec-banner" style="margin-top:4mm">PRACTICE SHEET <span>Try first · answers at the bottom</span></div>
+<ol class="prac">
+ <li><span class="m">1 mark</span>Write the SI unit of mobility.</li>
+ <li><span class="m">1 mark</span>A wire is stretched to twice its length. How does its resistivity change?</li>
+ <li><span class="m">1 mark</span>For a cell, what do the intercept and the slope of its $V$–$I$ graph give?</li>
+ <li><span class="m">1 mark</span>Kirchhoff's junction rule follows from the conservation of which quantity?</li>
+ <li><span class="m">2 marks</span>Wires A and B (same material, same current): B has twice A's length and diameter. Find $v_A/v_B$.</li>
+ <li><span class="m">2 marks</span>A 3 Ω wire is stretched uniformly to three times its length. Find its new resistance.</li>
+ <li><span class="m">2 marks</span>A wire is 5.0 Ω at 20 °C and $\alpha=4.0\times10^{-3}$ °C⁻¹. At what temperature is it 5.6 Ω?</li>
+ <li><span class="m">2 marks</span>A cell (2.0 V, 0.5 Ω) is connected to a 3.5 Ω resistor. Find the current and terminal voltage.</li>
+ <li><span class="m">3 marks</span>Two cells (1.5 V, 0.5 Ω each) drive a 2 Ω resistor. Find the current with the cells (a) in series, (b) in parallel.</li>
+ <li><span class="m">3 marks</span>Bulbs of 100 W and 60 W (both 220 V) are joined in series across 220 V. Find each bulb's power. Which is brighter?</li>
+ <li><span class="m">3 marks</span>Copper wire: 1.0 mm², 1.7 A, $n=8.5\times10^{28}$ m⁻³, $\rho=1.7\times10^{-8}$ Ω m. Find $v_d$, the field $E$ and the mobility.</li>
+ <li><span class="m">5 marks</span>(a) Derive the balance condition of a Wheatstone bridge using Kirchhoff's rules. (b) For P&nbsp;=&nbsp;4&nbsp;Ω, Q&nbsp;=&nbsp;8&nbsp;Ω, R&nbsp;=&nbsp;6&nbsp;Ω, find S for balance and the current from an ideal 12 V cell across A and C.</li>
+</ol>
+
+
+
+<div class="sec-banner" style="background:var(--navy);margin-top:4mm">ANSWER KEY <span>Check your working, not only the number</span></div>
+<div class="key">
+ <p><b>1.</b> m² V⁻¹ s⁻¹</p>
+ <p><b>2.</b> No change: resistivity depends only on the material and temperature.</p>
+ <p><b>3.</b> $V$-intercept $=\varepsilon$ (emf); slope $=-r$ (internal resistance).</p>
+ <p><b>4.</b> Conservation of charge.</p>
+ <p><b>5.</b> $v_d=I/(neA)\propto1/d^2$; length does not matter. $v_A/v_B=(2d)^2/d^2=4$</p>
+ <p><b>6.</b> $R'=n^2R=9\times3=27$ Ω</p>
+ <p><b>7.</b> $5.6=5.0\,(1+4.0\times10^{-3}\,\Delta T)$, so $\Delta T=0.6/0.02=30$ °C and $T=50$ °C</p>
+ <p><b>8.</b> $I=2.0/(3.5+0.5)=0.5$ A; $V=IR=0.5\times3.5=1.75$ V</p>
+ <p><b>9.</b> (a) $\varepsilon_{eq}=3$ V, $r_{eq}=1$ Ω: $I=3/(1+2)=1$ A. (b) $\varepsilon_{eq}=1.5$ V, $r_{eq}=0.25$ Ω: $I=1.5/2.25\approx0.67$ A</p>
+ <p><b>10.</b> $R_1=220^2/100=484$ Ω, $R_2=220^2/60\approx807$ Ω; $I=220/1291\approx0.170$ A. $P_1=I^2R_1\approx14$ W, $P_2=I^2R_2\approx23$ W. The <b>60 W</b> bulb is brighter (larger $R$, same $I$).</p>
+ <p><b>11.</b> $v_d=1.7/[(8.5\times10^{28})(1.6\times10^{-19})(10^{-6})]=1.25\times10^{-4}$ m/s. $E=\rho I/A=(1.7\times10^{-8})(1.7\times10^{6})\approx2.9\times10^{-2}$ V/m. $\mu=v_d/E\approx4.3\times10^{-3}$ m² V⁻¹ s⁻¹</p>
+ <p><b>12.</b> (a) As in 3.13: $I_g=0$; loops ABDA and BCDB give $I_1P=I_2R$ and $I_1Q=I_2S$; divide. (b) $S=QR/P=(8\times6)/4=12$ Ω. $(P+Q)=12$ Ω in parallel with $(R+S)=18$ Ω: $R_{eq}=216/30=7.2$ Ω, so $I=12/7.2\approx1.67$ A</p>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">10</span></div>
+</div>
+
+<script>
+renderMathInElement(document.body, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body></html>
