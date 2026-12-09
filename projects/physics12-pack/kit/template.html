@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script><script src="katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="pack.css">
+</head><body>
+<!--
+  TEMPLATE: end-of-chapter pages (summary, board questions, practice sheet, answer key).
+  The chapter opener + notes pages are in sample.html. Copy both into chNN.html.
+  Every .pg is one A4 page. Run:  python3 mk.py chNN.html final/chNN.pdf
+  Each page's spare px must be >= 0 (negative = overflow; fix before delivering).
+-->
+
+<!-- ===================== SUMMARY + BOARD QUESTIONS ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 1 · Electric Charges and Fields</span></div>
+<div class="edge"></div>
+
+<div class="sec-banner">CHAPTER SUMMARY <span>Read this the night before the exam</span></div>
+<table class="sum">
+ <tr><th style="width:34%">Result</th><th>Formula</th><th style="width:30%">Remember</th></tr>
+ <tr><td>Coulomb's law</td><td>$F=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q_1q_2}{r^2}$</td><td>In a medium, divide by $K$</td></tr>
+ <tr><td>Dipole, axial line</td><td>$E=\dfrac{1}{4\pi\varepsilon_0}\dfrac{2p}{r^3}$</td><td>Along $\vec p$</td></tr>
+ <tr><td>Dipole, equatorial line</td><td>$E=\dfrac{1}{4\pi\varepsilon_0}\dfrac{p}{r^3}$</td><td>Opposite to $\vec p$</td></tr>
+ <tr><td>Torque on a dipole</td><td>$\vec\tau=\vec p\times\vec E,\ \tau=pE\sin\theta$</td><td>Net force zero in uniform $\vec E$</td></tr>
+ <tr><td>Gauss's law</td><td>$\phi=\oint\vec E\cdot d\vec A=\dfrac{q_{\text{enc}}}{\varepsilon_0}$</td><td>Only enclosed charge counts</td></tr>
+ <tr><td>Infinite line charge</td><td>$E=\dfrac{\lambda}{2\pi\varepsilon_0 r}$</td><td>$E\propto 1/r$</td></tr>
+ <tr><td>Infinite plane sheet</td><td>$E=\dfrac{\sigma}{2\varepsilon_0}$</td><td>Independent of distance</td></tr>
+ <tr><td>Thin spherical shell</td><td>$E=\dfrac{1}{4\pi\varepsilon_0}\dfrac{q}{r^2}$ outside, $0$ inside</td><td>Outside acts like a point charge</td></tr>
+</table>
+
+<div class="sec-banner" style="margin-top:4mm">BOARD QUESTIONS <span>Solved the way examiners mark them</span></div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 2 MARKS</span>Derive the expression for the torque on an electric dipole placed in a uniform electric field.
+ <div class="sol"><ol class="steps">
+  <li>Forces $+q\vec E$ and $-q\vec E$ are equal and opposite, so the net force is zero. <span class="mk">½</span></li>
+  <li>They act at different points, so they form a couple. Perpendicular distance between them $=2a\sin\theta$. <span class="mk">½</span></li>
+  <li>$\tau=qE\,(2a\sin\theta)=pE\sin\theta$, i.e. $\vec\tau=\vec p\times\vec E$. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>Using Gauss's law, find the electric field due to an infinitely long straight wire with uniform linear charge density $\lambda$.
+ <div class="sol"><ol class="steps">
+  <li>Choose a cylindrical Gaussian surface of radius $r$ and length $l$, coaxial with the wire (draw it). <span class="mk">½</span></li>
+  <li>$\vec E$ is radial, so the flat end faces give zero flux; curved surface flux $=E\,(2\pi r l)$. <span class="mk">1</span></li>
+  <li>Charge enclosed $=\lambda l$. By Gauss's law $E\,(2\pi r l)=\dfrac{\lambda l}{\varepsilon_0}$. <span class="mk">1</span></li>
+  <li>$E=\dfrac{\lambda}{2\pi\varepsilon_0 r}$, directed radially outward for $\lambda>0$. <span class="mk">½</span></li>
+ </ol></div>
+</div>
+
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">7</span></div>
+</div>
+
+<!-- ===================== PRACTICE SHEET + ANSWER KEY ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Physics · Class 12</b> · Complete Board Pack</span><span>Chapter 1 · Electric Charges and Fields</span></div>
+<div class="edge"></div>
+
+<div class="sec-banner">PRACTICE SHEET <span>Try first · answers at the bottom</span></div>
+<ol class="prac">
+ <li><span class="m">1 mark</span>Charges $+3\ \mu$C and $-3\ \mu$C are 2 cm apart. Find the dipole moment.</li>
+ <li><span class="m">1 mark</span>What is the net electric flux through a closed surface that encloses an electric dipole?</li>
+ <li><span class="m">2 marks</span>An infinite line charge has $\lambda=2\ \mu$C/m. Find the field 5 cm from it.</li>
+ <li><span class="m">2 marks</span>A charge of 8.85 nC sits at the centre of a cube. Find the flux through the whole cube and through one face.</li>
+ <li><span class="m">3 marks</span>A dipole with $p=4\times10^{-9}$ C m makes 30° with a uniform field of $5\times10^4$ N/C. Find the torque, and the angle at which the torque is maximum.</li>
+</ol>
+
+<div class="sec-banner" style="background:var(--navy);margin-top:4mm">ANSWER KEY <span>Check your working, not only the number</span></div>
+<div class="key">
+ <p><b>1.</b> $p=q(2a)=3\times10^{-6}\times0.02=6\times10^{-8}$ C m</p>
+ <p><b>2.</b> Zero, since the net enclosed charge is $+q-q=0$.</p>
+ <p><b>3.</b> $E=\dfrac{2k\lambda}{r}=\dfrac{2(9\times10^9)(2\times10^{-6})}{0.05}=7.2\times10^5$ N/C</p>
+ <p><b>4.</b> $\phi=\dfrac{q}{\varepsilon_0}\approx1.0\times10^3$ N m²/C; one face $=\phi/6\approx1.7\times10^2$ N m²/C</p>
+ <p><b>5.</b> $\tau=pE\sin30^\circ=1\times10^{-4}$ N m; maximum at 90°.</p>
+</div>
+
+<div class="ft"><span>Momentix · Complete Board Pack · Physics</span><span class="pn">8</span></div>
+</div>
+
+<script>
+renderMathInElement(document.body, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body></html>
