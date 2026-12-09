@@ -1,0 +1,177 @@
+<!-- TITLE: Chapter 2 · Polynomials -->
+<div class="op">
+ <svg class="bg" width="300" height="200" viewBox="0 0 300 200"><g fill="none" stroke="#7fe0cf" stroke-width="2.4"><line x1="10" y1="120" x2="290" y2="120"/><line x1="150" y1="10" x2="150" y2="195"/><path d="M60 20 Q150 260 240 20"/></g></svg>
+ <div class="no">CHAPTER 02 · UNIT II ALGEBRA</div>
+ <h1>Polynomials</h1>
+ <div class="chips"><span class="chip hot">Unit II (Algebra) carries 20 marks</span><span class="chip">NCERT Ch 2</span><span class="chip">Board 2027 · Paper on 17 Feb</span></div>
+</div>
+
+<div class="grid2">
+ <div class="card"><h4>In this chapter</h4><ol>
+  <li>Degree and types of polynomials</li><li>Zeroes: algebra and graph</li><li>Number of zeroes from a graph</li><li>Zeroes and coefficients of a quadratic</li><li>Forming a quadratic from sum and product</li></ol></div>
+ <div class="card"><h4>Most asked in boards</h4><ul>
+  <li>Find the zeroes and verify the relationship: 3 marks</li><li>Form a quadratic with given sum and product</li><li>Number of zeroes from a graph (1-mark MCQ)</li><li>Values like $\alpha^2+\beta^2$, $\frac1\alpha+\frac1\beta$ without solving</li></ul></div>
+</div>
+<div class="call tip" style="margin-top:2mm"><span class="t">Syllabus note · 2026-27</span>The division algorithm for polynomials is deleted. Questions on zeroes and coefficients of quadratics are the core of this chapter.</div>
+
+<h2><span class="sn">2.1</span>Polynomials and their Zeroes</h2>
+<table>
+ <tr><th style="width:22%">Type</th><th>Degree</th><th>General form</th><th>Most zeroes</th></tr>
+ <tr><td><b>Linear</b></td><td>1</td><td>$ax+b$, $a\ne0$</td><td>1</td></tr>
+ <tr><td><b>Quadratic</b></td><td>2</td><td>$ax^2+bx+c$, $a\ne0$</td><td>2</td></tr>
+ <tr><td><b>Cubic</b></td><td>3</td><td>$ax^3+bx^2+cx+d$, $a\ne0$</td><td>3</td></tr>
+</table>
+<p>A number $k$ is a <span class="k">zero</span> of $p(x)$ if $p(k)=0$. On the graph of $y=p(x)$, the zeroes are the <span class="k">x-coordinates where the graph meets the x-axis</span>.</p>
+<figure style="text-align:center;margin:1mm 0">
+ <svg width="620" height="150" viewBox="0 0 620 150">
+  <g stroke="#9aa6bd" stroke-width="1.2"><line x1="10" y1="100" x2="190" y2="100"/><line x1="100" y1="10" x2="100" y2="145"/><line x1="220" y1="100" x2="400" y2="100"/><line x1="310" y1="10" x2="310" y2="145"/><line x1="430" y1="100" x2="610" y2="100"/><line x1="520" y1="10" x2="520" y2="145"/></g>
+  <path d="M30 15 Q100 175 170 15" fill="none" stroke="#0e8f7e" stroke-width="2.4"/>
+  <path d="M240 20 Q310 160 380 20" fill="none" stroke="#b7791f" stroke-width="2.4"/>
+  <path d="M440 20 Q520 140 600 20" fill="none" stroke="#c53030" stroke-width="2.4"/>
+  <g fill="#12264d"><circle cx="66" cy="100" r="4"/><circle cx="134" cy="100" r="4"/><circle cx="310" cy="90" r="4"/></g>
+  <g font-size="11" font-weight="700" text-anchor="middle"><text x="100" y="140" fill="#0e8f7e">2 zeroes</text><text x="310" y="140" fill="#b7791f">1 zero (touches)</text><text x="520" y="140" fill="#c53030">no zero</text></g>
+ </svg>
+ <figcaption>Fig 2.1 · A quadratic graph (parabola) meets the x-axis at 2, 1 or 0 points</figcaption>
+</figure>
+
+<!--PAGE-->
+<div class="card" style="margin-top:1mm"><h4>Quick check · 1 mark</h4>
+ The graph of $y=p(x)$ cuts the x-axis at three points and touches it at one more point. The number of zeroes of $p(x)$ is:
+ <div class="mcq"><span>(a) 2</span><span>(b) 3</span><span>(c) 4</span><span>(d) 1</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (c). Every point where the graph meets the x-axis (cutting or touching) gives a zero: 3 + 1 = 4.</div>
+</div>
+
+<h2><span class="sn">2.2</span>Zeroes and Coefficients of a Quadratic</h2>
+<p>If $\alpha$ and $\beta$ are the zeroes of $ax^2+bx+c$, then:</p>
+<div class="grid2" style="margin-top:1mm">
+ <div class="fbox" style="margin:0"><span class="lab">Sum</span><span>$\alpha+\beta=-\dfrac{b}{a}$</span></div>
+ <div class="fbox" style="margin:0"><span class="lab">Product</span><span>$\alpha\beta=\dfrac{c}{a}$</span></div>
+</div>
+<div class="fbox"><span class="lab">Quadratic from zeroes</span><span>$p(x)=k\,[\,x^2-(\alpha+\beta)\,x+\alpha\beta\,]$, &nbsp; $k\ne0$</span></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 2.1 <span>3 marks · most asked</span></div><div class="bd">
+ Find the zeroes of $x^2-2x-8$ and verify the relationship between the zeroes and the coefficients.
+ <div class="sol"><ol class="steps">
+  <li>Split the middle term: $x^2-4x+2x-8=(x-4)(x+2)$. <span class="mk">1</span></li>
+  <li>Zeroes: $x=4$ and $x=-2$. <span class="mk">½</span></li>
+  <li>Sum $=4+(-2)=2$ and $-\dfrac ba=-\dfrac{-2}{1}=2$ ✓ <span class="mk">½</span></li>
+  <li>Product $=4\times(-2)=-8$ and $\dfrac ca=\dfrac{-8}{1}=-8$ ✓ <span class="mk">1</span></li>
+ </ol><span class="ans">Zeroes 4 and −2; relationship verified</span></div>
+</div></div>
+
+<div class="call exam"><span class="t">How marks are given · find and verify</span>Factorising correctly (1) · both zeroes (½) · sum checked against $-b/a$ (½) · product checked against $c/a$ (1). Writing only the zeroes, without the two checks, gets 1½ out of 3.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 2.2 <span>2 marks</span></div><div class="bd">
+ Find a quadratic polynomial whose sum of zeroes is $-3$ and product of zeroes is $2$.
+ <div class="sol">$p(x)=k\,[x^2-(-3)x+2]=k\,(x^2+3x+2)$. Taking $k=1$: &nbsp;<span class="ans">$x^2+3x+2$</span></div>
+</div></div>
+
+<div class="call warn"><span class="t">Common mistake</span>Writing $x^2+(\alpha+\beta)x+\alpha\beta$. The sign of the middle term is <b>minus</b> the sum. Check: with sum $-3$, the middle term must be $+3x$.</div>
+
+<!--PAGE-->
+<div class="ex" style="margin-top:1mm"><div class="hd">SOLVED EXAMPLE 2.3 <span class="lvl">STANDARD</span><span>3 marks</span></div><div class="bd">
+ If $\alpha$ and $\beta$ are the zeroes of $x^2-5x+6$, find (a) $\alpha^2+\beta^2$, (b) $\dfrac1\alpha+\dfrac1\beta$, without finding the zeroes.
+ <div class="sol"><ol class="steps">
+  <li>$\alpha+\beta=5$, &nbsp; $\alpha\beta=6$. <span class="mk">1</span></li>
+  <li>(a) $\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta=25-12=13$. <span class="mk">1</span></li>
+  <li>(b) $\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}=\dfrac56$. <span class="mk">1</span></li>
+ </ol><span class="ans">13 and 5/6</span></div>
+</div></div>
+
+<div class="call tip"><span class="t">Board tip · identities you need</span>$\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta$ · $(\alpha-\beta)^2=(\alpha+\beta)^2-4\alpha\beta$ · $\dfrac1\alpha+\dfrac1\beta=\dfrac{\alpha+\beta}{\alpha\beta}$ · $\alpha^3+\beta^3=(\alpha+\beta)^3-3\alpha\beta(\alpha+\beta)$.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 2.4 <span>2 marks</span></div><div class="bd">
+ One zero of $x^2+kx-6$ is $2$. Find $k$ and the other zero.
+ <div class="sol">$p(2)=0$: $4+2k-6=0$, so $k=1$. Product of zeroes $=-6$, so other zero $=\dfrac{-6}{2}$ &nbsp;<span class="ans">$k=1$, other zero $=-3$</span></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 2.5 <span class="lvl">STANDARD</span><span>2 marks</span></div><div class="bd">
+ Find the zeroes of $4\sqrt3x^2+5x-2\sqrt3$.
+ <div class="sol">Split $5x=8x-3x$ (since $4\sqrt3\times(-2\sqrt3)=-24=8\times(-3)$): $4\sqrt3x^2+8x-3x-2\sqrt3=4x(\sqrt3x+2)-\sqrt3(\sqrt3x+2)=(\sqrt3x+2)(4x-\sqrt3)$. &nbsp;<span class="ans">$-\dfrac{2}{\sqrt3}$ and $\dfrac{\sqrt3}{4}$</span></div>
+</div></div>
+
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ If one zero of $x^2-3x+k$ is the reciprocal of the other, then $k$ is:
+ <div class="mcq"><span>(a) 3</span><span>(b) 1</span><span>(c) −3</span><span>(d) 0</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (b). Zeroes $\alpha$ and $\frac1\alpha$ have product 1, and product $=\frac ca=k$.</div>
+</div>
+
+<div class="call tip"><span class="t">Board tip · cubic polynomials</span>For $ax^3+bx^2+cx+d$ with zeroes $\alpha,\beta,\gamma$: $\alpha+\beta+\gamma=-\frac ba$, $\ \alpha\beta+\beta\gamma+\gamma\alpha=\frac ca$, $\ \alpha\beta\gamma=-\frac da$. Asked mostly as a 1-mark MCQ.</div>
+
+<!--PAGE-->
+<div class="card" style="margin-top:1mm;border-color:#f3dca8;background:var(--amber-l)"><h4 style="color:var(--amber)">Exam-day list · what to know from this chapter</h4>
+ <div class="mcq" style="font-size:8.8pt"><span>✓ Zeroes = where the graph meets the x-axis</span><span>✓ Sum $-b/a$, product $c/a$</span><span>✓ Find zeroes + verify both checks</span><span>✓ $k[x^2-Sx+P]$, sign of $S$</span><span>✓ $\alpha^2+\beta^2$ type values</span><span>✓ Splitting with surds</span></div>
+</div>
+
+<div class="sec-banner" style="margin-top:3mm">CHAPTER SUMMARY <span>Read this the night before the exam</span></div>
+<table class="sum">
+ <tr><th style="width:30%">Result</th><th>Formula / fact</th><th style="width:34%">Remember</th></tr>
+ <tr><td>Zero of $p(x)$</td><td>$p(k)=0$</td><td>Graph meets x-axis at $x=k$</td></tr>
+ <tr><td>Most zeroes</td><td>Degree $n$ → at most $n$ zeroes</td><td>Count cuts and touches</td></tr>
+ <tr><td>Sum of zeroes</td><td>$\alpha+\beta=-\dfrac ba$</td><td>Mind the minus sign</td></tr>
+ <tr><td>Product of zeroes</td><td>$\alpha\beta=\dfrac ca$</td><td>No minus sign</td></tr>
+ <tr><td>Form quadratic</td><td>$k[x^2-(\alpha+\beta)x+\alpha\beta]$</td><td>Any $k\ne0$ is fine</td></tr>
+ <tr><td>Useful identity</td><td>$\alpha^2+\beta^2=(\alpha+\beta)^2-2\alpha\beta$</td><td>No need to find zeroes</td></tr>
+ <tr><td>Cubic</td><td>$\sum\alpha=-\frac ba,\ \sum\alpha\beta=\frac ca,\ \alpha\beta\gamma=-\frac da$</td><td>Signs alternate −, +, −</td></tr>
+</table>
+
+<div class="sec-banner" style="margin-top:3mm">BOARD QUESTIONS <span>Solved the way examiners mark them</span></div>
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>Find the zeroes of $6x^2-3-7x$ and verify the relationship between the zeroes and the coefficients.
+ <div class="sol"><ol class="steps">
+  <li>$6x^2-7x-3=6x^2-9x+2x-3=(2x-3)(3x+1)$; zeroes $\dfrac32$ and $-\dfrac13$. <span class="mk">1½</span></li>
+  <li>Sum $=\dfrac32-\dfrac13=\dfrac76=-\dfrac{(-7)}{6}$ ✓ <span class="mk">½</span></li>
+  <li>Product $=\dfrac32\times\left(-\dfrac13\right)=-\dfrac12=\dfrac{-3}{6}$ ✓ <span class="mk">1</span></li>
+ </ol></div>
+</div>
+<div class="pyq"><span class="tag">BOARD-STYLE · 2 MARKS</span>Find a quadratic polynomial whose zeroes are $3+\sqrt2$ and $3-\sqrt2$.
+ <div class="sol"><ol class="steps">
+  <li>Sum $=6$, product $=9-2=7$. <span class="mk">1</span></li>
+  <li>$p(x)=k(x^2-6x+7)$; with $k=1$: $x^2-6x+7$. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<!--PAGE-->
+<div class="pyq"><span class="tag">BOARD-STYLE · 2 MARKS</span>If $\alpha$ and $\beta$ are the zeroes of $x^2-x-4$, find $\dfrac1\alpha+\dfrac1\beta-\alpha\beta$.
+ <div class="sol"><ol class="steps">
+  <li>$\alpha+\beta=1$, $\alpha\beta=-4$. <span class="mk">½</span></li>
+  <li>$\dfrac{\alpha+\beta}{\alpha\beta}-\alpha\beta=-\dfrac14+4=\dfrac{15}{4}$. <span class="mk">1½</span></li>
+ </ol></div>
+</div>
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span><span class="lvl">STANDARD</span> If the zeroes of $x^2+px+q$ are double in value of the zeroes of $2x^2-5x-3$, find $p$ and $q$.
+ <div class="sol"><ol class="steps">
+  <li>Zeroes of $2x^2-5x-3=(2x+1)(x-3)$ are $-\frac12$ and $3$. <span class="mk">1</span></li>
+  <li>Doubled zeroes: $-1$ and $6$; sum $5$, product $-6$. <span class="mk">1</span></li>
+  <li>$x^2+px+q$ has sum $-p=5$ and product $q=-6$, so $p=-5$, $q=-6$. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+<div class="sec-banner" style="margin-top:2mm">PRACTICE SHEET <span>Try first · answers at the bottom</span></div>
+<ol class="prac">
+ <li><span class="m">1 mark</span>What is the degree of $5x^3-2x+7$?</li>
+ <li><span class="m">1 mark</span>A parabola $y=ax^2+bx+c$ lies wholly above the x-axis. How many zeroes does it have?</li>
+ <li><span class="m">1 mark</span>Write the sum and product of the zeroes of $2x^2-8x+5$.</li>
+ <li><span class="m">1 mark</span>If one zero of $x^2-4x+k$ is 1, find $k$.</li>
+ <li><span class="m">2 marks</span>Find a quadratic polynomial with sum of zeroes $\frac14$ and product $-1$.</li>
+ <li><span class="m">2 marks</span>Find the zeroes of $x^2+7x+10$.</li>
+ <li><span class="m">2 marks</span>Find the zeroes of $3x^2-x-4$.</li>
+ <li><span class="m">2 marks</span>If $\alpha,\beta$ are zeroes of $x^2-6x+8$, find $\alpha^2+\beta^2$.</li>
+ <li><span class="m">3 marks</span>Find the zeroes of $4u^2+8u$ and verify the relationship with the coefficients.</li>
+ <li><span class="m">3 marks</span>Find the zeroes of $t^2-15$ and verify the relationship.</li>
+ <li><span class="m">3 marks</span>If $\alpha,\beta$ are zeroes of $2x^2-5x+3$, find $\frac1\alpha+\frac1\beta$ and $(\alpha-\beta)^2$. <span class="lvl">STANDARD</span></li>
+ <li><span class="m">3 marks</span>If the sum of the zeroes of $kx^2+2x+3k$ equals their product, find $k$.</li>
+</ol>
+
+<div class="sec-banner" style="background:var(--navy);margin-top:3mm">ANSWER KEY <span>Check your working, not only the number</span></div>
+<div class="key">
+ <p><b>1.</b> 3</p>
+ <p><b>2.</b> None</p>
+ <p><b>3.</b> Sum 4, product $\frac52$</p>
+ <p><b>4.</b> $k=3$</p>
+ <p><b>5.</b> $4x^2-x-4$ (or any multiple)</p>
+ <p><b>6.</b> $-2$ and $-5$</p>
+ <p><b>7.</b> $\frac43$ and $-1$</p>
+ <p><b>8.</b> $36-16=20$</p>
+ <p><b>9.</b> $0$ and $-2$; sum $-2=-\frac84$, product $0=\frac04$</p>
+ <p><b>10.</b> $\pm\sqrt{15}$; sum $0$, product $-15$</p>
+ <p><b>11.</b> $\frac{5/2}{3/2}=\frac53$; $\ \frac{25}4-6=\frac14$</p>
+ <p><b>12.</b> $-\frac2k=3\Rightarrow k=-\frac23$</p>
+</div>

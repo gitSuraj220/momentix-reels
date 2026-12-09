@@ -1,0 +1,246 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="katex/katex.min.css">
+<script src="katex/katex.min.js"></script><script src="katex/auto-render.min.js"></script>
+<link rel="stylesheet" href="pack.css">
+</head><body>
+<div class="pg">
+<div class="rh"><span><b>Maths · Class 10</b> · Complete Board Pack</span><span>Chapter 1 · Real Numbers</span></div>
+<div class="edge"></div>
+<div class="op">
+ <svg class="bg" width="300" height="200" viewBox="0 0 300 200"><g fill="none" stroke="#7fe0cf" stroke-width="2.4">
+  <line x1="150" y1="20" x2="100" y2="80"/><line x1="150" y1="20" x2="200" y2="80"/><line x1="200" y1="80" x2="160" y2="140"/><line x1="200" y1="80" x2="250" y2="140"/><line x1="250" y1="140" x2="220" y2="190"/><line x1="250" y1="140" x2="285" y2="190"/>
+  <circle cx="150" cy="20" r="14"/><circle cx="100" cy="80" r="14"/><circle cx="200" cy="80" r="14"/><circle cx="160" cy="140" r="14"/><circle cx="250" cy="140" r="14"/>
+ </g></svg>
+ <div class="no">CHAPTER 01 · UNIT I NUMBER SYSTEMS</div>
+ <h1>Real<br>Numbers</h1>
+ <div class="chips"><span class="chip hot">Unit I carries 6 marks</span><span class="chip">NCERT Ch 1</span><span class="chip">Board 2027 · Paper on 17 Feb</span></div>
+</div>
+
+<div class="grid2">
+ <div class="card"><h4>In this chapter</h4><ol>
+  <li>Fundamental Theorem of Arithmetic</li><li>Prime factorisation (factor tree)</li><li>HCF and LCM by prime factorisation</li><li>HCF × LCM = product of two numbers</li><li>Proving numbers irrational ($\sqrt2$, $\sqrt3$, $3+2\sqrt5$)</li></ol></div>
+ <div class="card"><h4>Most asked in boards</h4><ul>
+  <li>Prove that $\sqrt3$ (or $\sqrt5$) is irrational: 3 marks</li><li>Find HCF and LCM, then verify the product rule</li><li>Show a number like $6^n$ can never end in 0</li><li>Word problems: bells, runners, tiles (LCM/HCF)</li></ul></div>
+</div>
+<div class="call tip" style="margin-top:2mm"><span class="t">Syllabus note · 2026-27</span>Euclid's division lemma and decimal expansions of rational numbers are deleted. Only the Fundamental Theorem of Arithmetic and irrationality proofs remain.</div>
+
+<h2><span class="sn">1.1</span>The Fundamental Theorem of Arithmetic</h2>
+<p>Every composite number can be written as a <span class="k">product of primes</span>, and this factorisation is <span class="k">unique</span>, apart from the order in which the primes come.</p>
+<div class="fig">
+ <div style="flex:1">
+  <ul class="pts">
+   <li>Keep dividing by the smallest prime that works: 2, 3, 5, 7, 11, …</li>
+   <li>Write the answer in powers: $3825=3^2\times5^2\times17$.</li>
+   <li>"Unique" means no other set of primes gives the same number. This is why HCF and LCM can be read off the factors.</li>
+   <li>1 is neither prime nor composite, so it never appears in a factorisation.</li>
+  </ul>
+ </div>
+ <figure>
+  <svg class="tree" width="230" height="165" viewBox="0 0 230 165">
+   <g stroke="#9aa6bd" stroke-width="1.6"><line x1="115" y1="20" x2="70" y2="55"/><line x1="115" y1="20" x2="160" y2="55"/><line x1="160" y1="55" x2="120" y2="95"/><line x1="160" y1="55" x2="195" y2="95"/><line x1="195" y1="95" x2="160" y2="135"/><line x1="195" y1="95" x2="215" y2="135"/></g>
+   <g fill="#fff" stroke="#12264d" stroke-width="1.4"><circle cx="115" cy="20" r="15"/><circle cx="70" cy="55" r="13" fill="#e6f5f2" stroke="#0e8f7e"/><circle cx="160" cy="55" r="15"/><circle cx="120" cy="95" r="13" fill="#e6f5f2" stroke="#0e8f7e"/><circle cx="195" cy="95" r="15"/><circle cx="160" cy="135" r="13" fill="#e6f5f2" stroke="#0e8f7e"/><circle cx="215" cy="135" r="13" fill="#e6f5f2" stroke="#0e8f7e"/></g>
+   <g text-anchor="middle"><text x="115" y="24">3825</text><text x="70" y="59">3</text><text x="160" y="59">1275</text><text x="120" y="99">3</text><text x="195" y="99">425</text><text x="160" y="139">5</text><text x="215" y="139">85</text></g>
+   <text x="10" y="160" font-size="9" fill="#6b7385">85 = 5 × 17 → 3825 = 3²·5²·17</text>
+  </svg>
+  <figcaption>Fig 1.1 · Factor tree (primes in teal)</figcaption>
+ </figure>
+</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 1.1 <span>1 mark</span></div><div class="bd">
+ Express 5005 as a product of its prime factors.
+ <div class="sol">$5005=5\times1001=5\times7\times143=5\times7\times11\times13$ &nbsp;<span class="ans">$5005=5\times7\times11\times13$</span></div>
+</div></div>
+
+<h2 style="margin-top:3mm"><span class="sn">1.2</span>HCF and LCM by Prime Factorisation</h2>
+<div class="grid2" style="margin-top:1mm">
+ <div class="card"><h4>HCF (highest common factor)</h4>Product of the <b>common</b> primes, each with its <b>smallest</b> power.</div>
+ <div class="card"><h4>LCM (lowest common multiple)</h4>Product of <b>all</b> primes that appear, each with its <b>greatest</b> power.</div>
+</div>
+<div class="fbox"><span class="lab">Two numbers only</span><span>$\text{HCF}(a,b)\times\text{LCM}(a,b)=a\times b$</span></div>
+<div class="ft"><span>Momentix · Complete Board Pack · Maths</span><span class="pn">1</span></div>
+</div>
+<div class="pg">
+<div class="rh"><span><b>Maths · Class 10</b> · Complete Board Pack</span><span>Chapter 1 · Real Numbers</span></div>
+<div class="edge"></div>
+<div class="ex" style="margin-top:1mm"><div class="hd">SOLVED EXAMPLE 1.2 <span>2 marks</span></div><div class="bd">
+ Find the HCF and LCM of 96 and 404 by prime factorisation, and verify that HCF × LCM = product of the numbers.
+ <div class="sol"><ol class="steps">
+  <li>$96=2^5\times3$, &nbsp; $404=2^2\times101$ <span class="mk">½</span></li>
+  <li>HCF $=2^2=4$; &nbsp; LCM $=2^5\times3\times101=9696$ <span class="mk">1</span></li>
+  <li>HCF × LCM $=4\times9696=38784=96\times404$ ✓ <span class="mk">½</span></li>
+ </ol><span class="ans">HCF = 4, LCM = 9696</span></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 1.3 <span>2 marks</span></div><div class="bd">
+ Find the HCF and LCM of 6, 72 and 120.
+ <div class="sol">$6=2\times3$, &nbsp; $72=2^3\times3^2$, &nbsp; $120=2^3\times3\times5$. &nbsp; HCF $=2\times3$; &nbsp; LCM $=2^3\times3^2\times5$ &nbsp;<span class="ans">HCF = 6, LCM = 360</span></div>
+</div></div>
+
+<div class="call warn"><span class="t">Common mistake</span>Using HCF × LCM = product for <b>three</b> numbers. Check: $6\times360=2160$, but $6\times72\times120=51840$. The rule works only for two numbers.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 1.4 · WORD PROBLEM <span>3 marks</span></div><div class="bd">
+ Three bells ring at intervals of 12, 15 and 18 minutes. They ring together at 8:00 a.m. When will they next ring together?
+ <div class="sol"><ol class="steps">
+  <li>They ring together again after a common multiple of 12, 15 and 18, so find the LCM. <span class="mk">½</span></li>
+  <li>$12=2^2\times3$, &nbsp; $15=3\times5$, &nbsp; $18=2\times3^2$ <span class="mk">1</span></li>
+  <li>LCM $=2^2\times3^2\times5=180$ minutes $=3$ hours <span class="mk">1</span></li>
+  <li>Next together at 8:00 + 3 h <span class="mk">½</span></li>
+ </ol><span class="ans">11:00 a.m.</span></div>
+</div></div>
+
+<div class="call tip"><span class="t">Board tip · LCM or HCF?</span>"Together again", "smallest number divisible by", "least time" → <b>LCM</b>. "Largest size", "greatest number that divides", "maximum equal groups" → <b>HCF</b>.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 1.5 · REMAINDER TYPE <span class="lvl">STANDARD</span><span>3 marks</span></div><div class="bd">
+ Find the largest number that divides 245 and 1029, leaving a remainder of 5 in each case.
+ <div class="sol"><ol class="steps">
+  <li>Remove the remainder: the number must divide $245-5=240$ and $1029-5=1024$ exactly. <span class="mk">1</span></li>
+  <li>$240=2^4\times3\times5$, &nbsp; $1024=2^{10}$ <span class="mk">1</span></li>
+  <li>Largest such number $=$ HCF $=2^4$ <span class="mk">1</span></li>
+ </ol><span class="ans">16</span></div>
+</div></div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 1.6 <span>2 marks</span></div><div class="bd">
+ Check whether $6^n$ can end with the digit 0 for any natural number $n$.
+ <div class="sol">A number ends in 0 only if it is divisible by 10, so its prime factors must include both 2 and 5. Now $6^n=(2\times3)^n=2^n\times3^n$. By the uniqueness in the Fundamental Theorem of Arithmetic, 5 can never be a factor. &nbsp;<span class="ans">No, $6^n$ never ends in 0</span></div>
+</div></div>
+<div class="ft"><span>Momentix · Complete Board Pack · Maths</span><span class="pn">2</span></div>
+</div>
+<div class="pg">
+<div class="rh"><span><b>Maths · Class 10</b> · Complete Board Pack</span><span>Chapter 1 · Real Numbers</span></div>
+<div class="edge"></div>
+<div class="card" style="margin-top:1mm"><h4>Quick check · 1 mark</h4>
+ The HCF of two numbers is 18 and their LCM is 380. Is this possible?
+ <div class="mcq"><span>(a) Yes</span><span>(b) No</span><span>(c) Only if one number is 18</span><span>(d) Cannot say</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (b). The LCM is always a multiple of the HCF, and 380 ÷ 18 is not a whole number.</div>
+</div>
+
+<h2><span class="sn">1.3</span>Irrational Numbers</h2>
+<p>A number is <span class="k">irrational</span> if it cannot be written as $\dfrac{p}{q}$ with $p, q$ integers and $q\ne0$. Examples: $\sqrt2,\ \sqrt3,\ \sqrt5,\ \pi$.</p>
+<div class="fbox"><span class="lab">Theorem used</span><span>If a prime $p$ divides $a^2$, then $p$ divides $a$ &nbsp;($a$ a positive integer)</span></div>
+
+<div class="ex"><div class="hd">PROOF · √2 IS IRRATIONAL <span>3 marks · most asked</span></div><div class="bd">
+ <ol class="steps">
+  <li>Assume the opposite: $\sqrt2$ is rational, so $\sqrt2=\dfrac{a}{b}$, where $a$ and $b$ are <b>coprime</b> integers, $b\ne0$. <span class="mk">½</span></li>
+  <li>Then $\sqrt2\,b=a$. Squaring: $2b^2=a^2$, so 2 divides $a^2$, and hence 2 divides $a$. <span class="mk">½</span></li>
+  <li>Write $a=2c$. Then $2b^2=4c^2$, so $b^2=2c^2$. <span class="mk">½</span></li>
+  <li>So 2 divides $b^2$, and hence 2 divides $b$. <span class="mk">½</span></li>
+  <li>Now 2 divides both $a$ and $b$, which contradicts that they are coprime. <span class="mk">½</span></li>
+  <li>The assumption is wrong, so $\sqrt2$ is irrational. <span class="mk">½</span></li>
+ </ol>
+ <div class="fbox" style="margin-bottom:0"><span class="lab">Result</span><span>$\sqrt2$ is irrational (same steps work for $\sqrt3$, $\sqrt5$, $\sqrt7$ with 3, 5, 7)</span></div>
+</div></div>
+
+<div class="call exam"><span class="t">How marks are given · irrationality proof</span>Assume rational with $a, b$ <b>coprime</b> (½) · square and use the theorem (½ + ½) · same for $b$ (½) · state the contradiction (½) · conclusion (½). Leaving out the word "coprime" usually costs the contradiction mark.</div>
+
+<div class="ex"><div class="hd">SOLVED EXAMPLE 1.7 <span class="lvl">STANDARD</span><span>3 marks</span></div><div class="bd">
+ Given that $\sqrt5$ is irrational, prove that $3+2\sqrt5$ is irrational.
+ <div class="sol"><ol class="steps">
+  <li>Assume $3+2\sqrt5$ is rational: $3+2\sqrt5=\dfrac{a}{b}$, $a,b$ integers, $b\ne0$. <span class="mk">½</span></li>
+  <li>Rearranging: $\sqrt5=\dfrac{a-3b}{2b}$. <span class="mk">1</span></li>
+  <li>The right side is rational (integers divided by a non-zero integer), so $\sqrt5$ would be rational. <span class="mk">1</span></li>
+  <li>This contradicts that $\sqrt5$ is irrational, so $3+2\sqrt5$ is irrational. <span class="mk">½</span></li>
+ </ol></div>
+</div></div>
+
+<div class="call warn"><span class="t">Common mistake</span>Writing "$\sqrt5$ is irrational, so $3+2\sqrt5$ is irrational" in one line. Examiners want the contradiction: assume rational, rearrange, reach a contradiction.</div>
+<div class="call tip"><span class="t">Board tip · rational + irrational</span>rational + irrational = irrational; non-zero rational × irrational = irrational. But irrational + irrational can be rational: $\sqrt2+(-\sqrt2)=0$.</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Maths</span><span class="pn">3</span></div>
+</div>
+<div class="pg">
+<div class="rh"><span><b>Maths · Class 10</b> · Complete Board Pack</span><span>Chapter 1 · Real Numbers</span></div>
+<div class="edge"></div>
+<div class="card" style="margin-top:2.4mm"><h4>Quick check · 1 mark</h4>
+ Which of these is irrational?
+ <div class="mcq"><span>(a) $\sqrt{16}$</span><span>(b) $\dfrac{22}{7}$</span><span>(c) $\sqrt{12}$</span><span>(d) $0.25$</span></div>
+ <div style="margin-top:.6mm;font-size:8.4pt;color:var(--muted)">Answer: (c). $\sqrt{12}=2\sqrt3$, a non-zero rational times an irrational. $\sqrt{16}=4$; 22/7 and 0.25 are rational.</div>
+</div>
+
+<div class="card" style="margin-top:3mm;border-color:#f3dca8;background:var(--amber-l)"><h4 style="color:var(--amber)">Exam-day list · what to know from this chapter</h4>
+ <div class="mcq" style="font-size:8.8pt"><span>✓ Factor tree and powers of primes (p. 1)</span><span>✓ HCF = common, smallest power (p. 1)</span><span>✓ LCM = all, greatest power (p. 1)</span><span>✓ Product rule: two numbers only (p. 1)</span><span>✓ $\sqrt2$ proof with "coprime" (p. 3)</span><span>✓ $3+2\sqrt5$ type proofs (p. 3)</span></div>
+</div>
+
+<div class="sec-banner" style="margin-top:3mm">CHAPTER SUMMARY <span>Read this the night before the exam</span></div>
+<table class="sum">
+ <tr><th style="width:30%">Result</th><th>Formula / fact</th><th style="width:34%">Remember</th></tr>
+ <tr><td>Fundamental Theorem</td><td>Composite = unique product of primes</td><td>Order of primes does not matter</td></tr>
+ <tr><td>HCF</td><td>Common primes, smallest powers</td><td>HCF divides both numbers</td></tr>
+ <tr><td>LCM</td><td>All primes, greatest powers</td><td>LCM is a multiple of HCF</td></tr>
+ <tr><td>Product rule</td><td>$\text{HCF}\times\text{LCM}=a\times b$</td><td>Two numbers only</td></tr>
+ <tr><td>Ends in 0?</td><td>Needs both 2 and 5 as factors</td><td>$4^n, 6^n, 12^n$ never end in 0</td></tr>
+ <tr><td>Irrational proof</td><td>Assume $\dfrac{a}{b}$ coprime → contradiction</td><td>Use: $p\mid a^2\Rightarrow p\mid a$</td></tr>
+ <tr><td>$c+d\sqrt p$</td><td>Isolate $\sqrt p$ → rational, contradiction</td><td>Given $\sqrt p$ irrational</td></tr>
+</table>
+
+<div class="sec-banner" style="margin-top:3mm">BOARD QUESTIONS <span>Solved the way examiners mark them</span></div>
+<div class="pyq"><span class="tag">BOARD-STYLE · 2 MARKS</span>Find the HCF and LCM of 26 and 91 and verify that LCM × HCF = product of the two numbers.
+ <div class="sol"><ol class="steps">
+  <li>$26=2\times13$, $91=7\times13$; HCF $=13$, LCM $=2\times7\times13=182$. <span class="mk">1</span></li>
+  <li>$13\times182=2366=26\times91$ ✓ <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 2 MARKS</span>Explain why $7\times11\times13+13$ is a composite number.
+ <div class="sol"><ol class="steps">
+  <li>$7\times11\times13+13=13\,(7\times11+1)=13\times78$. <span class="mk">1</span></li>
+  <li>It has factors other than 1 and itself (13 and 78), so it is composite. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+
+<div class="pyq"><span class="tag">BOARD-STYLE · 3 MARKS</span>Prove that $\sqrt3$ is irrational.
+ <div class="sol"><ol class="steps">
+  <li>Assume $\sqrt3=\dfrac{a}{b}$ with $a,b$ coprime integers, $b\ne0$; then $3b^2=a^2$, so 3 divides $a$. <span class="mk">1</span></li>
+  <li>Put $a=3c$: $3b^2=9c^2$, so $b^2=3c^2$ and 3 divides $b$. <span class="mk">1</span></li>
+  <li>3 divides both $a$ and $b$: contradiction with coprime, so $\sqrt3$ is irrational. <span class="mk">1</span></li>
+ </ol></div>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Maths</span><span class="pn">4</span></div>
+</div>
+<div class="pg">
+<div class="rh"><span><b>Maths · Class 10</b> · Complete Board Pack</span><span>Chapter 1 · Real Numbers</span></div>
+<div class="edge"></div>
+<div class="pyq" style="margin-top:2mm"><span class="tag">BOARD-STYLE · 3 MARKS</span>The HCF of two numbers is 6 and their LCM is 216. If one number is 54, find the other. Also find the smallest number divisible by both of them.
+ <div class="sol"><ol class="steps">
+  <li>Other number $=\dfrac{6\times216}{54}=\dfrac{1296}{54}=24$. <span class="mk">1½</span></li>
+  <li>Check: $54=2\times3^3$, $24=2^3\times3$; HCF $=6$, LCM $=2^3\times3^3=216$ ✓ <span class="mk">1</span></li>
+  <li>Smallest number divisible by both $=$ LCM $=216$. <span class="mk">½</span></li>
+ </ol></div>
+</div>
+
+<div class="sec-banner" style="margin-top:3mm">PRACTICE SHEET <span>Try first · answers at the bottom</span></div>
+<ol class="prac">
+ <li><span class="m">1 mark</span>What is the HCF of two consecutive natural numbers?</li>
+ <li><span class="m">1 mark</span>Write 140 as a product of primes.</li>
+ <li><span class="m">1 mark</span>Can $12^n$ end with the digit 0? Give a reason.</li>
+ <li><span class="m">1 mark</span>Is $\sqrt{9}+\sqrt2$ rational or irrational?</li>
+ <li><span class="m">2 marks</span>Find the HCF and LCM of 306 and 657.</li>
+ <li><span class="m">2 marks</span>Find the HCF and LCM of 12, 15 and 21.</li>
+ <li><span class="m">2 marks</span>Can two numbers have HCF 18 and LCM 380? Why?</li>
+ <li><span class="m">2 marks</span>Find the smallest number divisible by every number from 1 to 10.</li>
+ <li><span class="m">3 marks</span>Prove that $\sqrt5$ is irrational.</li>
+ <li><span class="m">3 marks</span>Prove that $5-\sqrt3$ is irrational, given $\sqrt3$ is irrational. <span class="lvl">STANDARD</span></li>
+ <li><span class="m">3 marks</span>Two runners take 8 min and 12 min to go round a track. They start together. After how many minutes are they together at the start again?</li>
+ <li><span class="m">3 marks</span>Prime-factorise 3825 using a factor tree and find its HCF with 255.</li>
+</ol>
+
+<div class="sec-banner" style="background:var(--navy);margin-top:3mm">ANSWER KEY <span>Check your working, not only the number</span></div>
+<div class="key">
+ <p><b>1.</b> 1</p>
+ <p><b>2.</b> $2^2\times5\times7$</p>
+ <p><b>3.</b> No: $12^n=2^{2n}\times3^n$ has no factor 5.</p>
+ <p><b>4.</b> Irrational ($3+\sqrt2$)</p>
+ <p><b>5.</b> HCF 9, LCM 22338</p>
+ <p><b>6.</b> HCF 3, LCM 420</p>
+ <p><b>7.</b> No: 380 is not a multiple of 18.</p>
+ <p><b>8.</b> 2520</p>
+ <p><b>9.</b> As for $\sqrt2$, with 5.</p>
+ <p><b>10.</b> Assume $5-\sqrt3=\frac ab$ → $\sqrt3=\frac{5b-a}{b}$ rational: contradiction.</p>
+ <p><b>11.</b> LCM(8, 12) = 24 minutes</p>
+ <p><b>12.</b> $3825=3^2\times5^2\times17$; $255=3\times5\times17$; HCF $=255$</p>
+</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Maths</span><span class="pn">5</span></div>
+</div>
+<script>
+renderMathInElement(document.body, { delimiters: [{ left: '$', right: '$', display: false }], throwOnError: false });
+document.fonts.ready.then(() => { window.READY = true; });
+</script>
+</body></html>

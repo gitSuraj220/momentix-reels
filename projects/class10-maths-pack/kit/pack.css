@@ -71,3 +71,4 @@ ol.prac .m{float:right;font:800 7pt P;color:var(--muted)}
 /* ---- Class 10 Maths additions ---- */
 .lvl{display:inline-block;font:800 6.6pt P;letter-spacing:.4px;color:#6b3fa0;background:#f1e9fb;border:1px solid #dcc8f3;border-radius:1.2mm;padding:0 1.5mm;margin-left:1.5mm;vertical-align:1px}
 .tree text{font:700 10px P;fill:#12264d}
+.ex .hd .lvl{color:#6b3fa0;margin-left:2mm;margin-right:auto}

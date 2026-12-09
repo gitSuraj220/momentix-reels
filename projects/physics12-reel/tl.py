@@ -16,9 +16,9 @@ T = dict(yaar=at('yaar'), solah=at('solah'), feb=at('february'), padha=at('padha
   game=at('game'), over=at('over'), kyunki=at('kyunki'), optics=at('optics'), atharah=at('atharah'), magnet=at('magnetism'), satrah=at('satrah'),
   electro=at('electrostatics'), solah2=at('solah', 2), modern=at('modern'), semi=at('semiconductors'), unnees=at('unnees'), easy=at('easy'),
   matlab=at('matlab'), optics2=at('optics', 2), deriv1=at('derivations'), wahi=at('wahi'), haan=at('haan'), bade=at('bade'), phir=at('phir'), easy2=at('easy', 2),
-  abhi=at('abhi', 2), bigda=at('bigda'), deriv2=at('derivations', 2), boards=at('boards'), pdf=at('pdf'), follow=at('follow'), saare=at('saare'), chaudah=at('chaudah'),
+  abhi=at('abhi', 2), bigda=at('bigda'), deriv2=at('derivations', 2), qns=at('questions'), revision=at('revision'), boards=at('boards'), pdf=at('pdf'), follow=at('follow'), saare=at('saare'), chaudah=at('chaudah'),
   pachaas=at('pachaas'), deriv3=at('derivations', 3), har=at('har'), step=at('step'), marks3=at('marks', 3), ek2=at('ek', 2), practice=at('practice'), answers=at('answers'),
-  board=at('board'), marking=at('marking'), style=at('style'), ye2=at('ye', 2), kahan=at('kahan'), milega=at('milega'), bas=at('bas'), ninyanve=at('ninyanve'),
+  board=at('board', 2), marking=at('marking'), style=at('style'), ye2=at('ye', 2), kahan=at('kahan'), milega=at('milega'), bas=at('bas'), ninyanve=at('ninyanve'),
   comment=at('comment'), pdf2=at('pdf', 2), link=at('link'), dm=at('dm'), dmend=at('mein', at_count := sum(1 for x in W if x['w'] == 'mein'), e=True))
 T['end'] = round(W[-1]['e'] + 1.5, 2)
 NUM = {'solah': '16', 'atharah': '18', 'satrah': '17', 'unnees': '19', 'chaudah': '14', 'pachaas': '50', 'ninyanve': '₹99', 'twelfth': '12th'}

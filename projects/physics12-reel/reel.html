@@ -81,8 +81,8 @@ function build() {
   el(s, `<div class="ok">ABHI KUCH BIGDA NAHI ✓</div>`, 150, 170, k.abhi, 99, 'slam');
   // S6 the PDF cover
   s = scene(k.deriv2 - .05, k.saare - .08, BOARD + `<div id="glow" style="position:absolute;left:140px;top:220px;width:800px;height:1100px;border-radius:50%;background:radial-gradient(rgba(255,209,102,.45),rgba(255,209,102,0) 65%);opacity:0"></div>`);
-  el(s, `<div class="chalk" style="font-size:74px;text-align:center;width:1000px">Derivations ke liye...</div>`, 40, 120, k.deriv2, 99, 'drop');
-  el(s, `<div id="cov" style="width:640px;perspective:1600px"><img src="pages/cover.jpg" style="width:640px;display:block;border-radius:12px;box-shadow:0 30px 70px rgba(0,0,0,.6)"></div>`, 220, 260, k.deriv2 + .05, 99, 'none');
+  [['Derivations', k.deriv2, 120, 90], ['Board Qs', k.qns - .25, 590, 90], ['Poori Physics revision', k.revision - .2, 250, 195]].forEach(([n, a, x, y]) => el(s, `<div class="tag" style="font-size:44px;padding:8px 24px">✓ ${n}</div>`, x, y, a, 99, 'pop'));
+  el(s, `<div id="cov" style="width:640px;perspective:1600px"><img src="pages/cover.jpg" style="width:640px;display:block;border-radius:12px;box-shadow:0 30px 70px rgba(0,0,0,.6)"></div>`, 220, 310, k.deriv2 + .05, 99, 'none');
   el(s, `<div class="tag" style="font-size:56px">PHYSICS BOARDS PDF</div>`, 250, 1230, k.boards - .1, 99, 'slam');
   // S7 contents -> derivation with step marks
   s = scene(k.saare - .08, k.ek2 - .1, BOARD);
