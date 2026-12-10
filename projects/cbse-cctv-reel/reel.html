@@ -1,0 +1,182 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+@font-face{font-family:K;src:url(fonts/kalam-lat-700.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#13234a;font-family:P}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.e{position:absolute;transform-origin:50% 50%}
+.bgimg{position:absolute;left:-10px;top:-10px;width:1100px;height:1940px;object-fit:cover;transform-origin:50% 55%}
+.board{position:absolute;inset:-30px;background:#13234a url(pages/bg.png) center/cover no-repeat;filter:blur(10px) brightness(.4) saturate(.7);transform-origin:50% 50%}
+.dim{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 45%,rgba(19,35,74,.25),rgba(10,20,45,.8))}
+.cap{position:absolute;left:70px;right:70px;top:1560px;background:#fffdf6;border:5px solid #13234a;border-radius:22px;box-shadow:8px 8px 0 #13234a;padding:16px 26px;text-align:center;font:800 54px/1.22 P;color:#13234a;z-index:50}
+.cap b{color:#e8434b}
+.cap.f{background:#ffe9f1;border-color:#7a1f45;box-shadow:8px 8px 0 #7a1f45;color:#7a1f45}
+.big{font:400 150px/1 A;color:#f6f1e3;letter-spacing:3px;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+.tag{font:800 50px P;color:#13234a;background:#ffd166;border:6px solid #13234a;border-radius:18px;padding:10px 30px;box-shadow:7px 7px 0 #13234a;white-space:nowrap}
+.warn{font:800 56px P;color:#fff;background:#e8434b;border:6px solid #fff;border-radius:18px;padding:12px 32px;box-shadow:0 10px 30px rgba(232,67,75,.5);white-space:nowrap}
+.ok{font:800 56px P;color:#fff;background:#14967f;border:6px solid #fff;border-radius:18px;padding:12px 32px;box-shadow:0 10px 30px rgba(20,150,127,.5);white-space:nowrap}
+.stamp{font:400 110px/1 A;color:#e8434b;border:10px solid #e8434b;border-radius:26px;padding:8px 34px;letter-spacing:3px;background:rgba(255,253,246,.94);white-space:nowrap}
+.chalk{font:700 66px/1.1 K;color:#f6f1e3;text-shadow:0 0 12px rgba(255,248,225,.3)}
+.chip{font:800 50px P;color:#13234a;background:#ffd166;border:6px solid #13234a;border-radius:60px;padding:10px 36px;box-shadow:6px 6px 0 #13234a;white-space:nowrap}
+.page{background:#fff;border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden;position:relative}
+.page img{display:block;width:100%}
+.hl{position:absolute;border-radius:12px;box-sizing:border-box;opacity:0}
+.tipn{display:flex;align-items:center;gap:26px}
+.tipn i{font:400 120px/1 A;font-style:normal;color:#13234a;background:#ffd166;width:170px;height:170px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:7px solid #13234a;box-shadow:7px 7px 0 #0a1530}
+.tipn span{font:400 92px/1 A;color:#f6f1e3;letter-spacing:2px;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+</style></head><body>
+<div id="root"></div>
+<div class="cap" id="cap"></div>
+<script>
+let T, CAPS, SEGS;
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = k => 1 - Math.pow(1 - k, 3),
+  back = k => { const c = 2.2; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2) };
+let S = [], E = [];
+const CLIP = { c0: ['clips/c0', 'photos/s0.png'], c1: ['clips/c1', 'photos/s1.png'], c2: ['clips/c2', 'photos/s2.png'], c3: ['clips/c3', 'photos/s3.png'] };
+let NFR = {};
+function scene(a, b, html, clip) { S.push({ a, b, html, clip }); return S.length - 1 }
+function el(si, html, x, y, a, b, an = 'pop') { E.push({ si, html, x, y, a, b, an }) }
+const BOARD = `<div class="board"></div><div class="dim"></div>`;
+const RED = '#e8434b', YEL = '#ffd166', CRM = '#f6f1e3', GRN = '#14967f', NAV = '#13234a';
+const Z = 1000 / 1070;
+const box = (id, x, y, w, h, c, extra = '') => `<div class="hl" id="${id}" style="left:${x * Z}px;top:${y * Z}px;width:${w * Z}px;height:${h * Z}px;border:7px solid ${c};box-shadow:0 0 0 4px rgba(255,255,255,.6),0 0 30px ${c}">${extra}</div>`;
+function build() {
+  const k = T;
+  // S0 hook: CCTV over exam hall, viewfinder + REC
+  let s = scene(0, k.aur - .02, `<img class="bgimg clip" data-c="c0"><div class="dim" style="background:linear-gradient(180deg,rgba(10,20,45,.35) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 62%,rgba(10,20,45,.65) 100%)"></div>
+    <svg style="position:absolute;inset:0" width="1080" height="1920"><g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".85"><path d="M60 300 V220 H140"/><path d="M1020 300 V220 H940"/><path d="M60 1440 V1520 H140"/><path d="M1020 1440 V1520 H940"/></g></svg>
+    <div style="position:absolute;left:90px;top:245px;display:flex;align-items:center;gap:16px;font:800 40px P;color:#fff;text-shadow:0 2px 8px #000"><div id="recd" style="width:30px;height:30px;border-radius:50%;background:${RED}"></div>REC<span id="tc" style="margin-left:24px;font:500 38px P">10:30:00</span></div>
+    <div style="position:absolute;right:90px;top:250px;font:800 36px P;color:#fff;text-shadow:0 2px 8px #000">CAM 07 · HALL B</div>
+    <div id="scan" style="position:absolute;left:60px;right:60px;height:6px;background:linear-gradient(90deg,rgba(255,209,102,0),rgba(255,209,102,.9),rgba(255,209,102,0))"></div>`, 'c0');
+  el(s, `<div class="tag" style="font-size:52px">CBSE BOARDS 2027</div>`, 300, 80, .08, 99, 'drop');
+  el(s, `<div class="warn" style="font-size:66px">CHEATING? AB NAHI.</div>`, 175, 1150, k.khair - .08, 99, 'slam');
+  el(s, `<div class="chip">POORA HALL CAMERA PE</div>`, 190, 1320, k.camera - .1, 99, 'pop');
+  // S1 recording kept 2 months after result
+  s = scene(k.aur - .02, k.par - .05, BOARD);
+  el(s, `<div style="display:flex;align-items:center;gap:26px;background:rgba(10,20,45,.85);border:5px solid ${RED};border-radius:28px;padding:22px 44px"><div id="recd2" style="width:64px;height:64px;border-radius:50%;background:${RED};box-shadow:0 0 30px ${RED}"></div><div style="font:400 120px/1 A;color:#fff;letter-spacing:6px">RECORDING</div></div>`, 135, 170, k.recording - .1, 99, 'slam');
+  el(s, `<div style="position:relative;width:900px;height:400px">
+     <div style="position:absolute;left:0;top:150px;width:900px;height:40px;border-radius:20px;background:rgba(246,241,227,.2)"></div>
+     <div id="tbar" style="position:absolute;left:0;top:150px;width:0;height:40px;border-radius:20px;background:linear-gradient(90deg,${YEL},${RED})"></div>
+     <div style="position:absolute;left:-20px;top:20px;width:250px;text-align:center"><div style="background:#fffdf6;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.4)"><div style="background:${GRN};color:#fff;font:800 30px/1.6 P">RESULT</div><div style="font:400 70px/1.25 A;color:${NAV}">DAY</div></div></div>
+     ${[1, 2].map(m => `<div id="mon${m}" style="position:absolute;left:${m === 1 ? 360 : 650}px;top:20px;width:250px;text-align:center;opacity:0"><div style="background:#fffdf6;border-radius:18px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.4)"><div style="background:${RED};color:#fff;font:800 30px/1.6 P">+${m} MAHINA</div><div style="font:400 70px/1.25 A;color:${NAV}">${m === 1 ? 'MONTH 1' : 'MONTH 2'}</div></div></div>`).join('')}
+     <div style="position:absolute;left:0;top:240px;font:800 40px P;color:${CRM}">Footage save rahegi</div></div>`, 90, 560, k.result - .2, 99, 'up');
+  el(s, `<div class="stamp" style="font-size:100px;color:${GRN};border-color:${GRN};transform:rotate(-6deg)">2 MAHINE TAK SAVE</div>`, 70, 1090, k.save - .08, 99, 'slam');
+  // S2 honest girl writing
+  s = scene(k.par - .05, k.answer - .05, `<img class="bgimg clip" data-c="c1"><div class="dim" style="background:linear-gradient(180deg,rgba(10,20,45,.3) 0%,rgba(0,0,0,0) 35%,rgba(10,20,45,.55) 100%)"></div>`, 'c1');
+  el(s, `<div class="ok">IMAANDAARI SE ✓</div>`, 260, 150, k.imaan - .1, 99, 'slam');
+  // S3 confused with marks
+  s = scene(k.answer - .05, k.ek - .1, `<img class="bgimg clip" data-c="c2"><div class="dim" style="background:linear-gradient(180deg,rgba(10,20,45,.3) 0%,rgba(0,0,0,0) 35%,rgba(10,20,45,.55) 100%)"></div><div id="redv" style="position:absolute;inset:0"></div>`, 'c2');
+  el(s, `<div class="ok" style="font-size:52px">ANSWER SAHI ✓</div>`, 80, 140, k.answer, 99, 'pop');
+  el(s, `<div class="warn" style="font-size:52px">PHIR BHI MARKS KATE ✗</div>`, 150, 300, k.kat - .1, 99, 'slam');
+  el(s, `<div style="font:400 330px/1 A;color:${YEL};-webkit-text-stroke:8px ${NAV};text-shadow:0 12px 0 rgba(0,0,0,.4)">?</div>`, 760, 520, k.kyun - .05, 99, 'pop');
+  // S4 tip 1: every step (big galat/sahi boxes)
+  const zb = 1000 / 1042;
+  const bx = (id, x, y, w, h, c, extra = '') => `<div class="hl" id="${id}" style="left:${x * zb}px;top:${y * zb}px;width:${w * zb}px;height:${h * zb}px;border:7px solid ${c};box-shadow:0 0 0 4px rgba(255,255,255,.6),0 0 30px ${c}">${extra}</div>`;
+  s = scene(k.ek - .1, k.do2 - .1, BOARD);
+  el(s, `<div class="tipn"><i>1</i><span>HAR STEP LIKH</span></div>`, 80, 150, k.ek - .05, 99, 'left');
+  el(s, `<div class="page" style="width:1000px"><img src="pages/q1g.png">${bx('sc1', 888, 30, 124, 70, RED)}</div>`, 40, 350, k.step - .15, 99, 'up');
+  el(s, `<div class="page" style="width:1000px"><img src="pages/q1s.png">${bx('s1a', 570, 108, 66, 54, GRN)}${bx('s1b', 912, 166, 66, 54, GRN)}${bx('s1c', 825, 222, 66, 54, GRN)}${bx('s1d', 640, 278, 66, 54, GRN)}${bx('s1e', 512, 334, 66, 54, GRN)}${bx('sc2', 888, 30, 124, 70, GRN)}</div>`, 40, 790, k.detail - .1, 99, 'up');
+  el(s, `<div class="stamp" style="transform:rotate(-6deg);font-size:96px"><span style="color:${RED}">1/3</span> <span style="color:${NAV}">→</span> <span style="color:${GRN}">3/3</span></div>`, 290, 1250, k.alag - .05, 99, 'slam');
+  // S5 tip 2: labels + unit
+  s = scene(k.do2 - .1, k.teen - .1, BOARD);
+  el(s, `<div class="tipn"><i>2</i><span>LABELS + UNIT</span></div>`, 80, 150, k.do2 - .05, 99, 'left');
+  el(s, `<div class="page" style="width:1000px"><img src="pages/q5g.png">${bx('lb0', 190, 130, 640, 280, RED, `<div style="position:absolute;right:-20px;top:-70px;font:700 56px K;color:${RED}">labels?</div>`)}</div>`, 40, 350, k.diagram - .15, k.labels + .35, 'up');
+  el(s, `<div class="page" style="width:1000px"><img src="pages/q5s.png">${bx('lb1', 250, 180, 580, 160, GRN)}</div>`, 40, 350, k.labels + .15, 99, 'left');
+  el(s, `<div class="page" style="width:1000px"><img src="pages/q3s.png">${bx('un0', 860, 122, 110, 58, GRN)}${bx('un1', 290, 214, 200, 66, GRN)}</div>`, 40, 945, k.answer2 - .2, 99, 'up');
+  el(s, `<div class="chip" style="font-size:46px">LABEL + UNIT = POORE MARKS</div>`, 150, 1320, k.unit + .1, 99, 'pop');
+  // S6 tip 3: reading time
+  s = scene(k.teen - .1, k.topper - .08, BOARD);
+  el(s, `<div class="tipn"><i>3</i><span>READING TIME</span></div>`, 80, 150, k.teen - .05, 99, 'left');
+  el(s, `<svg width="300" height="300" viewBox="0 0 300 300"><circle cx="150" cy="150" r="138" fill="#fffdf6" stroke="${NAV}" stroke-width="12"/>
+    ${[...Array(12)].map((_, i) => `<line x1="150" y1="22" x2="150" y2="${i % 3 ? 36 : 46}" stroke="${NAV}" stroke-width="${i % 3 ? 5 : 9}" transform="rotate(${i * 30} 150 150)"/>`).join('')}
+    <path id="sect" fill="rgba(255,209,102,.75)"/><line id="chh" x1="150" y1="150" x2="150" y2="80" stroke="${NAV}" stroke-width="12" stroke-linecap="round"/><line id="cmh" x1="150" y1="150" x2="150" y2="42" stroke="${RED}" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="150" r="11" fill="${NAV}"/></svg>`, 90, 380, k.teen + .05, 99, 'pop');
+  el(s, `<div style="background:#fffdf6;border:7px solid ${NAV};border-radius:26px;box-shadow:8px 8px 0 #0a1530;padding:14px 34px;text-align:center"><div style="font:800 34px P;color:${NAV}">READING TIME</div><div id="dig" style="font:400 104px/1.05 A;color:${RED}">10:15</div></div>`, 470, 420, k.sawa - .1, 99, 'pop');
+  el(s, `<div class="page" style="width:1000px"><img src="pages/tp.png">${box('rowh', 0, 126, 1070, 70, RED)}</div>`, 40, 740, k.reading - .15, 99, 'up');
+  el(s, `<div style="display:flex;gap:20px"><div class="chip" style="background:#b8f0e0;font-size:42px;padding:10px 26px">✓ AASAAN PEHLE</div><div class="chip" style="background:#ffd0d6;font-size:42px;padding:10px 26px">? MUSHKIL BAAD MEIN</div></div>`, 40, 1200 + 130, k.aasaan - .05, 99, 'pop');
+  // S7 topper PDF: galat vs sahi
+  s = scene(k.topper - .08, k.comment - .08, BOARD + `<div id="glow" style="position:absolute;left:90px;top:200px;width:900px;height:1200px;border-radius:50%;background:radial-gradient(rgba(255,209,102,.4),rgba(255,209,102,0) 65%);opacity:0"></div>`);
+  el(s, `<div class="page" style="width:1000px;transform:rotate(-2deg)"><img src="pages/hd.png"></div>`, 40, 560, k.topper - .05, k.same + .05, 'pop');
+  el(s, `<div class="tag" style="font-size:54px">TOPPER WALA TAREEKA</div>`, 205, 150, k.topper, 99, 'drop');
+  el(s, `<div class="page" id="pg2" style="width:840px"><img src="pages/p-2.png">
+    <div class="hl" id="gcol" style="left:${(88 / 1242) * 840}px;top:${(210 / 1756) * 840}px;width:${(500 / 1242) * 840}px;height:${(1370 / 1756) * 840}px;border:8px solid ${RED};box-shadow:0 0 40px ${RED}"></div>
+    <div class="hl" id="scol" style="left:${(626 / 1242) * 840}px;top:${(210 / 1756) * 840}px;width:${(530 / 1242) * 840}px;height:${(1370 / 1756) * 840}px;border:8px solid ${GRN};box-shadow:0 0 40px ${GRN}"></div></div>`, 120, 270, k.same - .05, k.sab + .05, 'up');
+  el(s, `<div class="warn" style="font-size:60px">GALAT ✗</div>`, 90, 330 + 170, k.galat - .05, k.sab + .05, 'pop');
+  el(s, `<div class="ok" style="font-size:60px">SAHI ✓</div>`, 700, 330 + 170, k.sahi2 - .05, k.sab + .05, 'pop');
+  el(s, `<div class="stamp" style="transform:rotate(-8deg);font-size:80px">SAME SAWAAL, ALAG MARKS</div>`, 30, 1150, k.marks3 - .05, k.sab + .05, 'slam');
+  el(s, `<div id="fan" style="position:relative;width:1000px;height:1000px">${['p-1', 'p-2', 'p-3', 'p-4'].map((p, i) => `<img class="fp" src="pages/${p}.png" style="position:absolute;left:260px;top:120px;width:480px;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.55);transform-origin:50% 110%">`).join('')}</div>`, 40, 180, k.sab - .05, 99, 'none');
+  el(s, `<div class="chip" style="font-size:56px">FREE PDF · 4 PAGES</div>`, 230, 1240, k.pdf - .1, 99, 'slam');
+  // S8 CTA on the phone clip
+  s = scene(k.comment - .08, 99, `<img class="bgimg clip" data-c="c3"><div class="dim" style="background:linear-gradient(180deg,rgba(10,20,45,.55) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 60%,rgba(10,20,45,.65) 100%)"></div>`, 'c3');
+  el(s, `<div class="big" style="font-size:140px;text-align:center;width:1000px">COMMENT <span style="color:${YEL}">"PDF"</span></div>`, 40, 110, k.comment - .05, 99, 'slam');
+  el(s, `<div style="width:860px;height:118px;background:#fffdf6;border-radius:60px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:flex;align-items:center;padding:0 30px;gap:24px;box-sizing:border-box"><div style="width:64px;height:64px;border-radius:50%;background:#9cc8ff"></div><div id="typed" style="flex:1;font:800 52px P;color:${NAV}"></div><div id="sendb" style="width:78px;height:78px;border-radius:50%;background:#1c7ed6;color:#fff;font:800 44px/78px P;text-align:center">➤</div></div>`, 110, 1360, k.comment + .1, 99, 'up');
+  el(s, `<div style="width:470px;background:rgba(10,20,45,.94);border:4px solid ${YEL};border-radius:30px 30px 8px 30px;box-shadow:0 20px 40px rgba(0,0,0,.45);padding:22px 26px;font:800 36px/1.3 P;color:#fff">DM mein:<div style="margin-top:12px;background:#fffdf6;border-radius:16px;padding:14px 18px;color:${NAV};font-size:34px;line-height:1.25">Topper Answer Guide<br><span style="color:#1c7ed6">PDF · Free</span></div></div>`, 570, 520, k.dm - .25, 99, 'pop');
+}
+function render() {
+  const root = document.getElementById('root');
+  root.innerHTML = S.map((x, i) => `<div class="scene" id="s${i}">${x.html}</div>`).join('');
+  E.forEach((e, i) => { const d = document.createElement('div'); d.className = 'e'; d.style.left = e.x + 'px'; d.style.top = e.y + 'px'; d.innerHTML = e.html; document.getElementById('s' + e.si).appendChild(d); e.d = d });
+}
+const show = (id, q, mode = 'scale') => { const r = document.getElementById(id); if (!r) return; r.style.opacity = q; r.style.transform = mode === 'scale' ? `scale(${q > 0 ? back(q) : 0})` : '' };
+async function renderAt(t) {
+  const k = T; const waits = [];
+  S.forEach((x, i) => { const d = document.getElementById('s' + i); const on = t >= x.a && t < x.b; d.style.display = on ? 'block' : 'none';
+    if (on) { const kk = lin(t, x.a, x.a + .2); d.style.transform = `scale(${1.07 - .07 * eo(kk)})`;
+      const bi = d.querySelector('.clip'); if (bi) { const c = x.clip, n = NFR[c] || 0; let src;
+        if (n) { let f = Math.floor((t - x.a) * 30 * .9); const per = 2 * (n - 1); f = f % per; if (f >= n) f = per - f; src = `${CLIP[c][0]}/${String(f + 1).padStart(4, '0')}.jpg` } else src = CLIP[c][1];
+        if (!bi.src.endsWith(src)) { bi.src = src; waits.push(bi.decode().catch(() => 0)) }
+        bi.style.transform = `scale(${1.02 + (t - x.a) * .012})` }
+      const bd = d.querySelector('.board'); if (bd) bd.style.transform = `scale(${1.04 + (t - x.a) * .01}) translateX(${Math.sin(t * .5) * 10}px)` } });
+  E.forEach(e => { const k1 = lin(t, e.a, e.a + (e.an === 'slam' ? .22 : .35)), out = e.b < 99 ? lin(t, e.b - .15, e.b) : 0; let tr = '', o = k1 * (1 - out);
+    if (e.an === 'pop') tr = `scale(${k1 > 0 ? back(k1) : 0})`;
+    else if (e.an === 'slam') tr = `scale(${k1 < 1 ? 2.3 - 1.3 * eo(k1) : 1 + Math.sin((t - e.a) * 9) * .012}) rotate(${(1 - k1) * 9}deg)`;
+    else if (e.an === 'drop') tr = `translateY(${-(1 - eo(k1)) * 600}px)`;
+    else if (e.an === 'up') tr = `translateY(${(1 - eo(k1)) * 900}px)`;
+    else if (e.an === 'left') tr = `translateX(${-(1 - eo(k1)) * 1000}px)`;
+    else if (e.an === 'none') { o = k1 > 0 ? 1 - out : 0 }
+    const bob = k1 >= 1 && e.an !== 'none' && e.an !== 'up' ? ` translateY(${Math.sin(t * 3 + e.x * .01) * 4}px)` : '';
+    e.d.style.opacity = o; e.d.style.transform = tr + bob });
+  // S0 REC blink, timecode, scan line
+  const rd = document.getElementById('recd'); if (rd) rd.style.opacity = Math.floor(t * 2) % 2 ? .25 : 1;
+  const tc = document.getElementById('tc'); if (tc) { const sec = Math.floor(t); const fr = Math.floor((t % 1) * 30); tc.textContent = `10:30:${String(sec).padStart(2, '0')}:${String(fr).padStart(2, '0')}` }
+  const sc = document.getElementById('scan'); if (sc) { sc.style.top = (300 + ((t * 420) % 1140)) + 'px'; sc.style.opacity = .7 }
+  // S1 timeline fill + months
+  const rd2 = document.getElementById('recd2'); if (rd2) rd2.style.opacity = Math.floor(t * 2) % 2 ? .35 : 1;
+  const tb = document.getElementById('tbar'); if (tb) tb.style.width = 900 * eo(lin(t, k.result, k.save)) + 'px';
+  [[1, k.do], [2, k.mahine + .25]].forEach(([m, a]) => { const q = lin(t, a, a + .25); const d = document.getElementById('mon' + m); if (d) { d.style.opacity = q; d.style.transform = `rotateX(${(1 - q) * 90}deg)` } });
+  // S3 red pulse on kat
+  const rv = document.getElementById('redv'); if (rv) rv.style.boxShadow = `inset 0 0 260px rgba(232,67,75,${.5 * lin(t, k.kat, k.kat + .3) * (.7 + .3 * Math.sin(t * 7))})`;
+  // S4 step-mark boxes one by one, scores
+  ['s1a', 's1b', 's1c', 's1d', 's1e'].forEach((id, i) => show(id, lin(t, k.board - .05 + i * .2, k.board + .13 + i * .2)));
+  show('sc1', lin(t, k.step + .2, k.step + .4)); show('sc2', lin(t, k.alag - .15, k.alag + .05));
+  // S5 labels + unit
+  show('lb0', lin(t, k.labels - .15, k.labels + .05)); show('lb1', lin(t, k.labels + .45, k.labels + .65));
+  show('un0', lin(t, k.unit - .3, k.unit - .1)); show('un1', lin(t, k.unit - .05, k.unit + .15));
+  // S6 clock 10:15 -> 10:30
+  const ch = document.getElementById('chh'); if (ch) { const q = eo(lin(t, k.sawa, k.reading)); const mins = 15 + 15 * q; const ma = mins * 6, ha = 300 + mins * .5;
+    ch.setAttribute('transform', `rotate(${ha} 150 150)`); document.getElementById('cmh').setAttribute('transform', `rotate(${ma} 150 150)`);
+    const a0 = 90 * Math.PI / 180, a1 = ma * Math.PI / 180, r = 126; const p = (a) => [150 + r * Math.sin(a), 150 - r * Math.cos(a)];
+    const [x0, y0] = p(a0), [x1, y1] = p(a1); document.getElementById('sect').setAttribute('d', q > .01 ? `M150 150 L${x0} ${y0} A${r} ${r} 0 0 1 ${x1} ${y1} Z` : '');
+    document.getElementById('dig').textContent = q < .02 ? '10:15' : q > .98 ? '10:15–10:30' : `10:${String(Math.round(mins)).padStart(2, '0')}`;
+    document.getElementById('dig').style.fontSize = q > .98 ? '84px' : '104px' }
+  show('rowh', lin(t, k.reading + .15, k.reading + .4));
+  // S7 galat / sahi columns, glow, fan
+  show('gcol', lin(t, k.galat - .05, k.galat + .15), 'fade'); show('scol', lin(t, k.sahi2 - .05, k.sahi2 + .15), 'fade');
+  const gl = document.getElementById('glow'); if (gl) gl.style.opacity = eo(lin(t, k.topper, k.topper + .4)) * (.7 + .3 * Math.sin(t * 4));
+  const fq = eo(lin(t, k.sab - .05, k.sab + .45)); document.querySelectorAll('.fp').forEach((im, i) => { const a = (i - 1.5) * 13 * fq; im.style.transform = `rotate(${a}deg) translateX(${(i - 1.5) * 40 * fq}px) scale(${.85 + .15 * fq})` });
+  // typing PDF
+  const ty = document.getElementById('typed'); if (ty) { const n = Math.floor(lin(t, k.pdf2 - .2, k.pdf2 + .25) * 3 + .001); ty.textContent = n > 0 ? 'PDF'.slice(0, n) : 'Add a comment…'; ty.style.color = n > 0 ? NAV : '#8a94a8';
+    document.getElementById('sendb').style.transform = `scale(${t > k.pdf2 + .35 && t < k.pdf2 + .65 ? 1.25 : 1})` }
+  // captions: female lines in pink
+  const cap = CAPS.find(c => t >= c[0] && t < c[1]); const ce = document.getElementById('cap'); ce.style.display = cap ? 'block' : 'none';
+  if (cap) { const seg = SEGS.find(g => cap[0] >= g.s - .05 && cap[0] < g.e + .1); ce.className = 'cap' + (seg && seg.id.startsWith('f') ? ' f' : '');
+    ce.innerHTML = cap[2].replace(/(cheating|camera|2 mahine|save|marks|step|labels|unit|10:15|10:30|reading time|galat|sahi|PDF|DM|Kyun\?)/g, '<b>$1</b>') }
+  await Promise.all(waits);
+}
+(async () => { const TL = await (await fetch('timeline.json')).json(); T = TL.T; CAPS = TL.caps; SEGS = await (await fetch('vo/segs.json')).json();
+  try { NFR = await (await fetch('clips/frames.json')).json() } catch (e) { NFR = {} }
+  build(); render();
+  await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
+  await renderAt(0); window.READY = true })();
+</script></body></html>
