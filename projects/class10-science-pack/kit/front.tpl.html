@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="pack.css">
+<style>
+/* ---------- cover ---------- */
+.cover{padding:0;background:var(--navy);color:#fff}
+.cover .art{position:absolute;inset:0}
+.cover .in{position:absolute;left:18mm;right:18mm;top:22mm;bottom:18mm;display:flex;flex-direction:column}
+.cover .brand{font:800 9pt P;letter-spacing:3px;color:#7fe0cf}
+.cover .cls{margin-top:30mm;font:800 11pt P;letter-spacing:2.5px;color:#ffd166}
+.cover h1{font:800 54pt/0.95 P;letter-spacing:-1px;margin-top:3mm}
+.cover h1 em{font-style:normal;color:#7fe0cf}
+.cover .sub{font:700 15pt/1.3 P;margin-top:5mm;color:#dfe7f5;max-width:150mm}
+.cover .chips{display:flex;gap:2.4mm;flex-wrap:wrap;margin-top:7mm}
+.cover .chip{font:700 8.6pt P;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);border-radius:10mm;padding:1.2mm 3.6mm}
+.cover .chip.hot{background:#ffd166;color:var(--navy);border-color:#ffd166}
+.cover .stats{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.cover .st{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:3mm;padding:3.4mm 4mm}
+.cover .st b{display:block;font:800 22pt/1 P;color:#fff}
+.cover .st span{display:block;font:700 8.2pt/1.3 P;color:#b9c6dd;margin-top:1.4mm}
+.cover .foot{margin-top:6mm;display:flex;justify-content:space-between;font:700 7.8pt P;color:#8fa0bf}
+/* ---------- inner front pages ---------- */
+.lead{font-size:10pt;color:var(--ink)}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 4mm;margin-top:2mm}
+.legend .call,.legend .ex,.legend .pyq,.legend .card{margin:0}
+.legend .card{padding:2.2mm 3.2mm}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm;margin-top:2mm}
+.plan .p{border:1px solid var(--line);border-radius:2.5mm;padding:2.8mm 3.2mm;border-top:3.2px solid var(--teal)}
+.plan .p h4{font:800 8pt P;letter-spacing:.8px;text-transform:uppercase;color:var(--teal)}
+.plan .p .w{font:800 11pt P;color:var(--navy);margin:.6mm 0 1mm}
+.plan .p ul{padding-left:4mm;font-size:8.8pt}.plan .p li{margin:.5mm 0}
+.del{columns:2;column-gap:6mm;font-size:8.5pt}.del p{break-inside:avoid;margin:.6mm 0}
+.del b{color:var(--navy)}
+/* contents */
+.toc{width:100%;border-collapse:collapse;margin-top:2mm}
+.toc td{border-bottom:1px solid var(--line);padding:1.9mm 2mm;font-size:9.6pt;vertical-align:middle}
+.toc .unit td{background:var(--blue-l);font:800 8pt P;letter-spacing:.8px;color:var(--navy);text-transform:uppercase;border-bottom:none;padding:1.6mm 2mm}
+.toc .unit td span{float:right;color:var(--teal)}
+.toc .n{white-space:nowrap;width:15mm;font:800 10pt P;color:var(--teal)}
+.toc .t{font-weight:700;color:var(--ink)}
+.toc .pp{width:14mm;text-align:right;font:800 10pt P;color:var(--navy)}
+.toc .u{white-space:nowrap;width:42mm;font:700 7.6pt P;color:var(--muted)}
+.toc .np{width:18mm;text-align:right;font-size:8pt;color:var(--muted)}
+.toc .bonus td{background:var(--amber-l)}
+.toc .bonus .n{color:var(--amber)}
+.marks{display:flex;gap:1mm;margin-top:3mm;height:9mm;border-radius:2mm;overflow:hidden}
+.marks div{display:flex;align-items:center;justify-content:center;color:#fff;font:800 7.6pt P;white-space:nowrap}
+/* bonus divider */
+.divider{background:var(--amber-l)}
+.divider .in{position:absolute;left:22mm;right:22mm;top:80mm}
+.divider .tag{font:800 10pt P;letter-spacing:3px;color:var(--amber)}
+.divider h1{font:800 40pt/1 P;color:var(--navy);margin-top:3mm}
+.divider p{font-size:11pt;max-width:140mm;margin-top:5mm;color:var(--ink)}
+</style>
+</head><body>
+
+<!-- ===================== HOW TO USE ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Science · Class 10</b> · Complete Board Pack</span><span>How to use this pack</span></div>
+<h2 style="margin-top:3mm">How to use this pack</h2>
+<p class="lead">Each chapter follows the same order: notes, reactions, diagrams and examples first, then an exam-day list, a one-page summary, solved board questions, a practice sheet and its answer key. The boxes always mean the same thing:</p>
+
+<div class="legend">
+ <div class="ex"><div class="hd">KEY REACTIONS · KEY PROCESS <span>3 marks</span></div><div class="bd" style="font-size:8.6pt">Every reaction balanced (all {{N_EQ}} equations checked atom by atom), with the observation examiners ask for. In Biology, the process in the steps that earn marks.</div></div>
+ <div class="ex"><div class="hd">SOLVED EXAMPLE <span>3 marks</span></div><div class="bd" style="font-size:8.6pt">Numericals and questions worked step by step; the badge on each step <span class="mk" style="float:none">½</span> is the mark it earns, the green box the final answer with its unit.</div></div>
+ <div class="call exam"><span class="t">How marks are given</span>What the examiner looks for, mark by mark. Read it before you write a long answer.</div>
+ <div class="call tip"><span class="t">Board tip</span>Short facts, shortcuts and memory tricks that save time in the paper.</div>
+ <div class="call warn"><span class="t">Common mistake</span>The errors that cost marks most often: wrong formula, unbalanced equation, missing labels on a diagram.</div>
+ <div class="card"><h4>Quick check · 1 mark</h4><span style="font-size:8.6pt">An MCQ with the answer and the reason right under it. Cover the answer and try first.</span></div>
+ <div class="pyq" style="grid-column:1/3"><span class="tag">BOARD-STYLE · 3 MARKS</span>Questions in the board's style (including case studies), solved the way examiners mark them, with the marks for each step on the right.</div>
+</div>
+
+<h2 style="margin-top:2.6mm">Diagrams carry marks</h2>
+<div class="call tip" style="margin-top:1.5mm"><span class="t">Draw them, don't just read them</span>Every chapter's must-draw figures are in the pack: electrolytic refining of copper, micelle, digestive system, heart, nephron, neuron, flower, sex determination, ray diagrams for mirrors and lenses, eye, prism, circuit, field lines and Fleming's rule. In the exam a neat diagram with correct labels often earns half the marks of a long answer.</div>
+<h2 style="margin-top:2.6mm">A three-pass revision plan</h2>
+<div class="plan">
+ <div class="p"><h4>Pass 1 · learn</h4><div class="w">Now to mid-January</div><ul><li>One chapter at a time: notes, reactions, diagrams, solved examples.</li><li>Write every reaction and draw every diagram once on paper.</li><li>Do the quick checks as you go.</li></ul></div>
+ <div class="p"><h4>Pass 2 · practise</h4><div class="w">Mid-January to early February</div><ul><li>Board questions: try first, then compare with the marked solution.</li><li>Full practice sheet; check with the answer key.</li><li>Redo the questions you got wrong a week later.</li></ul></div>
+ <div class="p"><h4>Pass 3 · revise</h4><div class="w">Last week before 22 Feb</div><ul><li>Chapter summaries and exam-day lists only.</li><li>Read every "common mistake" box once more.</li><li>The bonus Last 10 Min Sheet on the morning of the exam.</li></ul></div>
+</div>
+
+<h2 style="margin-top:2.6mm">Built for the 2026-27 syllabus</h2>
+<p>Topics CBSE has deleted are left out, so you do not waste time on them. If your book or an old guide has these, you can skip them:</p>
+<div class="del">
+ <p><b>Whole chapter</b> Periodic Classification of Elements</p>
+ <p><b>Whole chapter</b> Sources of Energy</p>
+ <p><b>Whole chapter</b> Sustainable Management of Natural Resources</p>
+ <p><b>Ch 8</b> Evolution, speciation, fossils, acquired traits</p>
+ <p><b>Ch 10</b> Colour of the sun at sunrise and sunset</p>
+ <p><b>Ch 12</b> Electric motor, electromagnetic induction, generator</p>
+</div>
+
+<div class="ft"><span>Momentix · Complete Board Pack · Science</span><span class="pn">2</span></div>
+</div>
+
+<!-- ===================== CONTENTS ===================== -->
+<div class="pg">
+<div class="rh"><span><b>Science · Class 10</b> · Complete Board Pack</span><span>Contents</span></div>
+<h2 style="margin-top:3mm">Contents</h2>
+<p class="lead">Board paper: 80 marks (plus 20 internal). The bar shows how the 80 marks are split between the five units.</p>
+<div class="marks">
+ <div style="flex:25;background:#0e8f7e">I Chemistry · 25</div>
+ <div style="flex:25;background:#c0504d">II Biology · 25</div>
+ <div style="flex:12;background:#6b3fa0">III Light · 12</div>
+ <div style="flex:13;background:#1f4b8f">IV Current · 13</div>
+ <div style="flex:5;background:#b7791f">V · 5</div>
+</div>
+<table class="toc">
+{{TOC}}
+</table>
+<h2 style="margin-top:3mm">Paper pattern · 80 marks, 3 hours</h2>
+<p class="lead">As in the latest CBSE sample paper. Check the 2027 sample paper when CBSE releases it.</p>
+<table class="toc">
+<tr class="unit"><td colspan="4">Section<span>Marks</span></td></tr>
+<tr><td class="n">A</td><td class="t">20 MCQs, including 4 assertion–reason questions</td><td class="np">1 each</td><td class="pp">20</td></tr>
+<tr><td class="n">B</td><td class="t">6 very short answer questions</td><td class="np">2 each</td><td class="pp">12</td></tr>
+<tr><td class="n">C</td><td class="t">7 short answer questions</td><td class="np">3 each</td><td class="pp">21</td></tr>
+<tr><td class="n">D</td><td class="t">3 long answer questions</td><td class="np">5 each</td><td class="pp">15</td></tr>
+<tr><td class="n">E</td><td class="t">3 case-study questions (with sub-parts)</td><td class="np">4 each</td><td class="pp">12</td></tr>
+</table>
+<div class="call tip" style="margin-top:3mm"><span class="t">Page numbers</span>The page numbers in this pack are the same as the PDF page numbers, so "p. 12" in the text means page 12 in your PDF reader too. The bonus plan and sheet at the end (from page {{P_BONUS}}) keeps its own layout.</div>
+<div class="ft"><span>Momentix · Complete Board Pack · Science</span><span class="pn">3</span></div>
+</div>
+
+<!-- ===================== BONUS DIVIDER ===================== -->
+<div class="pg divider" id="bonus">
+ <div class="in">
+  <div class="tag">BONUS</div>
+  <h1>73-Day Plan +<br>Last 10 Min Sheet</h1>
+  <p>The day-by-day plan to the exam, every key reaction, formula and the diagram checklist on {{N_BONUS}} pages. Follow the plan while you study, and read the sheet on the morning of the exam.</p>
+ </div>
+ <div class="ft"><span>Momentix · Complete Board Pack · Science</span><span class="pn">{{P_BONUS}}</span></div>
+</div>
+
+<script>document.fonts.ready.then(()=>{window.READY=true});</script>
+</body></html>
