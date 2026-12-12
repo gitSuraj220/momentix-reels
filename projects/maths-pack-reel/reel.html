@@ -1,0 +1,185 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+@font-face{font-family:K;src:url(fonts/kalam-lat-700.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0f2250;font-family:P}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.e{position:absolute;transform-origin:50% 50%}
+.bgimg{position:absolute;left:-10px;top:-10px;width:1100px;height:1940px;object-fit:cover;transform-origin:50% 55%}
+.bp{position:absolute;inset:-60px;background-color:#0f2250;
+  background-image:linear-gradient(rgba(140,190,255,.13) 2px,transparent 2px),linear-gradient(90deg,rgba(140,190,255,.13) 2px,transparent 2px),
+  linear-gradient(rgba(140,190,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(140,190,255,.06) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 65% at 50% 45%,rgba(15,34,80,0),rgba(6,14,36,.75))}
+.fm{position:absolute;font:700 46px K;color:rgba(170,210,255,.22);white-space:nowrap}
+.cap{position:absolute;left:70px;right:70px;top:1580px;background:#fffdf6;border:5px solid #13234a;border-radius:22px;box-shadow:8px 8px 0 #13234a;padding:16px 26px;text-align:center;font:800 54px/1.22 P;color:#13234a;z-index:50}
+.cap b{color:#e8434b}
+.cap.f{background:#ffe9f1;border-color:#7a1f45;box-shadow:8px 8px 0 #7a1f45;color:#7a1f45}
+.tag{font:800 50px P;color:#13234a;background:#ffd166;border:6px solid #13234a;border-radius:18px;padding:10px 30px;box-shadow:7px 7px 0 #13234a;white-space:nowrap}
+.warn{font:800 56px P;color:#fff;background:#e8434b;border:6px solid #fff;border-radius:18px;padding:12px 32px;box-shadow:0 10px 30px rgba(232,67,75,.5);white-space:nowrap}
+.ok{font:800 56px P;color:#fff;background:#14967f;border:6px solid #fff;border-radius:18px;padding:12px 32px;box-shadow:0 10px 30px rgba(20,150,127,.5);white-space:nowrap}
+.stamp{font:400 110px/1 A;color:#e8434b;border:10px solid #e8434b;border-radius:26px;padding:8px 34px;letter-spacing:3px;background:rgba(255,253,246,.94);white-space:nowrap}
+.chip{font:800 46px P;color:#13234a;background:#ffd166;border:5px solid #13234a;border-radius:60px;padding:8px 30px;box-shadow:5px 5px 0 #13234a;white-space:nowrap}
+.mini{font:800 38px P;color:#13234a;background:#b8e3ff;border:4px solid #13234a;border-radius:40px;padding:5px 20px;white-space:nowrap;display:inline-block;opacity:0}
+.page{background:#fff;border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.55);overflow:hidden;position:relative}
+.page img{display:block;width:100%}
+.crop{position:relative;overflow:hidden;background:#fff;border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.crop img{position:absolute;left:0;display:block}
+.hl{position:absolute;border-radius:10px;box-sizing:border-box;opacity:0}
+.big{font:400 150px/1 A;color:#f6f1e3;letter-spacing:3px;text-shadow:0 8px 0 rgba(0,0,0,.35)}
+.row{position:relative;height:118px;display:flex;align-items:center}
+.row .lb{width:360px;font:800 48px P;color:#13234a}
+.row .tr{position:relative;flex:1;height:70px;border-radius:36px;background:#e6ebf5}
+.row .br{position:absolute;left:0;top:0;height:70px;border-radius:36px;width:0}
+.row .nm{position:absolute;top:-1px;font:400 72px/1 A;color:#13234a}
+</style></head><body>
+<div id="root"></div>
+<div class="cap" id="cap"></div>
+<script>
+let T, CAPS, SEGS;
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = k => 1 - Math.pow(1 - k, 3),
+  back = k => { const c = 2.2; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2) };
+let S = [], E = [];
+const CLIP = { c0: ['clips/c0', 'photos/worried.png'], c1: ['clips/c1', 'photos/tablet.png'] };
+let NFR = {};
+function scene(a, b, html, clip) { S.push({ a, b, html, clip }); return S.length - 1 }
+function el(si, html, x, y, a, b, an = 'pop') { E.push({ si, html, x, y, a, b, an }) }
+const RED = '#e8434b', YEL = '#ffd166', CRM = '#f6f1e3', GRN = '#14967f', NAV = '#13234a', BLU = '#3b82f6';
+const FORM = [['x = (−b ± √D) / 2a', 60, 260], ['sin²θ + cos²θ = 1', 560, 420], ['Sₙ = n/2 [2a + (n−1)d]', 90, 1180], ['a² + b² = c²', 640, 1420], ['D = b² − 4ac', 600, 120], ['πr²h', 120, 1470], ['tan θ = sin θ / cos θ', 80, 760]];
+const BP = `<div class="bp"></div>${FORM.map((f, i) => `<div class="fm" data-i="${i}" style="left:${f[1]}px;top:${f[2]}px">${f[0]}</div>`).join('')}<div class="vig"></div>`;
+// page crop: page img scaled to width w; show page-y range [y0,y1]
+const PW = 1242;
+const crop = (src, w, y0, y1, boxes = '') => { const z = w / PW; return `<div class="crop" style="width:${w}px;height:${(y1 - y0) * z}px"><img src="pages/${src}.png" style="width:${w}px;top:${-y0 * z}px">${boxes}</div>` };
+const hb = (id, w, y0, x, y, bw, bh, c, extra = '') => { const z = w / PW; return `<div class="hl" id="${id}" style="left:${x * z}px;top:${(y - y0) * z}px;width:${bw * z}px;height:${bh * z}px;border:6px solid ${c};box-shadow:0 0 0 3px rgba(255,255,255,.7),0 0 26px ${c}">${extra}</div>` };
+const ROWS = [['Algebra', 20, BLU, 'bees'], ['Geometry', 15, '#8b5cf6', 'pandrah'], ['Trigonometry', 12, '#f59e0b', 'barah'], ['Stats + Prob', 11, '#ec4899', 'gyarah'], ['Mensuration', 10, GRN, 'das'], ['Number Sys.', 6, '#94a3b8', 'bas'], ['Coordinate', 6, '#94a3b8', 'bas']];
+function build() {
+  const k = T;
+  // S0 hook: worried girl at night desk
+  let s = scene(0, k.ruk - .02, `<img class="bgimg clip" data-c="c0"><div class="vig" style="background:linear-gradient(180deg,rgba(10,20,45,.45) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 62%,rgba(10,20,45,.7) 100%)"></div><div id="redv0" style="position:absolute;inset:0"></div>`, 'c0');
+  el(s, `<div class="tag" style="font-size:50px">CLASS 10 · BOARDS 2027</div>`, 220, 110, .08, 99, 'drop');
+  el(s, `<div style="font:400 210px/1 A;color:${CRM};letter-spacing:4px;text-shadow:0 10px 0 rgba(0,0,0,.45)">MATHS</div>`, 300, 250, k.board + .2, 99, 'slam');
+  el(s, `<div class="warn" style="font-size:70px">FAIL NA HO JAUN?</div>`, 190, 1200, k.fail - .1, 99, 'slam');
+  ['?', '?', '?'].forEach((q, i) => el(s, `<div class="qm" style="font:400 ${170 - i * 30}px/1 A;color:${YEL};-webkit-text-stroke:6px ${NAV};text-shadow:0 10px 0 rgba(0,0,0,.4)">?</div>`, [80, 870, 760][i], [560, 470, 880][i], k.kuch - .05 + i * .18, 99, 'pop'));
+  // S1 RUK freeze
+  s = scene(k.ruk - .02, k.marks - .12, `<img class="bgimg" src="photos/worried.png" style="filter:grayscale(1) brightness(.55) contrast(1.1)"><div class="vig"></div>`);
+  el(s, `<div style="font:400 330px/1 A;color:${YEL};-webkit-text-stroke:10px ${NAV};text-shadow:0 14px 0 rgba(0,0,0,.45);letter-spacing:8px">RUK.</div>`, 250, 560, k.ruk, 99, 'slam');
+  el(s, `<div class="chip" style="font-size:52px">PEHLE YE DEKH 👇</div>`, 270, 1000, k.ruk + .45, 99, 'pop');
+  // S2 marks chart
+  s = scene(k.marks - .12, k.pdf - .1, `<img class="bgimg" src="photos/worried.png" style="filter:blur(14px) brightness(.35) saturate(.7);transform:scale(1.1)"><div class="vig"></div>`);
+  el(s, `<div class="tag" style="font-size:56px">MARKS KAHAN HAIN? <span style="color:${RED}">/ 80</span></div>`, 165, 120, k.marks - .05, 99, 'drop');
+  el(s, `<div id="chart" style="width:960px;background:#fffdf6;border:7px solid ${NAV};border-radius:30px;box-shadow:10px 10px 0 #0a1530;padding:26px 34px;box-sizing:border-box">
+    ${ROWS.map((r, i) => `<div class="row" id="r${i}" style="opacity:0"><div class="lb">${r[0]}</div><div class="tr"><div class="br" id="b${i}" style="background:${r[2]}"></div><div class="nm" id="n${i}">0</div></div></div>
+      ${i === 0 ? `<div style="margin:-2px 0 14px 0;display:flex;gap:10px;flex-wrap:wrap">${['Polynomials', 'Linear Eq.', 'Quadratic', 'AP'].map((c, j) => `<span class="mini" id="m0${j}">${c}</span>`).join('')}</div>` : ''}
+      ${i === 1 ? `<div style="margin:-2px 0 14px 0;display:flex;gap:10px">${['Triangles', 'Circles'].map((c, j) => `<span class="mini" id="m1${j}" style="background:#e3d6ff">${c}</span>`).join('')}</div>` : ''}`).join('')}
+    <div id="fbr" style="position:absolute;left:-26px;top:22px;width:14px;border-radius:8px;background:${RED};height:0;box-shadow:0 0 18px ${RED}"></div></div>`, 60, 300, k.marks + .05, 99, 'up');
+  el(s, `<div class="stamp" style="transform:rotate(-6deg);font-size:96px;color:${GRN};border-color:${GRN}">68 / 80 = FOCUS</div>`, 110, 1410, k.aadha - .1, 99, 'slam');
+  // S3 PDF: chapters easy + board imp
+  s = scene(k.pdf - .1, k.nabbe - .1, BP);
+  el(s, `<div class="page" style="width:560px;transform:rotate(-3deg)"><img src="pages/cover.jpg"></div>`, 260, 330, k.pdf - .05, k.har + .1, 'pop');
+  el(s, `<div id="fan" style="position:relative;width:1080px;height:1000px">${['p9', 'p18', 'p23', 'p27'].map((p) => `<img class="fp" src="pages/${p}.png" style="position:absolute;left:310px;top:120px;width:460px;border-radius:10px;box-shadow:0 20px 50px rgba(0,0,0,.55);transform-origin:50% 115%">`).join('')}</div>`, 0, 230, k.har, 99, 'none');
+  el(s, `<div class="tag" style="font-size:56px">HAR CHAPTER · EASY</div>`, 225, 120, k.chapter - .05, 99, 'drop');
+  el(s, `<div class="stamp" style="transform:rotate(-7deg);font-size:100px">BOARD IMP ★</div>`, 210, 1200, k.imp - .15, 99, 'slam');
+  // S4 90+ solved examples
+  s = scene(k.nabbe - .1, k.chh - .1, BP);
+  el(s, `<div class="page" style="width:720px;transform:rotate(4deg)"><img src="pages/p24.png"></div>`, 300, 420, k.nabbe + .1, 99, 'up');
+  el(s, `<div class="page" style="width:720px;transform:rotate(-4deg)"><img src="pages/p19.png"></div>`, 60, 500, k.solved - .05, 99, 'up');
+  el(s, `<div style="display:flex;align-items:flex-end;gap:22px"><div id="cnt90" style="font:400 230px/0.9 A;color:${YEL};-webkit-text-stroke:8px ${NAV};text-shadow:0 12px 0 rgba(0,0,0,.4)">0</div><div style="font:400 82px/1 A;color:${CRM};letter-spacing:2px;padding-bottom:16px;text-shadow:0 6px 0 rgba(0,0,0,.35)">SOLVED<br>EXAMPLES</div></div>`, 90, 140, k.nabbe - .05, 99, 'left');
+  el(s, `<div class="chip" style="font-size:50px">BOARD-STYLE ✓</div>`, 610, 1320, k.repeat - .1, 99, 'pop');
+  // S5 46 board questions, topper style
+  s = scene(k.chh - .1, k.practice - .1, BP);
+  el(s, `<div style="display:flex;align-items:flex-end;gap:22px"><div id="cnt46" style="font:400 230px/0.9 A;color:${YEL};-webkit-text-stroke:8px ${NAV};text-shadow:0 12px 0 rgba(0,0,0,.4)">0</div><div style="font:400 82px/1 A;color:${CRM};letter-spacing:2px;padding-bottom:16px;text-shadow:0 6px 0 rgba(0,0,0,.35)">BOARD<br>SAWAAL</div></div>`, 90, 120, k.chh - .05, 99, 'left');
+  const W5 = 1000, Y0 = 120;
+  el(s, crop('p30', W5, Y0, 840, [[320, 0], [348, 1], [462, 2], [496, 3], [532, 4], [714, 5], [746, 6], [776, 7], [804, 8]].map(([y, i]) => hb('mk' + i, W5, Y0, 1084, y - 40, 64, 38, GRN)).join('') +
+    hb('tq', W5, Y0, 30, 150, 1180, 190, YEL)), 40, 430, k.sawaal - .2, 99, 'up');
+  el(s, `<div class="tag" style="font-size:50px">TOPPER JAISA · STEP BY STEP</div>`, 125, 1080, k.topper - .05, 99, 'pop');
+  el(s, `<div class="stamp" style="transform:rotate(-5deg);font-size:84px;color:${GRN};border-color:${GRN}">HAR STEP = MARKS</div>`, 150, 1300, k.step + .05, 99, 'slam');
+  // S6 practice, answer key, board tips (trap)
+  s = scene(k.practice - .1, k.itna - .1, BP);
+  el(s, `<div style="transform:rotate(-3deg)">${crop('p22', 640, 90, 900)}</div>`, 40, 300, k.practice - .05, k.tips + .1, 'up');
+  el(s, `<div style="transform:rotate(3deg)">${crop('p26', 640, 640, 1120)}</div>`, 400, 800, k.answer - .05, k.tips + .1, 'up');
+  el(s, `<div class="ok" style="font-size:46px">✓ PRACTICE SHEET</div>`, 40, 180, k.practice, k.tips + .1, 'pop');
+  el(s, `<div class="ok" style="font-size:46px">✓ ANSWER KEY</div>`, 560, 1080, k.key - .1, k.tips + .1, 'pop');
+  el(s, `<div class="tag" style="font-size:56px">BOARD TIPS</div>`, 350, 180, k.tips - .05, 99, 'drop');
+  el(s, crop('p19', 1000, 700, 1250, hb('cm', 1000, 700, 6, 758, 1230, 86, RED) + hb('ma', 1000, 700, 880, 1150, 350, 50, YEL)), 40, 420, k.tips + .05, 99, 'up');
+  el(s, `<div class="stamp" style="transform:rotate(-8deg);font-size:120px">TRAP ⚠</div>`, 330, 900, k.galti - .1, 99, 'slam');
+  el(s, `<div class="warn" style="font-size:46px">YAHAN SABSE ZYADA GALTI</div>`, 160, 1150, k.galti + .15, 99, 'pop');
+  // S7 relieved girl with pack on tablet
+  s = scene(k.itna - .1, k.chaudah - .1, `<img class="bgimg clip" data-c="c1"><div class="vig" style="background:linear-gradient(180deg,rgba(10,20,45,.45) 0%,rgba(0,0,0,0) 28%,rgba(0,0,0,0) 62%,rgba(10,20,45,.6) 100%)"></div>`, 'c1');
+  el(s, `<div class="ok" style="font-size:62px">ITNA CLEAR ✓</div>`, 300, 130, k.clear - .1, 99, 'slam');
+  el(s, `<div class="tag" style="font-size:52px">MATHS SE DARR? <span style="color:${GRN}">NAHI!</span></div>`, 170, 1330, k.darr - .1, 99, 'pop');
+  // S8 CTA
+  s = scene(k.chaudah - .1, 99, BP + `<div id="glow" style="position:absolute;left:40px;top:250px;width:1000px;height:1100px;border-radius:50%;background:radial-gradient(rgba(255,209,102,.45),rgba(255,209,102,0) 65%)"></div>`);
+  el(s, `<div class="page" style="width:520px;transform:rotate(-5deg)"><img src="pages/cover.jpg"></div>`, 60, 330, k.chaudah - .05, 99, 'up');
+  el(s, `<div class="chip" style="font-size:52px">14 CHAPTERS</div>`, 620, 420, k.chaudah, 99, 'pop');
+  el(s, `<div class="chip" style="font-size:52px">70 PAGES</div>`, 650, 560, k.sattar - .05, 99, 'pop');
+  el(s, `<div class="chip" style="font-size:44px;background:#b8e3ff">CRASH COURSE</div>`, 620, 700, k.crash - .05, 99, 'pop');
+  el(s, `<div style="width:340px;height:340px;border-radius:50%;background:${RED};border:10px solid #fff;box-shadow:0 20px 50px rgba(232,67,75,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(10deg)"><div style="font:800 40px P;color:#fff">SIRF</div><div style="font:400 150px/1 A;color:#fff">₹99</div></div>`, 660, 860, k.sirf - .05, 99, 'slam');
+  el(s, `<div class="big" style="font-size:118px;text-align:center;width:1000px">COMMENT <span style="color:${YEL}">"MATHS"</span></div>`, 40, 130, k.comment - .1, 99, 'slam');
+  el(s, `<div style="width:860px;height:118px;background:#fffdf6;border-radius:60px;box-shadow:0 12px 30px rgba(0,0,0,.45);display:flex;align-items:center;padding:0 30px;gap:24px;box-sizing:border-box"><div style="width:64px;height:64px;border-radius:50%;background:#9cc8ff"></div><div id="typed" style="flex:1;font:800 52px P;color:${NAV}"></div><div id="sendb" style="width:78px;height:78px;border-radius:50%;background:#1c7ed6;color:#fff;font:800 44px/78px P;text-align:center">➤</div></div>`, 110, 1300, k.comment + .05, 99, 'up');
+  el(s, `<div style="width:520px;background:rgba(10,20,45,.95);border:4px solid ${YEL};border-radius:30px 30px 8px 30px;box-shadow:0 20px 40px rgba(0,0,0,.45);padding:22px 26px;font:800 36px/1.3 P;color:#fff">DM mein link:<div style="margin-top:12px;background:#fffdf6;border-radius:16px;padding:14px 18px;color:${NAV};font-size:34px;line-height:1.25">Class 10 Maths Pack<br><span style="color:#1c7ed6">Buy · ₹99</span></div></div>`, 60, 1050, k.dm - .3, 99, 'pop');
+}
+function render() {
+  const root = document.getElementById('root');
+  root.innerHTML = S.map((x, i) => `<div class="scene" id="s${i}">${x.html}</div>`).join('');
+  E.forEach((e, i) => { const d = document.createElement('div'); d.className = 'e'; d.style.left = e.x + 'px'; d.style.top = e.y + 'px'; d.innerHTML = e.html; document.getElementById('s' + e.si).appendChild(d); e.d = d });
+}
+const show = (id, q, mode = 'scale') => { const r = document.getElementById(id); if (!r) return; r.style.opacity = q; r.style.transform = mode === 'scale' ? `scale(${q > 0 ? back(q) : 0})` : '' };
+async function renderAt(t) {
+  const k = T; const waits = [];
+  S.forEach((x, i) => { const d = document.getElementById('s' + i); const on = t >= x.a && t < x.b; d.style.display = on ? 'block' : 'none';
+    if (on) { const kk = lin(t, x.a, x.a + .2); d.style.transform = `scale(${1.07 - .07 * eo(kk)})`;
+      const bi = d.querySelector('.clip'); if (bi) { const c = x.clip, n = NFR[c] || 0; let src;
+        if (n) { let f = Math.floor((t - x.a) * 30 * .9); const per = 2 * (n - 1); f = f % per; if (f >= n) f = per - f; src = `${CLIP[c][0]}/${String(f + 1).padStart(4, '0')}.jpg` } else src = CLIP[c][1];
+        if (!bi.src.endsWith(src)) { bi.src = src; waits.push(bi.decode().catch(() => 0)) }
+        bi.style.transform = `scale(${1.02 + (t - x.a) * .012})` }
+      const bp = d.querySelector('.bp'); if (bp) bp.style.transform = `translate(${(t * 14) % 120}px,${(t * 9) % 120}px)`;
+      d.querySelectorAll('.fm').forEach(f => { const j = +f.dataset.i; f.style.transform = `translateY(${Math.sin(t * .8 + j) * 14}px)`; f.style.opacity = .6 + .4 * Math.sin(t * 1.3 + j * 2) }) } });
+  E.forEach(e => { const k1 = lin(t, e.a, e.a + (e.an === 'slam' ? .22 : .35)), out = e.b < 99 ? lin(t, e.b - .15, e.b) : 0; let tr = '', o = k1 * (1 - out);
+    if (e.an === 'pop') tr = `scale(${k1 > 0 ? back(k1) : 0})`;
+    else if (e.an === 'slam') tr = `scale(${k1 < 1 ? 2.3 - 1.3 * eo(k1) : 1 + Math.sin((t - e.a) * 9) * .012}) rotate(${(1 - k1) * 9}deg)`;
+    else if (e.an === 'drop') tr = `translateY(${-(1 - eo(k1)) * 600}px)`;
+    else if (e.an === 'up') tr = `translateY(${(1 - eo(k1)) * 900}px)`;
+    else if (e.an === 'left') tr = `translateX(${-(1 - eo(k1)) * 1000}px)`;
+    else if (e.an === 'none') { o = k1 > 0 ? 1 - out : 0 }
+    const bob = k1 >= 1 && e.an !== 'none' && e.an !== 'up' ? ` translateY(${Math.sin(t * 3 + e.x * .01) * 4}px)` : '';
+    e.d.style.opacity = o; e.d.style.transform = tr + bob });
+  // S0 red pulse
+  const rv = document.getElementById('redv0'); if (rv) rv.style.boxShadow = `inset 0 0 280px rgba(232,67,75,${.55 * lin(t, k.fail - .1, k.fail + .3) * (.7 + .3 * Math.sin(t * 7))})`;
+  // S2 chart rows
+  ROWS.forEach((r, i) => { const a = i < 5 ? k[r[3]] - .25 : k.bas + i * .12 - .6; const q = lin(t, a, a + .3), g = eo(lin(t, a + .05, a + .6));
+    const row = document.getElementById('r' + i); if (!row) return; row.style.opacity = i < 5 ? q : q * .55; row.style.transform = `translateX(${(1 - eo(q)) * -60}px)`;
+    document.getElementById('b' + i).style.width = (r[1] / 20 * 100 * g) + '%'; const n = document.getElementById('n' + i); n.textContent = Math.round(r[1] * g); n.style.left = `calc(${r[1] / 20 * 100 * g}% + 14px)`;
+    if (r[1] / 20 > .7) { n.style.left = `calc(${r[1] / 20 * 100 * g}% - ${80}px)`; n.style.color = '#fff' } });
+  [[k.poly, 0], [k.linear, 1], [k.quad, 2], [k.ap, 3]].forEach(([a, j]) => show('m0' + j, lin(t, a - .1, a + .15)));
+  [[k.triangles, 0], [k.circles, 1]].forEach(([a, j]) => show('m1' + j, lin(t, a - .1, a + .15)));
+  const fb = document.getElementById('fbr'); if (fb) { const q = eo(lin(t, k.focus - .2, k.focus + .3)); const r4 = document.getElementById('r4'), ch = document.getElementById('chart');
+    if (r4) fb.style.height = q * (r4.offsetTop + r4.offsetHeight - 22) + 'px';
+    for (let i = 0; i < 5; i++) { const b = document.getElementById('b' + i); if (b) b.style.boxShadow = q > 0 ? `0 0 ${18 * q * (.7 + .3 * Math.sin(t * 6))}px ${ROWS[i][2]}` : '' } }
+  // S3 fan
+  const fq = eo(lin(t, k.har, k.har + .5)), fq2 = eo(lin(t, k.board2 - .1, k.board2 + .4)); document.querySelectorAll('.fp').forEach((im, i) => { const a = (i - 1.5) * 14 * fq; im.style.transform = `rotate(${a}deg) translateX(${(i - 1.5) * 60 * fq}px) translateY(${-80 * fq2}px) scale(${.8 + .2 * fq})` });
+  // counters
+  const c9 = document.getElementById('cnt90'); if (c9) { const q = eo(lin(t, k.nabbe - .05, k.nabbe + .6)); c9.textContent = q > .98 ? '90+' : Math.round(90 * q) }
+  const c4 = document.getElementById('cnt46'); if (c4) { const q = eo(lin(t, k.chh - .05, k.chh + .55)); c4.textContent = Math.round(46 * q) }
+  // S5 mark boxes one by one
+  show('tq', lin(t, k.sawaal - .05, k.sawaal + .15), 'fade');
+  for (let i = 0; i < 9; i++) show('mk' + i, lin(t, k.topper + i * .17, k.topper + .15 + i * .17));
+  // S6 boxes
+  show('cm', lin(t, k.tips + .25, k.tips + .45)); show('ma', lin(t, k.galti - .3, k.galti - .1));
+  // CTA glow + typing
+  const gl = document.getElementById('glow'); if (gl) gl.style.opacity = eo(lin(t, k.chaudah, k.chaudah + .4)) * (.65 + .35 * Math.sin(t * 4));
+  const ty = document.getElementById('typed'); if (ty) { const n = Math.floor(lin(t, k.maths4 - .15, k.maths4 + .35) * 5 + .001); ty.textContent = n > 0 ? 'MATHS'.slice(0, n) : 'Add a comment…'; ty.style.color = n > 0 ? NAV : '#8a94a8';
+    document.getElementById('sendb').style.transform = `scale(${t > k.maths4 + .42 && t < k.maths4 + .7 ? 1.25 : 1})` }
+  // captions
+  const cap = CAPS.find(c => t >= c[0] && t < c[1]); const ce = document.getElementById('cap'); ce.style.display = cap ? 'block' : 'none';
+  if (cap) { const seg = SEGS.find(g => cap[0] >= g.s - .05 && cap[0] < g.e + .1); ce.className = 'cap' + (seg && seg.id.startsWith('f') ? ' f' : '');
+    ce.innerHTML = cap[2].replace(/(fail|Maths|20|15|12|11|10\.|focus|PDF|90\+|46|topper|step by step|galti|darr|14 chapters|70 pages|₹99|"MATHS"|DM)/g, '<b>$1</b>') }
+  await Promise.all(waits);
+}
+(async () => { const TL = await (await fetch('timeline.json')).json(); T = TL.T; CAPS = TL.caps; SEGS = await (await fetch('vo/segs.json')).json();
+  try { NFR = await (await fetch('clips/frames.json')).json() } catch (e) { NFR = {} }
+  build(); render();
+  await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
+  await renderAt(0); window.READY = true })();
+</script></body></html>
