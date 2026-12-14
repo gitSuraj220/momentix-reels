@@ -6,102 +6,125 @@ from earshot_bank import bank
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 k = json.load(open('timeline.json'))['T']; END = k['end']; SR = 48000
 n = int((END + 1) * SR); mix = np.zeros((n, 2))
+MOVE = ('swipe/', 'swish/', 'whoosh_fast/', 'whoosh_big/', 'pro_zip/')
 def add(t, sid, g=1.0, pan=0.0, **kw):
-    s = np.asarray(bank(sid, **kw), float); i = max(0, int(t * SR)); s = s[:n - i]
+    s = np.asarray(bank(sid, **kw), float); e = np.abs(s)
+    if sid.startswith(MOVE): t = t + .08 - e.argmax() / SR           # movement: loudest point lands mid-slide (t = slide start / cut - .08)
+    elif not sid.startswith(('riser/', 'pro_riser/', 'pro_typing_run/', 'pro_sub_drop/')): t = t - np.argmax(e > e.max() * .1) / SR   # hits/pops: attack on t
+    i = max(0, int(t * SR)); s = s[:n - i]
     l, r = np.cos((pan + 1) * np.pi / 4) * 1.414, np.sin((pan + 1) * np.pi / 4) * 1.414
     mix[i:i + len(s), 0] += s * g * l; mix[i:i + len(s), 1] += s * g * r
 def rot(*ids): return itertools.cycle(ids)
 
-# scene changes: rotate whooshes (never the same one twice in a row)
+
+# Every cue below is tied to an element's entrance in reel.html (el(..., a, an)):
+#   'slam' lands at a+0.2 -> hit there;  'pop' grows from a -> pop at a+0.03;  'up'/'left' slide from a -> swish at a.
+SLAM = lambda a: a + .2
+# scene cuts: whoosh peak on the cut
 wh = rot('whoosh_fast/whip', 'swish/blade', 'whoosh_fast/crisp', 'swish/zing', 'swish/flick')
-for a in [k['s1_approx'], k['s1_itna'], k['s1_full'], k['s1_surprise'] - .15, k['s2'], k['s2_pattern'] - .1, k['s3'],
-          k['s3_rule'] - .15, k['s4'], k['s5'], k['s6'], k['s7_free'] - .1, k['s7_important'] - .2]:
-    add(a - .14, next(wh), .22)
+for c in [k['s1_approx'] - .1, k['s1_itna'] - .1, k['s1_full'] - .1, k['s1_surprise'] - .25, k['s2'] - .1, k['s2_pattern'] - .2, k['s3'] - .1,
+          k['s3_rule'] - .25, k['s4'] - .1, k['s5'] - .1, k['s6'] - .1, k['s7'] - .1, k['s7_free'] - .2, k['s7_important'] - .3]:
+    add(c - .08, next(wh), .2)   # peak exactly on the cut
 
-# ---- S1 hook: calendar flip run (ticks ease in/out), red circle, ring count
-add(.02, 'pro_sub_drop/soft', .32); add(.06, 'knock/double', .28)
+# ---- S1 HOOK
+add(.02, 'pro_sub_drop/soft', .3); add(.05, 'swipe/velvet', .16, pan=-.4)                    # calendar rises in
 a = k['s1_satrah'] - .2; ticks = rot('fit/tick/domino', 'pro_hover_tick/detent', 'pro_click/soft', 'hover_tick/mid')
-for j in range(16):
-    q = j / 15; tt = a + 1.5 * (q * q * (3 - 2 * q)); add(tt, next(ticks), .16 + .1 * np.sin(q * np.pi), pan=-.3 + .6 * q, seed=j)
-add(k['s1_satrah'] + 1.33, 'pro_zip/up', .22); add(k['s1_satrah'] + 1.9, 'cut_hit/punch', .34)
-add(k['s1_satrah'] + .15, 'swipe/velvet', .14, pan=.4)  # CLASS 10 · BOARDS 2027 line slides in
-add(k['s1_approx'] - .02, 'pro_riser/nblips', .16, dur=k['s1_saath'] + .6 - k['s1_approx'])
-add(k['s1_saath'] + .58, 'mallet/glock', .2, pitch='E5'); add(k['s1_saath'] + .6, 'cut_hit/kick', .3)
-add(k['s1_itna'] + .1, 'swipe/cloth', .14)  # clip card
-# phase cards + 80/80 badge
-for j, p in enumerate(['C5', 'D5', 'E5', 'G5']): add(k['s1_full'] + .1 + j * .22, ['ui_pop/step', 'ui_pop/blip', 'ui_pop/boop', 'ui_pop/wide'][j], .22, pan=-.45 + j * .3)
-add(k['s1_eighty'] - .08, 'pro_impact/short', .32); add(k['s1_eighty'] - .04, 'mallet/flourish', .18)
-# surprise gift + skip mat karna
-add(k['s1_surprise'] - .05, 'mallet/celesta', .2, pitch='A5')
-add(k['s1_surprise'] + .12, 'mallet/celesta', .15, pitch='E6', pan=.3); add(k['s1_surprise'] + .26, 'mallet/celesta', .12, pitch='A6', pan=.5)
-add(k['s1_skip'] - .06, 'glitch/chirp', .18)
+for j in range(16):                                                                          # date pages flip 14 DEC -> 17 FEB (eased)
+    q = j / 15; tt = a + 1.5 * (q * q * (3 - 2 * q)); add(tt, next(ticks), .14 + .1 * np.sin(q * np.pi), pan=-.4 + .3 * q, seed=j)
+add(k['s1_satrah'] + 1.35, 'pro_zip/up', .2, pan=-.4)                                        # red circle draws round 17
+add(k['s1_satrah'] + .2, 'swipe/glide', .12, pan=.3)                                         # CLASS 10 · BOARDS 2027 slides in
+add(SLAM(k['s1_paper'] - .1), 'cut_hit/punch', .34); add(SLAM(k['s1_paper'] - .1) + .01, 'knock/double', .14)   # MATHS PAPER slam
+add(k['s1_paper'] + .43, 'pro_pop/tink', .18, pan=.3)                                        # date/time line pops
+add(k['s1_approx'] + .03, 'ui_pop/wide', .16)                                                # ring label
+add(k['s1_approx'], 'pro_riser/nblips', .14, dur=k['s1_saath'] + .6 - k['s1_approx'])         # 0 -> 65 count
+add(k['s1_saath'] + .6, 'mallet/glock', .2, pitch='E5')                                      # count lands on 65
+add(k['s1_saath'] + .03, 'ui_pop/step', .18, pan=-.2); add(k['s1_bache'] + .03, 'ui_pop/boop', .2, pan=.5)
+add(k['s1_itna'], 'swipe/cloth', .14, pan=-.4); add(k['s1_strategy'] - .07, 'pro_pop_in/round', .2, pan=-.4)
+add(k['s1_full'] - .05, 'swipe/glide', .12, pan=-.4)                                         # THE FULL STRATEGY
+for j in range(4): add(k['s1_full'] + .1 + j * .28, ['swish/flick', 'swish/zing', 'swish/flick', 'swish/zing'][j], .1, pan=-.6 + j * .4, seed=j)   # 4 phase cards rise
+for j in range(4): add(k['s1_full'] + .28 + j * .28, 'mallet/glock', .09, pitch=['C5', 'E5', 'G5', 'C6'][j], pan=-.6 + j * .4)
+add(SLAM(k['s1_eighty'] - .1), 'pro_impact/short', .3, pan=.5); add(SLAM(k['s1_eighty'] - .1) + .02, 'mallet/flourish', .14, pan=.5)   # 80/80 stamp
+add(k['s1_surprise'] - .17, 'pro_pop_in/airy', .22)                                          # gift box pops
+for j, p in enumerate(['A5', 'E6', 'A6']): add(k['s1_surprise'] + .05 + j * .12, 'mallet/celesta', .12, pitch=p, pan=-.2 + j * .2)   # sparkle as heading drops
+add(SLAM(k['s1_skip'] - .1), 'knock/snap', .3, pitch='C4'); add(SLAM(k['s1_skip'] - .1), 'glitch/chirp', .1)   # SKIP MAT KARNA stamp
 
-# ---- S2 marks: unit bars grow (rising mallet ladder), highlight, 47/80, pattern bars
+# ---- S2 MARKS
+add(k['s2'] + .05, 'swipe/glide', .12, pan=-.4)
 bars = rot('ui_pop/step', 'ui_pop/boop', 'ui_pop/blip')
-for j, w in enumerate(['s2_algebra', 's2_geometry', 's2_trig', 's2_stats', 's2_mens', 's2_number', 's2_coord']):
-    add(k[w] - .06, next(bars), .2, pan=-.3 + j * .1); add(k[w] - .03, 'mallet/glock', .1, pitch=['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5'][j])
-add(k['s2_matlab'] - .1, 'riser/snatch', .18); add(k['s2_inhi'] - .05, 'swish/flick', .12)
-add(k['s2_saint'] - .06, 'knock/double', .34); add(k['s2_saint'] - .02, 'mallet/up4', .16)
+for j, w in enumerate(['s2_algebra', 's2_geometry', 's2_trig', 's2_stats', 's2_mens', 's2_number', 's2_coord']):   # each row slides + bar grows
+    add(k[w] - .14, next(bars), .18, pan=-.4); add(k[w] - .1, 'mallet/glock', .09, pitch=['C5', 'D5', 'E5', 'F5', 'G5', 'A5', 'B5'][j], pan=.3)
+add(k['s2_matlab'] + .03, 'pro_pop/boop', .2, pan=-.4); add(k['s2_matlab'], 'riser/snatch', .1)   # top-3 chip + glow
+add(k['s2_saint'] - .02, 'knock/double', .3, pan=.3); add(k['s2_saint'], 'mallet/up4', .14, pan=.3)  # 47/80
+add(k['s2_aadhe'] - .07, 'pro_pop/thup', .2, pan=.2)
+add(k['s2_pattern'] - .1, 'swipe/glide', .1, pan=-.4)
 kn = rot('knock/snap', 'knock/plastic', 'knock/double')
-for j, w in enumerate(['s2_one', 's2_two', 's2_three', 's2_five', 's2_case']):
-    add(k[w] - .1, next(kn), .26, pitch=['C4', 'D4', 'E4', 'G4', 'A4'][j], pan=-.5 + j * .25)
-add(k['s2_isliye'], 'swipe/glide', .14)
-for j in range(4): add(k['s2_likhne'] + j * .11, ['typing_key/crisp', 'typing_key/thock'][j % 2], .2, seed=j)
+for j, w in enumerate(['s2_one', 's2_two', 's2_three', 's2_five', 's2_case']):            # section card rises + stacked bar segment
+    add(k[w] - .25, 'swish/flick', .08, pan=-.6 + j * .3, seed=j); add(k[w] - .08, next(kn), .24, pitch=['C4', 'D4', 'E4', 'G4', 'A4'][j], pan=-.6 + j * .3)
+add(SLAM(k['s2_isliye']), 'cut_hit/kick', .28); add(SLAM(k['s2_isliye']) + .02, 'pro_click/mouse', .14)   # LIKHNE KI PRACTICE stamp
 
-# ---- S3 phase 1: banner, day cells light up (soft ticks, rotating), chapter card swaps, brackets
-add(k['s3_phase'] + .05, 'cut_hit/kick', .3); add(k['s3_phase'] + .08, 'mallet/glock', .14, pitch='C6')
+# ---- S3 PHASE 1
+add(k['s3'] - .05, 'swipe/glide', .12, pan=-.4); add(k['s3'] + .3, 'swish/blade', .1)       # title + day strip
+add(k['s3_real'] - .9, 'swipe/velvet', .12)                                                  # day card rises
 CH = [('s3_real', 1, 1), ('s3_poly', 2, 3), ('s3_linear', 4, 5), ('s3_quad', 6, 7), ('s3_ap', 8, 9), ('s3_tri', 10, 11), ('s3_circ', 12, 13),
       ('s3_trig', 14, 15), ('s3_heights', 16, 17), ('s3_coord', 18, 19), ('s3_areas', 20, 20), ('s3_surface', 21, 22), ('s3_stats', 23, 24), ('s3_prob', 25, 25)]
 cell = rot('pro_pop/tink', 'pro_pop/boop', 'pro_pop/thup', 'ui_pop/blip')
 card = rot('swipe/paper', 'swipe/glide', 'swipe/velvet')
-for j, (w, d0, d1) in enumerate(CH):
-    for d in range(d0, d1 + 1):
-        add(k[w] - .9 + (d - d0) * .25, next(cell), .16, pan=-.6 + 1.2 * (d - 1) / 24, seed=d)
-    add(k[w] - .92, next(card), .1)
-add(k['s3_alg'] - .2, 'pro_zip/up', .16, pan=-.4); add(k['s3_geo'] - .2, 'pro_zip/up', .16, pan=.1)
-# daily rule steps + formula page + cheat code
-st = rot('ui_pop/wide', 'ui_pop/step', 'ui_pop/boop', 'ui_pop/blip')
-for j, w in enumerate(['s3_roz', 's3_ncert', 's3_exercise', 's3_board']): add(k[w] - .08, next(st), .22, pan=-.5 + j * .33)
-add(k['s3_formulas'] - .1, 'swipe/paper', .24, pan=.5)
-add(k['s3_cheat'] - .06, 'knock/snap', .3, pitch='G4'); add(k['s3_cheat'] - .02, 'mallet/flourish', .16)
+for w, d0, d1 in CH:
+    add(k[w] - .9, next(card), .09)                                                          # chapter name swaps
+    for d in range(d0, d1 + 1): add(k[w] - .9 + (d - d0) * .25, next(cell), .15, pan=-.6 + 1.2 * (d - 1) / 24, seed=d)   # day cell lights
+add(k['s3_alg'] - .2, 'pro_zip/up', .14, pan=-.4); add(k['s3_alg'] + .03, 'ui_pop/wide', .18, pan=-.4)   # Algebra bracket + chip
+add(k['s3_geo'] - .2, 'pro_zip/up', .14, pan=0); add(k['s3_geo'] + .03, 'ui_pop/boop', .18, pan=0)        # Geometry bracket + chip
+add(k['s3_rule'] - .2, 'swipe/glide', .1, pan=-.4)
+add(SLAM(k['s3_roz'] - .1), 'cut_hit/kick', .28, pan=-.4)                                   # ROZ 2-3 GHANTE stamp
+for j, w in enumerate(['s3_ncert', 's3_exercise', 's3_board']):
+    add(k[w] - .15, ['swish/flick', 'swish/zing', 'swish/flick'][j], .1, pan=-.6 + j * .4, seed=j); add(k[w] + .02, 'pro_pop/tink', .14, pan=-.6 + j * .4)   # step card
+    if j < 2: add(k[w] + .23, 'ui_pop/blip', .14, pan=-.3 + j * .4)                          # arrow
+add(k['s3_formulas'] - .1, 'swipe/paper', .24, pan=.5)                                       # formula page slides up
+add(SLAM(k['s3_cheat'] - .05), 'knock/snap', .3, pitch='G4', pan=.5); add(SLAM(k['s3_cheat'] - .05) + .02, 'mallet/flourish', .14, pan=.5)   # CHEAT CODE stamp
 
-# ---- S4 phase 2: 20 paper/notebook cells, 3-hr timer, typed mistake notebook, graph up
-add(k['s4_phase'] + .05, 'cut_hit/punch', .28)
+# ---- S4 PHASE 2
+add(k['s4'] - .05, 'swipe/glide', .12, pan=-.5); add(k['s4'] + .43, 'ui_pop/wide', .16, pan=-.5)
 pc = rot('pro_pop_in/round', 'pro_pop/thup', 'pro_pop_in/airy', 'pro_pop/tink')
-for i in range(20): add(k['s4_har'] - .1 + i * .08, next(pc), .11, pan=-.5 + i * .05, seed=i)
-for j in range(6): add(k['s4_timer'] + j * .5, ['pro_click/mouse', 'pro_click/soft'][j % 2], .14, pan=-.2)
-add(k['s4_notebook'] - .1, 'pro_typing_run/tick', .18, dur=2.2)
-add(k['s4_apne'], 'pro_riser/roll', .12, dur=1.0); add(k['s4_apne'] + 1.0, 'mallet/up4', .16)
-add(k['s4_asli'] - .05, 'knock/double', .2, pitch='E4')
+for i in range(20): add(k['s4_har'] - .1 + i * .08, next(pc), .1, pan=-.6 + i * .03, seed=i)   # paper/notebook cells pop
+add(k['s4_sample'] + .03, 'pro_pop/boop', .16, pan=-.5)
+add(k['s4_teen'] - .07, 'ui_pop/step', .2, pan=.5)                                          # timer pops
+for j in range(8): add(k['s4_timer'] + j * .5, ['pro_click/mouse', 'pro_click/soft'][j % 2], .12, pan=.5)   # timer running
+add(k['s4_galtiyon'] - .1, 'swipe/paper', .2, pan=-.5)                                       # notebook slides up
+add(k['s4_notebook'] - .1, 'pro_typing_run/tick', .16, dur=2.5, pan=-.5)                     # mistakes typed in
+add(k['s4_apne'], 'pro_riser/roll', .11, dur=1.0, pan=.5); add(k['s4_apne'] + 1.0, 'mallet/up4', .16, pan=.5)   # marks graph climbs
 
-# ---- S5 phase 3: checklist ticks, strip with timed papers, pro tip, 12 marks
-add(k['s5_phase'] + .05, 'cut_hit/kick', .28); add(k['s5_phase'] + .08, 'mallet/glock', .12, pitch='E6')
-for j, w in enumerate(['s5_subah', 's5_weak', 's5_total']):
-    add(k[w], ['knock/plastic', 'knock/snap', 'knock/double'][j], .24, pitch=['D4', 'F4', 'A4'][j]); add(k[w] + .03, 'mallet/celesta', .1, pitch=['D6', 'F6', 'A6'][j])
+# ---- S5 PHASE 3
+add(k['s5'] - .05, 'swipe/glide', .12, pan=-.4)
+for j, w in enumerate(['s5_pehla', 's5_doosra', 's5_teesre']): add(k[w] - .1, ['swish/flick', 'swish/zing', 'swish/blade'][j], .1, pan=-.5, seed=j)   # checklist rows
+for j, w in enumerate(['s5_subah', 's5_weak', 's5_total']):                                  # ticks
+    add(k[w], ['knock/plastic', 'knock/snap', 'knock/double'][j], .22, pitch=['D4', 'F4', 'A4'][j], pan=-.5); add(k[w] + .03, 'mallet/celesta', .09, pitch=['D6', 'F6', 'A6'][j], pan=-.5)
 ht = rot('pro_hover_tick/soft', 'pro_hover_tick/glass', 'hover_tick/air')
 for i in range(15):
-    add(k['s5_teesre'] + i * .06, next(ht), .12, pan=-.5 + i * .07, seed=i)
-    if (i + 1) % 3 == 0: add(k['s5_teesre'] + i * .06 + .02, 'ui_pop/boop', .14)
-add(k['s5_pro'] - .1, 'pro_notify/ding_1930', .22); add(k['s5_baarah'] - .06, 'cut_hit/punch', .3)
+    add(k['s5_teesre'] + i * .06, next(ht), .1, pan=-.6 + i * .06, seed=i)
+    if (i + 1) % 3 == 0: add(k['s5_teesre'] + i * .06 + .01, 'ui_pop/boop', .13, pan=-.6 + i * .06)   # timed-paper day turns green
+add(SLAM(k['s5_pro'] - .1), 'cut_hit/punch', .26, pan=.5); add(SLAM(k['s5_pro'] - .1) + .03, 'pro_notify/ding_1930', .16, pan=.5)   # PRO TIP card
 
-# ---- S6 phase 4: chips, last paper, night
+# ---- S6 PHASE 4
+add(k['s6'] - .05, 'swipe/glide', .12, pan=-.5)
 ch6 = rot('ui_pop/step', 'ui_pop/wide', 'ui_pop/blip', 'ui_pop/boop', 'pro_pop/tink')
-for w in ['s6_naya', 's6_formula', 's6_mistake', 's6_aakhri', 's6_halke']: add(k[w] - .06, next(ch6), .2)
-add(k['s6_solah'] - .1, 'whoosh_big/thump_airy', .18); add(k['s6_neend'] - .05, 'mallet/celesta', .12, pitch='G5')
+for w in ['s6_naya', 's6_formula', 's6_mistake', 's6_aakhri', 's6_halke']: add(k[w] - .07, next(ch6), .18, pan=-.5)
+add(SLAM(k['s6_solah'] - .1), 'knock/double', .26, pitch='C4', pan=.4); add(SLAM(k['s6_solah'] - .1) + .03, 'mallet/celesta', .1, pitch='G5', pan=.4)   # 7-8 HRS card
 
-# ---- S7 surprise + CTA
-add(k['s7_surprise'] - .08, 'pro_impact/short', .34); add(k['s7_surprise'] - .04, 'mallet/flourish', .2)
-add(k['s7_free'] - .1, 'swipe/paper', .24); add(k['s7_pdf'] - .05, 'pro_notify/ding_1930', .2, pan=.3)
-add(k['s7_link'] + .2, 'pro_zip/up', .14)
-add(k['s7_important'] - .2, 'whoosh_big/thump_airy', .2); add(k['s7_important'] + .05, 'knock/double', .2, pitch='C4')
+# ---- S7 SURPRISE + CTA
+add(SLAM(k['s7_surprise'] - .05), 'pro_impact/short', .32, pan=.4); add(SLAM(k['s7_surprise'] - .05) + .02, 'mallet/flourish', .18, pan=.4)
+add(k['s7_free'] - .15, 'swipe/paper', .22, pan=-.4); add(k['s7_free'], 'swipe/glide', .1, pan=.3)   # planner page up, title in
+add(k['s7_pdf'] - .07, 'pro_pop_in/round', .2, pan=.3)
+add(SLAM(k['s7_link'] - .1), 'cut_hit/kick', .28, pan=.3); add(SLAM(k['s7_link'] - .1) + .03, 'pro_notify/ding_1930', .14, pan=.3)   # LINK IN DESCRIPTION
+add(k['s7_important'] - .2, 'swipe/paper', .2, pan=-.6); add(k['s7_classw'] - .2, 'swipe/glide', .12, pan=.3)   # Maths cover up, title in
 ft = rot('pro_pop_in/round', 'pro_pop_in/airy', 'ui_pop/wide')
-for a in [k['s7_important'], k['s7_agar'] + 4.9, k['s7_practice']]: add(a - .08, next(ft), .2, pan=.4)
-add(k['s7_rs1'] - .06, 'cut_hit/punch', .3); add(k['s7_rs1'] - .03, 'mallet/glock', .14, pitch='G5')
-add(k['s7_science'] - .1, 'swish/zing', .16); add(k['s7_rs2'] - .06, 'knock/snap', .28, pitch='A4')
-add(k['s7_dono'] - .05, 'pro_zip/up', .16); add(END - 1.4, 'mallet/flourish', .14)
+for a in [k['s7_important'], k['s7_agar'] + 4.9, k['s7_practice']]: add(a - .1, next(ft), .16, pan=.3)   # feature chips
+add(SLAM(k['s7_rs1'] - .1), 'cut_hit/punch', .28, pan=.6); add(SLAM(k['s7_rs1'] - .1) + .02, 'mallet/glock', .12, pitch='G5', pan=.6)   # ₹99 badge
+add(k['s7_science'] - .2, 'swipe/velvet', .16, pan=-.3); add(k['s7_science'] - .07, 'pro_pop/boop', .16, pan=.3)   # Science cover + chip
+add(SLAM(k['s7_dono'] - .1), 'knock/snap', .26, pitch='A4', pan=.3); add(SLAM(k['s7_dono'] - .1) + .03, 'mallet/flourish', .12, pan=.3)   # LINKS IN DESCRIPTION
 
 # ---- mix: VO + SFX (ducked under voice) + optional music bed (ducked harder, fades out)
 L = int(END * SR); out = mix[:L]
+import soundfile as _sf; _sf.write('build/sfx_stem.wav', out.astype(np.float32), SR)
 def load(p, ch=1):
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', str(ch), '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)
     x = x.reshape(-1, ch) if ch > 1 else x
