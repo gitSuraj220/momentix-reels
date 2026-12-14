@@ -1,0 +1,239 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+@font-face{font-family:K;src:url(fonts/kalam-lat-700.woff2)}
+:root{--nav:#0b1430;--ink:#13234a;--y:#ffd23f;--r:#ff4d5a;--g:#19c39c;--b:#4ea1ff;--p:#a77bff;--o:#ff9a3c}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0b1430;font-family:P;color:#fff}
+#bg{position:absolute;inset:-40px;background:radial-gradient(ellipse 70% 60% at 30% 30%,#1b2d63 0%,#0b1430 60%),#0b1430}
+#grid{position:absolute;inset:-80px;background-image:linear-gradient(rgba(120,160,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(120,160,255,.07) 2px,transparent 2px);background-size:80px 80px}
+.sym{position:absolute;font:400 90px A;color:rgba(140,180,255,.08)}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.e{position:absolute;transform-origin:50% 50%}
+.clipimg{position:absolute;left:-30px;top:-17px;width:1980px;height:1114px;object-fit:cover}
+.dim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,14,34,.88) 0%,rgba(8,14,34,.55) 42%,rgba(8,14,34,0) 70%)}
+.h1{font:400 120px/1 A;letter-spacing:2px}
+.h2{font:400 76px/1.02 A;letter-spacing:1px}
+.y{color:var(--y)} .r{color:var(--r)} .g{color:var(--g)} .b{color:var(--b)}
+.chip{display:inline-block;font:800 34px P;color:var(--ink);background:var(--y);border-radius:14px;padding:8px 22px;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap}
+.chip.w{background:#fff} .chip.g{background:var(--g);color:#fff} .chip.r{background:var(--r);color:#fff} .chip.d{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.35)} .chip.b{background:var(--b);color:#fff} .chip.o{background:var(--o);color:#fff}
+.card{background:#fff;color:var(--ink);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.glass{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.16);border-radius:26px}
+#top{position:absolute;left:0;right:0;top:0;height:100px;z-index:30}
+#brand{position:absolute;left:40px;top:30px;font:800 24px P;letter-spacing:2px;color:#cfe0ff}
+#brand b{color:var(--y)}
+#trk{position:absolute;right:40px;top:22px;display:flex;align-items:center;gap:10px}
+#trk .lab{font:800 20px P;color:#9fb3d9;letter-spacing:2px;margin-right:6px}
+.tk{width:52px;height:52px;border-radius:50%;border:3px solid rgba(255,255,255,.25);font:400 30px/46px A;text-align:center;color:#9fb3d9;box-sizing:border-box;position:relative}
+.tk.on{background:var(--y);border-color:var(--y);color:var(--ink)}
+.tk.done{background:var(--g);border-color:var(--g);color:#fff}
+#cap{position:absolute;left:160px;right:160px;bottom:46px;text-align:center;font:800 50px/1.2 P;color:#fff;text-transform:uppercase;letter-spacing:.5px;-webkit-text-stroke:9px #0b1430;paint-order:stroke fill;z-index:40}
+#cap b{color:var(--y);font-weight:800}
+/* trick title card */
+.tcard{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:70px}
+.tnum{width:360px;height:360px;border-radius:50%;background:var(--y);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 18px rgba(255,210,63,.18),0 40px 90px rgba(0,0,0,.5)}
+.tnum .s{font:800 40px P;letter-spacing:6px} .tnum .n{font:400 230px/0.9 A}
+.ttl{font:400 150px/0.95 A;letter-spacing:2px;max-width:1000px}
+.ttl small{display:block;font:800 40px P;color:#9fb3d9;letter-spacing:6px;margin-bottom:12px}
+.book{width:150px;height:200px;border-radius:10px 16px 16px 10px;box-shadow:inset 14px 0 0 rgba(0,0,0,.2),0 14px 30px rgba(0,0,0,.4);font:400 26px/1 A;display:flex;align-items:flex-end;padding:16px;box-sizing:border-box}
+.cell{width:110px;height:110px;border-radius:18px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.14);display:flex;flex-direction:column;align-items:center;justify-content:center;font:800 24px P;color:#8ea4cf;box-sizing:border-box}
+.cell b{font:400 52px/1 A}
+.stp{position:absolute;border-radius:16px 16px 0 0;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.stp .l{position:absolute;left:22px;top:18px;font:400 44px/1 A} .stp .s{position:absolute;left:22px;top:70px;font:800 26px P;opacity:.92}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div><div id="syms"></div>
+<div id="root"></div>
+<div id="top"><div id="brand">MATHS · <b>7 ILLEGAL TRICKS</b></div><div id="trk"><div class="lab">TRICKS</div></div></div>
+<div id="cap"></div>
+<script>
+(async () => {
+const TL = await (await fetch('timeline.json')).json(); const k = TL.T, CAPS = TL.caps;
+let NFR = {}; try { NFR = await (await fetch('clips/frames.json')).json() } catch (e) { }
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = q => 1 - Math.pow(1 - q, 3), eio = q => q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2,
+  back = q => { const c = 2; return 1 + (c + 1) * Math.pow(q - 1, 3) + c * Math.pow(q - 1, 2) };
+document.getElementById('syms').innerHTML = ['∑', 'π', '√', 'θ', '∆', 'x²', '%', '∞', 'sin', '÷'].map((s, i) => `<div class="sym" data-i="${i}" style="left:${[80, 1650, 300, 1500, 900, 160, 1750, 1100, 620, 1380][i]}px;top:${[220, 160, 800, 820, 120, 520, 520, 900, 960, 420][i]}px">${s}</div>`).join('');
+const TS = ['s3', 's4', 's5', 's6', 's7', 's8', 's9'].map(x => k[x]);   // trick starts
+document.getElementById('trk').innerHTML += TS.map((_, i) => `<div class="tk" id="tk${i}">${i + 1}</div>`).join('');
+const SC = [], E = [];
+function scene(a, b, html = '', clip) { SC.push({ a, b, html, clip }); return SC.length - 1 }
+function el(si, html, x, y, a, b = 99, an = 'pop') { E.push({ si, html, x, y, a, b, an }) }
+const CARD = (n, t1, t2) => `<div style="position:relative;width:1920px;height:1080px"><div class="tcard"><div class="tnum"><div class="s">TRICK</div><div class="n">${n}</div></div><div class="ttl"><small>ILLEGAL TRICK #${n}</small>${t1}<br><span class="y">${t2}</span></div></div></div>`;
+const CLIP = (c, dim = '') => `<img class="clipimg clip" data-c="${c}"><div class="dim" style="${dim}"></div>`;
+let s;
+// ===== S1 HOOK =====
+s = scene(0, k.s1_saat - .45, CLIP('c0', 'background:linear-gradient(90deg,rgba(8,14,34,.15) 0%,rgba(8,14,34,.55) 50%,rgba(8,14,34,.9) 100%)'), 'c0');
+el(s, `<div class="h1" style="font-size:150px;text-align:right;width:860px">MATHS =<br><span class="r">HARD?</span> 😩</div>`, 960, 180, k.s1_hard - .15, 99, 'slam');
+el(s, `<div class="h1" style="font-size:220px;color:var(--y);width:860px;text-align:right">KYUN?</div>`, 960, 500, k.s1_kyun - .1, k.s1_galat - .3, 'slam');
+el(s, `<div style="transform:rotate(-6deg)"><div class="chip r" style="font-size:58px;border:6px solid #fff">✗ TAREEKA GALAT HAI</div></div>`, 1100, 560, k.s1_galat - .1, 99, 'slam');
+s = scene(k.s1_saat - .45, k.s1_pen - .2);
+el(s, `<div class="h1" style="font-size:110px;width:1920px;text-align:center">AAJ: <span class="y">7 ILLEGAL TRICKS</span></div>`, 0, 150, k.s1_saat - .4, 99, 'drop');
+for (let i = 0; i < 7; i++) el(s, `<div id="lk${i}" style="width:200px;height:250px;border-radius:24px;background:linear-gradient(160deg,#22346e,#152350);border:3px solid rgba(255,210,63,.6);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 20px 40px rgba(0,0,0,.4)"><div style="font:400 130px/1 A;color:var(--y)">${i + 1}</div><div style="font-size:46px">🔒</div></div>`, 135 + i * 240, 330, k.s1_saat - .2 + i * .09, 99, 'pop');
+el(s, `<div class="chip" style="font-size:52px">⚡ ITNI FAST</div>`, 300, 680, k.s1_fast - .1, 99, 'pop');
+el(s, `<div id="hackb" style="display:flex;align-items:center;gap:22px"><div style="font-size:120px">🧠</div><div class="h1" style="font-size:110px">BRAIN <span class="g">HACKED_</span></div></div>`, 900, 650, k.s1_hack - .15, 99, 'pop');
+s = scene(k.s1_pen - .2, k.s2 - .1);
+el(s, `<div style="display:flex;align-items:center;gap:30px"><div style="font-size:150px;transform:rotate(-30deg)">✏️</div><div class="h1" style="font-size:130px">PEN <span class="y">UTHA LO</span></div></div>`, 160, 190, k.s1_pen - .1, 99, 'left');
+el(s, `<div style="position:relative"><div class="h1" style="font-size:130px;color:#9fb3d9">DARR 😨</div><div id="darrx" style="position:absolute;left:-20px;top:58px;height:16px;width:0;background:var(--r);border-radius:8px"></div></div>`, 180, 400, k.s1_darr - .1, 99, 'pop');
+el(s, `<div style="transform:rotate(-3deg)"><div style="background:#fff;color:var(--ink);border-radius:30px;padding:28px 46px;box-shadow:0 30px 80px rgba(0,0,0,.5)"><div style="font:800 34px P;color:#6b7a99">VIDEO KE END TAK:</div><div class="h1" style="font-size:120px">"MATHS? <span class="r">TU TOH GAYA.</span>" 😎</div></div></div>`, 210, 620, k.s1_maths3 - .15, 99, 'slam');
+// ===== S2 WHY =====
+s = scene(k.s2 - .1, k.s2_subject - .35, CLIP('c1'), 'c1');
+el(s, `<div class="h2" style="font-size:90px">MATHS SE <span style="text-decoration:line-through;color:#9fb3d9">NAFRAT</span>?</div>`, 110, 160, k.s2 + .05, 99, 'left');
+el(s, `<div class="h1" style="font-size:150px">ATAK <span class="r">JAANA</span> 🛑</div>`, 110, 300, k.s2_atak - .1, 99, 'slam');
+el(s, `<div class="glass" style="display:flex;align-items:center;gap:24px;padding:18px 30px;background:rgba(11,20,48,.75)"><div id="hg" style="font-size:80px">⏳</div><div><div style="font:800 32px P;color:#cfe0ff">1 SAWAAL =</div><div class="h2" style="font-size:80px;color:var(--y)">1 GHANTA</div></div></div>`, 110, 520, k.s2_ghanta - .1, 99, 'pop');
+el(s, `<div class="card" style="padding:18px 30px;background:#fffbe8;transform:rotate(-3deg)"><div style="font:800 26px P;color:#6b7a99">KAL YAAD KIYA:</div><div id="fgone" style="font:700 54px K;color:var(--ink)">sin²θ + cos²θ = 1</div></div>`, 120, 740, k.s2_formula - .1, 99, 'up');
+el(s, `<div class="chip r" style="font-size:44px">AAJ GAYAB 💨</div>`, 640, 800, k.s2_gayab - .05, 99, 'slam');
+s = scene(k.s2_subject - .35, k.s3 - .1);
+el(s, `<div style="display:flex;gap:60px;align-items:center"><div style="position:relative"><div class="h1" style="font-size:140px;color:#9fb3d9">SUBJECT</div><div id="subx" style="position:absolute;left:-10px;top:62px;height:18px;width:0;background:var(--r);border-radius:9px"></div></div><div style="font:400 120px A;color:var(--y)">→</div><div class="h1" style="font-size:170px;color:var(--g)">SKILL ✓</div></div>`, 160, 170, k.s2_subject - .2, 99, 'pop');
+el(s, `<div class="glass" style="width:760px;height:330px;padding:30px;box-sizing:border-box"><div style="font-size:110px">🏋️</div><div class="h2" style="font-size:66px;margin-top:10px">NO GYM = <span class="r">NO ABS</span></div></div>`, 160, 460, k.s2_gym - .1, 99, 'up');
+el(s, `<div class="glass" style="width:760px;height:330px;padding:30px;box-sizing:border-box"><div style="font-size:110px">✍️</div><div class="h2" style="font-size:66px;margin-top:10px">NO PRACTICE = <span class="r">NO MATHS</span></div></div>`, 1000, 460, k.s2_practice - .1, 99, 'up');
+el(s, `<div style="transform:rotate(-4deg)"><div class="chip g" style="font-size:54px;border:5px solid #fff">TRAIN RIGHT → TUM JEETOGE 🏆</div></div>`, 560, 830, k.s2_train - .1, 99, 'slam');
+// ===== TRICK 1 =====
+s = scene(k.s3 - .1, k.s3_galti - .3); el(s, CARD(1, 'EK DIN,', 'EK CHAPTER'), 0, 0, k.s3 - .05, 99, 'slam');
+s = scene(k.s3_galti - .3, k.s3_rule - .3);
+el(s, `<div class="h2" style="font-size:90px">SABSE BADI <span class="r">GALTI ✗</span></div>`, 120, 150, k.s3_galti - .15, 99, 'left');
+['Polynomials', 'Triangles', 'Trigo', 'AP', 'Circles'].forEach((b, i) => el(s, `<div class="book" id="bk${i}" style="background:${['#4ea1ff', '#a77bff', '#ff9a3c', '#19c39c', '#ff6fae'][i]}">${b}</div>`, 140 + i * 170, 400, k.s3_paanch - .1 + i * .12, 99, 'drop'));
+el(s, `<div id="ovb" style="width:440px;height:440px;border-radius:50%;background:radial-gradient(circle,#ff6b77,#b8202c);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 80px rgba(255,77,90,.6)"><div style="font-size:150px;line-height:1">🧠</div><div class="h2" style="font-size:70px">OVERLOAD ⚠</div></div>`, 1260, 300, k.s3_overload - .15, 99, 'pop');
+el(s, `<div class="chip d" style="font-size:40px">KUCH YAAD NAHI 🤯</div>`, 1290, 790, k.s3_overload + .6, 99, 'pop');
+s = scene(k.s3_rule - .3, k.s4 - .1);
+el(s, `<div class="h2" style="font-size:90px">RULE: <span class="y">1 DIN = 1 CHAPTER</span></div>`, 120, 150, k.s3_rule - .2, 99, 'left');
+el(s, `<div class="book" style="background:#4ea1ff;width:200px;height:260px;font-size:44px">1 CHAPTER</div>`, 120, 330, k.s3_ek4 - .1, 99, 'pop');
+el(s, `<div style="width:1350px"><div style="display:flex;height:120px;border-radius:24px;overflow:hidden;background:rgba(255,255,255,.07)">${[['30', 'CONCEPT', '#4ea1ff', 30], ['45', 'BASIC SAWAAL', '#19c39c', 45], ['30', 'MUSHKIL', '#ff9a3c', 30]].map((q, i) => `<div style="width:${q[3] / 105 * 100}%;position:relative"><div id="tb${i}" style="position:absolute;inset:0;background:${q[2]};transform-origin:left;transform:scaleX(0)"></div><div id="tt${i}" style="position:relative;opacity:0;padding:14px 24px"><div style="font:400 54px/1 A">${q[0]} MIN</div><div style="font:800 26px P">${q[1]}</div></div></div>`).join('')}</div><div style="display:flex;justify-content:space-between;font:800 26px P;color:#9fb3d9;margin-top:14px"><span>0</span><span>TOTAL ≈ 1 HR 45 MIN</span><span>105</span></div></div>`, 450, 380, k.s3_tees - .3, 99, 'none');
+el(s, `<div class="chip g" style="font-size:44px">CHHOTI DAILY JEET ✓</div>`, 450, 640, k.s3_tees2 + .9, 99, 'pop');
+// ===== TRICK 2 =====
+s = scene(k.s4 - .1, k.s4_science - .3); el(s, CARD(2, 'BOOK BAND,', 'DIMAAG ON'), 0, 0, k.s4 - .05, 99, 'slam');
+s = scene(k.s4_science - .3, k.s4_ek - .45);
+el(s, `<div style="display:flex;align-items:center;gap:24px"><div style="font-size:110px">🔬</div><div class="h2" style="font-size:72px">SCIENCE: <span class="y">MEHNAT SE YAAD = PAKKA YAAD</span></div></div>`, 120, 140, k.s4_science - .2, 99, 'left');
+el(s, `<div style="perspective:1400px"><div style="position:relative;width:560px;height:380px"><div style="position:absolute;left:0;top:0;width:280px;height:380px;background:#fffbe8;border-radius:16px 0 0 16px;color:var(--ink);font:700 34px/1.6 K;padding:30px;box-sizing:border-box">Notes…<br>a² − b²<br>= (a+b)(a−b)</div><div style="position:absolute;left:280px;top:0;width:280px;height:380px;background:#fffbe8;border-radius:0 16px 16px 0"></div><div id="cover" style="position:absolute;left:280px;top:0;width:280px;height:380px;background:linear-gradient(135deg,#ff4d5a,#c2263a);border-radius:0 16px 16px 0;transform-origin:left;display:flex;align-items:center;justify-content:center;font:400 54px A;backface-visibility:visible">NOTES</div></div></div>`, 160, 330, k.s4_science, 99, 'up');
+el(s, `<div class="chip r" style="font-size:48px">📕 NOTES BAND</div>`, 860, 360, k.s4_notes - .05, 99, 'pop');
+el(s, `<div class="chip g" style="font-size:48px">✍ KHUD SE SOLVE</div>`, 860, 480, k.s4_solve - .05, 99, 'pop');
+el(s, `<div class="chip w" style="font-size:48px">ATAK GAYE? → TAB FORMULA 👀</div>`, 860, 600, k.s4_atak - .05, 99, 'pop');
+s = scene(k.s4_ek - .45, k.s5 - .1);
+el(s, `<div class="h2" style="font-size:86px">PHIR DOBARA: <span class="y">DAY 1 · 3 · 7</span></div>`, 120, 150, k.s4_ek - .4, 99, 'left');
+el(s, `<div style="display:flex;gap:16px">${Array.from({ length: 8 }, (_, i) => `<div class="cell" id="rc${i}"><span style="font-size:20px">DAY</span><b>${i}</b></div>`).join('')}</div>`, 120, 330, k.s4_ek - .3, 99, 'up');
+el(s, `<div id="brn" style="font-size:200px;line-height:1">🧠</div>`, 1340, 260, k.s4_ek - .3, 99, 'pop');
+el(s, `<div style="transform:rotate(-3deg)"><div class="chip" style="font-size:60px;border:5px solid #fff">ACTIVE RECALL + 1·3·7 RULE</div></div>`, 120, 560, k.s4_active - .1, 99, 'slam');
+el(s, `<div class="chip g" style="font-size:44px">📅 MAHINO TAK YAAD</div>`, 120, 720, k.s4_mahino - .05, 99, 'pop');
+// ===== TRICK 3 =====
+s = scene(k.s5 - .1, k.s5_question - .3); el(s, CARD(3, 'SAWAALON KI', 'SEEDHI'), 0, 0, k.s5 - .05, 99, 'slam');
+s = scene(k.s5_question - .3, k.s6 - .1);
+el(s, `<div class="h2" style="font-size:86px">SEEDHI CHADHO, <span class="r">CHHALAANG ✗</span></div>`, 120, 140, k.s5_question - .2, 99, 'left');
+[['1', 'SOLVED EXAMPLE', 'flow samjho', '#4ea1ff'], ['2', 'EASY SAWAAL', 'momentum', '#19c39c'], ['3', 'MEDIUM SAWAAL', 'stamina', '#ff9a3c'], ['4', 'EXAM LEVEL', 'confidence', '#ff4d5a']].forEach((q, i) =>
+  el(s, `<div class="stp" style="left:0;top:0;width:380px;height:${150 + i * 140}px;background:${q[3]}"><div class="l">STEP ${q[0]}</div><div class="s">${q[1]}<br><span style="opacity:.85">${q[2]}</span></div></div>`, 200 + i * 400, 940 - (150 + i * 140), k['s5_st' + (i + 1)] - .1, 99, 'up'));
+el(s, `<div id="hop" style="width:120px;height:120px;border-radius:50%;background:var(--y);border:6px solid #fff;display:flex;align-items:center;justify-content:center;font-size:70px;box-shadow:0 14px 30px rgba(0,0,0,.4)">😎</div>`, 0, 0, k.s5_st1, 99, 'none');
+el(s, `<div class="glass" style="padding:16px 26px;background:rgba(255,77,90,.18);border-color:#ff4d5a"><div style="font:800 34px P">SEEDHA TOUGH SAWAAL = 🧠💤 THAK GAYA</div></div>`, 120, 270, k.s5_seedha - .1, 99, 'pop');
+// ===== TRICK 4 =====
+s = scene(k.s6 - .1, k.s6_mann - .3); el(s, CARD(4, 'SIRF', '10 MINUTE'), 0, 0, k.s6 - .05, 99, 'slam');
+s = scene(k.s6_mann - .3, k.s7 - .1);
+el(s, `<div class="h2" style="font-size:86px">PADHNE KA MANN NAHI? <span class="y">😴 NORMAL</span></div>`, 120, 140, k.s6_mann - .2, 99, 'left');
+el(s, `<svg width="560" height="560"><circle cx="280" cy="280" r="240" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="34"/><circle id="tring" cx="280" cy="280" r="240" fill="none" stroke="#ffd23f" stroke-width="34" stroke-linecap="round" stroke-dasharray="1508" stroke-dashoffset="0" transform="rotate(-90 280 280)"/></svg>`, 1220, 260, k.s6_sirf2 - .1, 99, 'pop');
+el(s, `<div id="tclk" class="h1" style="font-size:170px;width:560px;text-align:center">10:00</div>`, 1220, 450, k.s6_sirf2 - .1, 99, 'pop');
+el(s, `<div class="chip" style="font-size:60px">"SIRF 10 MINUTE" 🤞</div>`, 120, 320, k.s6_sirf2 - .1, 99, 'slam');
+el(s, `<div style="display:flex;align-items:center;gap:20px"><div style="width:60px;height:300px;border-radius:30px;background:rgba(255,255,255,.1);position:relative;overflow:hidden"><div id="therm" style="position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#ff4d5a,#ff9a3c)"></div></div><div class="h2" style="font-size:80px">DIMAAG<br><span class="r">GARAM 🔥</span></div></div>`, 120, 470, k.s6_garam - .2, 99, 'up');
+el(s, `<div class="chip g" style="font-size:48px">▶ KHUD CONTINUE</div>`, 640, 560, k.s6_cont - .1, 99, 'pop');
+el(s, `<div style="position:relative"><div class="h2" style="font-size:84px;color:#9fb3d9">PROCRASTINATION</div><div id="prx" style="position:absolute;left:-10px;top:38px;height:16px;width:0;background:var(--r);border-radius:8px"></div></div>`, 640, 690, k.s6_procr - .1, 99, 'pop');
+el(s, `<div style="transform:rotate(-8deg)"><div class="chip r" style="font-size:52px;border:5px solid #fff">KHATAM ✗</div></div>`, 1300, 690, k.s6_khatam - .1, 99, 'slam');
+// ===== TRICK 5 =====
+s = scene(k.s7 - .1, k.s7_sirf - .3); el(s, CARD(5, 'ROZ KA', 'POWER HOUR ⚡'), 0, 0, k.s7 - .05, 99, 'slam');
+s = scene(k.s7_sirf - .3, k.s8 - .1);
+el(s, `<div style="transform:rotate(-2deg)"><div class="chip r" style="font-size:44px">⭐ IS VIDEO SE SIRF 1 CHEEZ KARO</div></div>`, 120, 140, k.s7_sirf - .2, 99, 'slam');
+el(s, `<svg width="600" height="600" viewBox="0 0 600 600"><circle cx="300" cy="300" r="270" fill="#13234a" stroke="rgba(255,255,255,.15)" stroke-width="6"/>${[['#4ea1ff', 0, 20], ['#ff9a3c', 20, 30], ['#ff4d5a', 50, 10]].map((q, i) => `<circle id="pie${i}" cx="300" cy="300" r="135" fill="none" stroke="${q[0]}" stroke-width="270" stroke-dasharray="0 848.2" stroke-dashoffset="${-q[1] / 60 * 848.2}" transform="rotate(-90 300 300)"/>`).join('')}<circle cx="300" cy="300" r="120" fill="#0b1430"/></svg>`, 140, 280, k.s7_sirf + .45, 99, 'pop');
+el(s, `<div style="width:240px;text-align:center"><div class="h1" style="font-size:110px">1 HR</div><div style="font:800 26px P;color:#9fb3d9">ROZ</div></div>`, 320, 500, k.s7_sirf + .6, 99, 'pop');
+[['20 MIN', 'Formula + concept revise', 'b', 's7_bees'], ['30 MIN', 'Sawaalon ka sprint 🏃', 'o', 's7_tees'], ['10 MIN', 'Pichhli galtiyan check', 'r', 's7_das']].forEach((q, i) => el(s, `<div style="display:flex;align-items:center;gap:26px"><div class="chip ${q[2]}" style="font:400 58px/1 A;padding:14px 26px">${q[0]}</div><div style="font:800 46px P">${q[1]}</div></div>`, 860, 330 + i * 150, k[q[3]] - .1, 99, 'left'));
+el(s, `<div style="width:900px"><div style="font:800 30px P;color:#cfe0ff;margin-bottom:10px">SYLLABUS</div><div style="height:46px;border-radius:23px;background:rgba(255,255,255,.08);overflow:hidden"><div id="syl" style="height:100%;width:0;background:linear-gradient(90deg,#19c39c,#7cf0c8)"></div></div><div id="sylt" style="font:400 50px A;color:var(--g);margin-top:10px;opacity:0">RECORD TIME MEIN ✓</div></div>`, 860, 790, k.s7_syllabus - .2, 99, 'up');
+// ===== TRICK 6 =====
+s = scene(k.s8 - .1, k.s8_freeze - .45); el(s, CARD(6, 'EXAM', 'MODE 🎯'), 0, 0, k.s8 - .05, 99, 'slam');
+s = scene(k.s8_freeze - .45, k.s8_hafte - .3, CLIP('c2', 'background:linear-gradient(90deg,rgba(8,14,34,.88) 0%,rgba(8,14,34,.5) 38%,rgba(8,14,34,0) 60%)'), 'c2');
+el(s, `<div class="h1" style="font-size:180px;color:#bfe6ff;text-shadow:0 0 30px #7cc8ff">FREEZE ❄</div>`, 100, 260, k.s8_freeze - .1, 99, 'slam');
+el(s, `<div class="chip w" style="font-size:42px">PRESSURE KI PRACTICE = 0</div>`, 110, 520, k.s8_pressure - .1, 99, 'pop');
+s = scene(k.s8_hafte - .3, k.s8_jab - .3);
+el(s, `<div class="h2" style="font-size:86px">HAFTE MEIN <span class="y">1 BAAR</span></div>`, 120, 140, k.s8_hafte - .2, 99, 'left');
+el(s, `<div style="display:flex;gap:12px">${['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => `<div class="cell" id="wk${i}" style="width:96px;height:96px"><b style="font-size:46px">${d}</b></div>`).join('')}</div>`, 120, 290, k.s8_hafte, 99, 'up');
+el(s, `<div class="card" style="width:430px;height:520px;padding:28px;box-sizing:border-box;transform:rotate(-3deg);background:#fffbe8"><div style="font:400 50px A;color:var(--r)">FULL PAPER</div><div style="font:800 26px P;color:#6b7a99">38 Q · 80 MARKS · 3 HRS</div>${Array.from({ length: 7 }, (_, i) => `<div style="height:14px;border-radius:7px;background:#d9dfec;margin-top:${i ? 22 : 34}px;width:${[90, 70, 85, 60, 95, 75, 50][i]}%"></div>`).join('')}</div>`, 1340, 200, k.s8_paper - .2, 99, 'up');
+el(s, `<div class="glass" style="padding:10px 24px;font:400 80px/1 A;color:var(--y);background:rgba(11,20,48,.85)">⏱ <span id="ptm">3:00:00</span></div>`, 1240, 120, k.s8_timer - .1, 99, 'pop');
+el(s, `<div class="glass" style="width:900px;padding:26px 34px;box-sizing:border-box;font:800 46px/1.6 P"><div>✅ SAHI: <span id="sc1" class="g"></span></div><div>⏱ TIME: <span id="sc2" class="y"></span></div></div>`, 120, 470, k.s8_likho - .1, 99, 'up');
+s = scene(k.s8_jab - .3, k.s9 - .1, CLIP('c3', 'background:linear-gradient(90deg,rgba(8,14,34,0) 35%,rgba(8,14,34,.6) 55%,rgba(8,14,34,.9) 100%)'), 'c3');
+el(s, `<div class="h2" style="font-size:80px;color:#cfe0ff;width:820px;text-align:right">BAAKI LOG: PANIC 😱</div>`, 1000, 300, k.s8_panic - .15, 99, 'left');
+el(s, `<div class="h1" style="font-size:128px;width:860px;text-align:right;white-space:nowrap">TUM: <span class="g">CHILL 😎</span></div>`, 960, 440, k.s8_chill - .15, 99, 'slam');
+// ===== TRICK 7 =====
+s = scene(k.s9 - .1, k.s9_main - .3); el(s, CARD(7, 'MINDSET', 'SWITCH 🔄'), 0, 0, k.s9 - .05, 99, 'slam');
+s = scene(k.s9_main - .3, k.s10 - .1);
+el(s, `<div style="position:relative"><div class="h1" style="font-size:110px;color:#ff8a93">"MAIN MATHS MEIN WEAK HOON"</div><div id="wkx" style="position:absolute;left:-14px;top:50px;height:18px;width:0;background:#fff;border-radius:9px"></div></div>`, 120, 190, k.s9_main - .15, 99, 'pop');
+el(s, `<div class="h1" style="font-size:110px;color:var(--g)">"MAIN <span id="tw"></span>"</div>`, 120, 380, k.s9_bolo - .05, 99, 'none');
+el(s, `<div class="glass" style="display:flex;align-items:center;gap:30px;padding:22px 34px"><svg width="220" height="140"><path id="grow" d="M10 130 L60 110 L100 118 L150 70 L210 20" fill="none" stroke="#19c39c" stroke-width="10" stroke-linecap="round" stroke-dasharray="300" stroke-dashoffset="300"/></svg><div class="h2" style="font-size:66px">HAR GALTI = <span class="y">PROOF KI TUM SEEKH RAHE HO</span></div></div>`, 120, 570, k.s9_galti - .15, 99, 'up');
+el(s, `<div style="transform:rotate(-3deg)"><div class="chip" style="font-size:52px;border:5px solid #fff">TUM WEAK NAHI · BAS SAHI TAREEKA CHAHIYE ✓</div></div>`, 160, 810, k.s9_weak2 - .1, 99, 'slam');
+// ===== OUTRO =====
+s = scene(k.s10 - .1, 999, CLIP('c4', 'background:linear-gradient(90deg,rgba(8,14,34,0) 35%,rgba(8,14,34,.88) 100%)'), 'c4');
+el(s, `<div class="h1" style="font-size:120px;text-align:right;width:860px">AB TUMHARE<br>PAAS <span class="y">PLAN HAI</span></div>`, 980, 180, k.s10 - .05, 99, 'left');
+el(s, `<div style="width:860px;text-align:right"><div class="chip g" style="font-size:52px">7/7 TRICKS UNLOCKED 🔓</div></div>`, 980, 470, k.s10_plan, 99, 'pop');
+el(s, `<div style="width:860px;text-align:right"><div class="chip" style="font-size:56px">🚀 AAJ SE SHURU</div></div>`, 980, 590, k.s10_shuru - .1, 99, 'slam');
+el(s, `<div style="width:860px;text-align:right"><div class="chip w" style="font-size:46px">FUTURE YOU: THANK YOU 🙏</div></div>`, 980, 710, k.s10_future - .1, 99, 'pop');
+// ===== DOM =====
+const root = document.getElementById('root');
+root.innerHTML = SC.map((x, i) => `<div class="scene" id="s${i}">${x.html}</div>`).join('');
+E.forEach(e => { const d = document.createElement('div'); d.className = 'e'; d.style.left = e.x + 'px'; d.style.top = e.y + 'px'; d.innerHTML = e.html; document.getElementById('s' + e.si).appendChild(d); e.d = d });
+const $ = id => document.getElementById(id);
+const STEPX = i => 200 + i * 400 + 130, STEPY = i => 940 - (150 + i * 140) - 130;
+const TYPE = (id, txt, a, dur) => { const n = $(id); if (n) n.textContent = txt.slice(0, Math.floor(lin(window.__t, a, a + dur) * txt.length)) };
+window.renderAt = async function (t) {
+  window.__t = t; const waits = [];
+  SC.forEach((x, i) => { const d = $('s' + i); const on = t >= x.a && t < x.b; d.style.display = on ? 'block' : 'none';
+    if (on) { const q = lin(t, x.a, x.a + .3); d.style.opacity = q; d.style.transform = `scale(${1.04 - .04 * eo(q)})`;
+      const bi = d.querySelector('.clip'); if (bi) { const n = NFR[x.clip] || 0; if (n) { let f = Math.floor((t - x.a) * 30 * .85); const per = 2 * (n - 1); f = f % per; if (f >= n) f = per - f;
+        const src = `clips/${x.clip}/${String(f + 1).padStart(4, '0')}.jpg`; if (!bi.src.endsWith(src)) { bi.src = src; waits.push(bi.decode().catch(() => 0)) } } bi.style.transform = `scale(${1 + (t - x.a) * .006})` } } });
+  E.forEach(e => { const k1 = lin(t, e.a, e.a + (e.an === 'slam' ? .22 : .4)), out = e.b < 99 ? lin(t, e.b - .2, e.b) : 0; let tr = '', o = k1 * (1 - out);
+    if (e.an === 'pop') tr = `scale(${k1 > 0 ? back(k1) : 0})`;
+    else if (e.an === 'slam') tr = `scale(${k1 < 1 ? 2 - eo(k1) : 1 + Math.sin((t - e.a) * 5) * .01})`;
+    else if (e.an === 'drop') tr = `translateY(${-(1 - eo(k1)) * 300}px)`;
+    else if (e.an === 'up') tr = `translateY(${(1 - eo(k1)) * 700}px)`;
+    else if (e.an === 'left') tr = `translateX(${-(1 - eo(k1)) * 900}px)`;
+    else if (e.an === 'none') o = k1 > 0 ? 1 - out : 0;
+    const bob = k1 >= 1 && (e.an === 'pop') ? ` translateY(${Math.sin(t * 2 + e.x * .01) * 4}px)` : '';
+    e.d.style.opacity = o; e.d.style.transform = tr + bob });
+  $('grid').style.transform = `translate(${(t * 12) % 80}px,${(t * 7) % 80}px)`;
+  document.querySelectorAll('.sym').forEach(m => { const i = +m.dataset.i; m.style.transform = `translateY(${Math.sin(t * .5 + i) * 20}px) rotate(${Math.sin(t * .3 + i) * 8}deg)` });
+  // tracker: shows from the "7 tricks" reveal, ticks per trick
+  $('top').style.opacity = lin(t, k.s1_saat - .2, k.s1_saat + .3);
+  TS.forEach((a, i) => { const d = $('tk' + i); const nx = i < 6 ? TS[i + 1] : k.s10; const st = t >= nx ? 'done' : (t >= a ? 'on' : ''); d.className = 'tk ' + st;
+    d.textContent = st === 'done' ? '✓' : i + 1; const q = lin(t, a, a + .35); d.style.transform = `scale(${t >= a && q < 1 ? 1 + .5 * Math.sin(q * Math.PI) : (st === 'on' ? 1 + .06 * Math.sin(t * 6) : 1)})` });
+  if (t >= k.s10_plan) for (let i = 0; i < 7; i++) $('tk' + i).style.boxShadow = `0 0 ${18 + 10 * Math.sin(t * 5 + i)}px rgba(25,195,156,.9)`; else for (let i = 0; i < 7; i++) $('tk' + i).style.boxShadow = '';
+  // S1
+  for (let i = 0; i < 7; i++) { const l = $('lk' + i); if (l) l.style.borderColor = t > k.s1_hack ? '#19c39c' : 'rgba(255,210,63,.6)' }
+  const hb = $('hackb'); if (hb && t > k.s1_hack - .15 && t < k.s1_hack + .6) hb.style.transform = `translate(${Math.sin(t * 90) * 8}px,${Math.cos(t * 70) * 4}px) skewX(${Math.sin(t * 50) * 6}deg)`; else if (hb) hb.style.transform = '';
+  [['darrx', k.s1_darr + .35, 400], ['subx', k.s2_subject + .35, 620], ['prx', k.s6_khatam - .25, 760], ['wkx', k.s9_band, 1640]].forEach(([id, a, w]) => { const x = $(id); if (x) x.style.width = w * eo(lin(t, a, a + .35)) + 'px' });
+  // S2
+  const hg = $('hg'); if (hg) hg.style.transform = `rotate(${Math.floor(t * 1.5) * 180 + eo((t * 1.5) % 1) * 180}deg)`;
+  const fg = $('fgone'); if (fg) { const q = lin(t, k.s2_gayab - .1, k.s2_gayab + .5); fg.style.opacity = 1 - q; fg.style.filter = `blur(${q * 12}px)`; fg.style.letterSpacing = q * 20 + 'px' }
+  // T1 books shake + bars
+  for (let i = 0; i < 5; i++) { const b = $('bk' + i); if (b) b.style.transform = t > k.s3_overload - .2 ? `rotate(${Math.sin(t * 30 + i) * 6}deg)` : '' }
+  const ov = $('ovb'); if (ov) ov.style.transform = t > k.s3_overload ? `scale(${1 + .05 * Math.sin(t * 14)}) translateX(${Math.sin(t * 40) * 6}px)` : '';
+  [k.s3_tees, k.s3_paint, k.s3_tees2].forEach((a, i) => { const b = $('tb' + i); if (b) { b.style.transform = `scaleX(${eo(lin(t, a - .1, a + .5))})`; $('tt' + i).style.opacity = lin(t, a + .1, a + .35) } });
+  // T2 cover closes, recall cells
+  const cv = $('cover'); if (cv) { const q = eo(lin(t, k.s4_notes - .1, k.s4_notes + .45)); cv.style.transform = `rotateY(${-180 + 180 * q}deg)`; cv.style.opacity = q > 0 ? 1 : 0 }
+  [[1, k.s4_ek], [3, k.s4_teen], [7, k.s4_saat]].forEach(([d, a]) => { const c = $('rc' + d); if (!c) return; const q = lin(t, a - .05, a + .2); c.style.background = q > 0 ? '#ffd23f' : ''; c.style.color = q > 0 ? '#13234a' : ''; c.style.borderColor = q > 0 ? '#fff' : ''; c.style.transform = `scale(${q > 0 && q < 1 ? 1 + .3 * Math.sin(q * Math.PI) : (q >= 1 ? 1.06 : 1)})` });
+  const br = $('brn'); if (br) { const g = (t > k.s4_ek ? 1 : 0) + (t > k.s4_teen ? 1 : 0) + (t > k.s4_saat ? 1 : 0); br.style.filter = `drop-shadow(0 0 ${g * 18}px rgba(255,210,63,.9))`; br.style.transform = `scale(${1 + g * .06 + .02 * Math.sin(t * 4)})` }
+  // T3 hopper climbs steps
+  const hp = $('hop'); if (hp) { let x = 90, y = 820; const hops = [k.s5_st1, k.s5_st2, k.s5_st3, k.s5_st4]; let cur = -1; hops.forEach((a, i) => { if (t >= a) cur = i });
+    if (cur >= 0) { const a = hops[cur]; const q = eio(lin(t, a, a + .45)); const px = cur ? STEPX(cur - 1) : 60, py = cur ? STEPY(cur - 1) : 820; x = px + (STEPX(cur) - px) * q; y = py + (STEPY(cur) - py) * q - Math.sin(q * Math.PI) * 140 }
+    hp.parentNode.style.left = x + 'px'; hp.parentNode.style.top = y + 'px'; hp.parentNode.style.opacity = t >= k.s5_st1 - .1 ? 1 : 0; hp.textContent = t > k.s5_seedha - .1 && t < k.s5_thak + .6 ? '😵' : (cur === 3 && t > k.s5_st4 + .4 ? '🏆' : '😎') }
+  // T4 countdown
+  const tc = $('tclk'); if (tc) { const sec = 600 * (1 - lin(t, k.s6_timer, k.s6_das3 + .2)); tc.textContent = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(Math.floor(sec % 60)).padStart(2, '0')}`; $('tring').style.strokeDashoffset = 1508 * (1 - sec / 600) }
+  const th = $('therm'); if (th) th.style.height = 100 * eo(lin(t, k.s6_garam - .2, k.s6_garam + .8)) + '%';
+  // T5 pie + syllabus
+  [k.s7_bees, k.s7_tees, k.s7_das].forEach((a, i) => { const p = $('pie' + i); if (p) { const L = [20, 30, 10][i] / 60 * 848.2 * eo(lin(t, a - .1, a + .6)); p.setAttribute('stroke-dasharray', `${L} 848.2`) } });
+  const sy = $('syl'); if (sy) { sy.style.width = 100 * eio(lin(t, k.s7_syllabus, k.s7_record + .3)) + '%'; $('sylt').style.opacity = lin(t, k.s7_record, k.s7_record + .3) }
+  // T6 week + timer + score
+  for (let i = 0; i < 7; i++) { const c = $('wk' + i); if (c) { const on = i === 6 && t > k.s8_hafte + .5; c.style.background = on ? '#ffd23f' : ''; c.style.color = on ? '#13234a' : ''; c.style.transform = on ? `scale(${1.1 + .04 * Math.sin(t * 6)})` : '' } }
+  const pt = $('ptm'); if (pt) { const sec = 10800 - Math.max(0, t - k.s8_timer) * 700; const v = Math.max(0, sec); pt.textContent = `${Math.floor(v / 3600)}:${String(Math.floor(v % 3600 / 60)).padStart(2, '0')}:${String(Math.floor(v % 60)).padStart(2, '0')}` }
+  TYPE('sc1', '34 / 38 ✓', k.s8_likho + .3, .6); TYPE('sc2', '2 HR 48 MIN', k.s8_likho + 1.3, .7);
+  // T7 typed new belief + growth line
+  TYPE('tw', 'ROZ BETTER HO RAHA HOON', k.s9_bolo + .2, 1.4);
+  const gw = $('grow'); if (gw) gw.style.strokeDashoffset = 300 * (1 - eo(lin(t, k.s9_galti, k.s9_galti + 1)));
+  // captions
+  const cap = CAPS.find(c => t >= c[0] && t < c[1]); const ce = $('cap'); ce.style.display = cap ? 'block' : 'none';
+  if (cap) { ce.innerHTML = cap[2].replace(/(#?\d[\d\/–,\-]*|tricks?|hack|skill|practice|overload|chapter|active recall|formula|seedhi|timer|procrastination|power hour|sprint|galtiyan|freeze|pressure|paper|panic|chill|mindset|better|plan)/gi, '<b>$1</b>'); const q = lin(t, cap[0], cap[0] + .12); ce.style.transform = `translateY(${(1 - eo(q)) * 14}px)`; ce.style.opacity = .4 + .6 * q }
+  await Promise.all(waits);
+};
+await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
+await renderAt(0); window.READY = true;
+})();
+</script></body></html>
