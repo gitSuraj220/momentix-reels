@@ -38,6 +38,7 @@ while i < len(toks):
     d = HI.get(w, w)
     if w == 'do' and nxt and nxt[0] in ('se', 'baar', 'minute'): d = '2'
     if w == 'do' and p == 'badal': d = 'do'
+    if w == 'saath' and p == 'ke': d = 'saath'
     if w == 'ap': d = 'AP'
     if w == 'ncert': d = 'NCERT'
     if w == 'pdf': d = 'PDF'
