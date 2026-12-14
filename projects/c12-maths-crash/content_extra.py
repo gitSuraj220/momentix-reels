@@ -30,8 +30,8 @@ EX = {
   (r'<b>A:</b> $A=\begin{bmatrix}0&2\\-2&0\end{bmatrix}$ is skew-symmetric. <b>R:</b> $A$ is skew-symmetric if $A^{\prime}=-A$.', AR_OPTS, 0, r"$A'=-A$ holds.")],
   case=dict(title='Shop sales matrix', text=r'Two shops sell pens, pencils, erasers. Daily sales: Shop A $(10,20,30)$, Shop B $(20,10,15)$. Prices (₹): pen 10, pencil 5, eraser 2.',
    parts=[(r'Write the sales matrix $S$ ($2\times3$) and price matrix $P$ ($3\times1$). (1)', r'$S=\begin{bmatrix}10&20&30\\20&10&15\end{bmatrix}$, $P=\begin{bmatrix}10\\5\\2\end{bmatrix}$'),
-          (r'Find revenue of Shop A. (1)', r'$100+100+60=₹260$'),
-          (r'Find $SP$ and total revenue of both shops. (2)', r'$SP=\begin{bmatrix}260\\280\end{bmatrix}$; total $₹540$')])),
+          (r'Find revenue of Shop A. (1)', r'$100+100+60=260$, i.e. ₹260'),
+          (r'Find $SP$ and total revenue of both shops. (2)', r'$SP=\begin{bmatrix}260\\280\end{bmatrix}$; total ₹540')])),
 4: dict(mcq=[
   (r'If $\begin{vmatrix}x&2\\8&x\end{vmatrix}=0$, then $x$', [r'$\pm2$', r'$\pm4$', '4', '16'], 1, r'$x^2=16$'),
   (r'For a $3\times3$ matrix with $|A|=3$, $|\mathrm{adj}A|$', ['3', '9', '27', '1/3'], 1, r'$|A|^{2}$'),
