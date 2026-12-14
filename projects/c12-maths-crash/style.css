@@ -65,3 +65,17 @@ section:first-child{break-before:auto}
 .ctt{color:#fff;font:400 15px A;padding:2mm 4mm;letter-spacing:.5px}.ctx{padding:3mm 4mm;font:600 12.5px/1.7 P;background:#fafbfe;border-bottom:1px solid #eef1f6}
 .cpq{padding:2mm 4mm 0;font:700 12.5px/1.6 P}.cpa{padding:.5mm 4mm 2.5mm 9mm;font:600 12px/1.6 P;color:#0c6b52;border-bottom:1px dashed #e2e7f0}
 .why{color:#6b7a99;font-weight:600}
+
+.pyw{display:grid;gap:3mm}
+.py{break-inside:avoid;border:2px solid #dde3ee;border-radius:3mm;overflow:hidden}
+.pyt{color:#fff;font:800 10px P;letter-spacing:1.5px;padding:1.6mm 4mm}
+.pyq{padding:2.6mm 4mm;font:700 12.5px/1.7 P;background:#fafbfe}
+.pya{padding:2mm 4mm;font:800 12px P;color:#0c6b52;background:#e8faf3;border-top:1px solid #c9eedf}
+.pya span{float:right;font:700 9.5px P;color:#6b7a99;letter-spacing:.5px}
+.pph{background:linear-gradient(150deg,#3a0d12,#7a1520 60%,#b0242f);color:#fff;border-radius:5mm;padding:9mm 9mm 7mm;margin-bottom:4mm}
+.ppk{font:800 11px P;letter-spacing:4px;color:#ffd23f}.ppt{font:400 46px/1 A;margin:2mm 0}.ppc{font:800 13px P;opacity:.95}
+.pps{font:600 10px/1.5 P;opacity:.75;margin-top:2mm}
+.ppi{display:flex;gap:3mm;margin-top:5mm}.ppi div{flex:1;background:rgba(255,255,255,.12);border-radius:2.5mm;padding:2mm;text-align:center;font:800 10px P}
+.ppi b{display:block;font:400 24px/1.1 A;color:#ffd23f}
+.psec{break-after:avoid;background:#14223f;color:#fff;font:400 16px A;letter-spacing:1px;padding:2mm 4mm;border-radius:2mm;margin:6mm 0 3mm}
+.pyc{margin-top:6mm}.pyc .sh{break-after:avoid}
