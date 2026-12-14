@@ -1,0 +1,234 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+@font-face{font-family:K;src:url(fonts/kalam-lat-700.woff2)}
+:root{--nav:#0b1430;--ink:#13234a;--y:#ffd23f;--r:#ff4d5a;--g:#19c39c;--b:#4ea1ff;--p:#a77bff;--o:#ff9a3c}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0b1430;font-family:P;color:#fff}
+#bg{position:absolute;inset:-40px;background:radial-gradient(ellipse 70% 60% at 30% 30%,#1b2d63 0%,#0b1430 60%),#0b1430}
+#grid{position:absolute;inset:-80px;background-image:linear-gradient(rgba(120,160,255,.07) 2px,transparent 2px),linear-gradient(90deg,rgba(120,160,255,.07) 2px,transparent 2px);background-size:80px 80px}
+.sym{position:absolute;font:400 90px A;color:rgba(140,180,255,.08)}
+.scene{position:absolute;inset:0;display:none;overflow:hidden}
+.e{position:absolute;transform-origin:50% 50%}
+.clipimg{position:absolute;left:-30px;top:-17px;width:1980px;height:1114px;object-fit:cover}
+.dim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,14,34,.88) 0%,rgba(8,14,34,.55) 42%,rgba(8,14,34,0) 70%)}
+.h1{font:400 120px/1 A;letter-spacing:2px}
+.h2{font:400 76px/1.02 A;letter-spacing:1px}
+.y{color:var(--y)} .r{color:var(--r)} .g{color:var(--g)}
+.chip{display:inline-block;font:800 34px P;color:var(--ink);background:var(--y);border-radius:14px;padding:8px 22px;box-shadow:0 8px 24px rgba(0,0,0,.35);white-space:nowrap}
+.chip.w{background:#fff} .chip.g{background:var(--g);color:#fff} .chip.r{background:var(--r);color:#fff} .chip.d{background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.35)}
+.card{background:#fff;color:var(--ink);border-radius:26px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.glass{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.16);border-radius:26px;backdrop-filter:blur(6px)}
+#top{position:absolute;left:0;right:0;top:0;height:92px;z-index:30}
+#brand{position:absolute;left:40px;top:26px;font:800 24px P;letter-spacing:2px;color:#cfe0ff}
+#brand b{color:var(--y)}
+#rail{position:absolute;right:40px;top:30px;display:flex;gap:8px}
+.rs{width:150px;height:34px;border-radius:9px;background:rgba(255,255,255,.08);position:relative;overflow:hidden;font:800 16px/34px P;text-align:center;color:#9fb3d9;letter-spacing:1px}
+.rs i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#ffd23f,#ffb000)}
+.rs span{position:relative}
+.rs.on{color:#13234a}
+#cap{position:absolute;left:160px;right:160px;bottom:46px;text-align:center;font:800 50px/1.2 P;color:#fff;text-transform:uppercase;letter-spacing:.5px;-webkit-text-stroke:9px #0b1430;paint-order:stroke fill;z-index:40}
+#cap b{color:var(--y);font-weight:800}
+.banner{display:flex;align-items:center;gap:28px}
+.banner .tag{font:400 54px/1 A;background:var(--y);color:var(--ink);padding:14px 28px;border-radius:16px;letter-spacing:2px}
+.banner .tt{font:400 84px/1 A;letter-spacing:2px}
+.banner .dd{font:800 34px P;color:#cfe0ff}
+.cell{width:62px;height:62px;border-radius:12px;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font:800 22px P;color:#8ea4cf;position:relative}
+.row{display:flex;align-items:center;height:74px}
+.row .lb{width:330px;font:800 34px P}
+.row .tr{position:relative;width:640px;height:46px;border-radius:24px;background:rgba(255,255,255,.08)}
+.row .br{position:absolute;left:0;top:0;height:46px;border-radius:24px;width:0}
+.row .nm{position:absolute;top:-4px;font:400 50px/1 A}
+.sec{width:300px;height:340px;border-radius:24px;padding:22px 24px;box-sizing:border-box;position:relative}
+.sec .l{font:400 64px/1 A}
+.sec .q{font:400 120px/1 A;margin-top:6px}
+.sec .m{font:800 28px P;opacity:.9}
+.sec .t{display:inline-block;margin-top:14px;font:800 30px P;background:rgba(0,0,0,.18);padding:4px 14px;border-radius:10px}
+.step{width:380px;height:220px;border-radius:24px;padding:26px;box-sizing:border-box}
+.step .n{font:400 70px/1 A;color:var(--y)} .step .s{font:800 40px/1.15 P;margin-top:14px}
+.chk{display:flex;align-items:center;gap:24px;font:800 46px P;margin-bottom:34px}
+.chk .bx{width:62px;height:62px;border-radius:14px;border:5px solid #fff;display:flex;align-items:center;justify-content:center;font:800 46px P;color:var(--ink)}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div><div id="syms"></div>
+<div id="root"></div>
+<div id="top"><div id="brand">CLASS 10 MATHS · <b>65-DAY PLAN</b></div><div id="rail"></div></div>
+<div id="cap"></div>
+<script>
+(async () => {
+const TL = await (await fetch('timeline.json')).json(); const k = TL.T, CAPS = TL.caps;
+let NFR = {}; try { NFR = await (await fetch('clips/frames.json')).json() } catch (e) { }
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = q => 1 - Math.pow(1 - q, 3), eio = q => q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2,
+  back = q => { const c = 2; return 1 + (c + 1) * Math.pow(q - 1, 3) + c * Math.pow(q - 1, 2) };
+document.getElementById('syms').innerHTML = ['∑', 'π', '√', 'θ', '∆', 'x²', '%', '∞', 'sin', 'AP'].map((s, i) => `<div class="sym" data-i="${i}" style="left:${[80, 1650, 300, 1500, 900, 160, 1750, 1100, 620, 1380][i]}px;top:${[220, 160, 800, 820, 120, 520, 520, 900, 960, 420][i]}px">${s}</div>`).join('');
+const RAIL = [['INTRO', 0, k.s3], ['PHASE 1', k.s3, k.s4], ['PHASE 2', k.s4, k.s5], ['PHASE 3', k.s5, k.s6], ['PHASE 4', k.s6, k.s7], ['BONUS', k.s7, k.end]];
+document.getElementById('rail').innerHTML = RAIL.map((r, i) => `<div class="rs" id="rs${i}"><i></i><span>${r[0]}</span></div>`).join('');
+const SC = [], E = [];
+function scene(a, b, html = '', clip) { SC.push({ a, b, html, clip }); return SC.length - 1 }
+function el(si, html, x, y, a, b = 99, an = 'pop') { E.push({ si, html, x, y, a, b, an }) }
+// ===== S1 HOOK =====
+let s = scene(0, k.s1_approx - .1);
+el(s, `<div id="cal" style="position:relative;width:520px;height:600px">
+  <div style="position:absolute;inset:0;border-radius:30px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.5)"></div>
+  <div style="position:absolute;left:0;right:0;top:0;height:120px;border-radius:30px 30px 0 0;background:var(--r)"></div>
+  <div style="position:absolute;left:110px;top:-24px;width:26px;height:70px;border-radius:13px;background:#1a2440"></div><div style="position:absolute;right:110px;top:-24px;width:26px;height:70px;border-radius:13px;background:#1a2440"></div>
+  <div id="calm" style="position:absolute;left:0;right:0;top:22px;text-align:center;font:400 72px/1 A;color:#fff;letter-spacing:4px">DEC</div>
+  <div id="cald" style="position:absolute;left:0;right:0;top:150px;text-align:center;font:400 300px/1 A;color:#13234a">14</div>
+  <div id="caly" style="position:absolute;left:0;right:0;top:470px;text-align:center;font:800 40px P;color:#6b7a99">2026</div>
+  <svg id="calc" width="520" height="600" style="position:absolute;left:0;top:0"><ellipse cx="260" cy="300" rx="200" ry="170" fill="none" stroke="#ff4d5a" stroke-width="16" stroke-linecap="round" stroke-dasharray="1200" stroke-dashoffset="1200" transform="rotate(-80 260 300)"/></svg></div>`, 200, 260, .05, 99, 'up');
+el(s, `<div class="h2" style="font-size:66px;color:#cfe0ff">CLASS 10 · BOARDS 2027</div>`, 860, 300, k.s1_satrah + .2, 99, 'left');
+el(s, `<div class="h1" style="font-size:170px">MATHS <span class="r">PAPER</span></div>`, 850, 400, k.s1_paper - .1, 99, 'slam');
+el(s, `<div class="chip" style="font-size:44px">WED · 17 FEB 2027 · 10:30 AM</div>`, 870, 630, k.s1_paper + .4, 99, 'pop');
+s = scene(k.s1_approx - .1, k.s1_itna - .1);
+el(s, `<svg width="640" height="640"><circle cx="320" cy="320" r="280" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="34"/><circle id="ring" cx="320" cy="320" r="280" fill="none" stroke="#ffd23f" stroke-width="34" stroke-linecap="round" stroke-dasharray="1759" stroke-dashoffset="1759" transform="rotate(-90 320 320)"/></svg>`, 640, 200, k.s1_approx, 99, 'pop');
+el(s, `<div id="cnt65" class="h1" style="font-size:300px;width:640px;text-align:center;line-height:1">0</div>`, 640, 330, k.s1_approx, 99, 'none');
+el(s, `<div class="h2" style="width:640px;text-align:center;color:#cfe0ff">DAYS LEFT</div>`, 640, 660, k.s1_saath, 99, 'pop');
+el(s, `<div class="chip r" style="font-size:40px">Aaj = DAY 1 · 14 DEC</div>`, 1360, 250, k.s1_bache, 99, 'pop');
+s = scene(k.s1_itna - .1, k.s1_full - .1, `<img class="clipimg clip" data-c="c0"><div class="dim"></div>`, 'c0');
+el(s, `<div class="h1" style="font-size:130px">ITNA TIME<br><span class="y">BAHUT HAI.</span></div>`, 110, 300, k.s1_itna, 99, 'left');
+el(s, `<div class="chip" style="font-size:48px">…agar STRATEGY sahi ho ✓</div>`, 110, 640, k.s1_strategy - .1, 99, 'pop');
+s = scene(k.s1_full - .1, k.s1_surprise - .25);
+el(s, `<div class="h2" style="font-size:90px">THE <span class="y">FULL STRATEGY</span></div>`, 120, 150, k.s1_full - .05, 99, 'left');
+[['PHASE 1', 'Syllabus pakka', 'Day 1–25', 'var(--b)'], ['PHASE 2', 'Papers + mistakes', 'Day 26–45', 'var(--o)'], ['PHASE 3', 'Revision round', 'Day 46–60', 'var(--g)'], ['PHASE 4', 'Last 5 days', 'Day 61–65', 'var(--p)']].forEach((p, i) =>
+  el(s, `<div style="width:400px;height:330px;border-radius:26px;background:${p[3]};padding:28px;box-sizing:border-box;box-shadow:0 24px 50px rgba(0,0,0,.4)"><div style="font:400 64px/1 A">${p[0]}</div><div style="font:800 40px/1.15 P;margin-top:22px">${p[1]}</div><div style="font:800 30px P;margin-top:40px;background:rgba(0,0,0,.18);display:inline-block;padding:6px 16px;border-radius:10px">${p[2]}</div></div>`, 120 + i * 430, 330, k.s1_full + .1 + i * .28, 99, 'up'));
+el(s, `<div style="display:flex;align-items:center;gap:20px;background:var(--r);border:6px solid #fff;border-radius:22px;padding:14px 34px;box-shadow:0 20px 50px rgba(255,77,90,.5)"><div style="font:400 120px/1 A">80/80</div><div style="font:800 40px/1.1 P">TARGET<br>🎯</div></div>`, 1240, 110, k.s1_eighty - .1, 99, 'slam');
+s = scene(k.s1_surprise - .25, k.s2 - .1);
+el(s, `<div id="gift" style="width:420px;height:420px;position:relative"><div style="position:absolute;left:40px;top:150px;width:340px;height:260px;border-radius:20px;background:linear-gradient(#ff5d6a,#d82f3d);box-shadow:0 30px 80px rgba(255,77,90,.5)"></div><div style="position:absolute;left:185px;top:150px;width:50px;height:260px;background:var(--y)"></div><div id="lid" style="position:absolute;left:20px;top:100px;width:380px;height:70px;border-radius:16px;background:#ff6b77;box-shadow:0 10px 0 #c42734"></div><div style="position:absolute;left:185px;top:100px;width:50px;height:70px;background:var(--y)"></div><div id="qm" style="position:absolute;left:0;right:0;top:-60px;text-align:center;font:400 150px/1 A;color:var(--y);text-shadow:0 0 40px rgba(255,210,63,.8)">?</div></div>`, 750, 250, k.s1_surprise - .2, 99, 'pop');
+el(s, `<div class="h2" style="font-size:80px;width:1920px;text-align:center">SURPRISE <span class="y">AT THE END</span></div>`, 0, 120, k.s1_surprise, 99, 'drop');
+el(s, `<div class="chip r" style="font-size:52px">SKIP MAT KARNA ⏩✕</div>`, 700, 760, k.s1_skip - .1, 99, 'slam');
+// ===== S2 MARKS =====
+const UN = [['Algebra', 20, 'var(--b)', 's2_algebra'], ['Geometry', 15, 'var(--p)', 's2_geometry'], ['Trigonometry', 12, 'var(--o)', 's2_trig'], ['Stats + Prob', 11, '#ff6fae', 's2_stats'], ['Mensuration', 10, 'var(--g)', 's2_mens'], ['Number Systems', 6, '#8a9bbd', 's2_number'], ['Coordinate Geo', 6, '#8a9bbd', 's2_coord']];
+s = scene(k.s2 - .1, k.s2_pattern - .2);
+el(s, `<div class="h2">MARKS <span class="y">KAHAN HAIN?</span> <span style="color:#9fb3d9;font-size:56px">/ 80</span></div>`, 120, 130, k.s2 + .05, 99, 'left');
+el(s, `<div>${UN.map((u, i) => `<div class="row" id="ur${i}" style="opacity:0"><div class="lb">${u[0]}</div><div class="tr"><div class="br" id="ub${i}" style="background:${u[2]}"></div><div class="nm" id="un${i}">0</div></div></div>`).join('')}</div>`, 120, 270, k.s2, 99, 'none');
+el(s, `<svg width="520" height="520" viewBox="0 0 520 520">${(() => { let a = 0, o = ''; UN.forEach((u, i) => { const f = u[1] / 80; o += `<circle id="dn${i}" cx="260" cy="260" r="190" fill="none" stroke="${u[2].startsWith('var') ? ({ 'var(--b)': '#4ea1ff', 'var(--p)': '#a77bff', 'var(--o)': '#ff9a3c', 'var(--g)': '#19c39c' })[u[2]] : u[2]}" stroke-width="80" stroke-dasharray="${f * 1193.8 - 6} 1193.8" stroke-dashoffset="${-a * 1193.8}" transform="rotate(-90 260 260)" opacity="0"/>`; a += f }); return o })()}</svg>`, 1220, 300, k.s2, 99, 'none');
+el(s, `<div id="d47" style="width:520px;text-align:center"><div class="h1" style="font-size:150px"><span class="y">47</span><span style="font-size:80px;color:#9fb3d9">/80</span></div></div>`, 1220, 470, k.s2_saint - .05, 99, 'pop');
+el(s, `<div class="chip g" style="font-size:40px">ALG + GEO + TRIG = AADHE SE ZYADA</div>`, 1060, 850, k.s2_aadhe - .1, 99, 'pop');
+el(s, `<div class="chip" style="font-size:36px">① ALGEBRA ② GEOMETRY ③ TRIG — PEHLE!</div>`, 140, 840, k.s2_matlab, k.s2_aadhe - .15, 'pop');
+s = scene(k.s2_pattern - .2, k.s3 - .1);
+el(s, `<div class="h2">PAPER PATTERN · <span class="y">38 Q · 5 SECTIONS · 80</span></div>`, 120, 130, k.s2_pattern - .1, 99, 'left');
+const SE = [['A', 20, 1, 'MCQ + A/R', 'var(--b)', 's2_one'], ['B', 5, 2, 'Very short', 'var(--p)', 's2_two'], ['C', 6, 3, 'Short', 'var(--o)', 's2_three'], ['D', 4, 5, 'Long', 'var(--r)', 's2_five'], ['E', 3, 4, 'Case-based', 'var(--g)', 's2_case']];
+SE.forEach((q, i) => el(s, `<div class="sec" style="background:${q[4]}"><div class="l">SECTION ${q[0]}</div><div class="q">${q[1]}<span style="font-size:60px">Q</span></div><div class="m">${q[3]} · ${q[2]} mark${q[2] > 1 ? 's' : ''} each</div><div class="t">= ${q[1] * q[2]} marks</div></div>`, 120 + i * 340, 280, k[q[5]] - .25, 99, 'up'));
+el(s, `<div style="display:flex;width:1680px;height:60px;border-radius:18px;overflow:hidden">${SE.map((q, i) => `<div id="sb${i}" style="width:${q[1] * q[2] / 80 * 100}%;background:${q[4]};transform-origin:left;transform:scaleX(0);font:800 28px/60px P;text-align:center">${q[1] * q[2]}</div>`).join('')}</div>`, 120, 700, k.s2_one, 99, 'none');
+el(s, `<div class="chip" style="font-size:44px">✍ SIRF PADHNA NAHI — LIKHNE KI PRACTICE!</div>`, 470, 800, k.s2_isliye, 99, 'slam');
+// ===== S3 PHASE 1 =====
+const CH = [['s3_real', 1, 1, 'Real Numbers', 'var(--b)'], ['s3_poly', 2, 3, 'Polynomials', 'var(--b)'], ['s3_linear', 4, 5, 'Linear Equations', 'var(--b)'], ['s3_quad', 6, 7, 'Quadratic Equations', 'var(--b)'], ['s3_ap', 8, 9, 'Arithmetic Progressions', 'var(--b)'], ['s3_tri', 10, 11, 'Triangles', 'var(--p)'], ['s3_circ', 12, 13, 'Circles', 'var(--p)'], ['s3_trig', 14, 15, 'Trigonometry', 'var(--o)'], ['s3_heights', 16, 17, 'Heights & Distances', 'var(--o)'], ['s3_coord', 18, 19, 'Coordinate Geometry', '#8a9bbd'], ['s3_areas', 20, 20, 'Areas Related to Circles', 'var(--g)'], ['s3_surface', 21, 22, 'Surface Areas & Volumes', 'var(--g)'], ['s3_stats', 23, 24, 'Statistics', '#ff6fae'], ['s3_prob', 25, 25, 'Probability', '#ff6fae']];
+s = scene(k.s3 - .1, k.s3_rule - .25);
+el(s, `<div class="banner"><div class="tag">PHASE 1</div><div class="tt">SYLLABUS <span class="y">PAKKA</span></div><div class="dd">DAY 1–25 · 14 DEC → 7 JAN</div></div>`, 120, 130, k.s3 - .05, 99, 'left');
+el(s, `<div style="display:flex;gap:4px">${Array.from({ length: 25 }, (_, i) => `<div class="cell" id="dc${i}">${i + 1}</div>`).join('')}</div>`, 120, 330, k.s3 + .3, 99, 'up');
+el(s, `<svg width="1700" height="90"><path id="bra" d="M8 70 L8 40 L575 40 L575 70" fill="none" stroke="#4ea1ff" stroke-width="8" stroke-linejoin="round"/><path id="brg" d="M600 70 L600 40 L855 40 L855 70" fill="none" stroke="#a77bff" stroke-width="8" stroke-linejoin="round"/></svg>`, 120, 250, k.s3 + .3, 99, 'none');
+el(s, `<div class="chip" id="cha" style="font-size:32px;background:#4ea1ff;color:#fff">ALGEBRA · 20 MARKS ✓</div>`, 150, 190, k.s3_alg, 99, 'pop');
+el(s, `<div class="chip" style="font-size:32px;background:#a77bff;color:#fff">GEOMETRY · 15 ✓</div>`, 600, 190, k.s3_geo, 99, 'pop');
+el(s, `<div id="dayc" class="glass" style="width:1680px;height:330px;display:flex;align-items:center;gap:60px;padding:0 60px;box-sizing:border-box"><div><div style="font:800 34px P;color:#9fb3d9;letter-spacing:3px">DAY</div><div id="dnum" class="h1" style="font-size:190px;color:var(--y)">1</div></div><div style="width:6px;height:220px;background:rgba(255,255,255,.15);border-radius:3px"></div><div><div id="dch" class="h1" style="font-size:110px">Real Numbers</div><div id="ddt" style="font:800 38px P;color:#cfe0ff;margin-top:14px">Mon 14 Dec</div></div></div>`, 120, 470, k.s3_real - .9, 99, 'up');
+s = scene(k.s3_rule - .25, k.s4 - .1);
+el(s, `<div class="banner"><div class="tag">PHASE 1</div><div class="tt">THE <span class="y">DAILY RULE</span></div></div>`, 120, 130, k.s3_rule - .2, 99, 'left');
+el(s, `<div class="chip" style="font-size:56px">⏰ ROZ 2–3 GHANTE</div>`, 120, 270, k.s3_roz - .1, 99, 'slam');
+[['01', 'NCERT examples', 's3_ncert'], ['02', 'Exercise', 's3_exercise'], ['03', '5 board-level sawaal', 's3_board']].forEach((q, i) => {
+  el(s, `<div class="step glass"><div class="n">${q[0]}</div><div class="s">${q[1]}</div></div>`, 120 + i * 440, 420, k[q[2]] - .15, 99, 'up');
+  if (i < 2) el(s, `<div style="font:400 70px A;color:var(--y)">→</div>`, 507 + i * 440, 490, k[q[2]] + .2, 99, 'pop') });
+el(s, `<div class="card" style="width:430px;padding:26px 30px;transform:rotate(3deg);background:#fffbe8"><div style="font:400 44px A;color:#ff4d5a">FORMULA PAGE</div><div style="font:700 34px/1.5 K;color:#13234a">sin²θ + cos²θ = 1<br>aₙ = a + (n−1)d<br>D = b² − 4ac<br>V = πr²h</div></div>`, 1390, 330, k.s3_formulas - .1, 99, 'up');
+el(s, `<div class="chip r" style="font-size:40px;transform:rotate(-6deg)">CHEAT CODE (LEGAL ✓)</div>`, 1420, 720, k.s3_cheat - .05, 99, 'slam');
+// ===== S4 PHASE 2 =====
+s = scene(k.s4 - .1, k.s5 - .1, `<img class="clipimg clip" data-c="c1" style="left:820px;width:1180px;height:1114px;object-fit:cover"><div style="position:absolute;left:760px;top:0;bottom:0;width:260px;background:linear-gradient(90deg,#0b1430,rgba(11,20,48,0))"></div>`, 'c1');
+el(s, `<div class="banner"><div class="tag" style="background:var(--o)">PHASE 2</div><div class="tt">PAPERS<br><span class="y">+ MISTAKES</span></div></div>`, 100, 130, k.s4 - .05, 99, 'left');
+el(s, `<div class="chip d" style="font-size:32px">DAY 26–45 · 8 JAN → 27 JAN</div>`, 100, 340, k.s4 + .4, 99, 'pop');
+el(s, `<div style="display:grid;grid-template-columns:repeat(10,62px);gap:6px">${Array.from({ length: 20 }, (_, i) => `<div class="cell" id="p2c${i}" style="font-size:28px">${i % 2 ? '📒' : '📝'}</div>`).join('')}</div>`, 100, 440, k.s4_har - .1, 99, 'none');
+el(s, `<div style="font:800 28px P;color:#cfe0ff">📝 Full paper (10) &nbsp; 📒 Mistake notebook</div>`, 100, 590, k.s4_sample, 99, 'pop');
+el(s, `<div class="glass" style="padding:14px 26px;font:400 90px/1 A;color:var(--y);background:rgba(11,20,48,.75)">⏱ <span id="tmr">03:00:00</span></div>`, 1330, 120, k.s4_teen - .1, 99, 'pop');
+el(s, `<div class="card" style="width:560px;padding:24px 28px;background:#fffbe8;transform:rotate(-2deg)"><div style="font:400 40px A;color:#ff4d5a">MISTAKE NOTEBOOK</div><div id="nb" style="font:700 30px/1.55 K;color:#13234a;white-space:pre"></div></div>`, 100, 660, k.s4_galtiyon - .1, 99, 'up');
+el(s, `<svg width="420" height="260"><path d="M20 240 L400 240" stroke="rgba(255,255,255,.3)" stroke-width="4"/><path id="mg" d="M30 210 L130 180 L230 140 L330 90 L400 40" fill="none" stroke="#19c39c" stroke-width="12" stroke-linecap="round" stroke-dasharray="480" stroke-dashoffset="480"/><text x="300" y="30" font-family="P" font-weight="800" font-size="34" fill="#19c39c">MARKS ↑</text></svg>`, 1420, 760, k.s4_apne - .1, 99, 'none');
+// ===== S5 PHASE 3 =====
+s = scene(k.s5 - .1, k.s6 - .1);
+el(s, `<div class="banner"><div class="tag" style="background:var(--g);color:#fff">PHASE 3</div><div class="tt">REVISION <span class="y">ROUND</span></div><div class="dd">DAY 46–60 · 28 JAN → 11 FEB</div></div>`, 120, 130, k.s5 - .05, 99, 'left');
+[['☀ Roz subah 20 min formula page', 's5_pehla'], ['🔁 Weak chapters × 2 revision', 's5_doosra'], ['⏱ Har teesre din timed paper (5)', 's5_teesre']].forEach((q, i) => el(s, `<div class="chk"><div class="bx" id="ck${i}"></div><div>${q[0]}</div></div>`, 120, 300 + i * 110, k[q[1]] - .1, 99, 'left'));
+el(s, `<div style="display:flex;gap:6px">${Array.from({ length: 15 }, (_, i) => `<div class="cell" id="p3c${i}" style="width:70px;font-size:22px">${(i + 1) % 3 === 0 ? '⏱' : 46 + i}</div>`).join('')}</div>`, 120, 660, k.s5_teesre - .2, 99, 'up');
+el(s, `<div class="card" style="width:560px;padding:30px;background:linear-gradient(135deg,#ffd23f,#ffb000);transform:rotate(2deg)"><div style="font:800 32px P">💡 PRO TIP</div><div style="font:400 70px/1 A;margin-top:10px">CASE-BASED<br>= 12 MARKS</div><div style="font:800 32px P;margin-top:12px">Last mein mat chhodo · aksar easy</div></div>`, 1240, 330, k.s5_pro - .1, 99, 'slam');
+// ===== S6 PHASE 4 =====
+s = scene(k.s6 - .1, k.s7 - .1, `<img class="clipimg clip" data-c="c2"><div class="dim" style="background:linear-gradient(90deg,rgba(8,14,34,.9) 0%,rgba(8,14,34,.6) 45%,rgba(8,14,34,.1) 75%)"></div>`, 'c2');
+el(s, `<div class="banner"><div class="tag" style="background:var(--p);color:#fff">PHASE 4</div><div class="tt">LAST <span class="y">5 DAYS</span></div></div>`, 110, 130, k.s6 - .05, 99, 'left');
+el(s, `<div class="h2" style="font-size:70px;color:#cfe0ff">KUCH NAYA NAHI ✋</div>`, 110, 280, k.s6_naya - .1, 99, 'pop');
+[['📄 Formula page', 's6_formula'], ['📒 Mistake notebook', 's6_mistake'], ['📝 Day 63 · last paper', 's6_aakhri'], ['🌙 Day 64–65 · light', 's6_halke']].forEach((q, i) => el(s, `<div class="chip w" style="font-size:40px">${q[0]}</div>`, 110, 400 + i * 95, k[q[1]] - .1, 99, 'pop'));
+el(s, `<div class="glass" style="padding:22px 34px;background:rgba(11,20,48,.75)"><div style="font:800 34px P;color:#cfe0ff">16 FEB KI RAAT</div><div class="h1" style="font-size:110px;color:var(--y)">7–8 HRS 😴</div></div>`, 1260, 640, k.s6_solah - .1, 99, 'slam');
+// ===== S7 CTA =====
+s = scene(k.s7 - .1, k.s7_free - .2, `<img class="clipimg clip" data-c="c3"><div class="dim" style="background:linear-gradient(90deg,rgba(8,14,34,0) 40%,rgba(8,14,34,.7))"></div>`, 'c3');
+el(s, `<div class="h1" style="font-size:150px;text-align:right;width:800px">AB <span class="y">SURPRISE!</span></div>`, 1040, 380, k.s7_surprise - .05, 99, 'slam');
+s = scene(k.s7_free - .2, k.s7_important - .3);
+el(s, `<div style="transform:rotate(-4deg)"><img src="pages/planner1.png" style="width:520px;border-radius:12px;box-shadow:0 0 0 6px #ffd23f,0 40px 90px rgba(0,0,0,.6)"></div>`, 180, 150, k.s7_free - .15, 99, 'up');
+el(s, `<div class="h1" style="font-size:120px">FREE<br><span class="y">65-DAY PLANNER</span></div>`, 860, 220, k.s7_free, 99, 'left');
+el(s, `<div class="chip" style="font-size:40px">📅 Day + date ke saath · printable PDF</div>`, 870, 520, k.s7_pdf - .1, 99, 'pop');
+el(s, `<div id="arr1" class="chip r" style="font-size:48px">LINK IN DESCRIPTION ↓</div>`, 870, 640, k.s7_link - .1, 99, 'slam');
+s = scene(k.s7_important - .3, 999);
+el(s, `<div style="transform:rotate(-3deg)"><img src="pages/maths_cover.jpg" style="width:400px;border-radius:14px;box-shadow:0 0 0 6px #ffd23f,0 40px 90px rgba(0,0,0,.6)"></div>`, 150, 170, k.s7_important - .2, 99, 'up');
+el(s, `<div style="transform:rotate(3deg)"><img src="pages/sci_cover.jpg" style="width:330px;border-radius:14px;box-shadow:0 0 0 5px #19c39c,0 40px 90px rgba(0,0,0,.6)"></div>`, 560, 260, k.s7_science - .2, 99, 'up');
+el(s, `<div class="h2" style="font-size:80px">CLASS 10 <span class="y">MATHS<br>CRASH COURSE</span></div>`, 1000, 170, k.s7_classw - .2, 99, 'left');
+el(s, `<div>${['✅ Har chapter ke board Qs · step by step', '✅ Sab kuch explained', '✅ Practice sheets + answer keys'].map((t, i) => `<div class="chip w" id="ft${i}" style="font-size:34px;display:block;margin-bottom:14px;opacity:0">${t}</div>`).join('')}</div>`, 1000, 380, k.s7_important - .2, 99, 'none');
+el(s, `<div style="width:230px;height:230px;border-radius:50%;background:var(--r);border:8px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(10deg);box-shadow:0 20px 50px rgba(255,77,90,.5)"><div style="font:800 30px P">SIRF</div><div style="font:400 110px/1 A">₹99</div></div>`, 1580, 140, k.s7_rs1 - .1, 99, 'slam');
+el(s, `<div class="chip g" style="font-size:36px">+ Science Crash Course · ₹99</div>`, 1000, 640, k.s7_science - .1, 99, 'pop');
+el(s, `<div class="chip r" style="font-size:50px">LINKS IN DESCRIPTION ↓</div>`, 1000, 740, k.s7_dono - .1, 99, 'slam');
+// ===== DOM =====
+const root = document.getElementById('root');
+root.innerHTML = SC.map((x, i) => `<div class="scene" id="s${i}">${x.html}</div>`).join('');
+E.forEach(e => { const d = document.createElement('div'); d.className = 'e'; d.style.left = e.x + 'px'; d.style.top = e.y + 'px'; d.innerHTML = e.html; document.getElementById('s' + e.si).appendChild(d); e.d = d });
+const $ = id => document.getElementById(id);
+const DATES = []; for (let i = 0; i < 70; i++) { const d = new Date(Date.UTC(2026, 11, 14 + i)); DATES.push(d) }
+const fmt = d => d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+window.renderAt = async function (t) {
+  const waits = [];
+  SC.forEach((x, i) => { const d = $('s' + i); const on = t >= x.a && t < x.b; d.style.display = on ? 'block' : 'none';
+    if (on) { const q = lin(t, x.a, x.a + .3); d.style.opacity = q; d.style.transform = `scale(${1.04 - .04 * eo(q)})`;
+      const bi = d.querySelector('.clip'); if (bi) { const n = NFR[x.clip] || 0; let f = Math.floor((t - x.a) * 30 * .85); const per = 2 * (n - 1); f = f % per; if (f >= n) f = per - f;
+        const src = `clips/${x.clip}/${String(f + 1).padStart(4, '0')}.jpg`; if (!bi.src.endsWith(src)) { bi.src = src; waits.push(bi.decode().catch(() => 0)) } bi.style.transform = `scale(${1 + (t - x.a) * .006})` } } });
+  E.forEach(e => { const k1 = lin(t, e.a, e.a + (e.an === 'slam' ? .22 : .4)), out = e.b < 99 ? lin(t, e.b - .2, e.b) : 0; let tr = '', o = k1 * (1 - out);
+    if (e.an === 'pop') tr = `scale(${k1 > 0 ? back(k1) : 0})`;
+    else if (e.an === 'slam') tr = `scale(${k1 < 1 ? 2 - eo(k1) : 1 + Math.sin((t - e.a) * 5) * .01})`;
+    else if (e.an === 'drop') tr = `translateY(${-(1 - eo(k1)) * 300}px)`;
+    else if (e.an === 'up') tr = `translateY(${(1 - eo(k1)) * 700}px)`;
+    else if (e.an === 'left') tr = `translateX(${-(1 - eo(k1)) * 900}px)`;
+    else if (e.an === 'none') o = k1 > 0 ? 1 - out : 0;
+    const bob = k1 >= 1 && (e.an === 'pop' || e.an === 'up') ? ` translateY(${Math.sin(t * 2 + e.x * .01) * 4}px)` : '';
+    e.d.style.opacity = o; e.d.style.transform = tr + bob });
+  // bg drift
+  $('grid').style.transform = `translate(${(t * 12) % 80}px,${(t * 7) % 80}px)`;
+  document.querySelectorAll('.sym').forEach(m => { const i = +m.dataset.i; m.style.transform = `translateY(${Math.sin(t * .5 + i) * 20}px) rotate(${Math.sin(t * .3 + i) * 8}deg)` });
+  // rail
+  RAIL.forEach((r, i) => { const q = lin(t, r[1], r[2]); const d = $('rs' + i); d.querySelector('i').style.width = q * 100 + '%'; d.className = 'rs' + (q > 0 && q < 1 ? ' on' : (q >= 1 ? ' on' : '')) });
+  $('top').style.opacity = lin(t, k.s2 - .6, k.s2 - .1) || (t > k.s2 ? 1 : 0);
+  // S1 calendar flip
+  if (t < k.s1_approx) { const q = eio(lin(t, k.s1_satrah - .2, k.s1_satrah + 1.3)); const idx = Math.round(q * 65); const d = DATES[idx];
+    $('cald').textContent = d.getUTCDate(); $('calm').textContent = d.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }).toUpperCase(); $('caly').textContent = d.getUTCFullYear();
+    $('cald').style.transform = `rotateX(${(q * 65 % 1) * 0}deg) scale(${1 + (q < 1 ? Math.sin(t * 40) * .02 : 0)})`;
+    $('calc').querySelector('ellipse').style.strokeDashoffset = 1200 * (1 - eo(lin(t, k.s1_satrah + 1.35, k.s1_satrah + 1.9))) }
+  const r65 = $('ring'); if (r65) { const q = eo(lin(t, k.s1_approx, k.s1_saath + .6)); r65.style.strokeDashoffset = 1759 * (1 - q * 65 / 65); $('cnt65').textContent = Math.round(65 * q) }
+  const lid = $('lid'); if (lid) { lid.style.transform = `rotate(${Math.sin(t * 9) * 3}deg) translateY(${Math.abs(Math.sin(t * 4.5)) * -14}px)`; $('qm').style.transform = `translateY(${Math.sin(t * 3) * 14}px)` }
+  // S2 bars
+  UN.forEach((u, i) => { const a = k[u[3]] - .15; const q = lin(t, a, a + .3), g = eo(lin(t, a, a + .7)); const r = $('ur' + i); if (!r) return; r.style.opacity = q; r.style.transform = `translateX(${(1 - eo(q)) * -40}px)`;
+    $('ub' + i).style.width = (u[1] / 20 * 100 * g) + '%'; const n = $('un' + i); n.textContent = Math.round(u[1] * g); n.style.left = `calc(${u[1] / 20 * 100 * g}% + 16px)`;
+    const hi = t > k.s2_matlab && i < 3; const lo = t > k.s2_inhi && i >= 3; r.style.opacity = q * (lo ? .35 : 1); $('ub' + i).style.boxShadow = hi ? `0 0 ${20 + 8 * Math.sin(t * 6)}px ${['#4ea1ff', '#a77bff', '#ff9a3c'][i]}` : '';
+    const dn = $('dn' + i); dn.setAttribute('opacity', g * (lo ? .3 : 1)) });
+  [k.s2_one, k.s2_two, k.s2_three, k.s2_five, k.s2_case].forEach((a, i) => { const b = $('sb' + i); if (b) b.style.transform = `scaleX(${eo(lin(t, a - .1, a + .5))})` });
+  // S3 day card + cells
+  let cur = null; CH.forEach(c => { if (t >= k[c[0]] - .9) cur = c });
+  CH.forEach(c => { for (let d = c[1]; d <= c[2]; d++) { const cell = $('dc' + (d - 1)); if (!cell) continue; const q = lin(t, k[c[0]] - .9 + (d - c[1]) * .25, k[c[0]] - .6 + (d - c[1]) * .25);
+    cell.style.background = q > 0 ? c[4] : 'rgba(255,255,255,.07)'; cell.style.color = q > 0 ? '#fff' : '#8ea4cf'; cell.style.transform = `scale(${q > 0 && q < 1 ? 1 + .25 * Math.sin(q * Math.PI) : 1})`; cell.style.borderColor = cur === c ? '#fff' : 'rgba(255,255,255,.12)' } });
+  if (cur && $('dnum')) { $('dnum').textContent = cur[1] === cur[2] ? cur[1] : `${cur[1]}–${cur[2]}`; $('dch').textContent = cur[3]; $('dch').style.color = cur[4].startsWith('var') ? getComputedStyle(document.documentElement).getPropertyValue(cur[4].slice(4, -1)) : cur[4];
+    $('ddt').textContent = fmt(DATES[cur[1] - 1]) + (cur[1] !== cur[2] ? ' – ' + fmt(DATES[cur[2] - 1]) : ''); const q = lin(t, k[cur[0]] - .9, k[cur[0]] - .6); $('dch').style.transform = `translateY(${(1 - eo(q)) * 40}px)`; $('dch').style.opacity = q }
+  [['bra', k.s3_alg - .2], ['brg', k.s3_geo - .2]].forEach(([id, a]) => { const p = $(id); if (p) { p.style.strokeDasharray = 2000; p.style.strokeDashoffset = 2000 * (1 - eo(lin(t, a, a + .6))) } });
+  // S4
+  for (let i = 0; i < 20; i++) { const c = $('p2c' + i); if (!c) continue; const q = lin(t, k.s4_har - .1 + i * .08, k.s4_har + .1 + i * .08); c.style.opacity = q; c.style.transform = `scale(${q > 0 ? back(q) : 0})`; c.style.background = i % 2 ? 'rgba(255,154,60,.25)' : 'rgba(78,161,255,.25)' }
+  const tm = $('tmr'); if (tm) { const sec = Math.max(0, 10800 - Math.max(0, t - k.s4_timer) * 900); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s2 = Math.floor(sec % 60); tm.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s2).padStart(2, '0')}` }
+  const nb = $('nb'); if (nb) { const txt = 'Q14: sign galat lagaya ✗\n→ sahi: (−b ± √D) / 2a ✓\nQ31: unit likhna bhool gaya ✗'; nb.textContent = txt.slice(0, Math.floor(lin(t, k.s4_notebook - .1, k.s4_notebook + 2.4) * txt.length)) }
+  const mg = $('mg'); if (mg) mg.style.strokeDashoffset = 480 * (1 - eo(lin(t, k.s4_apne, k.s4_apne + 1)));
+  // S5 checks + strip
+  [k.s5_subah, k.s5_weak, k.s5_total].forEach((a, i) => { const b = $('ck' + i); if (b) { const q = lin(t, a, a + .2); b.textContent = q > 0 ? '✓' : ''; b.style.background = q > 0 ? '#19c39c' : 'transparent'; b.style.color = '#fff'; b.style.borderColor = q > 0 ? '#19c39c' : '#fff'; b.style.transform = `scale(${q > 0 && q < 1 ? 1.3 : 1})` } });
+  for (let i = 0; i < 15; i++) { const c = $('p3c' + i); if (!c) continue; const p = (i + 1) % 3 === 0; const q = lin(t, k.s5_teesre + i * .06, k.s5_teesre + .2 + i * .06); c.style.background = p && q > 0 ? '#19c39c' : 'rgba(255,255,255,.07)'; c.style.color = p ? '#fff' : '#8ea4cf' }
+  // S7 features
+  for (let i = 0; i < 3; i++) { const f = $('ft' + i); if (f) { const q = lin(t, [k.s7_important, k.s7_agar + 4.9, k.s7_practice][i] - .1, [k.s7_important, k.s7_agar + 4.9, k.s7_practice][i] + .25); f.style.opacity = q; f.style.transform = `translateX(${(1 - eo(q)) * 60}px)` } }
+  // captions
+  const cap = CAPS.find(c => t >= c[0] && t < c[1]); const ce = $('cap'); ce.style.display = cap ? 'block' : 'none';
+  if (cap) { ce.innerHTML = cap[2].replace(/(\d[\d\/–,]*|₹99|strategy|surprise|algebra|geometry|trigonometry|ncert|formula|notebook|timer|weak|case based|neend|pdf|description|crash course)/gi, '<b>$1</b>'); const q = lin(t, cap[0], cap[0] + .12); ce.style.transform = `translateY(${(1 - eo(q)) * 14}px)`; ce.style.opacity = .4 + .6 * q }
+  await Promise.all(waits);
+};
+await document.fonts.ready; await Promise.all([...document.images].map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r })));
+await renderAt(0); window.READY = true;
+})();
+</script></body></html>
