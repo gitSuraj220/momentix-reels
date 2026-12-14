@@ -65,3 +65,4 @@ projects/*/music/*.mp3
 projects/*/pdf/node_modules/
 projects/*/node_modules
 projects/*/out/pv*
+projects/*/pyq/
