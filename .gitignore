@@ -63,3 +63,5 @@ projects/physics12-reel/raw/
 projects/*/clips/*/
 projects/*/music/*.mp3
 projects/*/pdf/node_modules/
+projects/*/node_modules
+projects/*/out/pv*
