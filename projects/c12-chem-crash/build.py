@@ -84,7 +84,9 @@ for i, c in enumerate(CH):
     pq = PY.get(c['n'], [])
     if pq:
         def fa(an, op):
-            if isinstance(op, list) and len(an) == 3 and an[0] == '(': return an + ' ' + op['ABCD'.index(an[1])]
+            import re
+            mm = re.match(r'^\(([A-Da-d])\)', an)
+            if isinstance(op, list) and mm: return f'({mm.group(1).upper()}) ' + op['ABCD'.index(mm.group(1).upper())] + an[3:]
             return an
         def opsh(op): return ('<div class="op">' + ''.join(f'<span>({LL[o]}) {t}</span>' for o, t in enumerate(op)) + '</div>') if isinstance(op, list) else ''
         it = ''.join(f'<div class="py"><div class="pyt"><b style="background:{col}">{tag}</b>{'' if 'SQP' in tag else '56/1/1 · '}Q{no} · {m} MARK{"S" if m > 1 else ""}</div><div class="pyq">{qq}{opsh(op)}</div><div class="pya">✓ {fa(an, op)}' + (f'<i class="rf">{ref}</i>' if ref else '') + '</div></div>' for tag, no, m, qq, op, an, ref in pq)

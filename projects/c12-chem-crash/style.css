@@ -120,3 +120,4 @@ section:first-child{break-before:auto}
 .cflow span:not(:last-child)::after{content:" →";color:#ffd23f}
 .cflow{margin-top:auto!important}.cfoot{margin-top:6mm!important}
 .cflow{padding-top:5mm}.cv{top:30mm!important;width:56mm!important}
+.op span{min-width:0;overflow-wrap:anywhere}
