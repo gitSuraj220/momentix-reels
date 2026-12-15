@@ -381,7 +381,7 @@ window.renderAt = function (t) {
   CH.forEach(([k, a, b]) => { const e = chips[k]; const o = t >= a && t < b ? lin(t, a, a + .1) * (1 - lin(t, b - .12, b)) : 0; S(e, { o, c: 1, x: 0, y: 250, s: pop(t, a, .25) }) });
   // ---------- S10 progress ----------
   {
-    const a = T.taaki - .05, b = T.matlab + .25; const o = t >= a && t < b ? lin(t, a, a + .2) * (1 - lin(t, b - .2, b)) : 0;
+    const a = T.taaki - .05, b = T.matlab; const o = t >= a && t < b ? lin(t, a, a + .2) * (1 - lin(t, b - .2, b)) : 0;
     const q = io(lin(t, T.mahine, T.top + .1)); pr.setAttribute('stroke-dashoffset', 2073 * (1 - q)); pt.textContent = Math.round(q * 100) + '%';
     S(prog, { o, s: .9 + .1 * eo(lin(t, a, a + .3)) + (t > T.top ? .03 * Math.sin(t * 9) : 0) });
     S(mah, { o: t >= T.mahine && t < b ? o : 0, c: 1, x: 0, y: 330, s: pop(t, T.mahine, .25), r: -3 });
@@ -389,7 +389,7 @@ window.renderAt = function (t) {
   }
   // ---------- S11 days ----------
   {
-    const a = T.matlab - .05, b = T.comment, out = lin(t, b - .22, b); const o = t >= a && t < b ? lin(t, a, a + .2) * (1 - out) : 0;
+    const a = T.matlab, b = T.comment, out = lin(t, b - .22, b); const o = t >= a && t < b ? lin(t, a, a + .2) * (1 - out) : 0;
     S(dhd, { o: o * (1 - lin(t, T.band - .15, T.band + .05)), c: 1, x: 0, y: 270, s: pop(t, a, .3) });
     const fillA = T.dec16 + .1, fillB = T.jan16 + .2;
     days.forEach((e, i) => {
@@ -412,7 +412,7 @@ window.renderAt = function (t) {
   // ---------- S12 CTA ----------
   {
     const a = T.comment, endA = T.dm + .75;
-    const o = t >= a && t < endA + .3 ? lin(t, a, a + .2) * (1 - lin(t, endA, endA + .3)) : 0;
+    const o = t >= a && t < endA ? lin(t, a, a + .2) * (1 - lin(t, endA - .22, endA)) : 0;
     S(post, { o, y: (1 - eo(lin(t, a, a + .3))) * -200 });
     const tp = lin(t, T.pcm, T.pcm + .36); const nC = t < T.pcm ? 0 : Math.min(3, 1 + Math.floor(tp * 3));
     const postT = T.pcm + .55;
