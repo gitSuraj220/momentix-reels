@@ -11,7 +11,9 @@ def add(t, sid, g=1.0, pan=0.0, **kw):
     l, r = np.cos((pan + 1) * np.pi / 4) * 1.414, np.sin((pan + 1) * np.pi / 4) * 1.414
     mix[i:i + len(s), 0] += s * g * l; mix[i:i + len(s), 1] += s * g * r
 # ---- opening: phone typing under Anika's voice ----
-add(0.0, 'reverse_swell/breath', .14)
+add(0.0, 'reverse_swell/breath', .12)
+add(.05, 'cut_hit/punch', .34); add(.06, 'glitch/burst', .12)                 # hook text slams in
+add(k['jee1'] + .02, 'ui_pop/wide', .18, pan=.2); add(k['jee1'] + .03, 'knock/plastic', .12, pitch='A4')   # + JEE line
 keys = ['fit/key/lubed', 'pro_typing_key/soft', 'typing_key/light', 'pro_typing_key/tick']
 for i, (t, w) in enumerate(TL['msg']):
     add(t - .02, keys[i % 4], .10, pan=.15, seed=i)
@@ -20,20 +22,19 @@ add(4.7, 'pro_sub_drop/soft', .16)                                   # cut to cl
 send = k['karun_e'] + .02
 add(send, 'pro_zip/up', .2); add(send + .05, 'whoosh_fast/sleeve', .16)
 # ---- S1 message card ----
-add(k['s1'] + .25, 'pro_pop_in/round', .22)
+add(k['s1'], 'pro_pop_in/round', .24)
 add(k['sirf'] - .05, 'swish/soft', .16)
 # ---- S2 inbox flood ----
-IBT = [k['roz'], k['roz'] + .4, k['roz'] + .85, k['kharab'] - .05, k['kharab'] + .45, 14.55, k['chhod'] - .3, 16.55, 16.95, k['marks'] - .3, 18.15]
-FEAT = {3: 'pro_notify/ding_1822', 6: 'pro_notify/ding_2045', 9: 'pro_notify/ding_2296'}
+IBT = [k['roz'], k['roz'] + .4, k['roz'] + .85, k['kharab'] - .05, k['kharab'] + .45, k['kharab'] + .9, k['chhod'] - .3, k['chhod'] + .4, k['sabko'] + .05, k['marks'] - .3, k['marks'] + .25]
+FEAT = {0: 'pro_notify/ding_1930', 3: 'pro_notify/ding_1822', 6: 'pro_notify/ding_2045', 9: 'pro_notify/ding_2296'}
 plain = ['notify/m0', 'notify/mid_tine', 'notify/m2', 'notify/mid_wood', 'notify/m4', 'notify/m1', 'notify/m3', 'notify/m5']
 pi = 0
 for i, t in enumerate(IBT):
-    if i in FEAT: add(t + .02, FEAT[i], .22, pan=-.2); add(t + .04, 'ui_pop/wide', .14)
+    if i in FEAT: add(t + .02, FEAT[i], .22, pan=-.2); add(t - .02, 'whoosh_fast/whistle', .08)   # ding + camera push
     else: add(t + .02, plain[pi % len(plain)], .14, pan=[-.4, .3, -.1, .4][pi % 4]); pi += 1
-add(k['roz'] + .02, 'ui_pop/step', .16)                                # counter chip
-add(k['sach'] - .3, 'glitch/data', .1)                                 # 120+
+add(k['roz'] + .02, 'ui_pop/step', .16)                                # header chip
 # ---- S3 critical ----
-add(k['sach'], 'whoosh_fast/tight', .16)
+add(k['sach'] - .28, 'whoosh_fast/tight', .2)                         # inbox clears
 add(k['sach'] + .1, 'fit/land.light/fingertip_book', .3, pan=-.4)       # DEC 16 calendar
 add(k['time'] + .1, 'knock/wood', .24, pan=.4)                          # BOARDS calendar
 add(k['time'], 'riser/tension', .12, dur=round(k['critical'] + .35 - k['time'], 2))
@@ -42,12 +43,16 @@ add(k['decision'], 'swish/cane', .16)                                   # road d
 add(k['decision'] + .33, 'ui_pop/step', .18, pan=-.4); add(k['decision'] + .53, 'ui_pop/boop', .18, pan=.4)
 add(k['result'] + .05, 'glitch/hit', .16, pan=-.4); add(k['result'] + .2, 'mallet/up4', .16, pan=.4)
 # ---- S4 covers ----
-add(k['isliye'] + .1, 'pro_shimmer/m1', .12)
+add(k['isliye'] - .02, 'whoosh_fast/heavy', .16)                       # scene change
+add(k['isliye'] + .12, 'fit/land.light/finger_wood', .3)                 # gift box lands
+for j, tt in enumerate(np.arange(k['isliye'] + .4, k['physics'] - .2, .17)): add(tt, ['knock/plastic', 'knock/wood', 'knock/snap'][j % 3], .1, pan=[-.2, .2][j % 2], pitch=['E4', 'G4', 'D4'][j % 3])   # box rattles
+add(k['isliye'] + .35, 'riser/snatch', .12, dur=round(k['physics'] - .18 - k['isliye'] - .35, 2))
+add(k['physics'] - .16, 'pro_pop/double', .26); add(k['physics'] - .14, 'pro_shimmer/m1', .14); add(k['physics'] - .12, 'pro_sub_drop/quick', .2)   # lid pops
 for t, sw, ld, p, pan in [(k['physics'], 'whoosh_fast/whip', 'knock/plastic', 'C4', -.4), (k['chemistry'], 'swish/zing', 'knock/snap', 'E4', 0), (k['maths'], 'whoosh_fast/crisp', 'knock/plastic', 'G4', .4)]:
     add(t - .06, sw, .18, pan=pan); add(t + .2, ld, .2, pan=pan, pitch=p)
-add(k['pack'] + .12, 'pro_impact/short', .3); add(k['pack'] + .14, 'mallet/flourish', .14)
+add(k['pack'] + .1, 'pro_impact/short', .3); add(k['pack'] + .12, 'mallet/flourish', .14); add(k['pack'] + .1, 'sub_drop/punch', .12)
 # ---- pages & chips ----
-add(k['poora'] + .05, 'whoosh_big/thump_airy', .2); add(k['poora'] + .15, 'swipe/paper', .2, seed=1)
+add(k['poora'] - .05, 'whoosh_big/thump_airy', .2); add(k['poora'] + .15, 'swipe/paper', .2, seed=1)
 chips = ['ui_pop/blip', 'pro_pop/tink', 'ui_pop/boop', 'pro_pop/chirp', 'ui_pop/soft', 'pro_pop/bloop', 'ui_pop/blip', 'pro_pop/tink', 'ui_pop/boop']
 for i, ct in enumerate([k['syllabus'], k['solutions'], k['papers'], k['sample'], k['marking'], k['derivations'], k['figures'], k['formula'], k['revision'] - .05]):
     add(ct + .04, chips[i], .15, pan=[-.3, .3][i % 2])
@@ -78,19 +83,19 @@ add(k['dec16'] + .02, 'drip/plink', .2, pan=-.4)
 fill = np.linspace(k['dec16'] + .1, k['jan16'] + .2, 11)
 for i, t in enumerate(fill): add(t, ['hover_tick/detent', 'hover_tick/mid', 'pro_hover_tick/soft'][i % 3], .08, pan=-.4 + .08 * i)
 add(k['jan16'] + .02, 'drip/bubble', .2, pan=.4)
-add(k['band'] + .08, 'cut_hit/kick', .4); add(k['band'] + .09, 'impact/punch', .2)   # drum lands
+add(k['band'] - .25, 'reverse_swell/short', .12); add(k['band'] + .08, 'cut_hit/kick', .42); add(k['band'] + .09, 'impact/punch', .2)   # drum lands
 for j in range(3):
     t = k['band'] + .11 + j * np.pi / 14 * 2
     if t < k['ready']: add(t, ['knock/double', 'knock/wood', 'knock/desk'][j], .2, pan=[-.3, .3, 0][j])
 add(k['ready'] + .02, 'pro_logo_sting/sweep_hit', .2)
 # ---- CTA ----
-add(k['comment'] - .05, 'swipe/glide', .18)
+add(k['comment'] - .05, 'whoosh_fast/crisp', .16); add(k['comment'] + .02, 'swipe/glide', .14)
 for i in range(3): add(k['pcm'] + i * .12, ['typing_key/clicky', 'typing_key/crisp', 'typing_key/thock'][i], .22, seed=i)
 add(k['pcm'] + .55, 'pro_zip/up_hi', .16); add(k['pcm'] + .6, 'pro_pop/double', .16, pan=.3)
 add(k['dm'] - .12, 'pro_notify/ding_2167', .26, pan=.3); add(k['dm'] - .1, 'toggle/on', .12, pan=.3)
 e0 = k['dm'] + .75
 add(e0 - .05, 'whoosh_big/swell', .16)
-add(e0 + .33, 'cut_hit/punch', .3)
+add(e0 + .33, 'cut_hit/punch', .3); add(e0 + .3, 'logo_sting/soft_bloom', .12)
 add(e0 + .52, 'drip/drop', .16)
 # ---- mix ----
 L = int(END * SR); out = mix[:L]

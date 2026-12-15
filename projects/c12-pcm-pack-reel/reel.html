@@ -11,19 +11,20 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0a0f24
 #grid{position:absolute;inset:-200px;background-image:linear-gradient(rgba(255,255,255,.035) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.035) 2px,transparent 2px);background-size:90px 90px}
 .glyph{position:absolute;font:700 46px K;color:rgba(160,190,255,.10);white-space:nowrap}
 #film{position:absolute;inset:0;overflow:hidden}
+#topg{position:absolute;left:0;right:0;top:0;height:720px;background:linear-gradient(180deg,rgba(5,8,20,.82),rgba(5,8,20,0))}
 #film img{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:50% 40%}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse 75% 60% at 50% 42%,transparent 40%,rgba(0,0,0,.65) 100%)}
 #grade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,15,36,.0) 45%,rgba(10,15,36,.85) 100%)}
 /* phone typing UI */
-#ph{width:960px;left:60px;top:1250px;border-radius:44px;background:rgba(18,20,30,.86);backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.6);padding:26px 30px 30px}
+#ph{width:960px;left:60px;top:1080px;border-radius:44px;background:rgba(18,20,30,.86);backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.6);padding:26px 30px 30px}
 #ph .hd{display:flex;align-items:center;gap:20px;padding-bottom:20px;border-bottom:2px solid rgba(255,255,255,.08)}
 .av{width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#ffd23f,#ff8a3d);display:flex;align-items:center;justify-content:center;font:800 36px P;color:#111;flex:none}
 #ph .nm{font:700 40px P;color:#fff}#ph .st{font:500 28px P;color:#8fe3a9}
 #ph .inp{margin-top:24px;display:flex;align-items:flex-end;gap:18px}
-#ph .fld{flex:1;min-height:96px;background:#2a2d3a;border-radius:36px;padding:22px 30px;font:500 39px/1.32 P;color:#fff}
+#ph .fld{flex:1;min-height:96px;background:#2a2d3a;border-radius:36px;padding:22px 30px;font:600 50px/1.3 P;color:#fff}
 #ph .fld .cur{display:inline-block;width:4px;height:44px;background:#7fb3ff;vertical-align:-8px;margin-left:4px}
 #ph .snd{width:96px;height:96px;border-radius:50%;background:#3b82f6;flex:none;display:flex;align-items:center;justify-content:center}
-#flyb{width:900px;left:90px;top:900px;background:#3b82f6;border-radius:40px 40px 10px 40px;padding:26px 34px;font:500 42px/1.34 P;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#flyb{width:900px;left:90px;top:900px;background:#3b82f6;border-radius:40px 40px 10px 40px;padding:26px 34px;font:600 46px/1.32 P;color:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5)}
 #clock{left:60px;top:70px;font:700 34px P;color:rgba(255,255,255,.85);background:rgba(0,0,0,.35);padding:8px 22px;border-radius:30px}
 /* message card (S1) */
 #mcard{width:920px;left:80px;top:520px;background:#fff;border-radius:40px;padding:34px 40px 40px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
@@ -69,10 +70,10 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0a0f24
 .day.on{background:#3ee08b;border-color:#bff5d6;color:#06301b}
 .day.hl{background:#ffd23f;border-color:#fff;color:#111}
 /* CTA */
-#cbox{width:960px;left:60px;top:1180px;height:130px;border-radius:70px;background:#fff;display:flex;align-items:center;gap:22px;padding:0 20px 0 26px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-#cbox .tx{flex:1;font:700 56px P;color:#111}#cbox .ph{color:#9aa}
+#cbox{width:960px;left:60px;top:1030px;height:130px;border-radius:70px;background:#fff;display:flex;align-items:center;gap:22px;padding:0 20px 0 26px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#cbox .tx{flex:1;font:800 68px P;color:#111}#cbox .ph{color:#9aa}
 #cbox .po{font:800 40px P;color:#3b82f6}
-#post{width:960px;left:60px;top:300px;background:#fff;border-radius:34px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#post{width:960px;left:60px;top:380px;background:#fff;border-radius:34px;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .cm{display:flex;gap:20px;align-items:center;padding:16px 0}
 .cm .n{font:800 30px P;color:#333}.cm .t{font:700 46px P;color:#111}
 #notif{width:980px;left:50px;top:60px;background:rgba(250,250,252,.97);border-radius:40px;padding:26px 30px;display:flex;gap:24px;align-items:center;box-shadow:0 24px 60px rgba(0,0,0,.55)}
@@ -80,12 +81,13 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0a0f24
 .pdf{width:110px;height:130px;border-radius:14px;background:#e63946;color:#fff;font:800 32px P;display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;flex:none;position:relative}
 .pdf:before{content:'';position:absolute;right:0;top:0;border-style:solid;border-width:0 34px 34px 0;border-color:transparent #0a0f24 #ff9aa2 transparent}
 .cap{position:absolute;left:30px;right:30px;top:1520px;text-align:center;font:400 100px/1.04 A;color:#fff;letter-spacing:2px;-webkit-text-stroke:9px #000;paint-order:stroke fill;text-shadow:0 8px 0 rgba(0,0,0,.6);z-index:40}
+.hk2{font:800 50px P;color:#111;background:#ffd23f;border-radius:16px;padding:10px 26px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .cap b{color:#ffd23f;font-weight:400}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:50}
 </style></head><body>
 <div id="bg"></div><div id="grid"></div><div id="glyphs"></div>
 <div id="stage"></div>
-<div id="film"><img id="fimg"><div id="vig"></div><div id="grade"></div></div>
+<div id="film"><img id="fimg"><div id="vig"></div><div id="topg"></div><div id="grade"></div></div>
 <div id="ui"></div>
 <div id="cgrad" style="position:absolute;left:0;right:0;top:1360px;bottom:0;background:linear-gradient(180deg,rgba(7,11,28,0),rgba(7,11,28,.88) 35%);z-index:39"></div><div class="cap" id="cap"></div><div id="flash"></div>
 <script>
@@ -116,6 +118,8 @@ const fimg = $('fimg');
 const ph = mk(`<div id="ph" class="L"><div class="hd"><div class="av">S</div><div><div class="nm">Sir</div><div class="st">online</div></div></div>
  <div class="inp"><div class="fld" id="fld"></div><div class="snd"><svg width="46" height="46" viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z" fill="#fff"/></svg></div></div></div>`, ui);
 const clock = mk(`<div id="clock" class="L">11:47 PM</div>`, ui);
+const hook = mk(`<div class="big L" style="font-size:124px;line-height:1.02">12TH PRE-BOARD<br><span class="r">MEIN FAIL?</span></div>`, ui);
+const hook2 = mk(`<div class="hk2 L">+ JEE mein bhi perform nahi ho raha</div>`, ui);
 const fly = mk(`<div id="flyb" class="L"></div>`, ui);
 const msgText = MSG.map(m => m[1]).join(' ').replace(/^sir/, 'Sir…').replace('gayi jee', 'gayi. JEE').replace('nahi aur', 'nahi… aur').replace('raha kya karun', 'raha. Kya karun?');
 const msgWords = msgText.split(' ');
@@ -124,17 +128,15 @@ fly.textContent = msgText;
 const mcard = mk(`<div id="mcard" class="L"><div class="hd"><div class="av" style="background:linear-gradient(135deg,#7fb3ff,#b07cff)">A</div><div><div class="nm">Student · Class 12</div><div class="tm">Kal raat · 11:47 PM</div></div></div><div class="bd">${msgText}</div></div>`);
 // ---------- S2 inbox ----------
 const INB = [
-  ['roz', 0, 'R', 'Sir pre-board mein fail ho gaya', 0], [null, .35, 'K', 'Physics derivations yaad hi nahi hote', 0], [null, .7, 'P', '1 mahina bacha hai, kya padhun?', 0],
+  ['roz', 0, 'R', 'Sir pre-board mein fail ho gaya, kya karun?', 1], [null, .35, 'K', 'Physics derivations yaad hi nahi hote', 0], [null, .7, 'P', '1 mahina bacha hai, kya padhun?', 0],
   ['kharab', 0, 'N', 'Pre-board mein 38/80 aaye sir…', 1], [null, .45, 'V', 'Chemistry organic samajh nahi aa raha', 0], [null, .8, 'D', 'Sample paper solved kahan milega?', 0],
   ['chhod', -.25, 'J', 'JEE ke chakkar mein Maths chhoot gaya', 1], [null, .25, 'M', 'Integration bahut weak hai sir', 0], [null, .55, 'T', 'Board pattern samajh nahi aata', 0],
   ['acche', 0, 'S', 'Boards mein 90+ chahiye sir, help!', 1], [null, .3, 'H', 'Kya ab bhi 90% possible hai?', 0]];
-const IBT = []; let base = T.roz;
-INB.forEach((b, i) => { const t0 = b[0] ? (b[0] === 'acche' ? 17.62 : T[b[0]]) + b[1] : IBT[i - 1] + b[1]; IBT.push(i && !b[0] ? t0 : t0); });
-for (let i = 0; i < INB.length; i++) if (!INB[i][0]) IBT[i] = IBT[i - 1] + INB[i][1] - (INB[i - 1][0] ? 0 : INB[i - 1][1]) ;
-// simpler explicit times
-const IBTIMES = [T.roz, T.roz + .4, T.roz + .85, T.kharab - .05, T.kharab + .45, 14.55, T.chhod - .3, 16.55, 16.95, T.marks - .3, 18.15];
-const ibs = INB.map((b, i) => mk(`<div class="ib L ${b[4] ? 'f' : ''}"><div class="av" style="width:90px;height:90px;background:hsl(${i * 47 % 360},70%,62%)">${b[2]}</div><div class="tx"><div class="n">Student · just now</div><div class="m">${b[3]}</div></div><div class="dot"></div></div>`));
-const cnt = mk(`<div id="cnt" class="L">0 NEW MESSAGES</div>`);
+const IBTIMES = [T.roz, T.roz + .4, T.roz + .85, T.kharab - .05, T.kharab + .45, T.kharab + .9, T.chhod - .3, T.chhod + .4, T.sabko + .05, T.marks - .3, T.marks + .25];
+const FEAT = [0, 3, 6, 9];
+const inbG = mk(`<div class="L" style="width:1080px;height:1920px;transform-origin:540px 405px"></div>`);
+const ibs = INB.map((b, i) => mk(`<div class="ib L ${b[4] ? 'f' : ''}"><div class="av" style="width:90px;height:90px;background:hsl(${i * 47 % 360},70%,62%)">${b[2]}</div><div class="tx"><div class="n">Student · just now</div><div class="m">${b[3]}</div></div><div class="dot"></div></div>`, inbG));
+const cnt = mk(`<div id="cnt" class="L">ROZ AISE MESSAGES</div>`);
 // ---------- S3 critical ----------
 const calA = mk(`<div class="cal L"><div class="top">DEC</div><div class="d">16</div></div>`);
 const calB = mk(`<div class="cal L"><div class="top" style="background:#14223f">FEB</div><div class="d" style="font-size:118px;line-height:250px">BOARDS</div></div>`);
@@ -148,10 +150,15 @@ const tB = mk(`<svg class="L" width="170" height="170" viewBox="0 0 200 200"><ci
 // ---------- S4 covers ----------
 const COV = { p: 'assets/pages/cov_p.png', c: 'assets/pages/cov_c.jpg', m: 'assets/pages/cov_m.jpg' };
 const cov = {}; for (const k of ['p', 'c', 'm']) cov[k] = mk(`<div class="cov L"><img src="${COV[k]}"></div>`);
+const box = mk(`<svg class="L" width="520" height="460" viewBox="0 0 520 460"><defs><radialGradient id="bg1"><stop offset="0" stop-color="#ffe27a" stop-opacity=".95"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/></radialGradient></defs>
+<ellipse id="bglow" cx="260" cy="190" rx="260" ry="190" fill="url(#bg1)" opacity="0"/>
+<rect x="70" y="190" width="380" height="240" rx="18" fill="#1fbf75" stroke="#0b1a12" stroke-width="10"/><rect x="235" y="190" width="50" height="240" fill="#ffd23f" stroke="#0b1a12" stroke-width="6"/>
+<g id="lid"><rect x="50" y="140" width="420" height="70" rx="14" fill="#25d985" stroke="#0b1a12" stroke-width="10"/><rect x="235" y="140" width="50" height="70" fill="#ffd23f" stroke="#0b1a12" stroke-width="6"/>
+<path d="M260 140 C210 80 160 100 200 140 M260 140 C310 80 360 100 320 140" stroke="#ffd23f" stroke-width="16" fill="none" stroke-linecap="round"/></g></svg>`);
 const ptitle = mk(`<div class="big L" style="font-size:104px">CLASS 12 <span class="y">PCM PACK</span></div>`);
 const rays = mk(`<svg class="L" width="1080" height="1080" viewBox="-540 -540 1080 1080">${Array.from({ length: 16 }, (_, i) => `<path d="M0 0 L${Math.cos(i * Math.PI / 8 - .09) * 700} ${Math.sin(i * Math.PI / 8 - .09) * 700} L${Math.cos(i * Math.PI / 8 + .09) * 700} ${Math.sin(i * Math.PI / 8 + .09) * 700}Z" fill="rgba(255,210,63,.10)"/>`).join('')}</svg>`);
 // ---------- pages ----------
-const pg = {}; for (const k of ['m_solved', 'm_paper', 'c_sqp', 'p_prism', 'm_rev', 'c_rev', 'p_last10']) pg[k] = mk(`<div class="pg L" style="transform-origin:0 0"><img src="assets/pages/${k}.png"></div>`);
+const pg = {}; for (const k of ['m_pyq', 'm_solved', 'm_paper', 'c_sqp', 'p_prism', 'm_rev', 'c_rev', 'p_last10']) pg[k] = mk(`<div class="pg L" style="transform-origin:0 0"><img src="assets/pages/${k}.png"></div>`);
 function cam(e, f, cx, cy, sw, o = 1, r = 0) { // f=[fx,fy,fw] focus centre-x region: maps fx..fx+fw to width sw centred at cx,cy
   const s = sw / f[2], tx = cx - (f[0] + f[2] / 2) * s, ty = cy - f[1] * s;
   e.style.opacity = o; e.style.display = o <= .001 ? 'none' : ''; e.style.transform = `translate(${tx}px,${ty}px) scale(${s}) rotate(${r}deg)`;
@@ -161,8 +168,8 @@ const chips = {}; [['syl', 'POORA SYLLABUS'], ['sol', 'CHAPTER-WISE SOLUTIONS'],
   .forEach(([k, t]) => chips[k] = mk(`<div class="chip L"><i>✓</i>${t}</div>`, ui));
 const stSolved = mk(`<div class="stamp L" style="color:#17a35f">SOLVED ✓</div>`, ui);
 const stMarks = mk(`<div class="stamp L" style="color:#e63946">STEP MARKS</div>`, ui);
-const rings = [0, 1, 2, 3].map(() => mk(`<div class="ring L" style="width:120px;height:62px"></div>`, ui));
-const pluses = ['+1', '+2', '+1½', '+1½'].map(p => mk(`<div class="plus L">${p}</div>`, ui));
+const rings = [0, 1, 2].map(() => mk(`<div class="ring L" style="width:120px;height:62px"></div>`, ui));
+const pluses = ['+1', '+1', '+1', ''].map(p => mk(`<div class="plus L">${p}</div>`, ui));
 const halfs = [0, 1, 2, 3, 4, 5].map(() => mk(`<div class="ring L" style="width:58px;height:46px;border-width:6px;border-radius:12px;border-color:#ffd23f;box-shadow:0 0 24px rgba(255,210,63,.9)"></div>`, ui));
 // prism figure card
 const fcard = mk(`<div id="fcard" class="L"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><span class="tag" style="background:#14223f">DERIVATION · PRISM</span><span class="tag" style="background:#17a35f">3 MARKS</span></div>
@@ -218,6 +225,8 @@ window.renderAt = function (t) {
   // background drift
   $('grid').style.transform = `translate(${(t * 22) % 90}px,${(t * 14) % 90}px)`;
   $('glyphs').style.transform = `translateY(${-t * 10}px)`;
+  let pz = 0; [T.critical + .12, T.pack + .1, T.solved + .14, T.marking + .14, T.top + .12, T.band + .08, T.pcm + .55].forEach(a => { const d = t - a; if (d >= 0 && d < .4) pz = Math.max(pz, 1 - eo(d / .4)) });
+  stage.style.transformOrigin = '540px 820px'; stage.style.transform = `scale(${1 + .05 * pz})`;
   // ---------- S0 film ----------
   const cutW = 4.7, filmEnd = s1 + .02;
   const inFilm = t < filmEnd;
@@ -236,14 +245,19 @@ window.renderAt = function (t) {
   S(ph, { o: phO * (1 - lin(t, sendT, sendT + .12) * 0), y: (1 - eo(lin(t, .05, .4))) * 200 });
   $('fld').innerHTML = (t < sendT ? msgWords.slice(0, typedN).join(' ') : '') + (t < sendT && (Math.floor(t * 3) % 2 === 0 || typedN < msgWords.length) ? '<span class="cur"></span>' : '');
   S(clock, { o: t < s1 ? lin(t, .2, .5) : 0 });
+  const hsh = t < .5 ? Math.sin(t * 70) * 8 * (1 - t / .5) : 0;
+  S(hook, { o: t < s1 ? lin(t, .04, .12) * (1 - lin(t, s1 - .15, s1)) : 0, c: 1, x: hsh, y: 150, s: mix(1.5, 1, eo(lin(t, .04, .22))) * (1 + .015 * Math.sin(t * 4)) });
+  S(hook2, { o: t >= T.jee1 && t < s1 ? 1 - lin(t, s1 - .15, s1) : 0, c: 1, x: 0, y: 440, s: pop(t, T.jee1, .25), r: -2 });
   const fq = lin(t, sendT, s1 + .4);
-  S(fly, { o: t >= sendT && t < s1 + .35 ? 1 - lin(t, s1 + .12, s1 + .35) : 0, y: mix(400, -60, eo(fq)), s: mix(.85, 1, eo(fq)) });
+  S(fly, { o: t >= sendT && t < s1 ? 1 : 0, y: mix(320, -380, eo(lin(t, sendT, s1))), s: mix(.9, 1, eo(lin(t, sendT, s1))) });
   // ---------- S1 message card ----------
-  const mc = lin(t, s1 + .15, s1 + .4);
+  const mc = t >= s1 ? 1 : 0;
   const zo = io(lin(t, T.sirf, T.roz + .2));
-  S(mcard, { o: t < T.roz + .25 ? mc : 0, y: mix(0, -230, zo) + (1 - eo(mc)) * 40, s: mix(1, .62, zo) * (1 + .03 * Math.sin(t * 2)), r: mix(0, -2, zo) });
+  S(mcard, { o: t < T.roz + .12 ? mc * (1 - lin(t, T.roz - .02, T.roz + .12)) : 0, y: mix(0, -260, zo), s: mix(1, .7, zo) * (.94 + .06 * eo(lin(t, s1, s1 + .2))) * (1 + .02 * Math.sin(t * 2)), r: mix(0, -2, zo) });
   // ---------- S2 inbox ----------
-  const inS2 = t >= T.roz - .1 && t < T.sach + .3;
+  const inS2 = t >= T.roz - .1 && t < T.sach;
+  let zb = 0; FEAT.forEach(i => { const d = t - IBTIMES[i]; zb = Math.max(zb, eo(cl(d / .25)) * (1 - eo(cl((d - .75) / .3)))) });
+  inbG.style.display = inS2 ? '' : 'none'; inbG.style.transform = `scale(${1 + .17 * zb})`;
   const vis = IBTIMES.filter(x => x <= t).length;
   ibs.forEach((e, i) => {
     if (!inS2 || IBTIMES[i] > t) { S(e, { o: 0 }); return }
@@ -251,38 +265,42 @@ window.renderAt = function (t) {
     let slot = 0; after.forEach(x => slot += eo(lin(t, x, x + .22)));
     const q = pop(t, IBTIMES[i], .3);
     const y = 330 + slot * 168;
-    const out = lin(t, T.sach, T.sach + .3);
+    const out = lin(t, T.sach - .25, T.sach);
     S(e, { o: (y > 1500 ? 0 : 1) * (1 - out), x: (1 - eo(lin(t, IBTIMES[i], IBTIMES[i] + .25))) * -300, y: y - out * 120, s: (.9 + .1 * q) * (INB[i][4] ? 1 + .03 * Math.sin((t - IBTIMES[i]) * 8) * (1 - lin(t, IBTIMES[i] + .8, IBTIMES[i] + 1.4)) : 1) });
   });
-  const cq = lin(t, T.roz, T.sach - .1);
-  const cv = cq < .35 ? Math.round(mix(1, 12, cq / .35)) : cq < .7 ? Math.round(mix(12, 47, (cq - .35) / .35)) : Math.round(mix(47, 120, (cq - .7) / .3));
-  cnt.textContent = (cv >= 120 ? '120+' : cv) + ' NEW MESSAGES';
-  S(cnt, { o: inS2 ? lin(t, T.roz, T.roz + .2) * (1 - lin(t, T.sach, T.sach + .25)) : 0, c: 1, x: 0, y: 0, s: 1 + .06 * Math.sin(t * 9) });
+  S(cnt, { o: inS2 ? lin(t, T.roz, T.roz + .2) * (1 - lin(t, T.sach - .25, T.sach)) : 0, c: 1, x: 0, y: 0, s: 1 + .06 * Math.sin(t * 9) });
   // ---------- S3 critical ----------
-  const in3 = t >= T.sach - .05 && t < T.isliye + .3; const out3 = lin(t, T.isliye, T.isliye + .3);
-  S(calA, { o: in3 ? lin(t, T.sach, T.sach + .2) * (1 - out3) : 0, x: 100, y: 330 + (1 - pop(t, T.sach)) * 200 - out3 * 200, r: -4 + 2 * Math.sin(t * 3), s: pop(t, T.sach) });
-  S(calB, { o: in3 ? lin(t, T.time, T.time + .2) * (1 - out3) : 0, x: 650, y: 330 + (1 - pop(t, T.time)) * 200 - out3 * 200, r: 4 - 2 * Math.sin(t * 3), s: pop(t, T.time) });
-  S(bar, { o: in3 ? lin(t, T.time, T.time + .2) * (1 - lin(t, T.decision - .1, T.decision + .15)) : 0, x: 0, y: -120 });
+  const in3 = t >= T.sach && t < T.isliye + .3; const out3 = lin(t, T.isliye, T.isliye + .3);
+  S(calA, { o: in3 ? lin(t, T.sach, T.sach + .2) * (1 - out3) : 0, x: 100, y: 420 + (1 - pop(t, T.sach)) * 200 - out3 * 200, r: -4 + 2 * Math.sin(t * 3), s: pop(t, T.sach) });
+  S(calB, { o: in3 ? lin(t, T.time, T.time + .2) * (1 - out3) : 0, x: 650, y: 420 + (1 - pop(t, T.time)) * 200 - out3 * 200, r: 4 - 2 * Math.sin(t * 3), s: pop(t, T.time) });
+  S(bar, { o: in3 ? lin(t, T.time, T.time + .2) * (1 - lin(t, T.decision - .1, T.decision + .15)) : 0, x: 0, y: -10 });
   barf.style.width = (mix(4, 100, eo(lin(t, T.time, T.critical + .4)))) + '%';
   const cs = pop(t, T.critical, .22);
-  S(crit, { o: in3 && t >= T.critical ? 1 - lin(t, T.decision - .1, T.decision + .1) : 0, c: 1, x: 0, y: 780, s: mix(2.2, 1, eo(lin(t, T.critical, T.critical + .18))), r: -3 });
+  S(crit, { o: in3 && t >= T.critical ? 1 - lin(t, T.decision - .1, T.decision + .1) : 0, c: 1, x: 0, y: 900, s: mix(2.2, 1, eo(lin(t, T.critical, T.critical + .18))), r: -3 });
   const rq = lin(t, T.decision, T.decision + .45);
-  S(road, { o: in3 && t >= T.decision - .05 ? 1 - out3 : 0, x: 0, y: 760 });
+  S(road, { o: in3 && t >= T.decision - .05 ? 1 - out3 : 0, x: 0, y: 860 });
   road.querySelector('#rd').setAttribute('stroke-dashoffset', 1400 * (1 - eo(rq)));
   const sa = pop(t, T.decision + .3), sb = pop(t, T.decision + .5);
   const win = lin(t, T.result, T.result + .25);
-  S(sgA, { o: in3 && t >= T.decision + .3 ? (1 - out3) * (1 - .55 * win) : 0, x: 60, y: 830, s: sa * (1 - .12 * win), r: -5 });
-  S(sgB, { o: in3 && t >= T.decision + .5 ? 1 - out3 : 0, x: 590, y: 830, s: sb * (1 + .1 * win + .03 * win * Math.sin(t * 10)), r: 5 - 5 * win });
-  S(xA, { o: in3 && t >= T.result ? 1 - out3 : 0, x: 175, y: 825, s: pop(t, T.result) });
-  S(tB, { o: in3 && t >= T.result + .15 ? 1 - out3 : 0, x: 900, y: 740, s: pop(t, T.result + .15) });
+  S(sgA, { o: in3 && t >= T.decision + .3 ? (1 - out3) * (1 - .55 * win) : 0, x: 60, y: 930, s: sa * (1 - .12 * win), r: -5 });
+  S(sgB, { o: in3 && t >= T.decision + .5 ? 1 - out3 : 0, x: 590, y: 930, s: sb * (1 + .1 * win + .03 * win * Math.sin(t * 10)), r: 5 - 5 * win });
+  S(xA, { o: in3 && t >= T.result ? 1 - out3 : 0, x: 175, y: 925, s: pop(t, T.result) });
+  S(tB, { o: in3 && t >= T.result + .15 ? 1 - out3 : 0, x: 900, y: 840, s: pop(t, T.result + .15) });
   // ---------- S4 covers ----------
-  const in4 = t >= T.physics - .1 && t < T.poora + .5; const out4 = eo(lin(t, T.poora, T.poora + .45));
+  const in4 = t >= T.isliye && t < T.poora + .5; const out4 = eo(lin(t, T.poora, T.poora + .45));
   const covT = { p: T.physics, c: T.chemistry, m: T.maths };
-  const covP = { p: [-285, -9], c: [0, 0], m: [285, 9] };
+  const covP = { p: [-330, -8], c: [0, 0], m: [330, 8] };
+  const bxO = t >= T.isliye && t < T.poora + .3 ? lin(t, T.isliye, T.isliye + .15) * (1 - lin(t, T.poora, T.poora + .3)) : 0;
+  const shk = t > T.isliye + .35 && t < T.physics - .15 ? Math.sin(t * 46) * 7 * lin(t, T.isliye + .35, T.physics - .15) : 0;
+  S(box, { o: bxO, x: 280 + shk, y: 1060 + (1 - pop(t, T.isliye, .3)) * 300, s: pop(t, T.isliye, .3), r: shk * .4 });
+  const lq = eo(lin(t, T.physics - .18, T.physics + .1));
+  box.querySelector('#lid').setAttribute('transform', `translate(${lq * 60} ${-lq * 260}) rotate(${lq * 28} 260 175)`);
+  box.querySelector('#lid').style.opacity = 1 - lin(t, T.physics + .05, T.physics + .3);
+  box.querySelector('#bglow').setAttribute('opacity', lin(t, T.physics - .2, T.physics) * (.75 + .25 * Math.sin(t * 7)));
   for (const k of ['p', 'c', 'm']) {
     const q = eo(lin(t, covT[k], covT[k] + .32)), b = pop(t, covT[k], .35);
     const pk = pop(t, T.pack, .3), fl = Math.sin((t - covT[k]) * 2.2) * 6;
-    S(cov[k], { o: in4 && t >= covT[k] ? 1 - out4 : 0, x: 325 + covP[k][0] * (k === 'c' ? 1 : 1), y: mix(1700, 470, q) + fl - out4 * 900 * (k === 'c' ? 1.1 : 1), r: covP[k][1] * q + (1 - q) * 25 * (k === 'p' ? -1 : 1), s: (k === 'c' ? .98 : .84) * (.9 + .1 * b) * (1 + .04 * (pk - 1 > 0 ? 0 : 0)) });
+    S(cov[k], { o: in4 && t >= covT[k] ? 1 - out4 : 0, x: 325 + covP[k][0] * (k === 'c' ? 1 : 1), y: mix(980, 440, q) + fl - out4 * 900 * (k === 'c' ? 1.1 : 1), r: covP[k][1] * q, s: (k === 'c' ? .96 : .85) * mix(.15, 1, q) * (.9 + .1 * b) * (1 + .04 * (pk - 1 > 0 ? 0 : 0)) });
     cov[k].style.zIndex = k === 'c' ? 3 : 2;
   }
   S(rays, { o: in4 && t >= T.pack - .2 ? lin(t, T.pack - .2, T.pack + .2) * (1 - out4) : 0, x: 0, y: 280, r: t * 12 });
@@ -293,24 +311,25 @@ window.renderAt = function (t) {
   {
     const a = T.poora, b = T.pichhle + .2; let o = 0, f = [0, 760, 1408], cx = 540, cy = 860, sw = 1000;
     if (t >= a - .1 && t < b) {
-      o = lin(t, a, a + .25) * (1 - lin(t, b - .2, b));
-      const q = io(lin(t, a, b));
-      f = lerpF([0, 900, 1408], [60, 780, 1300], q); sw = mix(820, 1060, q); cy = mix(900, 840, q) + (1 - eo(lin(t, a, a + .35))) * 500;
+      const oo = lin(t, a, a + .25) * (1 - lin(t, b - .2, b)), q = io(lin(t, a, b));
+      cam(P.m_pyq, [90, mix(260, 600, q), 780], 540, 800 + (1 - eo(lin(t, a, a + .35))) * 500, 1040, oo);
+    } else cam(P.m_pyq, [0, 0, 1408], 540, 800, 1000, 0);
+    if (false) {
     } else if (t >= T.har - .1 && t < T.saath + .2) {
       o = lin(t, T.har - .1, T.har + .15) * (1 - lin(t, T.saath, T.saath + .2));
       const q = io(lin(t, T.har, T.marking + .2));
-      f = lerpF([60, 1170, 1300], [620, 1170, 760], q); sw = 1040; cy = 820;
+      f = lerpF([100, 775, 800], [540, 775, 800], q); sw = 1040; cy = 800;
     }
     cam(P.m_solved, f, cx, cy, sw, o);
     // rings on marks pills (Q27 pills orig x 1220-1310, y 1080,1144,1206,1274)
     const showR = t >= T.marking - .05 && t < T.saath + .1;
     const s = sw / f[2], ox = cx - (f[0] + f[2] / 2) * s, oy = cy - f[1] * s;
-    [1080, 1144, 1206, 1274].forEach((py, i) => {
+    [714, 780, 836].forEach((py, i) => {
       const ti = T.marking + i * .2; const vis = showR && t >= ti ? 1 - lin(t, T.saath - .1, T.saath + .1) : 0;
       const w = 120 * s / 1.0;
       rings[i].style.width = (110 * s) + 'px'; rings[i].style.height = (44 * s) + 'px';
       S(rings[i], { o: vis, x: ox + 1210 * s, y: oy + (py - 22) * s, s: pop(t, ti, .22) });
-      S(pluses[i], { o: vis, x: ox + 1210 * s - 190, y: oy + (py - 34) * s - eo(lin(t, ti, ti + .5)) * 20, s: pop(t, ti, .22) });
+      S(pluses[i], { o: vis, x: ox + 1210 * s - 120, y: oy + (py - 34) * s - eo(lin(t, ti, ti + .5)) * 20, s: pop(t, ti, .22) });
     });
   }
   // S6 board paper header then sample paper
@@ -318,10 +337,10 @@ window.renderAt = function (t) {
     const a = T.pichhle - .05, b = T.har + .15;
     const o = t >= a && t < b ? lin(t, a, a + .2) * (1 - lin(t, b - .2, b)) : 0;
     const q = io(lin(t, a, T.sample));
-    cam(P.m_paper, lerpF([0, 300, 1408], [80, 380, 1240], q), 540 + (1 - eo(lin(t, a, a + .3))) * 1100, 760, mix(960, 1040, q), o, mix(3, -1, q));
+    cam(P.m_paper, lerpF([100, 330, 1150], [150, 420, 980], q), 540 + (1 - eo(lin(t, a, a + .3))) * 1100, 760, mix(960, 1040, q), o, mix(3, -1, q));
     const a2 = T.sample - .1, o2 = t >= a2 && t < b ? lin(t, a2, a2 + .15) * (1 - lin(t, b - .2, b)) : 0;
     const q2 = io(lin(t, a2, b));
-    cam(P.c_sqp, lerpF([0, 260, 1408], [0, 330, 1408], q2), 560 + (1 - eo(lin(t, a2, a2 + .28))) * 1100, 800, 920, o2, mix(6, 2, q2));
+    cam(P.c_sqp, lerpF([80, 300, 1100], [80, 400, 980], q2), 560 + (1 - eo(lin(t, a2, a2 + .28))) * 1100, 800, 920, o2, mix(6, 2, q2));
     S(stSolved, { o: t >= T.solved && t < b ? 1 - lin(t, b - .2, b) : 0, x: 300, y: 1150, s: mix(2.4, 1, eo(lin(t, T.solved, T.solved + .16))), r: -8 });
     S(stMarks, { o: t >= T.marking && t < T.saath + .1 ? 1 - lin(t, T.saath - .1, T.saath + .1) : 0, x: 270, y: 1260, s: mix(2.4, 1, eo(lin(t, T.marking, T.marking + .16))), r: -6 });
   }
@@ -330,7 +349,7 @@ window.renderAt = function (t) {
     const a = T.saath - .1, b = T.derivations + .5;
     const o = t >= a && t < T.figures + .3 ? lin(t, a, a + .2) * (1 - lin(t, T.figures, T.figures + .3)) : 0;
     const q = io(lin(t, a, T.derivations + .2));
-    const f = lerpF([0, 560, 1408], [80, 950, 900], q), sw = 1040, cx = 540, cy = 820;
+    const f = lerpF([60, 620, 1100], [100, 900, 820], q), sw = 1040, cx = 540, cy = 820;
     cam(P.p_prism, f, cx, cy + (1 - eo(lin(t, a, a + .3))) * 600, sw, o);
     const s = sw / f[2], ox = cx - (f[0] + f[2] / 2) * s, oy = cy - f[1] * s;
     [730, 800, 868, 938, 1030, 1088].forEach((py, i) => {
@@ -370,8 +389,8 @@ window.renderAt = function (t) {
   }
   // ---------- S11 days ----------
   {
-    const a = T.matlab - .05, b = T.comment + .2, out = lin(t, b - .25, b); const o = t >= a && t < b ? lin(t, a, a + .2) * (1 - out) : 0;
-    S(dhd, { o, c: 1, x: 0, y: 270, s: pop(t, a, .3) });
+    const a = T.matlab - .05, b = T.comment, out = lin(t, b - .22, b); const o = t >= a && t < b ? lin(t, a, a + .2) * (1 - out) : 0;
+    S(dhd, { o: o * (1 - lin(t, T.band - .15, T.band + .05)), c: 1, x: 0, y: 270, s: pop(t, a, .3) });
     const fillA = T.dec16 + .1, fillB = T.jan16 + .2;
     days.forEach((e, i) => {
       const col = i % 8, row = Math.floor(i / 8); const ti = a + .02 * i;
@@ -392,7 +411,7 @@ window.renderAt = function (t) {
   }
   // ---------- S12 CTA ----------
   {
-    const a = T.comment - .05, endA = T.dm + .75;
+    const a = T.comment, endA = T.dm + .75;
     const o = t >= a && t < endA + .3 ? lin(t, a, a + .2) * (1 - lin(t, endA, endA + .3)) : 0;
     S(post, { o, y: (1 - eo(lin(t, a, a + .3))) * -200 });
     const tp = lin(t, T.pcm, T.pcm + .36); const nC = t < T.pcm ? 0 : Math.min(3, 1 + Math.floor(tp * 3));
@@ -405,13 +424,13 @@ window.renderAt = function (t) {
     // end card
     const e0 = endA; const eo_ = t >= e0 ? lin(t, e0, e0 + .25) : 0;
     if (t >= e0) {
-      const covE = { p: [-265, -10], c: [0, 0], m: [265, 10] };
-      for (const k of ['p', 'c', 'm']) { const d = { p: 0, c: .08, m: .16 }[k]; const q = eo(lin(t, e0 + d, e0 + d + .35)); S(cov[k], { o: lin(t, e0 + d, e0 + d + .1), x: 325 + covE[k][0] * q, y: mix(1400, 380, q) + Math.sin((t + d) * 2.4) * 8, r: covE[k][1] * q, s: k === 'c' ? .8 : .7 }); cov[k].style.zIndex = k === 'c' ? 3 : 2 }
+      const covE = { p: [-330, -8], c: [0, 0], m: [330, 8] };
+      for (const k of ['p', 'c', 'm']) { const d = { p: 0, c: .08, m: .16 }[k]; const q = eo(lin(t, e0 + d, e0 + d + .35)); S(cov[k], { o: lin(t, e0 + d, e0 + d + .1), x: 325 + covE[k][0] * q, y: mix(1400, 330, q) + Math.sin((t + d) * 2.4) * 8, r: covE[k][1] * q, s: k === 'c' ? .92 : .8 }); cov[k].style.zIndex = k === 'c' ? 3 : 2 }
     }
     S(rays, t >= e0 ? { o: eo_ * .9, x: 0, y: 140, r: t * 10 } : { o: rays.style.opacity === '' ? 0 : +rays.style.opacity });
-    S(endT, { o: t >= e0 + .3 ? lin(t, e0 + .3, e0 + .45) : 0, c: 1, x: 0, y: 1080, s: pop(t, e0 + .3, .3) * (1 + .03 * Math.sin(t * 7)) });
-    S(arrow, { o: t >= e0 + .5 ? lin(t, e0 + .5, e0 + .6) : 0, x: 470, y: 1230 + Math.abs(Math.sin(t * 5)) * 30 });
-    S(endSub, { o: t >= e0 + .6 ? lin(t, e0 + .6, e0 + .8) : 0, y: 1440 });
+    S(endT, { o: t >= e0 + .3 ? lin(t, e0 + .3, e0 + .45) : 0, c: 1, x: 0, y: 1110, s: pop(t, e0 + .3, .3) * (1 + .03 * Math.sin(t * 7)) });
+    S(arrow, { o: t >= e0 + .5 ? lin(t, e0 + .5, e0 + .6) : 0, x: 470, y: 1250 + Math.abs(Math.sin(t * 5)) * 30 });
+    S(endSub, { o: t >= e0 + .6 ? lin(t, e0 + .6, e0 + .8) : 0, y: 1450 });
   }
   // captions
   const cap = CAPS.find(c => t >= c[0] && t < c[1]); const ce = $('cap');
