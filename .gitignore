@@ -66,3 +66,6 @@ projects/*/pdf/node_modules/
 projects/*/node_modules
 projects/*/out/pv*
 projects/*/pyq/
+projects/*/assets/fr/
+projects/*/build/
+projects/*/assets/phy/
