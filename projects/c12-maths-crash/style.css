@@ -71,7 +71,7 @@ section:first-child{break-before:auto}
 .pyt{color:#fff;font:800 10px P;letter-spacing:1.5px;padding:1.6mm 4mm}
 .pyq{padding:2.6mm 4mm;font:700 12.5px/1.7 P;background:#fafbfe}
 .pya{padding:2mm 4mm;font:800 12px P;color:#0c6b52;background:#e8faf3;border-top:1px solid #c9eedf}
-.pya span{float:right;font:700 9.5px P;color:#6b7a99;letter-spacing:.5px}
+
 .pph{background:linear-gradient(150deg,#3a0d12,#7a1520 60%,#b0242f);color:#fff;border-radius:5mm;padding:9mm 9mm 7mm;margin-bottom:4mm}
 .ppk{font:800 11px P;letter-spacing:4px;color:#ffd23f}.ppt{font:400 46px/1 A;margin:2mm 0}.ppc{font:800 13px P;opacity:.95}
 .pps{font:600 10px/1.5 P;opacity:.75;margin-top:2mm}
@@ -79,3 +79,44 @@ section:first-child{break-before:auto}
 .ppi b{display:block;font:400 24px/1.1 A;color:#ffd23f}
 .psec{break-after:avoid;background:#14223f;color:#fff;font:400 16px A;letter-spacing:1px;padding:2mm 4mm;border-radius:2mm;margin:6mm 0 3mm}
 .pyc{margin-top:6mm}.pyc .sh{break-after:avoid}
+
+.pyt{background:#f1f4fa!important;color:#6b7a99!important;padding:1.4mm 3mm!important;display:flex;gap:2.5mm;align-items:center}
+.pyt b{color:#fff;padding:.8mm 2.5mm;border-radius:1.5mm;letter-spacing:1.2px}
+.pya .rf{display:block;margin-top:.6mm;font:700 9.5px P;font-style:normal;color:#6b7a99;letter-spacing:.5px}
+
+.cover{background:radial-gradient(120% 80% at 85% 10%,#2b4a9e 0%,#14245a 45%,#0a1230 100%)!important;padding:14mm 13mm!important}
+.cbg{position:absolute;inset:0;pointer-events:none}.cbg span{position:absolute;color:#fff;opacity:.05;font-family:serif;font-style:italic;white-space:nowrap}
+.cv{position:absolute;right:6mm;top:12mm;width:78mm;opacity:.95}
+.ribbon{display:inline-block;margin-top:4mm;background:#d7262e;color:#fff;font:800 12px P;letter-spacing:3px;padding:2mm 4mm;border-radius:1.5mm;box-shadow:0 2mm 0 #8e1219}
+.cover h1{font-size:104px!important;margin:5mm 0 3mm!important;position:relative;text-shadow:0 3mm 0 rgba(0,0,0,.25)}
+.cover .cs{max-width:118mm;font:600 12.5px/1.6 P;opacity:.92;position:relative}
+.cfeat{display:grid;grid-template-columns:1.15fr 1.1fr .9fr;gap:3mm;margin:6mm 0 3mm;position:relative}
+.cfeat div{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,210,63,.45);border-radius:3.5mm;padding:3.5mm 4mm}
+.cfeat b{display:block;font:400 44px/1 A;color:#ffd23f}.cfeat span{display:block;font:800 13px P;margin-top:1mm}.cfeat small{display:block;font:600 9.5px/1.35 P;opacity:.75;margin-top:1mm}
+.cver{position:relative;font:800 11px P;color:#7ee2b8;margin-bottom:4mm}
+.cgrid{position:relative}.cgrid div{background:rgba(255,255,255,.06)!important;border-left:3.5px solid var(--c);min-height:11mm!important;padding:2.2mm 3mm!important;font-size:11px!important}
+.cgrid b{color:var(--c);opacity:1!important;font-size:17px!important}
+.cfoot .hot{background:#ffd23f!important;color:#14223f}.cfoot .hot b{color:#d7262e!important}
+
+.cover{height:265mm!important;box-sizing:border-box;display:flex;flex-direction:column}
+.cover>*{flex:none}.cfoot{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;margin-top:auto}
+.brand{position:relative!important;right:auto!important;bottom:auto!important;text-align:right;margin-top:4mm}
+.cgrid{gap:2.5mm!important}
+.cover{height:262mm!important;padding:12mm 11mm 9mm!important}
+.ribbon{align-self:flex-start}
+.cv{width:62mm!important;top:24mm!important;right:8mm!important}
+.cover h1{font-size:84px!important;margin:4mm 0 2mm!important}
+.cover .cs{max-width:150mm;font-size:12px}
+.cfeat{margin:5mm 0 2.5mm!important}.cfeat b{font-size:38px}
+.cgrid{grid-template-columns:repeat(4,1fr)!important;gap:2mm!important}
+.cgrid div{min-height:0!important;padding:1.8mm 2.5mm!important;font-size:10px!important;line-height:1.25!important}
+.cgrid b{font-size:15px!important;margin-bottom:.5mm!important}
+.cfoot{gap:3mm!important}.cfoot div{padding:2.2mm!important}.cfoot b{font-size:26px!important}
+.brand{margin-top:3mm!important;font-size:16px!important}
+
+.cflow{margin-top:6mm;display:flex;flex-wrap:wrap;gap:1.6mm;align-items:center;position:relative}
+.cflow i{font:800 10px P;letter-spacing:2px;color:#ffd23f;font-style:normal;width:100%;margin-bottom:1mm}
+.cflow span{font:700 10.5px P;padding:1.4mm 3mm;border-radius:10mm;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)}
+.cflow span:not(:last-child)::after{content:" →";color:#ffd23f}
+.cflow{margin-top:auto!important}.cfoot{margin-top:6mm!important}
+.cflow{padding-top:5mm}.cv{top:30mm!important;width:56mm!important}

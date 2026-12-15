@@ -45,12 +45,12 @@ Q += [
    (r'By parts: $\left[\tfrac{x^2}2\tan^{-1}x\right]_0^1-\tfrac12\int_0^1\tfrac{x^2}{1+x^2}dx$', '1'), (r'$=\tfrac\pi8-\tfrac12\left[x-\tan^{-1}x\right]_0^1$', '1'), (r'$=\tfrac\pi8-\tfrac12\left(1-\tfrac\pi4\right)=\tfrac\pi4-\tfrac12$', '1')], 'π/4 − 1/2'),
  (27, 3, 7, r'(a) Find $\int\sqrt{\dfrac{x+2}{x-2}}\,dx$ <b>OR</b> (b) Find: $\int\dfrac{x^2}{(x^2+9)(x^2+16)}dx$', None, [
    (r'(a) $=\int\dfrac{x+2}{\sqrt{x^2-4}}dx=\int\dfrac{x}{\sqrt{x^2-4}}dx+2\int\dfrac{dx}{\sqrt{x^2-4}}$', '1'), (r'$=\sqrt{x^2-4}+2\log\left|x+\sqrt{x^2-4}\right|+C$', '2'),
-   (r'(b) Put $x^2=t$: $\dfrac{t}{(t+9)(t+16)}=\dfrac{-9/7}{t+9}+\dfrac{16/7}{t+16}$', '1½'), (r'$=-\tfrac37\tan^{-1}\tfrac x3+\tfrac47\tan^{-1}\tfrac x4+C$', '1½')], 'See steps'),
+   (r'(b) Put $x^2=t$: $\dfrac{t}{(t+9)(t+16)}=\dfrac{-9/7}{t+9}+\dfrac{16/7}{t+16}$', '1½'), (r'$=-\tfrac37\tan^{-1}\tfrac x3+\tfrac47\tan^{-1}\tfrac x4+C$', '1½')], r'(a) $\sqrt{x^2-4}+2\log|x+\sqrt{x^2-4}|+C$ · (b) $-\frac37\tan^{-1}\frac x3+\frac47\tan^{-1}\frac x4+C$'),
  (28, 3, 7, r'If $I_1=\displaystyle\int_{-\pi/4}^{\pi/4}\frac{dx}{1+\cos2x}$ and $I_2=\displaystyle\int_{-1/2}^{1/2}|x|dx$, then show that $I_1-4I_2=0$.', None, [
    (r'$I_1=\int_{-\pi/4}^{\pi/4}\tfrac12\sec^2x\,dx=\tfrac12[\tan x]_{-\pi/4}^{\pi/4}=1$', '1½'), (r'$I_2=2\int_0^{1/2}x\,dx=\tfrac14$', '1'), (r'$I_1-4I_2=1-1=0$', '½')], 'Shown'),
  (29, 3, 9, r'(a) Find the general solution of $x^2\dfrac{dy}{dx}=x^2+xy+y^2$ <b>OR</b> (b) Find the particular solution of $xy\dfrac{dy}{dx}=(x+2)(y+2)$, given that $y(1)=-1$.', None, [
    (r'(a) Homogeneous; $y=vx$: $v+x\dfrac{dv}{dx}=1+v+v^2$', '1'), (r'$\int\dfrac{dv}{1+v^2}=\int\dfrac{dx}x$', '1'), (r'$\tan^{-1}\dfrac yx=\log|x|+C$', '1'),
-   (r'(b) $\left(1-\dfrac{2}{y+2}\right)dy=\left(1+\dfrac2x\right)dx$', '1'), (r'$y-2\log|y+2|=x+2\log|x|+C$', '1'), (r'$y(1)=-1\Rightarrow C=-2$: $y-2\log|y+2|=x+2\log|x|-2$', '1')], 'See steps'),
+   (r'(b) $\left(1-\dfrac{2}{y+2}\right)dy=\left(1+\dfrac2x\right)dx$', '1'), (r'$y-2\log|y+2|=x+2\log|x|+C$', '1'), (r'$y(1)=-1\Rightarrow C=-2$: $y-2\log|y+2|=x+2\log|x|-2$', '1')], r'(a) $\tan^{-1}\frac yx=\log|x|+C$ · (b) $y-2\log|y+2|=x+2\log|x|-2$'),
  (30, 3, 12, r'Solve graphically: Minimize $Z=13x-15y$ subject to $x+y\le7,\ 2x-3y+6\ge0,\ x\ge0,\ y\ge0$.', None, [
    (r'Corner points: $(0,0),(7,0),(3,4),(0,2)$ [$x+y=7$ meets $2x-3y=-6$ at $(3,4)$]', '1½'), (r'$Z=0,\ 91,\ -21,\ -30$', '1'), (r'Minimum $Z=-30$ at $(0,2)$', '½')], 'Min −30 at (0, 2)'),
  (31, 3, 13, r'(a) Bag I: 3 red, 4 white; bag II: 8 red, 6 white. A die is thrown; if it shows a number less than 3, a ball is drawn from bag I, otherwise from bag II. Find the probability that the ball drawn is red. <b>OR</b> (b) The probability of simultaneous occurrence of at least one of X, Y is a; the probability that exactly one occurs is b. Prove $P(X^{\prime})+P(Y^{\prime})=2-2a+b$.', None, [

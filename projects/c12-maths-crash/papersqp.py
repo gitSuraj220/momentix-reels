@@ -1,0 +1,73 @@
+# CBSE Sample Question Paper 2026-27, Mathematics (041), Class XII — from cbseacademic.nic.in.
+# Answers match CBSE's official SQP marking scheme 2026-27; key results re-checked in sympy.
+P = dict(title='CBSE Sample Paper 2026-27', code='Official SQP · Mathematics (041) · for Boards 2027', src='Source: CBSE Academic (cbseacademic.nic.in) · Solutions: Momentix, matched with the official SQP marking scheme', year='SQP 2026-27')
+A = lambda *o: list(o)
+Q = [
+ (1, 1, 2, r'A graph shows a decreasing curve from $(-1,2\pi)$ to $(1,\pi)$. Identify the function whose graph it is.', A(r'$\cos^{-1}\frac x2$', r'$\cos^{-1}(2x)$', r'$\pi-\cos^{-1}x$', r'$\pi+\cos^{-1}x$'), [(r'$\cos^{-1}x$ falls from $\pi$ to 0 on $[-1,1]$; shifted up by $\pi$', '1')], '(D)'),
+ (2, 1, 2, r'Domain of the function $\sec^{-1}(2x)$ is', A(r'$(-\infty,\infty)$', r'$\left(-\frac12,\frac12\right)$', r'$\left(-\infty,-\frac12\right)\cup\left(\frac12,\infty\right)$', r'$\left(-\infty,-\frac12\right]\cup\left[\frac12,\infty\right)$'), [(r'$|2x|\ge1$', '1')], '(D)'),
+ (3, 1, 2, r'Value of $\cot^{-1}\left(2\cos\left(\tfrac12\sin^{-1}\tfrac{\sqrt3}{2}\right)\right)$', A(r'$\frac\pi6$', r'$\frac\pi4$', r'$\frac\pi3$', r'$\frac\pi2$'), [(r'$\cot^{-1}\left(2\cos\tfrac\pi6\right)=\cot^{-1}\sqrt3=\tfrac\pi6$', '1')], '(A)'),
+ (4, 1, 3, r'If $A=\begin{bmatrix}2&1&-2\\3a&0&4\\b&2c&1\end{bmatrix}$ is a symmetric matrix, then the value of $\sqrt{6a+2b+3c}$ is', A('−2', '2', '±2', '4'), [(r'$3a=1,\ b=-2,\ 2c=4$ ⇒ $\sqrt{2-4+6}=2$', '1')], '(B)'),
+ (5, 1, 4, r'If P and Q are matrices of the same order such that $P=\begin{bmatrix}2&1\\0&1\end{bmatrix}$, $|Q|=3$, then find $|\text{adj}(PQ)|$', A('−3', '1', '6', '36'), [(r'$|\text{adj}(PQ)|=|PQ|^{2-1}=2\times3=6$', '1')], '(C)'),
+ (6, 1, 3, r'If $[1\ \ x]\begin{bmatrix}1&0\\0&2\end{bmatrix}\begin{bmatrix}4\\-1\end{bmatrix}=O$, then the value of x is', A('−2', '−1', '1', '2'), [(r'$[1\ \ 2x]\begin{bmatrix}4\\-1\end{bmatrix}=4-2x=0$', '1')], '(D)'),
+ (7, 1, 5, r'The derivative of $\cos^{-1}(2x^2-1)$ with respect to $\cos^{-1}x$ is', A('2', '±1', r'$\frac12$', '−3'), [(r'With $u=\cos^{-1}x$: $\cos^{-1}(\cos2u)=2u$', '1')], '(A)'),
+ (8, 1, 5, r'If a, b, c are arbitrary constants such that $f(x)=\begin{cases}ax^2+b,\ b\ne0,&x\le1\\bx^2+ax+c,&x>1\end{cases}$ is differentiable at $x=1$, which could be a triplet for $(a,b,c)$?', A('(3, 2, 0)', '(0, 0, 3)', r'$\left(\frac32,2,0\right)$', r'$\left(3,\frac32,0\right)$'), [(r'Continuity ⇒ $c=0$; differentiability ⇒ $2a=2b+a\Rightarrow a=2b$', '1')], '(D)'),
+ (9, 1, 6, r'If $y=a\left\{x+2a\sin\frac xa\right\},\ a>0,\ x\in[0,\pi a]$ is a decreasing function, then x lies in', A(r'$\left(\frac{5\pi}6,\pi\right]$', r'$\left(\frac{2\pi}3,\pi\right]$', r'$\left(\frac{5\pi a}6,\pi a\right]$', r'$\left(\frac{2\pi a}3,\pi a\right]$'), [(r"$y'=a\left(1+2\cos\frac xa\right)<0\Rightarrow\cos\frac xa<-\frac12$", '1')], '(D)'),
+ (10, 1, 6, r'The values of x for which the derivative of $y=x^4$ is greater than the value of the function are', A(r'$0<x<4$', r'$0<x\le4$', r'$x<0$ or $x>4$', r'$x<0$ or $x\ge4$'), [(r'$4x^3>x^4\Rightarrow x^3(4-x)>0$', '1')], '(A)'),
+ (11, 1, 9, r'The degree and order of $y-x\left(\frac{dy}{dx}\right)^3=a\left(y+\frac{d^2y}{dx^2}\right)^2$ are respectively', A('3, 1', '2, 2', '3, 2', '4, 2'), [(r'Order 2; highest power of $y^{\prime\prime}$ is 2', '1')], '(B)'),
+ (12, 1, 7, r"If $\int\frac{1}{1+e^{2x}}dx=x-P\log(1+e^{2x})+C$, then 'P' is equal to", A(r'$-\frac12$', r'$-\frac13$', r'$\frac13$', r'$\frac12$'), [(r'$\frac{1}{1+e^{2x}}=1-\frac{e^{2x}}{1+e^{2x}}$', '1')], '(D)'),
+ (13, 1, 10, r"If the vector $2\hat i-u\hat j+3\hat k$ has magnitude 4, then the value of 'u' is", A('1', r'$\sqrt2$', r'$\pm\sqrt3$', '±2'), [(r'$4+u^2+9=16$', '1')], '(C)'),
+ (14, 1, 10, r'Angle made by the vector $\hat i+\hat j+\sqrt2\hat k$ with the positive direction of the z-axis is', A(r'$\frac\pi6$', r'$\frac\pi4$', r'$\frac\pi3$', r'$\frac\pi2$'), [(r'$\cos\gamma=\frac{\sqrt2}{2}$', '1')], '(B)'),
+ (15, 1, 10, r'A vector perpendicular to the vectors $\hat i+\hat j$ and $\hat i-\hat j$ is', A(r'$-2\hat j$', r'$3\hat k$', r'$2\hat i$', r'$2\hat i+\hat k$'), [('Both lie in the XY-plane, so any vector along z works', '1')], '(B)'),
+ (16, 1, 13, r'The probability that it rains on a particular day is $\frac15$. Assuming days are independent, find the probability that it rains on three consecutive days.', A(r'$\frac45$', r'$\frac15$', r'$\frac1{25}$', r'$\frac1{125}$'), [(r'$\left(\frac15\right)^3$', '1')], '(D)'),
+ (17, 1, 13, r'A die is thrown twice. What is the probability that at least one number is 4, given the sum of the numbers is a multiple of 5?', A(r'$\frac35$', r'$\frac45$', r'$\frac37$', r'$\frac47$'), [(r'Sum 5 or 10: 7 outcomes; with a 4: (1,4),(4,1),(4,6),(6,4)', '1')], '(D)'),
+ (18, 1, 13, r'A and B are independent events such that $P(A)=\frac16,\ P(B)=k$. If the probability of exactly one of them is $\frac13$, find k.', A(r'$\frac14$', r'$\frac23$', r'$\frac34$', r'$\frac56$'), [(r'$\frac56k+\frac16(1-k)=\frac13\Rightarrow k=\frac14$', '1')], '(A)'),
+ (19, 1, 7, r'<b>Assertion (A):</b> The value of $\int_{-1}^{1}|x-2|dx$ is 4. <b>Reason (R):</b> If $f(-x)=f(x)$ then $\int_{-a}^{a}f(x)dx=2\int_0^af(x)dx$.', 'AR', [(r'$\int_{-1}^1(2-x)dx=4$ ✓; R true but $|x-2|$ is not even, so R does not explain A', '1')], '(B)'),
+ (20, 1, 9, r'<b>Assertion (A):</b> The general solution of a differential equation represents a family of curves. <b>Reason (R):</b> The derivative of an arbitrary constant is zero.', 'AR', [('Both true; arbitrary constants (whose derivative is 0) generate the family', '1')], '(A)'),
+ (21, 2, 7, r'(A) Evaluate $\int\frac{1}{x\sqrt{x^6-1}}dx$ <b>OR</b> (B) Evaluate $\int\frac{\cos x-\sin x}{\sqrt{\sin2x}}dx$', None, [
+   (r'(A) $=\frac16\int\frac{6x^5}{x^6\sqrt{x^6-1}}dx$; put $x^6-1=t^2$', '½'), (r'$=\frac13\int\frac{dt}{t^2+1}=\frac13\tan^{-1}\sqrt{x^6-1}+C$', '1½'),
+   (r'(B) $\sin2x=(\sin x+\cos x)^2-1$; put $\sin x+\cos x=t$', '1'), (r'$=\log\left|\sin x+\cos x+\sqrt{\sin2x}\right|+C$', '1')], r'(A) $\frac13\tan^{-1}\sqrt{x^6-1}+C$ · (B) $\log|\sin x+\cos x+\sqrt{\sin2x}|+C$'),
+ (22, 2, 5, r'If $y=\sin(x+y)$ and $\frac{dy}{dx}=0$, then prove that $y=\pm1$.', None, [
+   (r"$y^{\prime}=\cos(x+y)(1+y^{\prime})$; with $y^{\prime}=0$: $\cos(x+y)=0$", '1'), (r'$\Rightarrow\sin(x+y)=\pm1\Rightarrow y=\pm1$', '1')], 'Proved'),
+ (23, 2, 10, r'(A) A line through $(2,6,5)$ and $(3,p,7)$ is parallel to the line joining $(-4,3,4)$ and $(-1,0,q)$. Find $\frac qp$. <b>OR</b> (B) A rectangle ABCD has $\overrightarrow{AC}=\vec u$ and $\overrightarrow{BD}=\vec v$. Find the vectors representing its four sides (cyclic order from $\overrightarrow{AB}$).', None, [
+   (r'(A) $\frac13=\frac{p-6}{-3}=\frac{2}{q-4}\Rightarrow p=5,\ q=10$', '1½'), (r'$\frac qp=2$', '½'),
+   (r'(B) $\vec u=\vec a+\vec b$, $\vec v=\vec b-\vec a$ ⇒ $\overrightarrow{AB}=\frac12(\vec u-\vec v)$, $\overrightarrow{BC}=\frac12(\vec u+\vec v)$', '1½'), (r'$\overrightarrow{CD}=\frac12(\vec v-\vec u)$, $\overrightarrow{DA}=-\frac12(\vec u+\vec v)$', '½')], '(A) 2'),
+ (24, 2, 10, r'For non-zero vectors $\vec a,\vec b$: $|\vec a|=\sqrt6$, $\vec a\cdot\vec b=1$ and $\vec b\times\vec a=3\hat i+4\hat j-2\hat k$. Find $|\vec b|$.', None, [
+   (r'$|\vec a\times\vec b|^2+(\vec a\cdot\vec b)^2=|\vec a|^2|\vec b|^2$', '1'), (r'$29+1=6|\vec b|^2\Rightarrow|\vec b|=\sqrt5$', '1')], '√5'),
+ (25, 2, 12, r'A feasible region is shaded between the lines $3x+2y=10$ and $x+2y=6$ above the x-axis (the triangle to the right of their meeting point C). Write all the constraints on the decision variables.', None, [
+   (r'$3x+2y\ge10,\quad x+2y\le6,\quad y\ge0$', '2')], r'$3x+2y\ge10,\ x+2y\le6,\ y\ge0$'),
+ (26, 3, 3, r'For $P=\begin{bmatrix}2&0&0\\0&1&2\end{bmatrix}$ and $Q=\begin{bmatrix}1&0\\0&2\\1&0\end{bmatrix}$, find PQ and QP. Also find the inverse of the product matrix, if it exists.', None, [
+   (r'$PQ=\begin{bmatrix}2&0\\2&2\end{bmatrix}$, $QP=\begin{bmatrix}2&0&0\\0&2&4\\2&0&0\end{bmatrix}$', '2'), (r'$|PQ|=4$: $(PQ)^{-1}=\begin{bmatrix}\frac12&0\\-\frac12&\frac12\end{bmatrix}$; $|QP|=0$ ⇒ no inverse', '1')], r'$(PQ)^{-1}=\begin{bmatrix}\frac12&0\\-\frac12&\frac12\end{bmatrix}$; QP has no inverse'),
+ (27, 3, 6, r'The circular area seen by a drone camera grows at $44$ m² per metre of height gained. The radius grows at 6 m/s. Find the rate at which the drone rises when the radius is 14 m. (Use $\pi=\frac{22}{7}$)', None, [
+   (r'$A=\pi r^2$, $\frac{dA}{dh}=44$, $\frac{dr}{dt}=6$', '½'), (r'$\frac{dA}{dh}\cdot\frac{dh}{dt}=2\pi r\frac{dr}{dt}$', '1½'), (r'$44\frac{dh}{dt}=2\cdot\frac{22}7\cdot14\cdot6\Rightarrow\frac{dh}{dt}=12$ m/s', '1')], '12 m/s'),
+ (28, 3, 5, r'(A) If $x=\sin^3t,\ y=\cos^3t$, evaluate $\frac{d^2y}{dx^2}$ at $\left(\frac1{2\sqrt2},\frac1{2\sqrt2}\right)$. <b>OR</b> (B) If $y=x^{\log x}+(\log x)^x$, $x>1$, find $\frac{dy}{dx}$.', None, [
+   (r'(A) $\frac{dy}{dx}=-\cot t$; $\frac{d^2y}{dx^2}=\frac{1}{3\sin^4t\cos t}$', '2'), (r'Point gives $t=\frac\pi4$: $\frac{4\sqrt2}{3}$', '1'),
+   (r'(B) $\frac{dy}{dx}=x^{\log x}\cdot\frac{2\log x}{x}+(\log x)^x\left(\log\log x+\frac1{\log x}\right)$', '3')], '(A) 4√2/3'),
+ (29, 3, 9, r'(A) Find the particular solution of $x\,dy+(y-x^2e^x)dx=0$, given $y(1)=0$. <b>OR</b> (B) Find the particular solution of $(x^2+y^2)dy=xy\,dx$, given $y(0)=1$.', None, [
+   (r'(A) $\frac{dy}{dx}+\frac yx=xe^x$, I.F. $=x$', '1'), (r'$xy=\int x^2e^xdx=e^x(x^2-2x+2)+C$; $y(1)=0\Rightarrow C=-e$', '2'),
+   (r'(B) Homogeneous, $y=vx$: $\int\frac{1+v^2}{v^3}dv=-\int\frac{dx}x$', '1½'), (r'$\log|y|=\frac{x^2}{2y^2}$, i.e. $y=e^{x^2/2y^2}$', '1½')], '(A) xy = eˣ(x² − 2x + 2) − e'),
+ (30, 3, 11, r'(A) Find the foot of the perpendicular from $(2,1,4)$ on the line $x-2=\frac{2y+3}{4}=2-z$, and the equation of the perpendicular. <b>OR</b> (B) Find the angle between $\frac{x-1}2=\frac{y-1}2=\frac{z-2}1$ and $\frac{x-5}2=y-\frac12=\frac{3-z}2$, and the line through $(1,1,1)$ perpendicular to both.', None, [
+   (r'(A) General point $P\left(k+2,\frac{4k-3}{2},2-k\right)$, direction $(1,2,-1)$', '1'), (r'$\overrightarrow{AP}\cdot(1,2,-1)=0\Rightarrow k=\frac12$, foot $\left(\frac52,-\frac12,\frac32\right)$', '1'), (r'Line: $\frac{x-2}1=\frac{y-1}{-3}=\frac{z-4}{-5}$', '1'),
+   (r'(B) Directions $(2,2,1),(2,1,-2)$: $\cos\theta=\frac49$', '1'), (r'Cross product $-5\hat i+6\hat j-2\hat k$ ⇒ $\frac{x-1}{-5}=\frac{y-1}6=\frac{z-1}{-2}$', '2')], '(A) (5/2, −1/2, 3/2) · (B) cos⁻¹(4/9)'),
+ (31, 3, 12, r'Solve graphically: Maximise $Z=40x+30y$ subject to $x+y\le6,\ 2x\ge y,\ y\ge2$.', None, [
+   (r'Bounded triangle with corners $A(1,2),\ B(4,2),\ C(2,4)$', '1½'), (r'$Z_A=100,\ Z_B=220,\ Z_C=200$', '1'), (r'Max $Z=220$ at $(4,2)$', '½')], 'Max 220 at (4, 2)'),
+ (32, 5, 1, r'(A) On $A=\mathbb N\times\mathbb N$, $(a,b)R(c,d)\iff a^2+d^2=b^2+c^2$. Is R an equivalence relation? <b>OR</b> (B) $R:(-\infty,\infty)\to[0,\infty)$, $R=\{(x,y):y=x^2+5\}$. Draw its graph, check whether it is a function, and if so whether it is injective / surjective.', None, [
+   (r'(A) Reflexive: $p^2+q^2=q^2+p^2$', '1½'), (r'Symmetric: $p^2+s^2=q^2+r^2\Rightarrow r^2+q^2=s^2+p^2$', '1½'), (r'Transitive: add the two equations ⇒ $p^2+v^2=q^2+u^2$. Equivalence relation', '2'),
+   (r'(B) Upward parabola with vertex $(0,5)$; every x has one image ⇒ function', '2'), (r'$f(-1)=f(1)=6$ ⇒ not injective; range $[5,\infty)\ne[0,\infty)$ ⇒ not surjective', '3')], '(A) Yes, equivalence'),
+ (33, 5, 7, r'Evaluate $\displaystyle\int_{-a}^{a}\sqrt{\frac{a-x}{a+x}}\,dx$', None, [
+   (r'Multiply by $\sqrt{a-x}$: $\int_{-a}^a\frac{a}{\sqrt{a^2-x^2}}dx-\int_{-a}^a\frac{x}{\sqrt{a^2-x^2}}dx$', '1½'), (r'First (even) $=2a\left[\sin^{-1}\frac xa\right]_0^a=\pi a$', '2'), (r'Second (odd) $=0$ ⇒ $I=\pi a$', '1½')], 'πa'),
+ (34, 5, 8, r'(A) Using integration, find the area of $\{(x,y):0\le y\le\sqrt{4-x^2},\ x\ge2-y\}$. <b>OR</b> (B) Using integration, find the area bounded by $y^2=2x$ and the line $x-2y=0$.', None, [
+   (r'(A) Semicircle radius 2 and line $x+y=2$ meet at $(0,2),(2,0)$', '1'), (r'Area $=\int_0^2\left(\sqrt{4-x^2}-(2-x)\right)dx=\pi-2$', '4'),
+   (r'(B) Meet at $(0,0),(8,4)$; Area $=\int_0^8\left(\sqrt{2x}-\frac x2\right)dx=\frac{64}{3}-16=\frac{16}3$', '5')], '(A) π − 2 · (B) 16/3'),
+ (35, 5, 13, r'45% of app users use Alpha, 30% Beta, 15% Gamma and 10% Delta smartwatches. False heart-rate alert probabilities are 0.01, 0.02, 0.05, 0.01. (i) Find P(a random user gets a false alert). (ii) Given a false alert, find P(it came from Beta).', None, [
+   (r'(i) $0.45(0.01)+0.3(0.02)+0.15(0.05)+0.1(0.01)=0.019$', '2½'), (r'(ii) Bayes: $\frac{0.006}{0.019}=\frac{6}{19}$', '2½')], '0.019 · 6/19'),
+ (36, 4, 11, r'CASE: Laser beams $l_1:\vec r=(\lambda+1)\hat i+(3\lambda+2)\hat j+(3-\lambda)\hat k$, $l_2:\vec r=2(\mu+1)\hat i+(3\mu-1)\hat j+(\mu+1)\hat k$, $l_3:\vec r=(\gamma+3)\hat i+(3\gamma-1)\hat j+(1-\gamma)\hat k$. (i) Show $l_1,l_2$ not parallel. (ii) Show $l_1\parallel l_3$. (iii)(a) Find SD between $l_1,l_2$. <b>OR</b> (iii)(b) Find SD between $l_1,l_3$.', None, [
+   (r'(i) $\vec b=(1,3,-1)$, $\vec d=(2,3,1)$ not proportional', '1'), (r'(ii) $l_3$ has direction $(1,3,-1)=\vec b$ ⇒ parallel', '1'),
+   (r'(iii)(a) $\vec b\times\vec d=3(2\hat i-\hat j-\hat k)$, $(\hat i-3\hat j-2\hat k)\cdot(\vec b\times\vec d)=21$ ⇒ SD $=\frac{21}{3\sqrt6}=\frac{7\sqrt6}{6}$', '2'),
+   (r'(iii)(b) $\frac{|\vec b\times(\vec e-\vec a)|}{|\vec b|}=\frac{|-9\hat i-9\hat k|}{\sqrt{11}}=\frac{9\sqrt{22}}{11}$', '2')], '7√6/6 · 9√22/11'),
+ (37, 4, 6, r'CASE: Yamuna WQI model $W(x)=35+1.6x-0.02x^2$ (x in ₹ crore). (i) Find x at the stationary point. (ii) Find max WQI by the second derivative test. (iii)(a) At ₹35 crore, by how much is WQI short of its maximum? <b>OR</b> (iii)(b) Evaluate WQI at ₹60 crore and comment.', None, [
+   (r"(i) $W^{\prime}=1.6-0.04x=0\Rightarrow x=40$", '1'), (r"(ii) $W^{\prime\prime}=-0.04<0$; max $W(40)=67$", '1'),
+   (r'(iii)(a) $W(35)=66.5$ ⇒ short by 0.5', '2'), (r'(iii)(b) $W(60)=59<67$ ⇒ diminishing returns', '2')], 'x = 40, max 67'),
+ (38, 4, 4, r'CASE: Basket A: 5 kg apples, 10 kg oranges, 5 kg pomegranate (₹2750). B: 10, 10, 5 (₹3500). C: 8, 15, 7 (₹4100). (i) Write the matrix form and find the adjoint of the coefficient matrix. (ii) Using the inverse, find the price per kg of each fruit.', None, [
+   (r'(i) $A=\begin{bmatrix}5&10&5\\10&10&5\\8&15&7\end{bmatrix}$, $|A|=25$, $\text{adj}A=\begin{bmatrix}-5&5&0\\-30&-5&25\\70&5&-50\end{bmatrix}$', '2'),
+   (r'(ii) $X=\frac1{25}\text{adj}A\cdot B$ ⇒ apples ₹150, oranges ₹100, pomegranate ₹200 per kg', '2')], '₹150, ₹100, ₹200 per kg'),
+]
