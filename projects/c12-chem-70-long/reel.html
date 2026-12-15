@@ -1,0 +1,376 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+@font-face{font-family:K;src:url(fonts/kalam-lat-700.woff2)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#17291f;font-family:P}
+*{box-sizing:border-box}
+:root{--ch:#f3efe4;--y:#f7d154;--pk:#f59ac0;--bl:#8fd3ff;--gn:#a6ec8f;--rd:#ff7b72}
+#board{position:absolute;inset:0;background:radial-gradient(ellipse 85% 75% at 50% 45%,#2b4b3b 0,#1f3a2d 55%,#14261d 100%)}
+#board:before{content:'';position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(17deg,rgba(255,255,255,.018) 0 2px,transparent 2px 9px),repeating-linear-gradient(-23deg,rgba(255,255,255,.014) 0 1px,transparent 1px 7px)}
+#smudge{position:absolute;inset:0;background:radial-gradient(ellipse 30% 18% at 22% 30%,rgba(255,255,255,.045),transparent 70%),radial-gradient(ellipse 25% 15% at 78% 70%,rgba(255,255,255,.04),transparent 70%)}
+#frame{position:absolute;inset:0;border:22px solid #6b4a2b;box-shadow:inset 0 0 0 4px #3f2a16,inset 0 0 60px rgba(0,0,0,.55);pointer-events:none;z-index:60}
+#tray{position:absolute;left:0;right:0;bottom:0;height:22px;background:#5a3c22;z-index:61}
+.doodle{position:absolute;font:700 40px K;color:rgba(243,239,228,.07);white-space:nowrap}
+.L{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.k{font:700 60px/1.15 K;color:var(--ch);white-space:nowrap;text-shadow:0 0 1px rgba(255,255,255,.4)}
+.big{font:400 120px/1 A;letter-spacing:3px;color:var(--ch);white-space:nowrap}
+.chip{font:800 34px P;padding:10px 26px;border-radius:40px;white-space:nowrap;background:rgba(243,239,228,.1);border:3px solid var(--ch);color:var(--ch)}
+.box{border:4px solid var(--ch);border-radius:22px;padding:22px 30px;background:rgba(0,0,0,.12)}
+.stamp{font:400 64px/1 A;letter-spacing:3px;border:8px solid currentColor;border-radius:16px;padding:8px 24px;white-space:nowrap}
+.y{color:var(--y)}.pk{color:var(--pk)}.bl{color:var(--bl)}.gn{color:var(--gn)}.rd{color:var(--rd)}
+#film{position:absolute;inset:0;overflow:hidden;z-index:50;background:#000}
+#film img{position:absolute;inset:0;width:1920px;height:1080px;object-fit:cover;transform-origin:55% 45%}
+#film .vg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 45%,transparent 45%,rgba(0,0,0,.55))}
+#score{position:absolute;left:1560px;top:40px;width:320px;height:110px;z-index:55;border-radius:20px;background:rgba(10,20,14,.65);border:4px solid var(--ch);display:flex;align-items:center;gap:16px;padding:0 20px}
+#score .n{font:400 70px/1 A;color:var(--y);min-width:150px;text-align:right}
+#score .t{font:700 26px/1.1 K;color:var(--ch)}
+#score .bar{position:absolute;left:16px;right:16px;bottom:10px;height:8px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden}
+#score .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--gn)}
+#bubble{position:absolute;left:22px;right:22px;top:850px;height:208px;z-index:56;display:flex;align-items:center;gap:22px;padding-left:40px;background:linear-gradient(90deg,rgba(10,20,14,.92),rgba(10,20,14,.6))}
+#bubble .av{width:170px;height:170px;border-radius:50%;border:7px solid var(--pk);background-size:cover;background-position:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#bubble .tx{font:700 44px/1.2 K;color:#1b2a22;background:var(--ch);border-radius:28px;padding:18px 28px;max-width:900px;position:relative}
+#bubble .tx:before{content:'';position:absolute;left:-22px;top:50%;margin-top:-16px;border:16px solid transparent;border-right:22px solid var(--ch);border-left:0}
+#bubble .nm{position:absolute;left:40px;top:-38px;font:800 26px P;color:var(--pk);letter-spacing:2px}
+.node{font:700 40px/1.1 K;color:var(--ch);white-space:nowrap;padding:10px 22px;border:3px solid rgba(243,239,228,.75);border-radius:40px;background:rgba(20,38,29,.85)}
+.cnode{font:400 64px/1 A;letter-spacing:2px;color:var(--y);padding:22px 40px;border:6px solid var(--y);border-radius:60px;background:rgba(20,38,29,.92);white-space:nowrap;text-align:center}
+.cnode small{display:block;font:700 30px K;color:var(--ch);letter-spacing:0;margin-top:6px}
+.page{background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.6);border-radius:6px;overflow:hidden}
+.page img{display:block;width:100%}
+.tag{font:800 24px P;color:#14261d;background:var(--y);padding:6px 14px;border-radius:10px;white-space:nowrap}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 10px;line-height:1.05}
+.fr>span:first-child{border-bottom:4px solid currentColor;padding:0 8px 2px}
+.yr{font:400 40px/1 A;letter-spacing:2px;color:#14261d;background:var(--y);border-radius:12px;padding:8px 16px;display:inline-block;margin-right:12px}
+.yr.s{background:var(--bl)}
+.grid{border-collapse:separate;border-spacing:12px}
+.grid td{font:700 38px K;color:var(--ch);border:3px solid rgba(243,239,228,.6);border-radius:16px;padding:14px 22px;text-align:center;min-width:330px;height:84px}
+.grid th{font:400 42px A;color:var(--y);letter-spacing:2px;padding:0 18px;text-align:right}
+.cov{width:360px;border-radius:12px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.cov img{display:block;width:100%}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:70}
+</style></head><body>
+<div id="board"></div><div id="smudge"></div><div id="doodles"></div>
+<div id="stage"></div>
+<div id="score"><div class="n" id="scn">0</div><div class="t">/ 70<br>marks</div><div class="bar"><i id="scb"></i></div></div>
+<div id="bubble"><div class="av" id="bav"></div><div class="tx" id="btx"><span class="nm">ANIKA</span><span id="btt"></span></div></div>
+<div id="film"><img id="fimg"><div class="vg"></div></div>
+<div id="frame"></div><div id="tray"></div><div id="flash"></div>
+<script>
+(async () => {
+const W = await (await fetch('words.json')).json(), SG = await (await fetch('vo/segs.json')).json();
+const SEG = {}; SG.forEach(s => SEG[s.id] = s);
+const MISS = [];
+function at(seg, w, n = 1) { let c = 0; for (const x of W) if (x.seg === seg && x.w === w && ++c === n) return x.s; MISS.push(seg + ':' + w + ':' + n); return SEG[seg].s; }
+const S = id => SEG[id].s, E = id => SEG[id].e;
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = q => 1 - Math.pow(1 - q, 3), io = q => q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2,
+  back = q => { const c = 1.9; return 1 + (c + 1) * Math.pow(q - 1, 3) + c * Math.pow(q - 1, 2) }, mix = (a, b, q) => a + (b - a) * q;
+const pop = (t, a, d = .3) => back(lin(t, a, a + d));
+const $ = id => document.getElementById(id), stage = $('stage');
+function mk(html, parent = stage) { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; if (e.style) e.dataset.d = e.style.display || ''; parent.appendChild(e); return e }
+function S_(e, o) {
+  if (o.o !== undefined) { e.style.opacity = o.o; e.style.display = o.o <= .001 ? 'none' : (e.dataset.d || '') }
+  if (e.style.display === 'none') return;
+  const X = o.c ? `calc(${960 + (o.x || 0)}px - 50%)` : `${o.x || 0}px`, Y = o.cy ? `calc(${o.y || 0}px - 50%)` : `${o.y || 0}px`;
+  e.style.transform = `translate(${X},${Y}) rotate(${o.r || 0}deg) scale(${o.s === undefined ? 1 : o.s})`;
+  if (o.w !== undefined) e.style.clipPath = `inset(-20px ${(1 - o.w) * 100}% -20px -20px)`;
+}
+// doodles
+const DD = ['PV = nRT', 'ΔG = −nFE', 'k = 0.693/t½', 'C₆H₆', 'R–OH', 'E° cell', 'CH₃CHO', 'pH', 'Kf · m', 'sp³d²', 'NH₃', 'Zn | Zn²⁺'];
+$('doodles').innerHTML = DD.map((d, i) => `<div class="doodle" style="left:${[80, 1500, 260, 1640, 90, 1380, 700, 1100, 420, 1700, 980, 300][i]}px;top:${[180, 260, 470, 560, 820, 880, 960, 120, 980, 760, 600, 640][i]}px;transform:rotate(${[-6, 5, -3, 4, -5, 3, -2, 6, 4, -4, 2, -6][i]}deg)">${d}</div>`).join('');
+// film frames
+const FR = { open: [], end: [] }, pre = [];
+for (const k of ['open', 'end']) for (let i = 1; i <= 121; i++) { const im = new Image(); im.src = `assets/fr/${k}/${String(i).padStart(3, '0')}.jpg`; FR[k].push(im); pre.push(im.decode().catch(() => { })) }
+await Promise.all(pre);
+$('bav').style.backgroundImage = 'url(assets/hf/anika_face.jpg)';
+// ===== helpers to build scene items =====
+const items = []; const EV = []; window.EV = EV; const ev = (t, k, x) => EV.push([+t.toFixed(3), k, x || 0]); // {e, a, b, upd(t, q)} visible window [a,b]
+function item(html, a, b, upd) { const e = mk(html); items.push({ e, a, b, upd }); return e }
+const fade = (t, a, b, f = .3) => Math.min(lin(t, a, a + f), 1 - lin(t, b - f, b));
+// write-on chalk text
+function chalk(html, x, y, a, b, opt = {}) {
+  ev(a, opt.cls && opt.cls.includes('big') ? 'writeBig' : 'write');
+  const dur = opt.dur || Math.min(1.1, .25 + html.replace(/<[^>]+>/g, '').length * .035);
+  return item(`<div class="L ${opt.cls || 'k'}" style="${opt.st || ''}">${html}</div>`, a, b, (e, t) => S_(e, { o: fade(t, a, b), x, y, c: opt.c, cy: opt.cy, w: eo(lin(t, a, a + dur)), r: opt.r || 0, s: opt.s || 1 }));
+}
+function popEl(html, x, y, a, b, opt = {}) {
+  ev(a, html.includes('yr') ? 'year' : html.includes('chip') ? 'chip' : 'pop');
+  return item(html, a, b, (e, t) => S_(e, { o: fade(t, a, b, .2), x, y, c: opt.c, cy: opt.cy, s: (opt.s || 1) * pop(t, a, .3) * (opt.wob ? 1 + .02 * Math.sin(t * 4) : 1), r: opt.r || 0 }));
+}
+function stampEl(html, x, y, a, b, opt = {}) {
+  ev(a, 'stamp');
+  return item(html, a, b, (e, t) => S_(e, { o: fade(t, a, b, .15), x, y, c: opt.c, cy: opt.cy, s: mix(2.3, 1, eo(lin(t, a, a + .18))), r: opt.r || -4 }));
+}
+function slideEl(html, x, y, a, b, opt = {}) {
+  return item(html, a, b, (e, t) => { const q = eo(lin(t, a, a + .45)); S_(e, { o: fade(t, a, b, .25), x: x + (1 - q) * (opt.dx ?? 0), y: y + (1 - q) * (opt.dy ?? 500), r: (opt.r || 0) * q + (1 - q) * (opt.r0 || 0), s: opt.s || 1 }) });
+}
+// ===== SCENE 1 (m01): intro =====
+{ const a = S('m01') + .7, b = S('m02') - .1;
+  chalk('70/70 = <span class="y">SMART APPROACH</span>', 0, 170, at('m01', 'smart'), b, { c: 1, cls: 'big' });
+  chalk('Pehle: <span class="pk">CBSE chahta kya hai?</span>', 0, 330, at('m01', 'analysis'), b, { c: 1 });
+  const L = [['1.', 'Paper kaise aata hai', at('m01', 'paper', 2)], ['2.', 'Kaunsa chapter kitne marks ka', at('m01', 'kaunsa')], ['3.', 'Sabse zyada repeat topics', at('m01', 'repeat')]];
+  L.forEach(([n, s, ta], i) => chalk(`<span class="y">${n}</span> ${s}`, 520, 450 + i * 90, ta, b));
+  ['2022', '2023', '2024', '2025', '2026'].forEach((y, i) => popEl(`<div class="L yr">${y}</div>`, 470 + i * 160, 760, at('m01', 'twenty', 1) + i * .32, b));
+  popEl(`<div class="L yr s">SAMPLE PAPER</div>`, 1270, 760, at('m01', 'sample'), b);
+  stampEl(`<div class="L stamp y" style="font-size:52px">END MEIN SURPRISE 🎁</div>`.replace(' 🎁', ''), 0, 900, at('m01', 'surprise'), b, { c: 1, r: -3 });
+}
+// ===== SCENE 2 (m02): paper structure =====
+{ const b1 = at('m02', 'paper', 2) - .05;
+  chalk('PAPER KA STRUCTURE', 0, 90, S('m02'), E('m02') + .3, { c: 1, cls: 'big', st: 'font-size:84px' });
+  // 100 = 30 + 70
+  const a0 = at('m02', 'hundred');
+  popEl(`<div class="L box" style="text-align:center;width:430px"><div class="big" style="font-size:150px">100</div><div class="k" style="font-size:40px">total marks</div></div>`, 260, 260, a0, b1);
+  popEl(`<div class="L box" style="text-align:center;width:430px;border-color:var(--bl)"><div class="big bl" style="font-size:150px">30</div><div class="k" style="font-size:40px">practical (school)</div></div>`, 745, 260, at('m02', 'thirty'), b1);
+  popEl(`<div class="L box" style="text-align:center;width:430px;border-color:var(--y)"><div class="big y" style="font-size:150px">70</div><div class="k" style="font-size:40px">theory · tumhare haath mein</div></div>`, 1230, 260, at('m02', 'seventy'), b1);
+  // date + 33 Q
+  const a2 = at('m02', 'february'), b2 = at('m02', 'section') - .1;
+  popEl(`<div class="L box" style="border-color:var(--pk);text-align:center;width:620px"><div class="k pk" style="font-size:44px">CHEMISTRY PAPER</div><div class="big" style="font-size:130px">27 FEB 2027</div></div>`, 230, 330, a2 - .3, b2);
+  popEl(`<div class="L box" style="text-align:center;width:620px"><div class="big y" style="font-size:130px">33 SAWAAL</div><div class="k" style="font-size:44px">5 sections</div></div>`, 1070, 330, at('m02', 'thirty', 2), b2);
+  // section table
+  const rows = [['A', '16 × 1', 'MCQ + Assertion-Reason', '16', 'a'], ['B', '5 × 2', 'Short answer', '10', 'b'], ['C', '7 × 3', 'Sabse bada section', '21', 'c'], ['D', '2 × 4', 'Case study', '8', 'd'], ['E', '3 × 5', 'Long answer', '15', 'e']];
+  rows.forEach((r, i) => {
+    const ta = at('m02', 'section', i + 1);
+    item(`<div class="L" style="display:flex;align-items:center;gap:26px;width:1400px"><div class="big y" style="font-size:80px;width:110px">${r[0]}</div><div class="k" style="width:260px">${r[1]}</div><div class="k" style="width:640px;font-size:46px;opacity:.9">${r[2]}</div><div class="big" style="font-size:80px;width:200px;text-align:right">${r[3]}</div></div>`, ta, E('m02') + .3,
+      (e, t) => S_(e, { o: fade(t, ta, E('m02') + .3, .2), x: 280 + (1 - eo(lin(t, ta, ta + .35))) * -120, y: 220 + i * 120, w: eo(lin(t, ta, ta + .5)) }));
+  });
+  const ts = at('m02', 'sixteen', 3);
+  chalk('16 + 10 + 21 + 8 + 15 = <span class="y">70</span>', 0, 850, ts, E('m02') + .3, { c: 1, cls: 'big', st: 'font-size:90px', dur: 3 });
+}
+// ===== SCENE 3 (m03): weightage =====
+const COLS = [
+  ['PHYSICAL', 'bl', [['Solutions', '7', 'solutions'], ['Electrochemistry', '9', 'electrochemistry'], ['Chemical Kinetics', '7', 'chemical']], '23', ['total', 1]],
+  ['INORGANIC', 'pk', [['d- & f-Block', '7', 'block'], ['Coordination', '7', 'coordination']], '14', ['total', 2]],
+  ['ORGANIC', 'gn', [['Haloalkanes', '6', 'haloalkanes'], ['Alcohols, Phenols', '6', 'alcohols'], ['Aldehydes, Ketones', '8', 'aldehydes'], ['Amines', '6', 'amines'], ['Biomolecules', '7', 'biomolecules']], '33', ['total', 3]]];
+{ const a = S('m03'), b = E('f02') + .2;
+  chalk('KAUNSA CHAPTER KITNE MARKS KA?', 0, 70, a, b, { c: 1, cls: 'big', st: 'font-size:76px' });
+  COLS.forEach(([h, col, chs, tot, tw], ci) => {
+    const x = 150 + ci * 560, hw = { 0: 'physical', 1: 'inorganic', 2: 'organic' }[ci];
+    const th = at('m03', hw, 1);
+    popEl(`<div class="L big ${col}" style="font-size:68px">${h}</div>`, x, 190, th, b);
+    chs.forEach(([n, m, w], i) => {
+      const ta = at('m03', w);
+      item(`<div class="L" style="display:flex;justify-content:space-between;width:500px;border-bottom:3px dashed rgba(243,239,228,.3);padding:6px 4px"><span class="k" style="font-size:42px">${n}</span><span class="big ${col}" style="font-size:54px">${m}</span></div>`, ta, b,
+        (e, t) => S_(e, { o: fade(t, ta, b, .2), x, y: 290 + i * 92, w: eo(lin(t, ta, ta + .45)) }));
+    });
+    const tt = at('m03', tw[0], tw[1]);
+    item(`<div class="L box" style="width:500px;text-align:center;border-color:var(--${col})"><span class="k" style="font-size:40px">TOTAL </span><span class="big ${col}" style="font-size:96px">${tot}</span></div>`, tt, b,
+      (e, t) => S_(e, { o: fade(t, tt, b, .2), x, y: 790, s: pop(t, tt) * (ci === 2 && t > S('f02') ? 1 + .06 * Math.sin((t - S('f02')) * 9) : 1) }));
+  });
+  ['2025 BOARD', '2026 BOARD', 'SAMPLE PAPER'].forEach((p, i) => popEl(`<div class="L yr ${i === 2 ? 's' : ''}">${p}</div>`, 470 + i * 330, 960, at('m03', ['twenty', 'twenty', 'sample'][i], [1, 3, 1][i]), b));
+  stampEl(`<div class="L stamp gn" style="font-size:54px">SAME MARKS ✓</div>`, 1400, 940, at('m03', 'same'), b, { r: -5 });
+}
+// ===== SCENE 4 (m04): Section E grid =====
+{ const a = at('m04', 'ab'), b = E('m04') + .2;
+  stampEl(`<div class="L stamp rd" style="font-size:70px">ORGANIC SKIP = 70/70 BYE</div>`, 0, 470, at('m04', 'isliye'), a - .1, { c: 1 });
+  chalk('SECTION E · <span class="y">5 MARKS WALE SAWAAL</span>', 0, 70, a, b, { c: 1, cls: 'big', st: 'font-size:72px' });
+  const P = [['2025', ['Electrochemistry', 'Coordination', 'Aldehydes'], [['electrochemistry', 1], ['coordination', 1], ['aldehydes', 1]]],
+             ['2026', ['Aldehydes', 'd-Block', 'Electrochemistry'], [['aldehydes', 2], ['d', 1], ['electrochemistry', 2]]],
+             ['SQP', ['Aldehydes', 'Coordination', 'Electrochemistry'], [['aldehydes', 3], ['coordination', 2], ['electrochemistry', 3]]]];
+  P.forEach(([yr, cs, ws], r) => {
+    const ty = at('m04', r < 2 ? 'twenty' : 'sample', r < 2 ? r * 2 + 1 : 1);
+    popEl(`<div class="L big y" style="font-size:64px;width:200px;text-align:right">${yr}</div>`, 160, 230 + r * 150, ty, b);
+    cs.forEach((c, i) => {
+      const ta = at('m04', ws[i][0], ws[i][1]);
+      const key = c === 'Electrochemistry' || c === 'Aldehydes';
+      const glowT = at('m04', 'dekha');
+      item(`<div class="L" style="width:430px;height:110px;border:4px solid rgba(243,239,228,.65);border-radius:20px;display:flex;align-items:center;justify-content:center;font:700 40px K;color:var(--ch)">${c}</div>`, ta, b, (e, t) => {
+        const g = key ? lin(t, glowT, glowT + .3) : 0;
+        e.style.background = g ? `rgba(247,209,84,${.25 * g})` : 'rgba(0,0,0,.15)'; e.style.borderColor = g ? 'var(--y)' : 'rgba(243,239,228,.65)';
+        e.style.color = g ? 'var(--y)' : (key || t < glowT ? 'var(--ch)' : 'rgba(243,239,228,.75)');
+        S_(e, { o: fade(t, ta, b, .2), x: 400 + i * 460, y: 210 + r * 150, s: pop(t, ta, .25) * (g ? 1 + .03 * Math.sin(t * 8) : 1) });
+      });
+    });
+  });
+  stampEl(`<div class="L stamp y" style="font-size:58px">ELECTRO + ALDEHYDES = 5 MARKER ALMOST FIXED</div>`, 0, 700, at('m04', 'fixed') - .4, b, { c: 1, r: -2 });
+  const td = at('m04', 'case');
+  chalk('SECTION D · CASE STUDY:', 330, 860, td, b, { st: 'font-size:52px' });
+  [['Phenols', 'phenols'], ['Amines', 'amines'], ['Biomolecules', 'biomolecules']].forEach(([c, w], i) => popEl(`<div class="L chip" style="border-color:var(--gn);color:var(--gn)">${c}</div>`, 1000 + i * 260, 860, at('m04', w), b));
+}
+// ===== SCENE 5 (m05): pitch with real PDF =====
+{ const a = S('m05'), b = E('m05') + .3;
+  const tp = at('m05', 'hamara');
+  // gift box
+  item(`<svg class="L" width="420" height="380" viewBox="0 0 420 380"><rect x="60" y="150" width="300" height="210" rx="14" fill="#1fbf75" stroke="#0b1a12" stroke-width="8"/><rect x="185" y="150" width="50" height="210" fill="#f7d154" stroke="#0b1a12" stroke-width="5"/><g class="lid"><rect x="40" y="105" width="340" height="62" rx="12" fill="#25d985" stroke="#0b1a12" stroke-width="8"/><rect x="185" y="105" width="50" height="62" fill="#f7d154" stroke="#0b1a12" stroke-width="5"/><path d="M210 105 C170 55 130 70 160 105 M210 105 C250 55 290 70 260 105" stroke="#f7d154" stroke-width="14" fill="none" stroke-linecap="round"/></g></svg>`, a, tp + .6, (e, t) => {
+    const sh = t < tp - .2 ? Math.sin(t * 40) * 6 * lin(t, a + .5, tp - .2) : 0;
+    S_(e, { o: fade(t, a, tp + .6, .2), x: 750 + sh, y: 360, s: pop(t, a, .35), r: sh * .4 });
+    const lq = eo(lin(t, tp - .25, tp + .1)); e.querySelector('.lid').setAttribute('transform', `translate(${lq * 70} ${-lq * 220}) rotate(${lq * 30} 210 135)`);
+  });
+  chalk('SURPRISE!', 0, 170, a + .3, tp, { c: 1, cls: 'big y', st: 'font-size:110px' });
+  // cover + pages
+  const covT = tp + .1;
+  item(`<div class="L cov" style="width:430px"><img src="assets/pages/cov_c.jpg"></div>`, covT, b, (e, t) => {
+    const q = eo(lin(t, covT, covT + .5)), out = eo(lin(t, at('m05', 'poora'), at('m05', 'poora') + .5));
+    S_(e, { o: fade(t, covT, b, .2), x: mix(745, 120, out), y: mix(520, 170, q) , s: mix(.3, 1, q) * mix(1, .82, out), r: mix(0, -4, out) });
+  });
+  chalk('CLASS 12 <span class="y">CHEMISTRY PACK</span>', 640, 90, at('m05', 'class'), b, { cls: 'big', st: 'font-size:76px' });
+  const PG = [['p-004.png', 'Har chapter: important topics', 'poora'], ['p-007.png', 'Last 5 saal ke PYQs', 'pyqs'], ['p-076.png', 'Sample paper solved', 'sample'], ['p-085.png', 'Step marks · CBSE scheme', 'marking']];
+  PG.forEach(([f, cap, w], i) => {
+    const ta = at('m05', w);
+    item(`<div class="L" style="width:360px"><div class="page"><img src="assets/pages/${f}"></div><div class="tag" style="margin-top:12px;text-align:center">${cap}</div></div>`, ta, b, (e, t) => {
+      const q = eo(lin(t, ta, ta + .45));
+      const z = w === 'marking' ? eo(lin(t, ta + .5, ta + 1.4)) * (1 - eo(lin(t, at('m05', 'matlab'), at('m05', 'matlab') + .4))) : 0;
+      S_(e, { o: fade(t, ta, b, .25), x: 600 + i * 330 - z * 300, y: 220 + (1 - q) * 600 - z * 60, r: [-5, 3, -3, 5][i] * (1 - z), s: 1 + z * 1.35 });
+      e.style.zIndex = z > 0 ? 9 : i;
+    });
+  });
+  const tl = at('m05', 'link');
+  item(`<div class="L box" style="border-color:var(--y);text-align:center"><div class="k y" style="font-size:54px">Link description + pinned comment mein 👇</div></div>`.replace(' 👇', ' ↓'), tl, b, (e, t) => S_(e, { o: fade(t, tl, b, .2), c: 1, x: 0, y: 870 + Math.abs(Math.sin(t * 4)) * 8, s: pop(t, tl) }));
+  const tr = at('m05', 'exam');
+  popEl(`<div class="L chip" style="border-color:var(--pk);color:var(--pk);font-size:30px">END TAK RUKO: EXAM HALL KE 3 RULES</div>`, 1180, 770, tr, b, { r: 2 });
+}
+// ===== CHAPTER mind maps =====
+const CH = [
+ { seg: 'm06', name: 'SOLUTIONS', marks: 7, cw: 'solutions', pg: 'p-004.png', pn: 4, add: 7, addAt: ['m06', 'done'],
+   topics: [['Concentration terms', 'concentration'], ["Henry's law", "henry's"], ["Raoult's law", "raoult's"], ['Ideal vs non-ideal', 'ideal'], ['Azeotrope', 'azeotrope'], ['Colligative properties', 'colligative'], ["Van't Hoff factor", "van't"]],
+   rep: '3-mark colligative numerical', yrs: [['2023', 'twenty', 2], ['2025', 'twenty', 4], ['2026', 'twenty', 6], ['SQP', 'sample', 1]], rw: ['baar', 1],
+   trick: 'ΔT<sub>b</sub> → <span class="y">molality</span> → ΔT<sub>f</sub>', tw: ['trick', 1] },
+ { seg: 'm07', name: 'ELECTROCHEMISTRY', marks: 9, cw: 'electrochemistry', pg: 'p-011.png', pn: 11, add: 9, addAt: ['m07', 'karna'],
+   topics: [['Galvanic cell', 'galvanic'], ['Nernst equation', 'nernst'], ['E°cell · ΔG · K', 'delta'], ['Conductivity + Kohlrausch', 'conductivity'], ['Electrolysis + Faraday', 'electrolysis'], ['Batteries · corrosion', 'batteries']],
+   rep: 'Nernst numerical · 5 marker in all 3 papers', yrs: [['2025', null], ['2026', null], ['SQP', null]], rw: ['baar', 1],
+   trick: 'E = E° − <span class="fr"><span>0.059</span><span>n</span></span> log Q', tw: ['formula', 1] },
+ { seg: 'm08', name: 'CHEMICAL KINETICS', marks: 7, cw: 'chemical', pg: 'p-019.png', pn: 19, add: 7, addAt: ['m08', 'aati'],
+   topics: [['Rate + factors', 'rate'], ['Rate law', 'law'], ['Order vs molecularity', 'molecularity'], ['Integrated equations', 'integrated'], ['Half-life', 'half'], ['Pseudo 1st order', 'pseudo'], ['Arrhenius · Ea', 'arrhenius']],
+   rep: 'First order numerical', yrs: [['2022', 'twenty', 2], ['2025', 'twenty', 4], ['2026', 'twenty', 6], ['SQP', 'sample', 1]], rw: ['baar', 1],
+   trick: 't<sub>½</sub> = <span class="fr"><span>0.693</span><span>k</span></span>', tw: ['t', 1] },
+ { seg: 'm09', name: 'd- & f-BLOCK', marks: 7, cw: 'd', pg: 'p-026.png', pn: 26, add: 7, addAt: ['m09', 'nahi'],
+   topics: [['Electronic config', 'electronic'], ['Oxidation states', 'oxidation'], ['E° trend', 'naught'], ['Magnetic moment', 'magnetic'], ['Colour · catalyst', 'colour'], ['KMnO₄ · K₂Cr₂O₇', 'k'], ['Lanthanoid contraction', 'lanthanoid'], ['Actinoids', 'actinoids']],
+   rep: '"Account for" 5 marker + KMnO₄ equation', yrs: [['2023', 'twenty', 2], ['2024', 'twenty', 4], ['2026', 'twenty', 6]], rw: ['baar', 1],
+   trick: '<span class="y">d⁵</span> & <span class="y">d¹⁰</span> stable → Mn²⁺ (d⁵) · Zn (d¹⁰)', tw: ['trick', 1] },
+ { seg: 'm10', name: 'COORDINATION', marks: 7, cw: 'coordination', pg: 'p-034.png', pn: 34, add: 7, addAt: ['m10', 'three'],
+   topics: [['Werner theory', 'werner'], ['IUPAC name + formula', 'iupac'], ['Isomerism', 'isomerism'], ['VBT · shape', 'vbt'], ['CFT · strong/weak field', 'cft'], ['Colour · magnetism', 'colour']],
+   rep: 'IUPAC naam + CFT case study', yrs: [['2022', 'twenty', 2], ['2024', 'twenty', 4], ['2025', 'twenty', 6], ['2026', 'twenty', 8]], rw: ['baar', 1],
+   trick: 'K₃[Fe(C₂O₄)₃] = potassium <span class="y">trioxalato</span>ferr<span class="pk">ate</span>(III)', tw: ['jaise', 1] },
+ { seg: 'm11', name: 'HALOALKANES', marks: 6, cw: 'haloalkanes', pg: 'p-041.png', pn: 41, add: 6, addAt: ['m11', 'hai', 2],
+   topics: [['Naming', 'naming'], ['SN1 vs SN2', 's'], ['Stereochemistry', 'stereochemistry'], ['Optical isomerism', 'optical'], ['Haloarene reactivity', 'haloarenes'], ['Wurtz · Fittig', 'wurtz']],
+   rep: 'Haloarenes kam reactive kyun?', yrs: [['2023', null], ['2024', null], ['2026', null], ['SQP', null]], rw: ['baar', 1],
+   trick: 'Resonance → C–Cl <span class="y">partial double bond</span> · o/p NO₂ ↑ reactivity', tw: ['answer', 1] },
+ { seg: 'm12', name: 'ALCOHOLS · PHENOLS', marks: 6, cw: 'alcohols', pg: 'p-048.png', pn: 48, add: 6, addAt: ['m12', 'thi'],
+   topics: [['Preparation', 'banane'], ['Acidity', 'acidity'], ['Dehydration · oxidation', 'dehydration'], ['Bromination · nitration', 'bromination'], ['Kolbe · Reimer–Tiemann', 'kolbe'], ['Williamson', 'williamson'], ['Ether + HI', 'ether']],
+   rep: 'Phenol ki acidity (case study 2025 + SQP)', yrs: [['2023', null], ['2025', null], ['SQP', null]], rw: ['baar', 1],
+   trick: '–NO₂ → acidity <span class="gn">↑</span> · –CH₃ → acidity <span class="rd">↓</span>', tw: ['n', 1] },
+ { seg: 'm13', name: 'ALDEHYDES · KETONES', marks: 8, cw: 'aldehydes', pg: 'p-055.png', pn: 55, add: 8, addAt: ['f04', 'game'],
+   topics: [['Rosenmund · Stephen · Etard', 'rosenmund'], ['Gattermann–Koch', 'gattermann'], ['Nucleophilic addition', 'nucleophilic'], ['Aldol · Cannizzaro', 'aldol'], ['Clemmensen · Wolff–Kishner', 'clemmensen'], ['Tollens · Fehling · Iodoform', 'tests'], ['Acidity of –COOH', 'acidity']],
+   rep: '"Compound pehchano" (2022, 2026: 5 marks)', yrs: [['2022', null], ['2026', null]], rw: ['baar', 1], detective: true },
+ { seg: 'm14', name: 'AMINES', marks: 6, cw: 'amines', pg: 'p-062.png', pn: 62, add: 6, addAt: ['m14', 'aaya'],
+   topics: [['Gabriel · Hoffmann', 'gabriel'], ['Basic strength', 'basic'], ['Carbylamine · Hinsberg', 'carbylamine'], ['Aniline reactions', 'aniline'], ['Diazonium salts', 'diazonium']],
+   rep: 'Basic strength order', yrs: [['2022', 'twenty', 2], ['2024', 'twenty', 4], ['2026', 'twenty', 6], ['SQP', 'sample', 1]], rw: ['baar', 1],
+   trick: '2° > 3° > 1° > <span class="rd">aniline</span> &nbsp;(ethyl amines, in water)', tw: ['ethyl', 1] },
+ { seg: 'm15', name: 'BIOMOLECULES', marks: 7, cw: 'biomolecules', pg: 'p-069.png', pn: 69, add: 7, addAt: ['f05', 'seventy'],
+   topics: [['Glucose: structure + reactions', 'glucose'], ['Sucrose · starch · cellulose', 'sucrose'], ['Amino acids · peptide bond', 'amino'], ['Protein structure · denaturation', 'protein'], ['Vitamins', 'vitamins'], ['DNA vs RNA', 'dna']],
+   rep: 'Glucose reactions: 3 saal lagataar', yrs: [['2024', 'twenty', 2], ['2025', 'twenty', 4], ['2026', 'twenty', 6]], rw: ['baar', 1],
+   trick: 'HI → <span class="y">n-hexane</span> · Br₂ water → <span class="y">gluconic acid</span> · HNO₃ → <span class="y">saccharic acid</span>', tw: ['h', 1] },
+];
+// chapter windows: start at chapter word, end at next chapter start
+const chStart = CH.map(c => c.seg === 'm06' ? at('m06', 'solutions') - .25 : c.seg === 'm09' ? at('m09', 'd') - .25 : c.seg === 'm14' ? at('m14', 'amines') - .25 : S(c.seg));
+CH.forEach((c, i) => { ev(at(c.addAt[0], c.addAt[1], c.addAt[2] || 1), 'score', c.add);
+  const a = chStart[i], b = i < CH.length - 1 ? chStart[i + 1] - .05 : S('m16') - .05;
+  const cx = 760, cy = 470; const tTrick = c.trick ? at(c.seg, c.tw[0], c.tw[1]) : (c.detective ? at(c.seg, 'c', 1) : 1e9);
+  // title + badge
+  item(`<div class="L" style="display:flex;align-items:center;gap:22px"><span class="big" style="font-size:72px">${c.name}</span><span class="big" style="font-size:50px;color:#14261d;background:var(--y);border-radius:14px;padding:6px 18px">${c.marks} MARKS</span></div>`, a, b,
+    (e, t) => S_(e, { o: fade(t, a, b, .25), x: 70 + (1 - eo(lin(t, a, a + .4))) * -60, y: 46, w: eo(lin(t, a, a + .6)) }));
+  // center node
+  item(`<div class="L cnode">${c.name.replace(' · ', '<br>')}<small>${c.marks} marks</small></div>`, a, b, (e, t) => { e.style.translate = '-50% 0'; S_(e, { o: fade(t, a, b, .25) * (1 - .85 * lin(t, tTrick, tTrick + .2)), x: cx, y: cy, c: 0, cy: 1, s: pop(t, a + .2, .35) * (1 + .015 * Math.sin(t * 3)) }) });
+  // topics around ellipse with lines
+  const n = c.topics.length, svgNS = 'http://www.w3.org/2000/svg';
+  const svg = item(`<svg class="L" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>`, a, b, (e, t) => { S_(e, { o: fade(t, a, b, .25) }) });
+  c.topics.forEach(([tx, w], k) => {
+    const ang = -Math.PI / 2 + (k + .5) * 2 * Math.PI / n, nx = cx + Math.cos(ang) * 590, ny = cy + Math.sin(ang) * 280;
+    let ta; try { ta = at(c.seg, w) } catch (er) { ta = a + 1 }
+    if (ta < a) ta = a + .3 + k * .2;
+    const ln = document.createElementNS(svgNS, 'line'); ln.setAttribute('x1', cx); ln.setAttribute('y1', cy); ln.setAttribute('x2', nx); ln.setAttribute('y2', ny);
+    ln.setAttribute('stroke', 'rgba(243,239,228,.55)'); ln.setAttribute('stroke-width', '4'); ln.setAttribute('stroke-dasharray', '12 10'); svg.appendChild(ln);
+    const L = Math.hypot(nx - cx, ny - cy);
+    items.push({ e: ln, a, b, upd: (e, t) => { const q = eo(lin(t, ta - .15, ta + .25)); e.setAttribute('x2', cx + (nx - cx) * q); e.setAttribute('y2', cy + (ny - cy) * q); e.style.opacity = q ? 1 - .75 * lin(t, tTrick, tTrick + .2) : 0 } });
+    ev(ta, 'node', k);
+    item(`<div class="L node">${tx}</div>`, ta, b, (e, t) => { const w = e.offsetWidth || 300; S_(e, { o: fade(t, ta, b, .2) * (1 - .7 * lin(t, tTrick, tTrick + .2)), x: Math.max(70, Math.min(1470 - w, nx - w / 2)), y: ny, c: 0, cy: 1, s: pop(t, ta, .3) }) });
+  });
+  // proof page pinned right
+  const tpg = at(c.seg, 'important'); ev(a, 'chapter', i); ev(tpg, 'page');
+  item(`<div class="L" style="width:330px"><div class="page"><img src="assets/pages/${c.pg}"></div><div class="tag" style="margin-top:10px;text-align:center">Crash Course · p.${c.pn}</div></div>`, tpg, b, (e, t) => {
+    const q = eo(lin(t, tpg, tpg + .45)); S_(e, { o: fade(t, tpg, b, .25), x: 1545 + (1 - q) * 400, y: 190, r: 4 });
+  });
+  // repeat card (bottom)
+  const tr = at(c.seg, c.rw[0], c.rw[1]); ev(tr, 'card'); c.yrs.forEach(([y, w, nn], k) => ev(w ? at(c.seg, w, nn) : tr + .5 + k * .25, 'year'));
+  const yrs = c.yrs.map(([y, w, nn], k) => `<span class="yr ${y === 'SQP' ? 's' : ''}" data-k="${k}">${y}</span>`).join('');
+  const rc = item(`<div class="L box" style="border-color:var(--pk);min-width:1100px;display:flex;align-items:center;gap:24px;background:rgba(20,38,29,.92)"><span class="k pk" style="font-size:36px">BAAR BAAR AANE WALA:</span><span class="k" style="font-size:38px">${c.rep}</span><span style="margin-left:auto;white-space:nowrap">${yrs}</span></div>`, tr, b, (e, t) => {
+    S_(e, { o: fade(t, tr, b, .2), x: 70, y: 800 + (1 - eo(lin(t, tr, tr + .35))) * 260 });
+    e.querySelectorAll('.yr').forEach((y, k) => { const [yy, w, nn] = c.yrs[k]; const ty = w ? at(c.seg, w, nn) : tr + .5 + k * .25; y.style.opacity = t >= ty ? 1 : .15; y.style.transform = `scale(${t >= ty ? pop(t, ty, .25) : .8})`; y.style.display = 'inline-block' });
+  });
+  // trick / formula card replaces center for a moment
+  if (c.trick) {
+    const tt = at(c.seg, c.tw[0], c.tw[1]); ev(tt, 'trick');
+    item(`<div class="L box" style="border-color:var(--y);background:rgba(20,38,29,.97);padding:30px 44px;max-width:1340px;text-align:center"><div class="k y" style="font-size:34px;margin-bottom:10px">${c.tw[0] === 'formula' || c.tw[0] === 't' ? 'FORMULA' : c.tw[0] === 'answer' ? 'ANSWER' : 'TRICK'}</div><div class="k" style="font-size:62px;white-space:normal;line-height:1.3">${c.trick}</div></div>`, tt, b, (e, t) => { const w = e.offsetWidth || 800; S_(e, { o: fade(t, tt, b, .2), x: Math.max(60, Math.min(1480 - w, cx - w / 2)), y: cy, cy: 1, s: pop(t, tt, .35) }) });
+  }
+  if (c.detective) {
+    const td = at(c.seg, 'c', 1);
+    const clues = [['C₅H₁₀O', 'c', 1], ['Tollens ✗ → ketone', 'ketone', 1], ['Iodoform ✓ → CH₃CO–', 'iodoform', 2], ['Oxidation → ethanoic + propanoic acid', 'ethanoic', 1]];
+    clues.forEach(([tx, w, nn], k) => { ev(at(c.seg, w, nn), 'clue', k); const ta = at(c.seg, w, nn); popEl(`<div class="L box" style="border-color:var(--bl);background:rgba(20,38,29,.96);width:880px"><span class="k bl" style="font-size:30px">CLUE ${k + 1}</span><div class="k" style="font-size:42px">${tx}</div></div>`, 420, 130 + k * 150, ta, b, { r: [-2, 1.5, -1, 2][k] }) });
+    stampEl(`<div class="L stamp y" style="font-size:66px;background:rgba(20,38,29,.96)">= PENTAN-2-ONE</div>`, 520, 740, at(c.seg, 'pentan'), b, { r: -4 });
+  }
+});
+// ===== Anika interjections (board scenes) =====
+const BUB = [['f02', 'Matlab Organic akela aadha paper hai?'], ['f03', 'Sir, Physical toh formulas wala hai… par Inorganic? Poora ratta lagta hai.'], ['f04', 'Ye toh detective wala game hai!'], ['f05', '70 ho gaya!']];
+// ===== SCENE 7 (m16): order plan =====
+{ const a = S('m16'), b = E('m16') + .3, tp = at('m16', 'order');
+  chalk('KIS ORDER MEIN PADHEIN', 0, 70, tp - .3, b, { c: 1, cls: 'big', st: 'font-size:80px' });
+  const B = [['1', 'Electrochemistry + Aldehydes', '5 marker pakka', '17', 'electrochemistry', 'y'], ['2', 'Biomolecules + Solutions + Kinetics', 'easy + scoring', '21', 'biomolecules', 'gn'], ['3', 'd-Block + Coordination', 'reasons + naam', '14', 'inorganic', 'pk'], ['4', 'Haloalkanes + Alcohols + Amines', 'baaki Organic', '18', 'haloalkanes', 'bl']];
+  B.forEach(([n, t1, t2, m, w, col], i) => { const ta = at('m16', w) - .2;
+    item(`<div class="L box" style="width:1500px;display:flex;align-items:center;gap:30px;border-color:var(--${col})"><span class="big ${col}" style="font-size:80px;width:60px">${n}</span><span class="k" style="font-size:50px;flex:1">${t1} <span style="opacity:.7;font-size:36px">· ${t2}</span></span><span class="big ${col}" style="font-size:80px">${m}</span></div>`, ta, b,
+      (e, t) => S_(e, { o: fade(t, ta, b, .2), x: 210 + (1 - eo(lin(t, ta, ta + .4))) * -200, y: 190 + i * 150 }));
+  });
+  chalk('17 + 21 + 14 + 18 = <span class="y">70</span>', 0, 810, at('m16', 'seventeen', 2), at('m16', 'aakhri') - .1, { c: 1, cls: 'big', st: 'font-size:84px', dur: 2.2 });
+  stampEl(`<div class="L stamp rd" style="font-size:60px;background:rgba(20,38,29,.96)">LAST 2 HAFTE = SIRF PAPERS ⏱ 3 GHANTE</div>`.replace(' ⏱', ''), 0, 820, at('m16', 'aakhri'), b, { c: 1, r: -2 });
+}
+// ===== SCENE 8 (m17): exam hall rules + PCM =====
+{ const a = S('m17'), b = E('m17') + .3, tp = at('m17', 'physics');
+  chalk('EXAM HALL KE 3 RULES', 0, 70, a, tp - .1, { c: 1, cls: 'big', st: 'font-size:80px' });
+  const R = [['1', 'Formula → values → answer + <span class="y">unit</span>', 'ek'], ['2', 'Reaction ke saath <span class="y">conditions</span> (catalyst, temperature)', 'do'], ['3', 'Time: A 25 min · C 45 · E 45 · <span class="y">15–20 min checking</span>', 'teen']];
+  R.forEach(([n, tx, w], i) => { const ta = at('m17', w);
+    item(`<div class="L box" style="width:1600px;display:flex;align-items:center;gap:30px"><span class="big y" style="font-size:90px;width:70px">${n}</span><span class="k" style="font-size:50px">${tx}</span></div>`, ta, tp - .1,
+      (e, t) => S_(e, { o: fade(t, ta, tp - .1, .2), x: 160, y: 210 + i * 210, s: pop(t, ta, .3) }));
+  });
+  // PCM pack covers
+  chalk('POORA <span class="y">PCM PACK</span> READY', 0, 90, tp, b, { c: 1, cls: 'big', st: 'font-size:84px' });
+  [['cov_p.png', -420, -6], ['cov_c.jpg', 0, 0], ['cov_m.jpg', 420, 6]].forEach(([f, dx, r], i) => { const ta = tp + .15 + i * .2;
+    item(`<div class="L cov"><img src="assets/pages/${f}"></div>`, ta, b, (e, t) => { const q = eo(lin(t, ta, ta + .45)); S_(e, { o: fade(t, ta, b, .2), x: 780 + dx, y: mix(1100, 240, q) + Math.sin(t * 2 + i) * 6, r: r * q }) });
+  });
+  item(`<div class="L box" style="border-color:var(--y)"><div class="k y" style="font-size:50px">Teeno ke links description mein ↓</div></div>`, at('m17', 'links'), b, (e, t) => S_(e, { o: fade(t, at('m17', 'links'), b, .2), c: 1, x: 0, y: 900, s: pop(t, at('m17', 'links')) }));
+}
+const END0 = S('f06') - .2, TEND = SEG['m18'].e + 2.3;
+// end card overlay (after clip)
+const endCard = mk(`<div class="L" style="width:1920px;height:1080px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;z-index:58"><div class="big y" style="font-size:240px">70/70</div><div class="k" style="font-size:60px">Paper kaise aata hai + marks kahan hain = <span class="y">sorted</span></div><div class="chip" style="font-size:36px;border-color:var(--y);color:var(--y)">Chemistry Pack + PCM Pack · links in description</div></div>`);
+// ================= render =================
+window.renderAt = function (t) {
+  // board drift
+  $('doodles').style.transform = `translate(${Math.sin(t * .2) * 12}px,${-t * 2 % 40}px)`;
+  for (const it of items) { const vis = t >= it.a - .01 && t < it.b + .01; if (!vis) { if (it.e.style.display !== 'none') { it.e.style.display = 'none'; if (it.e.style) it.e.style.opacity = 0 } continue } it.e.style.display = (it.e.dataset && it.e.dataset.d) || ''; it.upd(it.e, t) }
+  // film
+  const fOpen = t < S('m01') + 1.0, fEnd = t >= END0;
+  const film = $('film');
+  if (fOpen) { const f = Math.min(120, Math.floor(t * 24)); $('fimg').src = FR.open[f].src; $('fimg').style.transform = `scale(${1.02 + t * .01})`; film.style.display = ''; film.style.opacity = 1 - lin(t, S('m01') + .6, S('m01') + 1.0) }
+  else if (fEnd) { const lt = t - END0, f = Math.min(120, Math.floor(lt * 24)); $('fimg').src = FR.end[f].src; $('fimg').style.transform = `scale(${1.02 + lt * .01})`; film.style.display = ''; film.style.opacity = lin(t, END0, END0 + .4) * (1 - lin(t, E('m18') - .2, E('m18') + .4)) }
+  else film.style.display = 'none';
+  // end card
+  const ec = lin(t, E('m18') - .1, E('m18') + .4); endCard.style.display = ec > 0 ? 'flex' : 'none'; endCard.style.opacity = ec; endCard.style.transform = `scale(${.9 + .1 * eo(ec)})`;
+  // score
+  let sc = 0; const ADD = [];
+  CH.forEach(c => { const ta = at(c.addAt[0], c.addAt[1], c.addAt[2] || 1); ADD.push(ta); if (t >= ta) sc += c.add });
+  const scV = t >= S('m01') + 2 && t < S('m16') + 3; const sce = $('score');
+  sce.style.display = scV || (t >= S('f05') && t < E('m17')) ? '' : 'none';
+  sce.style.opacity = lin(t, S('m01') + 2, S('m01') + 2.4);
+  const recent = ADD.map(x => t - x).filter(d => d >= 0 && d < .5)[0];
+  $('scn').textContent = sc; $('scb').style.width = (sc / 70 * 100) + '%';
+  sce.style.transform = `scale(${recent !== undefined ? 1 + .12 * (1 - recent / .5) : 1})`;
+  sce.style.borderColor = sc === 70 ? 'var(--gn)' : 'var(--ch)';
+  // Anika bubble
+  const bb = BUB.find(([id]) => t >= S(id) - .15 && t < E(id) + .5); const be = $('bubble');
+  if (bb) { be.style.display = ''; const [id, tx] = bb; const q = eo(lin(t, S(id) - .15, S(id) + .2)); be.style.opacity = Math.min(q, 1 - lin(t, E(id) + .2, E(id) + .5)); be.style.transform = `translateY(${(1 - q) * 80}px)`;
+    const nw = Math.ceil(tx.length * lin(t, S(id), E(id) - .1)); $('btt').textContent = tx.slice(0, Math.max(1, nw)); be.querySelector('.av').style.transform = `scale(${1 + .03 * Math.sin(t * 14) * (t < E(id) ? 1 : 0)})` }
+  else be.style.display = 'none';
+  // flash on score 70
+  const t70 = ADD[ADD.length - 1]; $('flash').style.opacity = t >= t70 && t < t70 + .25 ? .25 * (1 - lin(t, t70, t70 + .25)) : 0;
+};
+window.MISS = MISS; window.TEND = TEND; BUB.forEach(([id]) => ev(S(id) - .15, 'bubble')); ev(S('m05'), 'gift'); ev(at('m05', 'hamara') - .25, 'giftopen'); ['poora', 'pyqs', 'sample', 'marking'].forEach(w => ev(at('m05', w), 'pdfpage')); ev(at('m05', 'marking') + .5, 'zoom'); ev(at('m17', 'physics') + .15, 'covers'); ev(S('m01') + .6, 'filmout'); ev(END0, 'filmin'); ev(E('m18') - .1, 'endcard'); ['m02','m03','m04','m16','m17'].forEach(id => ev(S(id), 'scene')); for (let i = 0; i < 5; i++) ev(at('m02', 'section', i + 1), 'row'); ['electrochemistry','biomolecules','inorganic','haloalkanes'].forEach(w => ev(at('m16', w) - .2, 'row')); ['ek','do','teen'].forEach(w => ev(at('m17', w), 'rule'));
+renderAt(0); window.READY = true;
+})();
+</script></body></html>
