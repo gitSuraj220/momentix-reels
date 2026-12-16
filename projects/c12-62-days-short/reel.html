@@ -1,0 +1,270 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+@font-face{font-family:K;src:url(fonts/kalam-lat-700.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#05070c;font-family:P}
+*{box-sizing:border-box}
+:root{--y:#ffd23f;--rd:#ff3b3b;--gn:#3ee07a;--bl:#4da3ff;--or:#ff9f43;--ink:#0b0f1a}
+#cam{position:absolute;inset:0;overflow:hidden;background:#05070c}
+#shots{position:absolute;inset:0}
+#shots img{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0;display:none}
+#dark{position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 45%,#141b2e 0,#070a12 70%);display:none}
+#grade{position:absolute;inset:0;pointer-events:none;mix-blend-mode:color;opacity:0}
+#leak{position:absolute;inset:-200px;pointer-events:none;mix-blend-mode:screen;opacity:0;
+ background:radial-gradient(ellipse 40% 30% at 20% 25%,rgba(255,140,40,.9),transparent 70%),radial-gradient(ellipse 35% 28% at 85% 70%,rgba(255,60,120,.7),transparent 70%),radial-gradient(ellipse 30% 20% at 60% 10%,rgba(255,220,120,.8),transparent 70%)}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 75% 62% at 50% 48%,transparent 50%,rgba(0,0,0,.62))}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background-size:1080px 1920px}
+#bars{position:absolute;inset:0;pointer-events:none}
+#bars i{position:absolute;left:0;width:1080px;background:rgba(255,255,255,.18);mix-blend-mode:screen;display:none}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+#stage{position:absolute;inset:0}
+.L{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.hx{font:400 150px/0.95 A;letter-spacing:2px;color:#fff;white-space:nowrap;-webkit-text-stroke:4px #05070c;paint-order:stroke fill;text-shadow:0 10px 0 rgba(0,0,0,.45),0 0 40px rgba(0,0,0,.5);text-align:center}
+.sx{font:800 62px/1.1 P;color:#fff;white-space:nowrap;-webkit-text-stroke:3px #05070c;paint-order:stroke fill;text-shadow:0 6px 0 rgba(0,0,0,.45);text-align:center}
+.y{color:var(--y)}.rd{color:var(--rd)}.gn{color:var(--gn)}.bl{color:var(--bl)}.or{color:var(--or)}
+.stamp{font:400 120px/1 A;letter-spacing:4px;border:12px solid currentColor;border-radius:22px;padding:10px 34px;white-space:nowrap;background:rgba(5,7,12,.55)}
+.cal{width:800px;background:#f6f1e6;border-radius:30px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.7)}
+.cal .hd{background:#d9312f;color:#fff;font:400 92px/1 A;letter-spacing:6px;text-align:center;padding:26px 0 22px}
+.cal .wk{display:grid;grid-template-columns:repeat(7,1fr);padding:14px 26px 0;font:800 26px P;color:#8a8577;text-align:center}
+.cal .gd{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:10px 26px 30px}
+.cal .gd b{font:800 44px/88px P;color:#2a2f3a;text-align:center;border-radius:18px;position:relative;height:88px}
+.cal .gd b.e{visibility:hidden}
+.chiprow{display:flex;align-items:center;width:900px;height:170px;border-radius:30px;background:rgba(10,14,24,.88);border:4px solid rgba(255,255,255,.15);overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.chiprow .c{width:26px;align-self:stretch}
+.chiprow .s{font:400 84px/1 A;letter-spacing:3px;color:#fff;padding-left:34px;flex:1}
+.chiprow .d{font:400 84px/1 A;letter-spacing:3px;padding-right:40px}
+.card{display:flex;align-items:stretch;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.card .n{background:var(--rd);color:#fff;font:400 120px/1 A;padding:18px 34px 10px;display:flex;align-items:center}
+.card .t{background:#1d4ed8;color:#fff;font:400 82px/1 A;letter-spacing:3px;padding:28px 40px 20px;display:flex;align-items:center;white-space:nowrap;border-bottom:10px solid #0b2f9c}
+.panel{background:rgba(8,11,20,.86);border:4px solid rgba(255,255,255,.14);border-radius:34px;box-shadow:0 30px 70px rgba(0,0,0,.6)}
+.slot{display:flex;align-items:center;gap:26px;height:150px;border-radius:24px;padding:0 34px;font:400 76px/1 A;letter-spacing:3px;color:#05070c}
+.timer{font:400 170px/1 A;letter-spacing:8px;color:#ff4040;text-shadow:0 0 30px rgba(255,40,40,.8);background:rgba(10,0,0,.85);border:6px solid #3a0d0d;border-radius:30px;padding:20px 44px 10px}
+.cbox{width:940px;height:150px;border-radius:75px;background:#fff;display:flex;align-items:center;padding:0 46px;gap:24px;font:700 54px P;color:#111;box-shadow:0 26px 60px rgba(0,0,0,.6)}
+.cbox .av{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#ffe58a,#f5b301 60%,#8a5a00);flex:none}
+.cbox .cur{display:inline-block;width:5px;height:60px;background:#111;vertical-align:middle;margin-left:4px}
+.dm{width:860px;border-radius:36px;background:linear-gradient(135deg,#1f2a4a,#121829);border:4px solid var(--y);padding:34px 40px;display:flex;align-items:center;gap:30px;box-shadow:0 30px 70px rgba(0,0,0,.65)}
+.dm .ic{width:150px;height:190px;border-radius:16px;background:#f6f1e6;flex:none;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.dm .ic:before{content:'PDF';position:absolute;left:0;right:0;bottom:16px;text-align:center;font:400 44px A;color:#d9312f}
+.dm .ic:after{content:'';position:absolute;left:22px;right:22px;top:24px;height:80px;background:repeating-linear-gradient(#c9c2b2 0 8px,transparent 8px 20px)}
+.dm .tx{font:400 70px/1.02 A;letter-spacing:2px;color:#fff}
+.dm .tx small{display:block;font:800 34px P;letter-spacing:0;color:var(--y);margin-top:12px}
+</style></head><body>
+<div id="cam">
+  <div id="shots"></div><div id="dark"></div><div id="grade"></div><div id="leak"></div>
+  <div id="stage"></div>
+  <div id="bars"><i></i><i></i><i></i><i></i></div>
+  <div id="vig"></div><div id="grain"></div><div id="flash"></div>
+</div>
+<svg width="0" height="0" style="position:absolute"><filter id="rgb" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+ <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+ <feOffset in="r" id="rof" dx="0" dy="0" result="r2"/>
+ <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb"/>
+ <feOffset in="gb" id="gof" dx="0" dy="0" result="gb2"/>
+ <feBlend in="r2" in2="gb2" mode="screen"/></filter></svg>
+<script>
+(async () => {
+const W = await (await fetch('words.json')).json(), SG = await (await fetch('vo/segs.json')).json();
+const SEG = {}; SG.forEach(s => SEG[s.id] = s); const MISS = [];
+function at(seg, w, n = 1) { let c = 0; for (const x of W) if (x.seg === seg && x.w === w && ++c === n) return x.s; MISS.push(seg + ':' + w + ':' + n); return SEG[seg].s }
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = q => 1 - Math.pow(1 - q, 3), io = q => q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2,
+  back = q => { const c = 2.2; return 1 + (c + 1) * Math.pow(q - 1, 3) + c * Math.pow(q - 1, 2) }, mix = (a, b, q) => a + (b - a) * q;
+const pop = (t, a, d = .28) => back(lin(t, a, a + d));
+const slam = (t, a) => t < a ? 2.2 : mix(2.2, 1, eo(lin(t, a, a + .16)));   // scale from big to 1 = punch-in
+const $ = id => document.getElementById(id), stage = $('stage');
+const EV = []; window.EV = EV; const ev = (t, k, x) => EV.push([+t.toFixed(3), k, x || 0]);
+function mk(html, parent = stage) { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; if (e.style) e.dataset.d = e.style.display || ''; parent.appendChild(e); return e }
+function S_(e, o) {
+  if (o.o !== undefined) { e.style.opacity = o.o; e.style.display = o.o <= .001 ? 'none' : (e.dataset.d || '') }
+  if (e.style.display === 'none') return;
+  const X = o.c === false ? `${o.x || 0}px` : `calc(${540 + (o.x || 0)}px - 50%)`, Y = `calc(${o.y || 0}px - 50%)`;
+  e.style.transform = `translate(${X},${Y}) rotate(${o.r || 0}deg) scale(${o.s === undefined ? 1 : o.s})`;
+}
+const items = [];
+function item(html, a, b, upd) { const e = mk(html); items.push({ e, a, b, upd }); return e }
+const fade = (t, a, b, f = .12) => Math.min(lin(t, a, a + f), 1 - lin(t, b - f, b));
+// big word that slams in (scale 2.2 -> 1) with optional shake
+function word(html, y, a, b, o = {}) { ev(a, o.k || 'word');
+  return item(`<div class="L ${o.cls || 'hx'}" style="${o.st || ''}">${html}</div>`, a, b, (e, t) => S_(e, { o: fade(t, a, b, .06), y: y + (o.drift || 0) * (t - a), x: o.x || 0, r: o.r || 0, s: (o.pop ? pop(t, a) : slam(t, a)) * (1 + .03 * (t - a)) })) }
+
+// ---------- times ----------
+const A = w => at('a', w), Sx = (w, n) => at('s', w, n);
+const T = {
+  class: A('class'), dhyaan: A('dhyaan'), aaj: A('aaj'), do: A('do'), tumhaara: A('tumhaara'), pehla: A('pehla'), board: A('board'), physics: A('physics'),
+  aur: A('aur'), pichhle: A('pichhle'), mahine2: at('a', 'mahine', 2), kal: A('kal'), mein: A('mein'),
+  lekin: Sx('lekin'), saath: Sx('saath'), kam: Sx('kam'), bas: Sx('bas'), plan: Sx('plan'), date: Sx('date'),
+  phy1: Sx('physics', 1), chem1: Sx('chemistry', 1), maths: Sx('maths'), first: Sx('first'), thirty: Sx('thirty'), khatam: Sx('khatam'),
+  aur2: Sx('aur', 1), roz: Sx('roz'), teeno: Sx('teeno'), subjects: Sx('subjects'), second: Sx('second'), february: Sx('february'), pehle: Sx('pehle'),
+  pyqs: Sx('pyqs'), sample: Sx('sample'), timer: Sx('timer'), third: Sx('third'), phy2: Sx('physics', 2), das: Sx('das'), gap: Sx('gap'),
+  chem2: Sx('chemistry', 2), revision: Sx('revision'), waste: Sx('waste'), toh: Sx('toh'), kal2: Sx('kal'), aaj2: Sx('aaj'), shuru: Sx('shuru'),
+  poora: Sx('poora'), timetable: Sx('timetable'), comment: Sx('comment'), plan2: Sx('plan', 2) };
+const TEND = SEG.s.e + .75;
+
+// ---------- shots (stills with Ken Burns) ----------
+const IMG = {}; for (let i = 1; i <= 10; i++) { const im = document.createElement('img'); im.src = `assets/hf/s${i}.jpg`; $('shots').appendChild(im); IMG[i] = im }
+await Promise.all(Object.values(IMG).map(im => im.decode()));
+// [img, start, f0, f1, z0, z1, grade, glitch]
+const SH = [
+  [1, 0, [.45, .52], [.42, .50], 1.06, 1.18, 'night'],
+  [1, T.dhyaan - .04, [.40, .47], [.40, .46], 1.9, 2.05, 'night', 1],
+  [0, T.aaj - .06],                                                  // calendar (code)
+  [2, T.physics - .06, [.5, .40], [.5, .38], 1.12, 1.32, 'red', 1],
+  [10, T.aur - .05, [.55, .40], [.50, .62], 1.25, 1.05, 'red', 1],
+  [3, T.kal - .06, [.48, .42], [.50, .38], 1.15, 1.35, 'blue'],
+  [4, T.mein - .22, [.42, .30], [.42, .26], 1.2, 1.38, 'warmlazy', 1],
+  [0, T.lekin - .05],                                                // black: 60 DIN
+  [5, T.bas - .06, [.55, .36], [.55, .30], 1.15, 1.32, 'night', 1],
+  [0, T.date - .05],                                                 // date sheet (code)
+  [0, T.first - .05],                                                // card 1 + timeline (code)
+  [6, T.aur2 - .06, [.5, .55], [.5, .50], 1.05, 1.22, 'night'],
+  [0, T.second - .05],                                               // card 2
+  [7, T.february - .1, [.35, .55], [.40, .45], 1.12, 1.30, 'night', 1],
+  [0, T.third - .05],                                                // card 3 + Feb calendar
+  [8, T.toh - .05, [.40, .70], [.55, .40], 1.5, 1.15, 'night', 1],
+  [9, T.shuru - .06, [.5, .55], [.5, .45], 1.25, 1.08, 'warm', 1],
+];
+SH.forEach((s, i) => { s.e = i < SH.length - 1 ? SH[i + 1][1] : TEND; if (i) ev(s[1], s[7] ? 'glitch' : (s[0] ? 'cut' : 'cutcode'), i) });
+const GRADE = { night: ['rgba(40,70,160,.22)', 'brightness(.95) contrast(1.08) saturate(1.05)'], red: ['rgba(255,20,20,.42)', 'brightness(.9) contrast(1.2) saturate(1.3)'],
+  blue: ['rgba(30,80,255,.3)', 'brightness(.9) contrast(1.1)'], warmlazy: ['rgba(255,170,60,.15)', 'brightness(1.02) contrast(1.05) saturate(.9)'], warm: ['rgba(255,150,40,.18)', 'brightness(1.05) contrast(1.08) saturate(1.15)'] };
+function shots(t) {
+  Object.values(IMG).forEach(im => im.style.display = 'none'); $('dark').style.display = 'none';
+  const s = SH.find(s => t >= s[1] && t < s.e) || SH[SH.length - 1];
+  if (!s[0]) { $('dark').style.display = 'block'; $('grade').style.opacity = 0; return s }
+  const im = IMG[s[0]], q = io(lin(t, s[1], s.e)), z = mix(s[4], s[5], q), fx = mix(s[2][0], s[3][0], q), fy = mix(s[2][1], s[3][1], q);
+  const Wd = 1080 * z, Hd = 1920 * z, ox = Math.max(1080 - Wd, Math.min(0, 540 - fx * Wd)), oy = Math.max(1920 - Hd, Math.min(0, 960 - fy * Hd));
+  im.style.display = 'block'; im.style.transform = `translate(${ox}px,${oy}px) scale(${z})`; im.style.filter = (GRADE[s[6]] || [0, ''])[1];
+  const g = $('grade'); g.style.background = (GRADE[s[6]] || ['transparent'])[0]; g.style.opacity = 1;
+  return s;
+}
+// ---------- fx: glitch / shake / flash / leaks / grain ----------
+const GL = SH.filter(s => s[7]).map(s => s[1]);
+const SHAKE = [], FLASH = [], LEAK = [[0, 1.4], [T.bas, 1.2], [T.aaj2 - .1, 1.6], [T.shuru, 2.2]];
+const noise = (k) => Math.sin(k * 12.9898) * 43758.5453 % 1;
+const GR = []; for (let k = 0; k < 6; k++) { const c = document.createElement('canvas'); c.width = 540; c.height = 960; const x = c.getContext('2d'), d = x.createImageData(540, 960);
+  for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255 } x.putImageData(d, 0, 0); GR.push(c.toDataURL()) }
+function fx(t) {
+  const f = Math.round(t * 30);
+  $('grain').style.backgroundImage = `url(${GR[f % 6]})`;
+  // glitch: rgb split + bars + jitter for .22 s after flagged cuts
+  const g = GL.find(a => t >= a && t < a + .22), gq = g === undefined ? 0 : 1 - (t - g) / .22;
+  const sh = $('shots');
+  if (gq > 0) { const dx = Math.round(26 * gq * (f % 2 ? 1 : -1)); $('rof').setAttribute('dx', dx); $('gof').setAttribute('dx', -dx * .6); sh.style.filter = 'url(#rgb)';
+    [...$('bars').children].forEach((b, i) => { b.style.display = 'block'; b.style.top = (((noise(f * 7 + i) + 1) % 1) * 1800) + 'px'; b.style.height = (20 + 60 * ((noise(f + i * 3) + 1) % 1)) + 'px'; b.style.opacity = gq });
+    sh.style.transform = `translateX(${Math.round(18 * gq * Math.sin(f * 2.3))}px)` }
+  else { sh.style.filter = ''; sh.style.transform = ''; [...$('bars').children].forEach(b => b.style.display = 'none') }
+  // shake
+  let sx = 0, sy = 0; SHAKE.forEach(([a, amp]) => { if (t >= a && t < a + .4) { const q = 1 - (t - a) / .4; sx += amp * q * Math.sin(f * 2.1 + a); sy += amp * q * Math.cos(f * 2.7 + a) } });
+  $('cam').style.transform = `translate(${sx}px,${sy}px)`;
+  let fl = 0; FLASH.forEach(([a, o]) => { if (t >= a && t < a + .18) fl = Math.max(fl, o * (1 - (t - a) / .18)) }); $('flash').style.opacity = fl;
+  let lk = 0, la = 0; LEAK.forEach(([a, d]) => { if (t >= a && t < a + d) { const q = (t - a) / d; lk = Math.max(lk, Math.sin(Math.PI * q) * .55); la = a } }); const L = $('leak'); L.style.opacity = lk; L.style.transform = `translate(${(t - la) * 60}px,${(t - la) * -30}px)`;
+}
+const hit = (t, amp = 16, flash = 0) => { SHAKE.push([t, amp]); if (flash) FLASH.push([t, flash]) };
+
+// ================= SCENES =================
+// 1. CLASS 12th walo?
+word('CLASS <span class="y">12th</span>', 620, T.class, T.dhyaan - .04, { k: 'slam' }); hit(T.class, 18, .35);
+word('WALO?', 790, A('waalo'), T.dhyaan - .04, { cls: 'sx', st: 'font-size:84px', pop: 1, k: 'pop' });
+// 2. dhyaan se ek baat suno
+word('DHYAAN SE <span class="y">SUNO</span> 👂', 420, T.dhyaan, T.aaj - .06, { cls: 'sx', st: 'font-size:80px', pop: 1, k: 'pop' });
+// 3. calendar flip Dec -> Jan -> Feb, ring 16 Feb
+function monthHTML(name, start, days, mark = {}) { let g = ''; for (let i = 0; i < start; i++) g += '<b class="e">0</b>'; for (let d = 1; d <= days; d++) g += `<b data-d="${d}">${d}</b>`;
+  return `<div class="L cal"><div class="hd">${name}</div><div class="wk"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div><div class="gd">${g}</div></div>` }
+const c0 = T.aaj - .06, c1 = T.physics - .06, fl1 = T.do - .1, fl2 = T.do + .3;
+const cals = [['DECEMBER 2026', 1, 31], ['JANUARY 2027', 4, 31], ['FEBRUARY 2027', 0, 28]].map(([n, s, d], k) =>
+  item(monthHTML(n, s, d), c0, c1, (e, t) => { const tf = [fl1, fl2, 1e9][k], q = eo(lin(t, tf, tf + .28));
+    S_(e, { o: (k === 0 ? 1 : lin(t, [0, fl1, fl2][k] - .05, [0, fl1, fl2][k])) * (1 - q) * fade(t, c0, c1, .08), y: 980 - q * 900, r: -q * 14, s: (k === 0 ? pop(t, c0, .3) : 1) * (1 - .25 * q) });
+    e.style.zIndex = 10 - k; }));
+ev(fl1, 'flip'); ev(fl2, 'flip');
+// today highlight on Dec 16, ring on Feb 16
+cals[0].querySelector('[data-d="16"]').style.cssText = 'background:#1d4ed8;color:#fff';
+const f16 = cals[2].querySelector('[data-d="16"]'); f16.innerHTML = '16<svg width="120" height="120" style="position:absolute;left:50%;top:50%;margin:-60px 0 0 -60px;overflow:visible"><circle cx="60" cy="60" r="54" fill="none" stroke="#e0322a" stroke-width="9" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 60 60)"/></svg>';
+items.push({ e: f16, a: -1, b: 1e9, upd: (e, t) => { e.querySelector('circle').style.strokeDashoffset = 1 - eo(lin(t, T.pehla, T.pehla + .35)); e.style.color = t > T.pehla ? '#e0322a' : '' } });
+ev(T.pehla, 'ring');
+word('<span class="y">2</span> MAHINE', 330, T.do, c1, { k: 'slam', st: 'font-size:170px' }); hit(T.do, 10);
+word('PEHLA BOARD PAPER', 1470, T.board - .05, c1, { cls: 'sx', st: 'font-size:70px', pop: 1, k: 'pop' });
+// 4. PHYSICS (shock)
+word('PHYSICS', 760, T.physics, T.aur - .05, { k: 'slam', st: 'font-size:230px;color:#ff3b3b' }); hit(T.physics, 26, .6);
+word('16 FEB', 980, T.physics + .3, T.aur - .05, { cls: 'sx', st: 'font-size:90px', pop: 1, k: 'pop' });
+// 5. 9 mahine (red clock room) — counter
+const nine = item(`<div class="L hx" style="font-size:210px"><span id="n9">1</span> MAHINE</div>`, T.pichhle - .05, T.kal - .06, (e, t) => {
+  S_(e, { o: fade(t, T.pichhle - .05, T.kal - .06, .06), y: 520, s: pop(t, T.pichhle - .05) }); $('n9').textContent = Math.max(1, Math.min(9, 1 + Math.floor(8 * lin(t, T.pichhle, T.mahine2 + .1)))) });
+for (let k = 1; k < 9; k++) ev(mix(T.pichhle, T.mahine2 + .1, k / 8), 'tick', k);
+// 6. kal se padhunga (bed)
+word('"KAL SE PADHUNGA" 🥱', 560, T.kal, T.mein - .22, { cls: 'sx', st: 'font-size:76px', pop: 1, k: 'pop' });
+// 7. ...nikal gaye (couch)
+word('9 MAHINE <span class="rd">GONE</span> 💀', 520, T.mein - .2, T.lekin - .05, { cls: 'sx', st: 'font-size:84px', pop: 1, k: 'pop' });
+// 8. LEKIN ... 60 DIN (black)
+word('LEKIN...', 700, T.lekin, T.saath - .02, { cls: 'sx', st: 'font-size:80px;color:#cfd6e6', pop: 1, k: 'whoosh' });
+const din = item(`<div class="L hx" style="font-size:300px">60 DIN</div>`, T.saath, T.bas - .06, (e, t) => { const g = t > T.kam;
+  e.style.color = g ? 'var(--gn)' : 'var(--rd)'; S_(e, { o: fade(t, T.saath, T.bas - .06, .05), y: 860, s: slam(t, T.saath) * (g ? pop(t, T.kam, .25) : 1) }) });
+ev(T.saath, 'boom'); hit(T.saath, 28, .5); ev(T.kam, 'flipgood'); hit(T.kam, 10);
+word('KAM NAHI HOTE ✅', 1110, T.kam + .05, T.bas - .06, { cls: 'sx', st: 'font-size:84px', pop: 1, k: 'pop' });
+// 9. bas plan chahiye
+item(`<div class="L stamp y" style="font-size:150px">PLAN</div>`, T.plan, T.date - .05, (e, t) => S_(e, { o: fade(t, T.plan, T.date - .05, .06), y: 640, r: -6, s: slam(t, T.plan) }));
+ev(T.plan, 'stamp'); hit(T.plan, 20, .3);
+// 10. date sheet
+word('DATE SHEET <span class="y">2027</span>', 380, T.date, T.first - .05, { st: 'font-size:130px', k: 'whoosh' });
+[['PHYSICS', '16 FEB', 'var(--bl)', T.phy1], ['CHEMISTRY', '27 FEB', 'var(--gn)', T.chem1], ['MATHS', '9 MAR', 'var(--or)', T.maths]].forEach(([s, d, c, a], k) => {
+  item(`<div class="L chiprow"><div class="c" style="background:${c}"></div><div class="s">${s}${k === 0 ? ' <span style="font:800 30px P;color:#fff;background:#e0322a;border-radius:10px;padding:6px 12px;vertical-align:middle;letter-spacing:0">PEHLA</span>' : ''}</div><div class="d" style="color:${c}">${d}</div></div>`, a, T.first - .05,
+    (e, t) => S_(e, { o: fade(t, a, T.first - .05, .06), y: 700 + k * 230, x: (1 - eo(lin(t, a, a + .22))) * (k % 2 ? 1100 : -1100), s: 1 }));
+  ev(a, 'chip', k); });
+// 11. FIRST card + timeline to 31 Jan
+function card(n, txt, a, b) { ev(a, 'card'); hit(a, 14, .25);
+  return item(`<div class="L card"><div class="n">${n}</div><div class="t">${txt}</div></div>`, a, b, (e, t) => { const q = eo(lin(t, a, a + .25)); S_(e, { o: fade(t, a, b, .06), y: 380, x: (1 - q) * -1200 }) }) }
+card('1st', 'SYLLABUS KHATAM', T.first, T.aur2 - .06);
+const tl = item(`<div class="L panel" style="width:940px;padding:50px 50px 56px">
+  <div style="display:flex;justify-content:space-between;font:400 64px A;letter-spacing:2px;color:#fff"><span>AAJ <span class="bl">16 DEC</span></span><span class="y">31 JAN</span></div>
+  <div style="margin-top:34px;height:46px;border-radius:23px;background:rgba(255,255,255,.12);overflow:hidden;position:relative"><i class="fl" style="position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,#4da3ff,#ffd23f);border-radius:23px"></i></div>
+  <div style="margin-top:34px;text-align:center;font:400 120px A;color:#fff">46 DIN <span style="font:800 44px P;color:#cfd6e6">syllabus ke liye</span></div></div>`, T.thirty - .1, T.aur2 - .06,
+  (e, t) => { S_(e, { o: fade(t, T.thirty - .1, T.aur2 - .06, .08), y: 960, s: pop(t, T.thirty - .1) }); e.querySelector('.fl').style.width = 100 * eo(lin(t, T.thirty, T.khatam + .2)) + '%' });
+ev(T.thirty, 'fill');
+word('KHATAM ✅', 1400, T.khatam, T.aur2 - .06, { cls: 'sx', st: 'font-size:96px', pop: 1, k: 'pop' });
+// 12. roz teeno subjects (overhead desk)
+word('ROZ: <span class="y">TEENO</span> SUBJECTS', 360, T.roz - .05, T.second - .05, { cls: 'sx', st: 'font-size:82px', pop: 1, k: 'pop' });
+[['PHYSICS', '#4da3ff'], ['CHEMISTRY', '#3ee07a'], ['MATHS', '#ff9f43']].forEach(([s, c], k) => { const a = [T.teeno, T.subjects, T.subjects + .4][k];
+  item(`<div class="L slot" style="width:820px;background:${c}">⏰ ${s}</div>`, a, T.second - .05, (e, t) => S_(e, { o: fade(t, a, T.second - .05, .06), y: 1000 + k * 180, x: (1 - eo(lin(t, a, a + .2))) * 1100 })); ev(a, 'slot', k) });
+// 13. SECOND card + papers + timer
+card('2nd', 'PYQs + SAMPLE PAPERS', T.second, T.february - .1);
+word('<span class="y">1–15</span> FEB', 360, T.pehle - .05, T.third - .05, { st: 'font-size:150px', k: 'slam' }); hit(T.pehle, 10);
+word('SIRF <span class="y">PYQs</span> + SAMPLE PAPERS', 540, T.pyqs - .05, T.third - .05, { cls: 'sx', st: 'font-size:66px', pop: 1, k: 'pop' });
+item(`<div class="L timer">03:00:00</div>`, T.timer - .05, T.third - .05, (e, t) => { const a = T.timer - .05; S_(e, { o: fade(t, a, T.third - .05, .06), y: 1380, s: pop(t, a) });
+  const sec = Math.max(0, 10800 - Math.floor(lin(t, a + .3, T.third) * 400)); e.textContent = `0${Math.floor(sec / 3600)}:${String(Math.floor(sec % 3600 / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}` });
+ev(T.timer - .05, 'timer');
+// 14. THIRD card + Feb calendar with gap
+card('3rd', '10 DIN KA GAP', T.third, T.toh - .05);
+const feb = item(monthHTML('FEBRUARY 2027', 0, 28), T.phy2 - .15, T.toh - .05, (e, t) => S_(e, { o: fade(t, T.phy2 - .15, T.toh - .05, .08), y: 1060, s: pop(t, T.phy2 - .15, .3) * .98 }));
+const fd = d => feb.querySelector(`[data-d="${d}"]`);
+items.push({ e: fd(16), a: -1, b: 1e9, upd: (e, t) => { const on = t > T.phy2 + .2; e.style.background = on ? '#e0322a' : ''; e.style.color = on ? '#fff' : '' } }); ev(T.phy2 + .2, 'pop');
+for (let d = 17; d <= 26; d++) { const a = mix(T.das, T.revision + .2, (d - 17) / 9); items.push({ e: fd(d), a: -1, b: 1e9, upd: (e, t) => { const on = t > a; e.style.background = on ? '#3ee07a' : ''; e.style.color = on ? '#05300f' : ''; e.style.transform = `scale(${on ? pop(t, a, .2) : 1})` } }); ev(a, 'day', d) }
+items.push({ e: fd(27), a: -1, b: 1e9, upd: (e, t) => { const on = t > T.chem2; e.style.background = on ? '#ffd23f' : ''; e.style.color = on ? '#3a2a00' : '' } });
+word('<span class="gn">CHEMISTRY REVISION</span>', 1530, T.chem2, T.toh - .05, { cls: 'sx', st: 'font-size:72px', pop: 1, k: 'pop' });
+item(`<div class="L stamp rd" style="font-size:110px">WASTE ❌</div>`, T.waste, T.toh - .05, (e, t) => S_(e, { o: fade(t, T.waste, T.toh - .05, .05), y: 1060, r: -10, s: slam(t, T.waste) }));
+ev(T.waste, 'stamp'); hit(T.waste, 22, .25);
+// 15. kal se nahi, aaj raat se (phone face-down)
+const kalse = item(`<div class="L hx" style="font-size:150px;position:relative">KAL SE<i style="position:absolute;left:-20px;right:-20px;top:46%;height:18px;background:#ff3b3b;transform-origin:0 50%;border-radius:9px"></i></div>`, T.kal2 - .05, T.aaj2 - .05,
+  (e, t) => { S_(e, { o: fade(t, T.kal2 - .05, T.aaj2 - .05, .05), y: 520, s: pop(t, T.kal2 - .05) }); e.querySelector('i').style.transform = `scaleX(${eo(lin(t, T.kal2 + .35, T.kal2 + .55))})` });
+ev(T.kal2 - .05, 'pop'); ev(T.kal2 + .35, 'strike');
+word('AAJ <span class="y">RAAT</span> SE 🔥', 600, T.aaj2, T.shuru - .06, { st: 'font-size:138px', k: 'boom' }); hit(T.aaj2, 26, .55);
+// 16. sunrise
+word('SHURU KARO', 420, T.shuru, T.poora - .05, { cls: 'sx', st: 'font-size:96px', pop: 1, k: 'pop' });
+// 17. CTA
+const dmA = T.poora - .05;
+item(`<div class="L dm"><div class="ic"></div><div class="tx">60 DIN KA<br><span class="y">DAY-BY-DAY</span> TIMETABLE<small>FREE PDF · seedha DM mein 📩</small></div></div>`, dmA, TEND + 1, (e, t) => S_(e, { o: fade(t, dmA, TEND + 1, .1), y: 640 + (1 - eo(lin(t, dmA, dmA + .3))) * 400, s: 1 }));
+ev(dmA, 'whoosh');
+const cb = item(`<div class="L cbox"><div class="av"></div><span>Comment: <b class="ty"></b><i class="cur"></i></span></div>`, T.comment - .2, TEND + 1, (e, t) => {
+  S_(e, { o: fade(t, T.comment - .2, TEND + 1, .1), y: 1080, s: pop(t, T.comment - .2) }); const n = Math.floor(4 * lin(t, T.plan2 - .15, T.plan2 + .25)); e.querySelector('.ty').textContent = 'PLAN'.slice(0, n);
+  e.querySelector('.cur').style.opacity = Math.floor(t * 4) % 2 });
+for (let k = 0; k < 4; k++) ev(mix(T.plan2 - .15, T.plan2 + .25, k / 4), 'type', k);
+item(`<div class="L hx" style="font-size:120px">⬇️ <span class="y">PLAN</span></div>`, T.plan2 + .3, TEND + 1, (e, t) => S_(e, { o: fade(t, T.plan2 + .3, TEND + 1, .1), y: 1300 + 10 * Math.sin(t * 9), s: pop(t, T.plan2 + .3) }));
+ev(T.plan2 + .3, 'notify');
+
+window.TEND = TEND; window.MISS = MISS;
+window.renderAt = function (t) {
+  shots(t);
+  for (const it of items) { if (t < it.a - .5 || t > it.b + .5) { if (it.e.style.display !== 'none' && it.a >= 0) it.e.style.display = 'none'; if (it.a >= 0) continue } it.upd(it.e, t) }
+  fx(t);
+};
+renderAt(0); window.READY = true;
+})();
+</script></body></html>
