@@ -34,7 +34,7 @@ html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#17291f
 #bubble .tx:before{content:'';position:absolute;left:-22px;top:50%;margin-top:-16px;border:16px solid transparent;border-right:22px solid var(--ch);border-left:0}
 #bubble .nm{position:absolute;left:40px;top:-38px;font:800 26px P;color:var(--pk);letter-spacing:2px}
 .node{font:700 40px/1.1 K;color:var(--ch);white-space:nowrap;padding:10px 22px;border:3px solid rgba(243,239,228,.75);border-radius:40px;background:rgba(20,38,29,.85)}
-.cnode{font:400 64px/1 A;letter-spacing:2px;color:var(--y);padding:22px 40px;border:6px solid var(--y);border-radius:60px;background:rgba(20,38,29,.92);white-space:nowrap;text-align:center}
+.cnode{font:400 54px/1 A;letter-spacing:2px;color:var(--y);padding:18px 34px;border:6px solid var(--y);border-radius:60px;background:rgba(20,38,29,.92);white-space:nowrap;text-align:center}
 .cnode small{display:block;font:700 30px K;color:var(--ch);letter-spacing:0;margin-top:6px}
 .page{background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.6);border-radius:6px;overflow:hidden}
 .page img{display:block;width:100%}
@@ -104,6 +104,22 @@ function stampEl(html, x, y, a, b, opt = {}) {
 function slideEl(html, x, y, a, b, opt = {}) {
   return item(html, a, b, (e, t) => { const q = eo(lin(t, a, a + .45)); S_(e, { o: fade(t, a, b, .25), x: x + (1 - q) * (opt.dx ?? 0), y: y + (1 - q) * (opt.dy ?? 500), r: (opt.r || 0) * q + (1 - q) * (opt.r0 || 0), s: opt.s || 1 }) });
 }
+// ===== HOOK (f01): Anika's pre-board report card pops out of the clip =====
+{ const t31 = at('f01', 'thirty') - .35, t70 = at('f01', 'seventy'), tz = S('m01') + .5;
+  const SUB = [['English', '58', '80'], ['Physics', '44', '70'], ['Chemistry', '31', '70'], ['Mathematics', '52', '80'], ['Physical Education', '61', '70']];
+  const dim = item(`<div class="L" style="width:1920px;height:1080px;background:rgba(0,0,0,.45);z-index:56"></div>`, t31, tz, (e, t) => S_(e, { o: fade(t, t31, tz, .3) }));
+  const card = item(`<div class="L" style="width:820px;background:#fbfaf6;border-radius:14px;box-shadow:0 40px 90px rgba(0,0,0,.7);overflow:hidden;z-index:57;font-family:P">
+    <div style="background:#1e2d4f;color:#fff;padding:22px 34px"><div style="font:800 22px P;letter-spacing:3px;opacity:.75">PRE-BOARD EXAMINATION 2026–27</div><div style="font:400 50px A;letter-spacing:2px">CLASS XII · REPORT CARD</div></div>
+    <div style="padding:14px 34px 26px;position:relative">${SUB.map(([n, m, o]) => `<div class="rw" style="display:flex;justify-content:space-between;align-items:center;padding:12px 6px;border-bottom:2px solid #e4e0d6;font:700 34px P;color:#26313f"><span>${n}</span><span style="font:400 44px A;${n === 'Chemistry' ? 'color:#d63a32' : ''}">${m} <span style="font-size:28px;opacity:.6">/ ${o}</span></span></div>`).join('')}
+      <svg class="ring" width="780" height="110" style="position:absolute;left:20px;top:${14 + 2 * 75 + 22}px;overflow:visible"><ellipse cx="390" cy="52" rx="380" ry="46" fill="none" stroke="#e0322a" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-2 390 52)"/></svg></div></div>`, t31, tz, (e, t) => {
+      const q = eo(lin(t, t31, t31 + .5));
+      S_(e, { o: fade(t, t31, tz, .25), x: mix(1250, 360, q), y: mix(430, 150, q), s: mix(.25, 1, q), r: mix(14, -3, q) });
+      e.querySelector('ellipse').style.strokeDashoffset = 1 - eo(lin(t, t31 + .55, t31 + 1.05));
+      e.querySelectorAll('.rw')[2].style.background = t > t31 + .55 ? `rgba(214,58,50,${.12 * lin(t, t31 + .55, t31 + .8)})` : '';
+    });
+  ev(t31, 'paper'); ev(t31 + .55, 'ring');
+  stampEl(`<div class="L stamp gn" style="font-size:70px;background:rgba(10,20,14,.85);z-index:58">TARGET 70/70</div>`, 1210, 690, t70 - .1, tz, { r: -6 });
+}
 // ===== SCENE 1 (m01): intro =====
 { const a = S('m01') + .7, b = S('m02') - .1;
   chalk('70/70 = <span class="y">SMART APPROACH</span>', 0, 170, at('m01', 'smart'), b, { c: 1, cls: 'big' });
@@ -119,13 +135,13 @@ function slideEl(html, x, y, a, b, opt = {}) {
   chalk('PAPER KA STRUCTURE', 0, 90, S('m02'), E('m02') + .3, { c: 1, cls: 'big', st: 'font-size:84px' });
   // 100 = 30 + 70
   const a0 = at('m02', 'hundred');
-  popEl(`<div class="L box" style="text-align:center;width:430px"><div class="big" style="font-size:150px">100</div><div class="k" style="font-size:40px">total marks</div></div>`, 260, 260, a0, b1);
-  popEl(`<div class="L box" style="text-align:center;width:430px;border-color:var(--bl)"><div class="big bl" style="font-size:150px">30</div><div class="k" style="font-size:40px">practical (school)</div></div>`, 745, 260, at('m02', 'thirty'), b1);
-  popEl(`<div class="L box" style="text-align:center;width:430px;border-color:var(--y)"><div class="big y" style="font-size:150px">70</div><div class="k" style="font-size:40px">theory · tumhare haath mein</div></div>`, 1230, 260, at('m02', 'seventy'), b1);
+  popEl(`<div class="L box" style="text-align:center;width:500px"><div class="big" style="font-size:150px">100</div><div class="k" style="font-size:38px">total marks</div></div>`, 190, 260, a0, b1);
+  popEl(`<div class="L box" style="text-align:center;width:500px;border-color:var(--bl)"><div class="big bl" style="font-size:150px">30</div><div class="k" style="font-size:38px">practical (school)</div></div>`, 710, 260, at('m02', 'thirty'), b1);
+  popEl(`<div class="L box" style="text-align:center;width:500px;border-color:var(--y)"><div class="big y" style="font-size:150px">70</div><div class="k" style="font-size:32px">theory · tumhare haath mein</div></div>`, 1230, 260, at('m02', 'seventy'), b1);
   // date + 33 Q
   const a2 = at('m02', 'february'), b2 = at('m02', 'section') - .1;
-  popEl(`<div class="L box" style="border-color:var(--pk);text-align:center;width:620px"><div class="k pk" style="font-size:44px">CHEMISTRY PAPER</div><div class="big" style="font-size:130px">27 FEB 2027</div></div>`, 230, 330, a2 - .3, b2);
-  popEl(`<div class="L box" style="text-align:center;width:620px"><div class="big y" style="font-size:130px">33 SAWAAL</div><div class="k" style="font-size:44px">5 sections</div></div>`, 1070, 330, at('m02', 'thirty', 2), b2);
+  popEl(`<div class="L box" style="border-color:var(--pk);text-align:center;width:720px"><div class="k pk" style="font-size:44px">CHEMISTRY PAPER</div><div class="big" style="font-size:120px">27 FEB 2027</div></div>`, 200, 330, a2 - .3, b2);
+  popEl(`<div class="L box" style="text-align:center;width:720px"><div class="big y" style="font-size:120px">33 SAWAAL</div><div class="k" style="font-size:44px">5 sections</div></div>`, 1070, 330, at('m02', 'thirty', 2), b2);
   // section table
   const rows = [['A', '16 × 1', 'MCQ + Assertion-Reason', '16', 'a'], ['B', '5 × 2', 'Short answer', '10', 'b'], ['C', '7 × 3', 'Sabse bada section', '21', 'c'], ['D', '2 × 4', 'Case study', '8', 'd'], ['E', '3 × 5', 'Long answer', '15', 'e']];
   rows.forEach((r, i) => {
@@ -157,7 +173,7 @@ const COLS = [
       (e, t) => S_(e, { o: fade(t, tt, b, .2), x, y: 790, s: pop(t, tt) * (ci === 2 && t > S('f02') ? 1 + .06 * Math.sin((t - S('f02')) * 9) : 1) }));
   });
   ['2025 BOARD', '2026 BOARD', 'SAMPLE PAPER'].forEach((p, i) => popEl(`<div class="L yr ${i === 2 ? 's' : ''}">${p}</div>`, 470 + i * 330, 960, at('m03', ['twenty', 'twenty', 'sample'][i], [1, 3, 1][i]), b));
-  stampEl(`<div class="L stamp gn" style="font-size:54px">SAME MARKS ✓</div>`, 1400, 940, at('m03', 'same'), b, { r: -5 });
+  stampEl(`<div class="L stamp gn" style="font-size:54px">SAME MARKS ✓</div>`, 1460, 956, at('m03', 'same'), b, { r: -5 });
 }
 // ===== SCENE 4 (m04): Section E grid =====
 { const a = at('m04', 'ab'), b = E('m04') + .2;
@@ -196,27 +212,49 @@ const COLS = [
     const lq = eo(lin(t, tp - .25, tp + .1)); e.querySelector('.lid').setAttribute('transform', `translate(${lq * 70} ${-lq * 220}) rotate(${lq * 30} 210 135)`);
   });
   chalk('SURPRISE!', 0, 170, a + .3, tp, { c: 1, cls: 'big y', st: 'font-size:110px' });
-  // cover + pages
-  const covT = tp + .1;
+  // cover pops out of the gift, then parks top-left
+  const covT = tp + .1, tF = at('m05', 'poora');
   item(`<div class="L cov" style="width:430px"><img src="assets/pages/cov_c.jpg"></div>`, covT, b, (e, t) => {
-    const q = eo(lin(t, covT, covT + .5)), out = eo(lin(t, at('m05', 'poora'), at('m05', 'poora') + .5));
-    S_(e, { o: fade(t, covT, b, .2), x: mix(745, 120, out), y: mix(520, 170, q) , s: mix(.3, 1, q) * mix(1, .82, out), r: mix(0, -4, out) });
+    const q = eo(lin(t, covT, covT + .5)), out = eo(lin(t, tF - .2, tF + .35));
+    S_(e, { o: fade(t, covT, b, .2), x: mix(745, 40, out), y: mix(520, 145, q) - out * 181, s: mix(.3, 1, q) * mix(1, .45, out), r: mix(0, -4, out) });
   });
-  chalk('CLASS 12 <span class="y">CHEMISTRY PACK</span>', 640, 90, at('m05', 'class'), b, { cls: 'big', st: 'font-size:76px' });
-  const PG = [['p-004.png', 'Har chapter: important topics', 'poora'], ['p-007.png', 'Last 5 saal ke PYQs', 'pyqs'], ['p-076.png', 'Sample paper solved', 'sample'], ['p-085.png', 'Step marks · CBSE scheme', 'marking']];
-  PG.forEach(([f, cap, w], i) => {
-    const ta = at('m05', w);
-    item(`<div class="L" style="width:360px"><div class="page"><img src="assets/pages/${f}"></div><div class="tag" style="margin-top:12px;text-align:center">${cap}</div></div>`, ta, b, (e, t) => {
-      const q = eo(lin(t, ta, ta + .45));
-      const z = w === 'marking' ? eo(lin(t, ta + .5, ta + 1.4)) * (1 - eo(lin(t, at('m05', 'matlab'), at('m05', 'matlab') + .4))) : 0;
-      S_(e, { o: fade(t, ta, b, .25), x: 600 + i * 330 - z * 300, y: 220 + (1 - q) * 600 - z * 60, r: [-5, 3, -3, 5][i] * (1 - z), s: 1 + z * 1.35 });
-      e.style.zIndex = z > 0 ? 9 : i;
+  chalk('CLASS 12 <span class="y">CHEMISTRY PACK</span>', 640, 60, at('m05', 'class'), b, { cls: 'big', st: 'font-size:70px' });
+  // feature carousel: each feature = a real PDF page sliding in, zooming into the part that proves it
+  const FT = [['Full syllabus, chapter-wise', 'p-002.png', .45, .22, tF],
+              ['Important topics + formula sheet', 'p-004.png', .42, .33, at('m05', 'important')],
+              ['PYQs 2022–2026, solved', 'p-007.png', .5, .2, at('m05', 'last')],
+              ['3 full sample papers, solved', 'p-076.png', .5, .16, at('m05', 'sample')],
+              ['Step-by-step · CBSE marking scheme', 'p-085.png', .5, .55, at('m05', 'step')],
+              ['Quick revision sheet', 'p-103.png', .5, .28, at('m05', 'ready')]];
+  const WX = 730, WY = 170, WW = 1130, WH = 700, tEnd = b;
+  const win = item(`<div class="L" style="width:${WW}px;height:${WH}px;border-radius:22px;overflow:hidden;border:6px solid var(--y);background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)">${FT.map(f => `<div class="sl" style="position:absolute;left:0;top:0;width:${WW}px;height:${WH}px;overflow:hidden"><img src="assets/pages/${f[1]}" style="position:absolute;left:0;top:0;width:${WW - 12}px;transform-origin:0 0"><div class="tag" style="position:absolute;left:24px;bottom:22px;font-size:34px;padding:10px 22px;box-shadow:0 8px 24px rgba(0,0,0,.35)">✓ ${f[0]}</div></div>`).join('')}</div>`, tF - .05, tEnd, (e, t) => {
+    const q = eo(lin(t, tF - .05, tF + .4));
+    S_(e, { o: fade(t, tF - .05, tEnd, .2), x: WX + (1 - q) * 900, y: WY, r: (1 - q) * 6 });
+    const IW = WW - 12, IH = IW * 1522 / 1076;
+    e.querySelectorAll('.sl').forEach((sl, k) => {
+      const t0 = FT[k][4], t1 = k < FT.length - 1 ? FT[k + 1][4] : 1e9;
+      const enter = k === 0 ? 1 : eo(lin(t, t0, t0 + .45)), exit = eo(lin(t, t1, t1 + .45));
+      if (t < t0 - .01 && k > 0 || exit >= 1) { sl.style.display = 'none'; return } sl.style.display = '';
+      sl.style.transform = `translateX(${(1 - enter) * WW - exit * WW * .35}px) scale(${1 - exit * .08})`; sl.style.zIndex = k; sl.style.filter = exit ? `brightness(${1 - exit * .5})` : '';
+      // Ken Burns: zoom from 0.9 to 1.35 toward the focus point
+      let z = mix(1.0, 1.32, io(lin(t, t0, Math.min(t1, t0 + 3.2))));
+      if (k === 4) z *= mix(1, 1.15, eo(lin(t, at('m05', 'marking'), at('m05', 'marking') + .9)));
+      const fx = FT[k][2] * IW * z, fy = FT[k][3] * IH * z;
+      const ox = Math.max(WW - IW * z - 6, Math.min(0, WW / 2 - fx)), oy = Math.max(WH - IH * z, Math.min(0, WH / 2 - fy));
+      const im = sl.querySelector('img'); im.style.transform = `translate(${ox}px,${oy}px) scale(${z})`;
+      const tg = sl.querySelector('.tag'); const tq = back(lin(t, t0 + .3, t0 + .65)); tg.style.transform = `translateX(${(1 - Math.min(1, tq)) * -500}px) scale(${.6 + .4 * Math.min(1.1, tq)})`; tg.style.opacity = lin(t, t0 + .3, t0 + .5);
     });
   });
-  const tl = at('m05', 'link');
-  item(`<div class="L box" style="border-color:var(--y);text-align:center"><div class="k y" style="font-size:54px">Link description + pinned comment mein 👇</div></div>`.replace(' 👇', ' ↓'), tl, b, (e, t) => S_(e, { o: fade(t, tl, b, .2), c: 1, x: 0, y: 870 + Math.abs(Math.sin(t * 4)) * 8, s: pop(t, tl) }));
+  FT.forEach((f, k) => { ev(f[4], k ? 'slide' : 'pdfpage', k); ev(f[4] + .35, 'tick', k) });
+  // checklist that ticks as each feature lands
+  FT.forEach((f, k) => { const ta = f[4] + .35;
+    item(`<div class="L" style="display:flex;align-items:center;gap:14px;width:640px"><span style="font:400 40px A;color:#14261d;background:var(--gn);border-radius:10px;width:50px;height:50px;display:flex;align-items:center;justify-content:center">✓</span><span class="k" style="font-size:34px;white-space:normal;line-height:1.1">${f[0]}</span></div>`, ta, b,
+      (e, t) => { const q = eo(lin(t, ta, ta + .35)); S_(e, { o: fade(t, ta, b, .2), x: 60 + (1 - q) * -80, y: 420 + k * 76, s: k === FT.findIndex((g, j) => t >= g[4] && (j === FT.length - 1 || t < FT[j + 1][4])) ? 1.04 : 1 }) });
+  });
+  const tl = at('m05', 'link'); ev(tl, 'price');
+  item(`<div class="L box" style="border-color:var(--y);display:flex;align-items:center;gap:26px;background:rgba(20,38,29,.97);padding:16px 30px"><span class="big y" style="font-size:72px">SIRF ₹99</span><span class="k" style="font-size:44px">Link description + pinned comment mein ↓</span></div>`, tl, b, (e, t) => S_(e, { o: fade(t, tl, b, .2), x: 60, y: 905 + Math.abs(Math.sin(t * 4)) * 6, s: pop(t, tl) }));
   const tr = at('m05', 'exam');
-  popEl(`<div class="L chip" style="border-color:var(--pk);color:var(--pk);font-size:30px">END TAK RUKO: EXAM HALL KE 3 RULES</div>`, 1180, 770, tr, b, { r: 2 });
+  popEl(`<div class="L chip" style="border-color:var(--pk);color:var(--pk);font-size:26px;background:rgba(20,38,29,.95)">END TAK RUKO: EXAM HALL KE 3 RULES</div>`, 1250, 935, tr, b, { r: 2 });
 }
 // ===== CHAPTER mind maps =====
 const CH = [
@@ -269,7 +307,7 @@ CH.forEach((c, i) => { ev(at(c.addAt[0], c.addAt[1], c.addAt[2] || 1), 'score', 
   item(`<div class="L" style="display:flex;align-items:center;gap:22px"><span class="big" style="font-size:72px">${c.name}</span><span class="big" style="font-size:50px;color:#14261d;background:var(--y);border-radius:14px;padding:6px 18px">${c.marks} MARKS</span></div>`, a, b,
     (e, t) => S_(e, { o: fade(t, a, b, .25), x: 70 + (1 - eo(lin(t, a, a + .4))) * -60, y: 46, w: eo(lin(t, a, a + .6)) }));
   // center node
-  item(`<div class="L cnode">${c.name.replace(' · ', '<br>')}<small>${c.marks} marks</small></div>`, a, b, (e, t) => { e.style.translate = '-50% 0'; S_(e, { o: fade(t, a, b, .25) * (1 - .85 * lin(t, tTrick, tTrick + .2)), x: cx, y: cy, c: 0, cy: 1, s: pop(t, a + .2, .35) * (1 + .015 * Math.sin(t * 3)) }) });
+  const cnodeEl = item(`<div class="L cnode">${c.name.replace(' · ', '<br>')}<small>${c.marks} marks</small></div>`, a, b, (e, t) => { e.style.translate = '-50% 0'; S_(e, { o: fade(t, a, b, .25) * (1 - .85 * lin(t, tTrick, tTrick + .2)), x: cx, y: cy, c: 0, cy: 1, s: pop(t, a + .2, .35) * (1 + .015 * Math.sin(t * 3)) }) });
   // topics around ellipse with lines
   const n = c.topics.length, svgNS = 'http://www.w3.org/2000/svg';
   const svg = item(`<svg class="L" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>`, a, b, (e, t) => { S_(e, { o: fade(t, a, b, .25) }) });
@@ -282,7 +320,13 @@ CH.forEach((c, i) => { ev(at(c.addAt[0], c.addAt[1], c.addAt[2] || 1), 'score', 
     const L = Math.hypot(nx - cx, ny - cy);
     items.push({ e: ln, a, b, upd: (e, t) => { const q = eo(lin(t, ta - .15, ta + .25)); e.setAttribute('x2', cx + (nx - cx) * q); e.setAttribute('y2', cy + (ny - cy) * q); e.style.opacity = q ? 1 - .75 * lin(t, tTrick, tTrick + .2) : 0 } });
     ev(ta, 'node', k);
-    item(`<div class="L node">${tx}</div>`, ta, b, (e, t) => { const w = e.offsetWidth || 300; S_(e, { o: fade(t, ta, b, .2) * (1 - .7 * lin(t, tTrick, tTrick + .2)), x: Math.max(70, Math.min(1470 - w, nx - w / 2)), y: ny, c: 0, cy: 1, s: pop(t, ta, .3) }) });
+    item(`<div class="L node">${tx}</div>`, ta, b, (e, t) => {
+      const cn = cnodeEl, cw = cn.offsetWidth || 500, chh = cn.offsetHeight || 120; let w = e.offsetWidth || 300;
+      const band = Math.abs(ny - cy) < chh / 2 + 45, right = nx > cx;
+      let lo = 70, hi = 1470 - w;
+      if (band) { if (right) lo = cx + cw / 2 + 26; else hi = cx - cw / 2 - 26 - w }
+      if (hi < lo) { if (!e.dataset.f) { const nw = e.offsetWidth; const avail = right ? 1470 - lo : hi + w - 70; e.style.fontSize = Math.max(26, Math.floor(40 * avail / nw)) + 'px'; e.dataset.f = 1 } w = e.offsetWidth; hi = band && !right ? cx - cw / 2 - 26 - w : 1470 - w; if (hi < lo) hi = lo }
+      S_(e, { o: fade(t, ta, b, .2) * (1 - .7 * lin(t, tTrick, tTrick + .2)), x: Math.max(lo, Math.min(hi, nx - w / 2)), y: ny, c: 0, cy: 1, s: pop(t, ta, .3) }) });
   });
   // proof page pinned right
   const tpg = at(c.seg, 'important'); ev(a, 'chapter', i); ev(tpg, 'page');
@@ -305,7 +349,7 @@ CH.forEach((c, i) => { ev(at(c.addAt[0], c.addAt[1], c.addAt[2] || 1), 'score', 
     const td = at(c.seg, 'c', 1);
     const clues = [['C₅H₁₀O', 'c', 1], ['Tollens ✗ → ketone', 'ketone', 1], ['Iodoform ✓ → CH₃CO–', 'iodoform', 2], ['Oxidation → ethanoic + propanoic acid', 'ethanoic', 1]];
     clues.forEach(([tx, w, nn], k) => { ev(at(c.seg, w, nn), 'clue', k); const ta = at(c.seg, w, nn); popEl(`<div class="L box" style="border-color:var(--bl);background:rgba(20,38,29,.96);width:880px"><span class="k bl" style="font-size:30px">CLUE ${k + 1}</span><div class="k" style="font-size:42px">${tx}</div></div>`, 420, 130 + k * 150, ta, b, { r: [-2, 1.5, -1, 2][k] }) });
-    stampEl(`<div class="L stamp y" style="font-size:66px;background:rgba(20,38,29,.96)">= PENTAN-2-ONE</div>`, 520, 740, at(c.seg, 'pentan'), b, { r: -4 });
+    stampEl(`<div class="L stamp y" style="font-size:58px;background:rgba(20,38,29,.96)">= PENTAN-2-ONE</div>`, 560, 700, at(c.seg, 'pentan'), b, { r: -4 });
   }
 });
 // ===== Anika interjections (board scenes) =====
@@ -370,7 +414,8 @@ window.renderAt = function (t) {
   // flash on score 70
   const t70 = ADD[ADD.length - 1]; $('flash').style.opacity = t >= t70 && t < t70 + .25 ? .25 * (1 - lin(t, t70, t70 + .25)) : 0;
 };
-window.MISS = MISS; window.TEND = TEND; BUB.forEach(([id]) => ev(S(id) - .15, 'bubble')); ev(S('m05'), 'gift'); ev(at('m05', 'hamara') - .25, 'giftopen'); ['poora', 'pyqs', 'sample', 'marking'].forEach(w => ev(at('m05', w), 'pdfpage')); ev(at('m05', 'marking') + .5, 'zoom'); ev(at('m17', 'physics') + .15, 'covers'); ev(S('m01') + .6, 'filmout'); ev(END0, 'filmin'); ev(E('m18') - .1, 'endcard'); ['m02','m03','m04','m16','m17'].forEach(id => ev(S(id), 'scene')); for (let i = 0; i < 5; i++) ev(at('m02', 'section', i + 1), 'row'); ['electrochemistry','biomolecules','inorganic','haloalkanes'].forEach(w => ev(at('m16', w) - .2, 'row')); ['ek','do','teen'].forEach(w => ev(at('m17', w), 'rule'));
+window.MISS = MISS; window.TEND = TEND; BUB.forEach(([id]) => ev(S(id) - .15, 'bubble')); ev(S('m05'), 'gift'); ev(at('m05', 'hamara') - .25, 'giftopen'); ev(at('m05', 'marking'), 'zoom'); ev(at('m17', 'physics') + .15, 'covers'); ev(S('m01') + .6, 'filmout'); ev(END0, 'filmin'); ev(E('m18') - .1, 'endcard'); ['m02','m03','m04','m16','m17'].forEach(id => ev(S(id), 'scene')); for (let i = 0; i < 5; i++) ev(at('m02', 'section', i + 1), 'row'); ['electrochemistry','biomolecules','inorganic','haloalkanes'].forEach(w => ev(at('m16', w) - .2, 'row')); ['ek','do','teen'].forEach(w => ev(at('m17', w), 'rule'));
+{ const have = EV.map(e => e[0]); let last = -9; items.map(i => i.a).filter(a => a > .3).sort((x, y) => x - y).forEach(a => { if (a - last < .2) return; if (!have.some(h => Math.abs(h - a) < .18)) { ev(a, 'appear'); last = a } }) }
 renderAt(0); window.READY = true;
 })();
 </script></body></html>
