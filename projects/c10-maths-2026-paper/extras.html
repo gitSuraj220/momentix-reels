@@ -107,11 +107,11 @@ if (Q.startsWith('card')) { const s = Q.slice(4); const D = { A: ['h1', '20 × 1
   ev(.15, 'whoosh'); ev(.6, 'boxpop'); ev(.9, 'tick');
 }
 // ============ SECTION DONE ============
-if (Q.endsWith('_done')) { const s = Q[3]; const tot = { B: 30, C: 48, D: 68, E: 80 }[s];
+if (Q.endsWith('_done')) { const s = Q[3]; const tot = { B: 30, C: 48, D: 68, E: 80 }[s]; const TK = s === 'E' ? 'assi' : 'tak';
   item(`<div class="L big" style="font-size:130px">SECTION ${s} <span style="color:var(--gn)">✓</span></div>`, (e, t) => S_(e, { o: fade(t, .1), x: 960 - e._w / 2, y: 330, s: pop(t, .1, .35) }));
-  item(`<div class="L stamp" style="font-size:90px">${tot} / 80</div>`, (e, t) => { const a = cue('tak'); S_(e, { o: fade(t, a), x: 960 - e._w / 2, y: 540, r: -3, s: pop(t, a, .35) }) });
-  ev(.1, 'boxpop'); ev(cue('tak'), 'ding');
-  if (s === 'E') { for (let i = 0; i < 40; i++) { const a = cue('tak') + .05, ang = i * 2.4, v = 500 + (i * 37) % 400, col = ['#ffd23f', '#3ee07a', '#6cb6ff', '#ff5a52'][i % 4];
+  item(`<div class="L stamp" style="font-size:90px">${tot} / 80</div>`, (e, t) => { const a = cue(TK); S_(e, { o: fade(t, a), x: 960 - e._w / 2, y: 540, r: -3, s: pop(t, a, .35) }) });
+  ev(.1, 'boxpop'); ev(cue(TK), 'ding');
+  if (s === 'E') { for (let i = 0; i < 40; i++) { const a = cue(TK) + .05, ang = i * 2.4, v = 500 + (i * 37) % 400, col = ['#ffd23f', '#3ee07a', '#6cb6ff', '#ff5a52'][i % 4];
     item(`<div class="L" style="width:18px;height:28px;border-radius:4px;background:${col}"></div>`, (e, t) => { const q = Math.max(0, t - a); S_(e, { o: t > a ? 1 - lin(t, a + 1.6, a + 2.2) : 0, x: 960 + Math.cos(ang) * v * q, y: 560 + Math.sin(ang) * v * q + 600 * q * q, r: q * 500 + i * 20 }) }) } }
 }
 // ============ PITCH ============
