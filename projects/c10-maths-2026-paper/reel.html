@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+@font-face{font-family:K;src:url(fonts/kalam-lat-700.woff2)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:P}
+*{box-sizing:border-box}
+:root{--y:#ffd23f;--gn:#3ee07a;--rd:#ff5a52;--bl:#6cb6ff;--ink:#f4f1e8}
+body{background:radial-gradient(ellipse 80% 70% at 55% 45%,#16264a 0,#0b1530 60%,#070d1f 100%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px}
+.L{position:absolute;left:0;top:0;transform-origin:50% 50%}
+#top{position:absolute;left:0;right:0;top:0;height:86px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(5,10,24,.7);border-bottom:2px solid rgba(255,255,255,.08)}
+#top .t{font:800 26px P;color:#cfd8ee;letter-spacing:.5px}#top .t b{color:var(--y)}
+#prog{display:flex;align-items:center;gap:22px;font:800 26px P;color:#fff}
+#bar{width:360px;height:14px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bl),var(--y))}
+.qcard{width:820px;background:#f7f4ec;border-radius:24px;padding:30px 36px 32px;box-shadow:0 24px 60px rgba(0,0,0,.55);color:#1b2333}
+.qcard .hd{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.qn{font:400 54px/1 A;color:#1d4ed8;letter-spacing:1px}.mk{font:800 22px P;background:#1d4ed8;color:#fff;border-radius:10px;padding:6px 14px}
+.qcard p{margin:0;font:500 44px/1.4 P}
+.opt{width:395px;height:112px;border-radius:18px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.16);display:flex;align-items:center;gap:18px;padding:0 24px;font:700 46px P;color:#fff}
+.opt b{font:800 30px P;color:#9fb0d6;width:44px}
+.opt.ok{background:rgba(62,224,122,.18);border-color:var(--gn)}.opt.ok b{color:var(--gn)}
+.tile{width:190px;height:130px;border-radius:22px;background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font:700 54px K;color:var(--ink)}
+.tile.hi{border-color:var(--y);background:rgba(255,210,63,.16);color:var(--y)}
+.arrow{width:180px;height:110px}
+.lab{font:700 34px K;color:#9fb0d6;white-space:nowrap}
+.lab.ok{color:var(--y)}
+.chalk{font:700 64px/1.1 K;color:var(--ink);white-space:nowrap;clip-path:inset(-20px 100% -20px -20px)}
+.ans{font:700 72px/1 K;color:var(--y);border:5px solid var(--y);border-radius:22px;padding:14px 34px 8px;white-space:nowrap;background:rgba(255,210,63,.08)}
+.plus{font:400 60px/1 A;color:#05300f;background:var(--gn);border-radius:20px;padding:12px 24px 6px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.tip{width:1080px;border-radius:20px;background:rgba(108,182,255,.14);border:3px solid rgba(108,182,255,.55);padding:20px 30px;font:700 32px/1.35 P;color:#e6efff}
+.tip b{color:var(--bl)}
+#wipe{position:absolute;inset:0;background:#070d1f;transform:translateX(100%)}
+</style></head><body>
+<div id="grid"></div>
+<div id="top"><div class="t">CBSE Class 10 Maths 2026 · Set <b>30/1/1</b> · Section A</div><div id="prog"><span id="pq">Q 6/38</span><div id="bar"><i></i></div><span id="pm">5/80</span></div></div>
+<div id="stage"></div><div id="wipe"></div>
+<script>
+(async () => {
+const W = await (await fetch('q6/words.json')).json(); const MISS = [];
+const at = (w, n = 1) => { let c = 0; for (const x of W) if (x.w === w && ++c === n) return x.s; MISS.push(w + n); return 0 };
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = q => 1 - Math.pow(1 - q, 3), mix = (a, b, q) => a + (b - a) * q;
+const back = q => { const c = 2.2; return 1 + (c + 1) * Math.pow(q - 1, 3) + c * Math.pow(q - 1, 2) }, pop = (t, a, d = .3) => back(lin(t, a, a + d));
+const stage = document.getElementById('stage'), items = [], EV = []; window.EV = EV; const ev = (t, k) => EV.push([+t.toFixed(3), k]);
+function item(html, a, b, upd) { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; stage.appendChild(e); items.push({ e, a, b, upd }); return e }
+function S_(e, o) { e.style.opacity = o.o; e.style.display = o.o <= .001 ? 'none' : ''; if (o.o <= .001) return;
+  e.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.r || 0}deg) scale(${o.s === undefined ? 1 : o.s})` }
+const END = 13.1, OUT = 12.55;
+const fade = (t, a, b = OUT, f = .15) => Math.min(lin(t, a, a + f), 1 - lin(t, b, b + .2));
+const T = { q: at('question'), ap: at('ap'), d: at('d'), sec: at('second'), first: at('first'), two: at('two', 1), eq2: at('equals', 2), ans: at('answer'), opt: at('option') };
+
+// question card (slides in from left)
+item(`<div class="L qcard"><div class="hd"><span class="qn">Q6</span><span class="mk">1 MARK</span><span class="mk" style="background:#0f766e">AP</span></div>
+<p>The common difference of the AP:<br><b style="font-weight:800">√2, 2√2, 3√2, 4√2, …</b> is :</p></div>`, 0, END,
+  (e, t) => S_(e, { o: fade(t, 0), x: 60 + (1 - eo(lin(t, .05, .55))) * -900, y: 130, s: 1 + .03 * Math.max(0, 1 - Math.abs(t - T.q - .15) / .25) }));
+ev(.05, 'whoosh'); ev(T.q, 'tick');
+// options 2x2 under the card
+const OPT = [['a', '√2'], ['b', '1'], ['c', '2√2'], ['d', '−√2']];
+OPT.forEach(([k, v], i) => { const a = 1.5 + i * .18, tOk = T.opt - .1;
+  item(`<div class="L opt"><b>(${k})</b>${v}<span class="tk" style="margin-left:auto;font:800 44px P;color:var(--gn);opacity:0">✓</span></div>`, a, END, (e, t) => {
+    const ok = i === 0 && t > tOk; e.classList.toggle('ok', ok); e.querySelector('.tk').style.opacity = ok ? 1 : 0;
+    S_(e, { o: fade(t, a) * (t > tOk && i ? mix(1, .3, lin(t, tOk, tOk + .3)) : 1), x: 60 + (i % 2) * 425, y: 560 + Math.floor(i / 2) * 136, s: pop(t, a, .28) * (ok ? 1 + .06 * Math.sin(Math.min(1, (t - tOk) / .35) * Math.PI) : 1) }) });
+  ev(a, 'pop') });
+ev(T.opt - .1, 'correct');
+// working area: 4 term tiles
+const TX = [960, 1180, 1400, 1620], TY = 360;
+['√2', '2√2', '3√2', '4√2'].forEach((v, i) => { const a = T.ap + i * .16;
+  item(`<div class="L tile">${v}</div>`, a, END, (e, t) => { const hi = (i === 1 && t > T.sec && t < T.two + .9) || (i === 0 && t > T.first && t < T.two + .9);
+    e.classList.toggle('hi', hi); S_(e, { o: fade(t, a), x: TX[i], y: TY, s: pop(t, a) * (hi ? 1.06 : 1) }) }); ev(a, 'tile') });
+// arrows between tiles with "+ ?" -> "+ √2"
+for (let i = 0; i < 3; i++) { const a = T.ap + .75 + i * .14, flip = T.eq2 + .55 + i * .2, cx = TX[i] + 95 + 110;
+  item(`<svg class="L arrow" viewBox="0 0 180 110"><path d="M20 95 Q90 5 160 95" fill="none" stroke="#9fb0d6" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path d="M146 80 L160 95 L140 98" fill="none" stroke="#9fb0d6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`, a, END,
+    (e, t) => { const p = e.querySelectorAll('path'); p[0].style.strokeDashoffset = 1 - eo(lin(t, a, a + .3)); p[1].style.opacity = lin(t, a + .25, a + .3);
+      const ok = t > flip; p.forEach(q => q.setAttribute('stroke', ok ? '#ffd23f' : '#9fb0d6')); S_(e, { o: fade(t, a, OUT, .05), x: cx - 90, y: TY - 112 }) });
+  item(`<div class="L lab">+ ?</div>`, a + .2, END, (e, t) => { const ok = t > flip; e.textContent = ok ? '+ √2' : '+ ?'; e.classList.toggle('ok', ok);
+    const fq = lin(t, flip - .08, flip + .08), sy = Math.abs(Math.cos(fq * Math.PI)); S_(e, { o: fade(t, a + .2), x: cx - (ok ? 52 : 34), y: TY - 150, s: (ok ? pop(t, flip, .25) : 1) * Math.max(.05, sy) }) });
+  ev(a, 'draw'); ev(flip, 'flip') }
+// formula lines (chalk write-on)
+function chalk(html, x, y, a, dur, cls = 'chalk') { ev(a, 'write');
+  return item(`<div class="L ${cls}">${html}</div>`, a, END, (e, t) => { e.style.clipPath = `inset(-20px ${100 - 100 * eo(lin(t, a, a + dur))}% -20px -20px)`; S_(e, { o: fade(t, a, OUT, .05), x, y }) }) }
+chalk('d = a<sub style="font-size:.6em">2</sub> − a<sub style="font-size:.6em">1</sub>', 960, 580, T.d - .05, .7);
+chalk('= 2√2 − √2', 1335, 580, T.two - .05, .9);
+item(`<div class="L ans">d = √2</div>`, T.eq2 + .05, END, (e, t) => S_(e, { o: fade(t, T.eq2 + .05), x: 960, y: 730, s: pop(t, T.eq2 + .05, .32) })); ev(T.eq2 + .05, 'boxpop');
+// +1 chip and counter
+const tChip = T.opt + .25;
+item(`<div class="L plus">+1 MARK</div>`, tChip, END, (e, t) => S_(e, { o: fade(t, tChip), x: 1300, y: 742, r: -4, s: pop(t, tChip, .3) })); ev(tChip, 'ding');
+// tip strip
+const tTip = T.opt + .55;
+item(`<div class="L tip"><b>Shortcut:</b> √2 common lo → 1, 2, 3, 4 ka AP. d = 1 × √2 = √2</div>`, tTip, END, (e, t) => S_(e, { o: fade(t, tTip), x: 780, y: 920 + (1 - eo(lin(t, tTip, tTip + .3))) * 120 })); ev(tTip, 'slide');
+ev(OUT, 'wipe');
+
+window.renderAt = t => {
+  for (const it of items) it.upd(it.e, t);
+  const done = t > tChip; document.getElementById('pm').textContent = (done ? 6 : 5) + '/80';
+  document.querySelector('#bar i').style.width = (100 * (5 + eo(lin(t, tChip, tChip + .4))) / 80) + '%';
+  document.getElementById('wipe').style.transform = `translateX(${100 - 100 * eo(lin(t, OUT, OUT + .4))}%)`;
+};
+window.MISS = MISS; renderAt(0); window.READY = true;
+})();
+</script></body></html>
