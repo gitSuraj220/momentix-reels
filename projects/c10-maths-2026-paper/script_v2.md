@@ -16,7 +16,12 @@
 2. Zoom 1 → top-right: **"Q.P. Code 30/1/1 · SET-1"** (yellow highlight sweeps across it).
 3. Zoom 2 → **"MATHEMATICS (STANDARD)"**.
 4. Zoom 3 → bottom-right **"Maximum Marks : 80"** — counter **0/80** appears top-right of the screen.
-5. Quick flip through pages 3, 5, 7 (paper rustle SFX) → back to page 1.
+5. Glimpse of real questions (paper rustle SFX, ~0.6 s each, each one highlighted with a yellow marker sweep on the real scan):
+   - page 3 → **Q1** "The HCF of 960 and 432 is"
+   - page 5 → **Q13** circle-and-tangent figure
+   - page 11 → **Q32** "Determine graphically…" (5 marks)
+   - page 13 → **Q36** potato-race case study
+   → back to page 1.
 
 **VO:**
 "Is video mein hum Class 10 ka 2026 ka official CBSE board paper solve karenge — step by step.
@@ -119,13 +124,13 @@ VO: "y² + 4y + 3 = (y + 1)(y + 3), zeroes −1 aur −3. A sahi. R bhi sahi. Pa
 ## MID-VIDEO PITCH (after Section A, ≈ 9:00–9:35) — Suraj's pitch, flow corrected
 
 **ON SCREEN:** "SECTION A: 20/20 ✅" stamp → screen softly darkens → Class 10 Maths Pack cover slides in, then real PDF pages slide past one by one with labels:
-"Full syllabus ✓" → "PYQs solved ✓" → "Sample papers solved ✓" → "Quick revision sheet ✓". Link bar at the end: **momentixstudy.com** · "Link description mein ↓".
+pack p.1 cover → p.3 contents "Full syllabus · 14 chapters ✓" → p.5 "Solved examples, har step ke marks ✓" → p.7 "Board questions solved ✓" (zoom on its "Prove that √3 is irrational" box, side by side with Q26 of the real paper) → p.69 "Formula sheet ✓". Link bar at the end: **momentixstudy.com** · "Link description mein ↓".
 
-**VO:**
+**VO (matches what the pack really contains):**
 "Section A ho gaya — 20 mein se 20.
-Ek minute — aapki board preparation ko extra edge dene ke liye humne banaya hai 30 Days Crash Course.
-Isme poora syllabus cover hai, PYQs aur solved examples hain, sample papers step by step solved hain — taaki aap 80/80 ke target tak pahunch sako.
-Aur last mein quick revision sheet bhi hai, exam se ek din pehle ke liye.
+Ek minute — aapki board preparation ko extra edge dene ke liye humne banaya hai Class 10 Maths Board Pack.
+Isme poora syllabus hai — 14 chapters — 89 solved examples, har step ke marks ke saath, 46 board questions solved, 162 practice questions answer key ke saath, aur last mein formula sheet, exam se pehle ki quick revision ke liye.
+Aur dekho — is paper ka Q26, √3 irrational, bilkul isi tarah pack ke page 7 pe solved hai.
 Link description mein hai, ya seedha momentixstudy.com pe jao.
 Chalo, ab Section B."
 
