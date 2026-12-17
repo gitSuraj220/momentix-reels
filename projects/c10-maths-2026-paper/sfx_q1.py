@@ -7,7 +7,7 @@ srv = socketserver.TCPServer(('127.0.0.1', 0), Q); threading.Thread(target=srv.s
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page(viewport={'width': 1920, 'height': 1080})
     pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/q1.html'); pg.wait_for_function('window.READY'); EV = pg.evaluate('window.EV'); print('MISS', pg.evaluate('window.MISS'))
-SR = 48000; END = 26.2; L = int(END * SR)
+SR = 48000; END = 22.5; L = int(END * SR)
 vo = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', 'vo/q1_full.wav', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).astype(float)[:L]; vo = np.pad(vo, (0, L - len(vo)))
 fr = vo[:L // 2400 * 2400].reshape(-1, 2400); fr = np.sqrt((fr ** 2).mean(1)); VREF = 20 * np.log10(np.sqrt(np.mean(fr[fr > fr.max() * .1] ** 2)))
 mix = np.zeros(L + SR); cnt = {}

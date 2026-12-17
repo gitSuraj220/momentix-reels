@@ -53,7 +53,7 @@ const stage = document.getElementById('stage'), items = [], EV = []; window.EV =
 function item(html, a, b, upd) { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; stage.appendChild(e); items.push({ e, a, b, upd }); return e }
 function S_(e, o) { e.style.opacity = o.o; e.style.display = o.o <= .001 ? 'none' : ''; if (o.o <= .001) return;
   e.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.r || 0}deg) scale(${o.s === undefined ? 1 : o.s})` }
-const END = 26.2, OUT = 25.6;
+const END = 22.5, OUT = 22.05;
 const fade = (t, a, b = OUT, f = .15) => Math.min(lin(t, a, a + f), 1 - lin(t, b, b + .2));
 const T = { q: at('question'), hcf: at('hcf'), prime: at('prime'), r1: at('four', 2), eq1: at('equals', 1), r2: at('nine', 2), eq2: at('equals', 2), ab: at('ab'), two3: at('two', 5), eq3: at('equals', 3), forty: at('forty'), opt: at('option') };
 // question card
@@ -96,7 +96,7 @@ item(`<div class="L ans">HCF = 48</div>`, T.forty, END, (e, t) => S_(e, { o: fad
 const tChip = T.opt + .25;
 item(`<div class="L plus">+1 MARK</div>`, tChip, END, (e, t) => S_(e, { o: fade(t, tChip), x: 1330, y: 805, r: -4, s: pop(t, tChip, .3) })); ev(tChip, 'ding');
 // pack page moment
-const tP = tChip + .7, tPo = OUT - .25;
+const tP = T.prime, tPo = OUT;
 item(`<div class="L" style="width:240px;height:340px"><div class="pack"><img src="assets/pack/p-05.png"><div class="hl"></div></div></div>`, tP, END,
   (e, t) => { const q = eo(lin(t, tP, tP + .45)), o2 = eo(lin(t, tPo - .3, tPo)); S_(e, { o: lin(t, tP, tP + .1), x: 1650 + (1 - q) * 400, y: 628, r: mix(9, 3, q), s: 1 });
     const hl = e.querySelector('.hl'); hl.style.opacity = lin(t, tP + .5, tP + .7) });
