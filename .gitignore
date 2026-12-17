@@ -69,3 +69,7 @@ projects/*/pyq/
 projects/*/assets/fr/
 projects/*/build/
 projects/*/assets/phy/
+projects/c10-maths-2026-paper/build/
+projects/c10-maths-2026-paper/assets/hf/intro/
+projects/c10-maths-2026-paper/paper/hi/
+projects/c10-maths-2026-paper/scenes/raw/
