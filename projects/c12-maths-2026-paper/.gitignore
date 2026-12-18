@@ -5,3 +5,8 @@ pg/
 en/
 pg_sheet.jpg
 final/
+build/
+scenes/
+vo/
+assets/hf/intro/
+assets/hf/*.mp4

@@ -1,0 +1,208 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+@font-face{font-family:K;src:url(fonts/kalam-lat-700.woff2)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:P;background:#070d1f}
+*{box-sizing:border-box}
+:root{--y:#ffd23f;--gn:#3ee07a;--rd:#ff5a52;--bl:#6cb6ff;--ink:#f4f1e8}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 55% 45%,#16264a 0,#0b1530 60%,#070d1f 100%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px}
+.L{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.full{position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover}
+.cam{position:absolute;left:0;top:0;transform-origin:0 0}
+.page{box-shadow:0 30px 90px rgba(0,0,0,.7);background:#fff;display:block}
+.hl{position:absolute;background:rgba(255,210,63,.45);mix-blend-mode:multiply;border-radius:6px;transform-origin:0 50%}
+.big{font:400 120px/1 A;color:#fff;letter-spacing:2px;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.stamp{font:400 64px/1 A;color:#1b2333;background:var(--y);border-radius:18px;padding:18px 34px 12px;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.chalk{font:700 54px/1.15 K;color:var(--ink);white-space:nowrap}
+.row{display:flex;align-items:center;gap:26px;width:900px;height:96px;border-radius:18px;background:rgba(14,26,56,.94);border:2px solid rgba(255,255,255,.14);padding:0 28px;transform-origin:0 50%}
+.row .s{font:400 56px/1 A;color:var(--y);width:70px}.row .m{font:700 46px K;color:#fff;flex:1}.row .t{font:700 28px P;color:#9fb0d6}
+.chipo{font:800 30px P;color:#fff;background:#b45309;border-radius:12px;padding:10px 16px;white-space:nowrap}
+.lab{font:800 40px P;color:#fff;white-space:nowrap;background:rgba(7,13,31,.85);border:3px solid var(--gn);border-radius:16px;padding:14px 24px;transform-origin:0 50%}
+.lab b{color:var(--gn)}
+.link{font:800 46px P;color:#1b2333;background:var(--y);border-radius:20px;padding:20px 34px;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.sub{font:700 34px P;color:#cfd8ee;white-space:nowrap}
+.card{width:980px;border-radius:22px;background:rgba(255,255,255,.07);border:3px solid rgba(255,255,255,.18);padding:26px 34px;font:700 44px/1.3 P;color:#fff;transform-origin:0 50%}
+.card b{color:var(--y)}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,13,31,.95) 0,rgba(7,13,31,.75) 45%,rgba(7,13,31,.1) 100%)}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.65) 100%)}
+#wipe{position:absolute;inset:0;background:#070d1f;transform:translateX(100%);z-index:9}
+</style></head><body>
+<div id="bg"></div><div id="grid"></div>
+<div id="stage"></div><div id="wipe"></div>
+<script>
+(async () => {
+const Q = new URLSearchParams(location.search).get('q');
+await Promise.all(['700 54px K', '500 36px P', '700 36px P', '800 36px P', '400 52px A'].map(f => document.fonts.load(f, 'Aa0√θ')));
+const W = await (await fetch(`scenes/${Q}.json`)).json(); const MISS = [];
+const END = W.end, OUT = END - .45, WD = W.words;
+const cue = c => { if (typeof c === 'number') return c; const m = /^([^:+\-]+)(?::(\d+))?([+-][\d.]+)?$/.exec(c); const w = m[1].toLowerCase(), n = +(m[2] || 1), off = +(m[3] || 0);
+  let k = 0; for (const x of WD) if (x.w === w && ++k === n) return x.s + off; MISS.push(c); return 0 };
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = q => 1 - Math.pow(1 - q, 3), eio = q => q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2, mix = (a, b, q) => a + (b - a) * q;
+const back = q => { const c = 2.2; return 1 + (c + 1) * Math.pow(q - 1, 3) + c * Math.pow(q - 1, 2) }, pop = (t, a, d = .3) => back(lin(t, a, a + d));
+const win = (t, a, b, f = .2) => Math.min(lin(t, a, a + f), 1 - lin(t, b, b + f));
+const fade = (t, a, f = .15) => Math.min(lin(t, a, a + f), 1 - lin(t, OUT, OUT + .2));
+const stage = document.getElementById('stage'), items = [], EV = []; window.EV = EV; const ev = (t, k) => EV.push([+t.toFixed(3), k]);
+function item(html, upd) { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; stage.appendChild(e); items.push({ e, upd }); return e }
+function S_(e, o) { e.style.opacity = o.o; e.style.display = o.o <= .001 ? 'none' : ''; if (o.o <= .001) return;
+  e.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.r || 0}deg) scale(${o.s === undefined ? 1 : o.s})` }
+let wipeOn = true;
+// page camera: shows a page image and moves between focus regions [t, x0, y0, x1, y1]
+function camera(src, pw, keys, a, b, opt = {}) {
+  const e = item(`<div class="cam"><img class="page" src="${src}" style="width:${pw}px"></div>`, (e, t) => {
+    let k = 0; while (k + 1 < keys.length && t >= keys[k + 1][0]) k++;
+    const v = r => { const [, x0, y0, x1, y1] = r; const s = Math.min(1700 / (x1 - x0), 860 / (y1 - y0), opt.max || 3); let tx = 960 - s * (x0 + x1) / 2; if (pw * s >= 1920) tx = Math.min(0, Math.max(1920 - pw * s, tx)); return [s, tx, 560 - s * (y0 + y1) / 2] };
+    let c = v(keys[k]); if (k + 1 < keys.length) { const n = v(keys[k + 1]), q = eio(lin(t, keys[k + 1][0] - .55, keys[k + 1][0])); c = c.map((z, i) => mix(z, n[i], q)) }
+    e.style.opacity = win(t, a, b, .25); e.style.display = t < a || t > b + .3 ? 'none' : '';
+    e.style.transform = `translate(${c[1]}px,${c[2]}px) scale(${c[0]})` });
+  return e }
+function hl(parent, x, y, w, h, a) { const d = document.createElement('div'); d.className = 'hl'; Object.assign(d.style, { left: x + 'px', top: y + 'px', width: w + 'px', height: h + 'px' }); parent.appendChild(d);
+  items.push({ e: d, upd: (e, t) => { e.style.transform = `scaleX(${eo(lin(t, a, a + .45))})` } }); ev(a, 'draw') }
+
+// ============ HOOK ============
+if (Q === 'hook') {
+  const FR = Array.from({ length: 150 }, (_, i) => { const im = new Image(); im.src = `assets/hf/intro/f${String(i + 1).padStart(3, '0')}.jpg`; return im });
+  const VEND = 3.6;
+  item(`<canvas class="full" width="1920" height="1080"></canvas>`, (e, t) => { const k = Math.min(FR.length - 1, Math.floor(t * 30)); e.getContext('2d').drawImage(FR[k], 0, 0, 1920, 1080); e.style.opacity = 1 - lin(t, VEND - .4, VEND); e.style.display = t > VEND + .1 ? 'none' : '' });
+  window._FR = FR;
+  item(`<div class="vig"></div>`, (e, t) => { e.style.opacity = 1 - lin(t, VEND - .4, VEND) });
+  item(`<div class="L big" style="font-size:100px">CLASS 12 · MATHS · <span style="color:var(--y)">2026</span></div>`, (e, t) => S_(e, { o: win(t, .35, VEND - .5, .3), x: 960 - e._w / 2, y: 860, s: mix(1.08, 1, eo(lin(t, .35, 1.2))) }));
+  item(`<div class="L stamp" style="font-size:44px">CBSE BOARD PAPER · SOLVED</div>`, (e, t) => S_(e, { o: win(t, 1.1, VEND - .5, .25), x: 960 - e._w / 2, y: 760, r: -2, s: pop(t, 1.1) }));
+  ev(.05, 'riser'); ev(.35, 'hit'); ev(1.1, 'boxpop');
+  // paper cover camera
+  const C = cue('cbse'), MK = cue('marks'), MS = cue('marking'), T = cue('taaki'), GE = MS - .3;
+  const p1 = camera('assets/paper_p01.jpg', 1447, [[VEND, -250, -60, 1700, 2100], [C - .1, 760, 150, 1440, 520], [cue('maths'), 300, 520, 1200, 820], [MK, 780, 640, 1440, 900], [GE, 780, 640, 1440, 900]], VEND, GE, { max: 1.7 });
+  hl(p1, 1120, 240, 200, 70, C + .15); hl(p1, 510, 640, 420, 60, cue('maths') + .15); hl(p1, 990, 740, 330, 45, MK + .15);
+  ev(VEND, 'flip'); ev(C, 'zoom'); ev(cue('maths'), 'zoom'); ev(MK, 'zoom');
+  item(`<div class="L stamp" style="font-size:46px">Q.P. CODE 65/1/1 · 9 MARCH 2026</div>`, (e, t) => S_(e, { o: win(t, C + .4, GE), x: 960 - e._w / 2, y: 70, r: -2, s: pop(t, C + .4) })); ev(C + .4, 'stamp');
+  // glimpses of the toughest questions while "marking scheme" is spoken
+  const G = [['q17', 1300, 664], ['q22', 1250, 709], ['q36', 1300, 680], ['q38', 692, 900]]; const g0 = GE, g1 = cue('eighty') - .1, gd = (g1 - g0) / G.length;
+  G.forEach(([q, w, h], i) => { const a = g0 + i * gd, b = a + gd;
+    item(`<img class="L page" src="assets/paper/${q}.png" style="width:${w}px;height:${h}px;border-radius:10px;border:5px solid #fff">`, (e, t) => S_(e, { o: win(t, a, b, .12), x: 960 - w / 2 + (1 - eo(lin(t, a, a + .3))) * 400 * (i % 2 ? -1 : 1), y: 500 - h / 2, r: [-2, 2, -2, 2][i], s: mix(1.04, 1, lin(t, a, b)) })); ev(a, i % 2 ? 'swish' : 'flip') });
+  item(`<div class="L stamp" style="background:var(--gn);color:#05300f;font-size:50px;z-index:3">✓ CBSE MARKING SCHEME KE STEP MARKS</div>`, (e, t) => S_(e, { o: win(t, MS, g1), x: 960 - e._w / 2, y: 940, r: 2, s: pop(t, MS) })); ev(MS, 'stamp');
+  // 0 -> 80 counter
+  const E8 = cue('eighty'), KT = cue('katte');
+  item(`<div class="L big" style="font-size:200px;color:var(--y)">0/80</div>`, (e, t) => { const v = Math.round(80 * eo(lin(t, E8, E8 + 1.2))); e.textContent = v + '/80'; S_(e, { o: win(t, E8, KT - .1), x: 960 - 330, y: 330, s: pop(t, E8, .35) }) });
+  for (let k = 0; k < 6; k++) ev(E8 + k * .2, 'tick');
+  ev(E8 + 1.25, 'ding');
+  item(`<div class="L stamp" style="background:var(--rd);color:#fff;font-size:70px">MARKS KAHAN KATTE HAIN ✗</div>`, (e, t) => S_(e, { o: fade(t, KT), x: 960 - e._w / 2, y: 470, r: -3, s: pop(t, KT, .3) })); ev(KT, 'hit');
+  item(`<div class="L big" style="font-size:64px">38 SAWAAL · 80 MARKS · SAB STEP BY STEP</div>`, (e, t) => S_(e, { o: fade(t, KT + .5), x: 960 - e._w / 2, y: 680 })); ev(KT + .5, 'whoosh');
+}
+// ============ STRUCTURE ============
+if (Q === 'structure') {
+  const c = camera('assets/paper_p03.jpg', 1447, [[0, 120, 120, 1330, 900]], 0, OUT, { max: 1.5 });
+  items.push({ e: c, upd: (e, t) => { e.style.opacity = fade(t, 0) * mix(1, .3, lin(t, 2.0, 2.6)); e.style.transform += ` translateX(${-280 * eo(lin(t, 2.0, 2.7))}px)` } });
+  ev(0.05, 'flip');
+  item(`<div class="L sub" style="font-size:40px;color:var(--y)">PAPER KA STRUCTURE</div>`, (e, t) => S_(e, { o: fade(t, 2.1), x: 900, y: 110 })); ev(2.1, 'swish');
+  const R = [['A', '20 × 1 = 20', '18 MCQ + 2 Assertion-Reason', 'section'], ['B', '5 × 2 = 10', 'Very Short Answer', 'section:2'], ['C', '6 × 3 = 18', 'Short Answer', 'section:3'], ['D', '4 × 5 = 20', 'Long Answer', 'section:4'], ['E', '3 × 4 = 12', 'Case Study', 'section:5']];
+  R.forEach(([s, m, d, k], i) => { const a = cue(k);
+    item(`<div class="L row"><span class="s">${s}</span><span class="m">${m}</span><span class="t">${d}</span></div>`, (e, t) => S_(e, { o: fade(t, a), x: 900 + (1 - eo(lin(t, a, a + .4))) * 300, y: 180 + i * 112 })); ev(a, 'pop') });
+  const J = cue('jahan');
+  item(`<div class="L stamp" style="background:var(--gn);color:#05300f">TOTAL = 80</div>`, (e, t) => S_(e, { o: fade(t, J - .4), x: 900, y: 760, r: -2, s: pop(t, J - .4) })); ev(J - .4, 'ding');
+  item(`<div class="L" style="display:flex;gap:12px;flex-wrap:wrap;width:980px">${['Q21', 'Q25', 'Q27', 'Q29', 'Q31', 'Q32', 'Q33', 'Q36', 'Q37', 'Q38'].map(x => `<span class="chipo">OR · ${x}</span>`).join('')}</div>`, (e, t) => S_(e, { o: fade(t, J), x: 900, y: 880, s: pop(t, J) })); ev(J, 'chip');
+  item(`<div class="L lab">✓ <b>Dono options</b> solve honge</div>`, (e, t) => S_(e, { o: fade(t, cue('dono')), x: 1340, y: 760, s: pop(t, cue('dono')) })); ev(cue('dono'), 'stamp');
+}
+// ============ SECTION CARDS ============
+if (Q.startsWith('card')) { const s = Q.slice(4); const D = { A: ['h1', '20 × 1 MARK', 'Q1 – Q20 · MCQ + Assertion-Reason'], B: ['h2', '5 × 2 MARKS', 'Q21 – Q25 · Very Short Answer'], C: ['h3', '6 × 3 MARKS', 'Q26 – Q31 · Short Answer'], D: ['h4', '4 × 5 MARKS', 'Q32 – Q35 · Long Answer'], E: ['h5', '3 × 4 MARKS', 'Q36 – Q38 · Case Study'] }[s];
+  item(`<img class="full" src="assets/hf/${D[0]}.jpg">`, (e, t) => { e.style.transform = `scale(${1.12 - .07 * eo(lin(t, 0, END))})`; e.style.opacity = fade(t, 0, .25) });
+  item(`<div class="shade"></div>`, (e, t) => { e.style.opacity = fade(t, 0, .3) });
+  item(`<div class="L big" style="font-size:170px">SECTION <span style="color:var(--y)">${s}</span></div>`, (e, t) => S_(e, { o: fade(t, .15), x: 110 + (1 - eo(lin(t, .15, .55))) * -260, y: 350 }));
+  item(`<div class="L stamp">${D[1]}</div>`, (e, t) => S_(e, { o: fade(t, .6), x: 118, y: 560, r: -3, s: pop(t, .6) }));
+  item(`<div class="L sub">${D[2]}</div>`, (e, t) => S_(e, { o: fade(t, .95), x: 120, y: 690 }));
+  ev(0, 'riser'); ev(.15, 'hit'); ev(.6, 'stamp'); ev(.95, 'swish');
+}
+// ============ SECTION DONE ============
+if (Q.endsWith('_done')) { const s = Q[3]; const tot = { B: 30, C: 48, D: 68, E: 80 }[s]; const TK = s === 'E' ? 'eighty' : 'tak';
+  item(`<div class="L big" style="font-size:130px">SECTION ${s} <span style="color:var(--gn)">✓</span></div>`, (e, t) => S_(e, { o: fade(t, .1), x: 960 - e._w / 2, y: 330, s: pop(t, .1, .35) }));
+  item(`<div class="L stamp" style="font-size:90px">${tot} / 80</div>`, (e, t) => { const a = cue(TK); S_(e, { o: fade(t, a), x: 960 - e._w / 2, y: 540, r: -3, s: pop(t, a, .35) }) });
+  ev(.1, 'hit'); ev(cue(TK), 'ding');
+  if (s === 'E') { const a0 = cue(TK) + .05; ev(a0, 'reveal'); for (let i = 0; i < 48; i++) { const ang = i * 2.4, v = 500 + (i * 37) % 420, col = ['#ffd23f', '#3ee07a', '#6cb6ff', '#ff5a52'][i % 4];
+    item(`<div class="L" style="width:18px;height:28px;border-radius:4px;background:${col}"></div>`, (e, t) => { const q = Math.max(0, t - a0); S_(e, { o: t > a0 ? 1 - lin(t, a0 + 1.6, a0 + 2.2) : 0, x: 960 + Math.cos(ang) * v * q, y: 560 + Math.sin(ang) * v * q + 600 * q * q, r: q * 500 + i * 20 }) }) } }
+}
+// ============ PITCH (Crash Course intro) ============
+if (Q === 'pitch') {
+  const EK = cue('ek'), MO = cue('momentix'), SY = cue('syllabus'), FO = cue('formula'), TR = cue('tricks'), SQ = cue('questions'), MC = cue('mcq'), PR = cue('practice'),
+        AS = cue('asli'), HU = cue('hundred'), PO = cue('poore'), YA = cue('yahi'), FI = cue('five'), SA = cue('sample'), OF = cue('official'), RV = cue('revision'),
+        NI = cue('ninety'), PH = cue('physics'), FT = cue('forty'), TE = cue('teeno'), LK = cue('link'), CH = cue('chalo');
+  item(`<div class="L big" style="font-size:120px">SECTION A <span style="color:var(--gn)">✓ 20/20</span></div>`, (e, t) => S_(e, { o: win(t, .15, EK - .1), x: 960 - e._w / 2, y: 420, s: pop(t, .15, .35) })); ev(.15, 'hit'); ev(cue('twenty:2'), 'ding');
+  item(`<div class="L big" style="font-size:84px">Ab ek cheez jo <span style="color:var(--y)">2027 ki tayyari</span> aadhi kar degi…</div>`, (e, t) => S_(e, { o: win(t, EK, MO - .5), x: 960 - e._w / 2, y: 470, s: mix(1.05, 1, lin(t, EK, MO)) })); ev(EK, 'whoosh');
+  // desk backdrop + 3D book
+  item(`<img class="full" src="assets/hf/h9.jpg">`, (e, t) => { e.style.opacity = win(t, MO - .5, SY - .2, .4) * .9; e.style.transform = `scale(${1.08 - .05 * lin(t, MO - .5, SY)})`; e.style.display = t > SY + .1 || t < MO - .6 ? 'none' : '' });
+  item(`<div class="L" style="width:560px;height:792px;perspective:1800px"><div class="bk" style="position:absolute;inset:0;transform-style:preserve-3d">
+     <img src="assets/pack/p-001.png" style="position:absolute;inset:0;width:560px;height:792px;border-radius:6px 14px 14px 6px;box-shadow:0 40px 90px rgba(0,0,0,.7);backface-visibility:hidden">
+     <div style="position:absolute;left:0;top:0;width:46px;height:792px;background:linear-gradient(90deg,#0e1a3a,#1d2d5c);transform:rotateY(-90deg);transform-origin:0 50%"></div>
+     <div style="position:absolute;right:0;top:6px;width:40px;height:780px;background:repeating-linear-gradient(90deg,#f3f1ea 0 2px,#d9d5ca 2px 3px);transform:rotateY(90deg);transform-origin:100% 50%"></div></div></div>`,
+    (e, t) => { const q = eo(lin(t, MO - .4, MO + 1.4)); e.querySelector('.bk').style.transform = `rotateY(${mix(-62, -14, q)}deg) rotateX(${mix(8, 3, q)}deg)`;
+      S_(e, { o: win(t, MO - .4, SY - .15, .3), x: 1250 - 280, y: 150 + mix(80, 0, q), s: mix(.8, 1, q) }) }); ev(MO - .4, 'reveal');
+  item(`<div class="L big" style="font-size:78px;line-height:1.05">CLASS 12<br><span style="color:var(--y)">MATHS CRASH COURSE</span></div>`, (e, t) => S_(e, { o: win(t, MO, SY - .15), x: 130 + (1 - eo(lin(t, MO, MO + .5))) * -300, y: 380 })); ev(MO, 'swish');
+  // full syllabus: 13 chapter tiles
+  const CHS = ['Relations & Functions', 'Inverse Trigonometric Functions', 'Matrices', 'Determinants', 'Continuity & Differentiability', 'Applications of Derivatives', 'Integrals', 'Applications of Integrals', 'Differential Equations', 'Vector Algebra', '3D Geometry', 'Linear Programming', 'Probability'];
+  item(`<div class="L sub" style="font-size:54px;color:#fff">✓ <span style="color:var(--y)">Poora syllabus</span> · 13 / 13 chapters · ek PDF</div>`, (e, t) => S_(e, { o: win(t, SY, FO - .15), x: 960 - e._w / 2, y: 110 }));
+  CHS.forEach((c, i) => { const a = SY + .25 + i * .12;
+    item(`<div class="L" style="width:420px;height:96px;border-radius:16px;background:rgba(14,26,56,.95);border:3px solid ${i === 6 ? 'var(--y)' : 'rgba(255,255,255,.18)'};display:flex;align-items:center;gap:16px;padding:0 20px;font:800 27px P;color:#fff"><span style="font:400 44px A;color:var(--y);width:58px">${String(i + 1).padStart(2, '0')}</span>${c}</div>`,
+      (e, t) => S_(e, { o: win(t, a, FO - .15), x: 150 + (i % 4) * 410 + (i === 12 ? 615 : 0), y: 240 + Math.floor(i / 4) * 125, s: pop(t, a, .25) })); if (i % 3 === 0) ev(a, 'pop') });
+  // chapter flow: Ch7 pages with a flow chip row
+  const FL = [['Formula Sheet', FO, 'p-045', [40, 140, 860, 520]], ['Board Tricks', TR, 'p-045', [40, 470, 860, 700]], ['Solved Qs + step marks', SQ, 'p-046', [40, 0, 860, 700]], ['MCQ · A-R · Case Study', MC, 'p-047', [40, 0, 860, 700]], ['Practice + Answer Key', PR, 'p-047', [40, 700, 860, 1288]]];
+  FL.forEach(([h, a, p], i) => { const b = i < 4 ? FL[i + 1][1] : AS;
+    item(`<img class="L page" src="assets/pack/${p}.png" style="width:640px;border-radius:10px;border:4px solid var(--y)">`, (e, t) => S_(e, { o: win(t, a, b - .05, .2), x: 1180 + (1 - eo(lin(t, a, a + .4))) * 500, y: 150 - (i === 4 ? 420 : i === 1 ? 250 : 0) * lin(t, a, b), r: i % 2 ? -2 : 2 })); ev(a, i % 2 ? 'flip' : 'swish');
+    item(`<div class="L" style="font:800 40px P;color:${'#1b2333'};background:${'var(--y)'};border-radius:16px;padding:16px 26px;white-space:nowrap">${i + 1}. ${h}</div>`, (e, t) => S_(e, { o: win(t, a, AS - .1) * (t < b ? 1 : .45), x: 120 + (1 - eo(lin(t, a, a + .35))) * -400, y: 190 + i * 125, s: t < b ? pop(t, a, .3) : 1 })); ev(a + .05, 'chip') });
+  item(`<div class="L sub" style="font-size:40px;color:#9fb0d6">HAR CHAPTER MEIN · same flow</div>`, (e, t) => S_(e, { o: win(t, FO, AS - .1), x: 120, y: 110 }));
+  // PYQ corner + year tags + 171 counter
+  item(`<img class="L page" src="assets/pack/p-048.png" style="width:620px;border-radius:10px;border:4px solid var(--y)">`, (e, t) => S_(e, { o: win(t, AS, PO - .1), x: 1260, y: 120 - 300 * lin(t, AS, PO), r: 2 })); ev(AS, 'flip');
+  ['2022', '2023', '2024', '2025', '2026'].forEach((y, i) => { const a = AS + .3 + i * .18;
+    item(`<div class="L" style="font:400 56px A;color:#1b2333;background:${i === 4 ? 'var(--gn)' : 'var(--y)'};border-radius:14px;padding:12px 22px 6px">${y}</div>`, (e, t) => S_(e, { o: win(t, a, PO - .1), x: 130 + i * 190, y: 260, r: [-3, 2, -2, 3, -1][i], s: pop(t, a, .25) })); ev(a, 'chip') });
+  item(`<div class="L sub" style="font-size:44px;color:#fff">Asli CBSE board sawaal · <span style="color:var(--y)">year-tagged · chapter-wise</span></div>`, (e, t) => S_(e, { o: win(t, AS + .2, PO - .1), x: 130, y: 170 }));
+  item(`<div class="L big" style="font-size:230px;color:var(--y)">0</div>`, (e, t) => { e.textContent = Math.round(171 * eo(lin(t, HU - .3, HU + .9))); S_(e, { o: win(t, HU - .3, PO - .1), x: 150, y: 420, s: pop(t, HU - .3, .3) }) });
+  item(`<div class="L sub" style="font-size:52px;color:#fff">CBSE QUESTIONS SOLVED</div>`, (e, t) => S_(e, { o: win(t, HU, PO - .1), x: 160, y: 700 }));
+  for (let k = 0; k < 5; k++) ev(HU - .3 + k * .22, 'tick'); ev(HU + .95, 'ding');
+  // three solved papers
+  const PP = [['p-092', 'BOARD 2026', PO + .2], ['p-102', 'BOARD 2025', FI], ['p-112', 'SAMPLE PAPER 2026-27', SA]];
+  PP.forEach(([p, h, a], i) => { const foc = i === 0 ? [YA, FI - .1] : null;
+    item(`<div class="L" style="width:460px"><img class="page" src="assets/pack/${p}.png" style="width:460px;border-radius:10px;border:4px solid var(--y)"><div style="margin-top:14px;text-align:center;font:400 40px A;color:#fff">${h}</div></div>`,
+      (e, t) => { const z = foc ? eo(lin(t, foc[0], foc[0] + .5)) * (1 - eo(lin(t, foc[1], foc[1] + .4))) : 0, zo = eo(lin(t, YA, YA + .4)) * (1 - eo(lin(t, FI - .1, FI + .3))); S_(e, { o: win(t, Math.min(a, PO + .2 + i * .25), RV - .1) * (foc ? 1 : 1 - zo), x: 150 + i * 560 + z * (260 - 150), y: 170 - z * 20, r: [-3, 0, 3][i] * (1 - z), s: pop(t, Math.min(a, PO + .2 + i * .25), .3) * (1 + .25 * z) * (t > a ? 1 : .92) }); e.style.zIndex = foc ? 3 : 1;
+        e.style.filter = t < a ? 'grayscale(.7) brightness(.6)' : '' }); ev(Math.min(a, PO + .2 + i * .25), 'flip'); if (i) ev(a, 'pop') });
+  item(`<img class="L page" src="assets/paper_p01.jpg" style="width:520px;border-radius:10px;border:4px solid #fff">`, (e, t) => S_(e, { o: win(t, YA + .2, FI - .1), x: 1250, y: 150, r: 2, s: pop(t, YA + .2) })); ev(YA + .2, 'swish');
+  item(`<div class="L stamp" style="background:var(--gn);color:#05300f">YAHI PAPER ✓</div>`, (e, t) => S_(e, { o: win(t, YA + .5, FI - .1), x: 1060, y: 820, r: -4, s: pop(t, YA + .5) })); ev(YA + .5, 'stamp');
+  item(`<div class="L stamp" style="font-size:52px">✓ ANSWERS MATCHED WITH CBSE MARKING SCHEME</div>`, (e, t) => S_(e, { o: win(t, OF, RV - .1), x: 960 - e._w / 2, y: 860, r: -2, s: pop(t, OF) })); ev(OF, 'stamp');
+  // revision sheet
+  item(`<img class="L page" src="assets/pack/p-121.png" style="width:620px;border-radius:10px;border:4px solid var(--y)">`, (e, t) => S_(e, { o: win(t, RV - .2, NI - .1), x: 1150, y: 110 - 250 * lin(t, RV, NI), r: -2, s: pop(t, RV - .2) })); ev(RV - .2, 'flip');
+  item(`<div class="L big" style="font-size:90px;line-height:1.1">⭐ LAST-10-MINUTE<br><span style="color:var(--y)">REVISION SHEET</span></div>`, (e, t) => S_(e, { o: win(t, RV - .1, NI - .1), x: 140, y: 380 })); ev(RV, 'swish');
+  // price
+  item(`<img class="L page" src="assets/pack/p-001.png" style="width:440px;border-radius:10px;border:4px solid var(--y)">`, (e, t) => S_(e, { o: win(t, NI - .3, CH - .1), x: 170, y: 160, r: -3 })); ev(NI - .3, 'slide');
+  item(`<div class="L stamp" style="font-size:150px">₹99</div>`, (e, t) => S_(e, { o: win(t, NI, PH - .1), x: 760, y: 260, r: -4, s: pop(t, NI, .35) })); ev(NI, 'hit');
+  item(`<div class="L sub" style="font-size:50px;color:#fff">Class 12 <span style="color:var(--y)">Maths Crash Course</span></div>`, (e, t) => S_(e, { o: win(t, NI, PH - .1), x: 770, y: 180 }));
+  item(`<div class="L card" style="width:1000px;font-size:46px">📦 Physics + Chemistry + Maths<br>Koi bhi <b>2 = ₹148</b> &nbsp;·&nbsp; Teeno <b>= ₹197</b></div>`, (e, t) => S_(e, { o: win(t, PH, CH - .1), x: 760, y: 250, s: pop(t, PH) })); ev(PH, 'pop'); ev(FT, 'chip'); ev(TE, 'chip');
+  item(`<div class="L link">🔗 momentixstudy.com/class12/maths</div>`, (e, t) => S_(e, { o: win(t, LK, CH - .1), x: 760, y: 560, s: pop(t, LK, .35) })); ev(LK, 'boxpop');
+  item(`<div class="L sub" style="font-size:44px">Link description + pinned comment mein ↓</div>`, (e, t) => S_(e, { o: win(t, LK + .4, CH - .1), x: 770, y: 720 }));
+  item(`<div class="L big" style="font-size:110px">SECTION <span style="color:var(--y)">B</span> →</div>`, (e, t) => S_(e, { o: fade(t, CH), x: 960 - e._w / 2, y: 440, s: pop(t, CH) })); ev(CH, 'whoosh');
+}
+// ============ RECAP (topper's 3 points) ============
+if (Q === 'recap') {
+  const P1 = cue('pehli'), P2 = cue('doosri'), P3 = cue('teesri');
+  item(`<div class="L big" style="font-size:96px">TOPPER WALI <span style="color:var(--y)">3 BAATEIN</span></div>`, (e, t) => S_(e, { o: fade(t, .1), x: 960 - e._w / 2, y: 110, s: pop(t, .1, .35) })); ev(.1, 'hit');
+  const R = [['1', 'Principal range dhyaan se', 'cos⁻¹(−½) = <b>2π/3</b>, not −π/3', 'Q25(b)', P1], ['2', 'Matrix check: A ya Aᵀ?', 'System ka matrix <b>Aᵀ</b> tha → X = (A⁻¹)ᵀB', 'Q33(a)', P2], ['3', 'Intersect bolne se pehle', '<b>Teeno</b> equations check karo', 'Q35', P3]];
+  R.forEach(([n, h, s, q, a], i) => { item(`<div class="L" style="width:1500px"><div style="border-radius:24px;background:rgba(14,26,56,.95);border:3px solid rgba(255,210,63,.6);padding:24px 34px;display:flex;align-items:center;gap:30px"><span style="font:400 110px/1 A;color:var(--y)">${n}</span><div><div style="font:800 52px P;color:#fff">${h} <span style="font:700 30px P;color:#9fb0d6">· ${q}</span></div><div style="font:700 42px K;color:#e6efff;margin-top:6px">${s}</div></div></div></div>`,
+    (e, t) => S_(e, { o: fade(t, a), x: 210 + (1 - eo(lin(t, a, a + .4))) * 600, y: 260 + i * 235, s: pop(t, a, .3) })); ev(a, 'stamp') });
+}
+// ============ OUTRO ============
+if (Q === 'outro') {
+  const A = cue('aise');
+  item(`<img class="L page" src="assets/pack/p-092.png" style="width:560px;border-radius:10px;border:4px solid var(--y)">`, (e, t) => S_(e, { o: fade(t, A), x: 180 + (1 - eo(lin(t, A, A + .5))) * -600, y: 130, r: -3 })); ev(A, 'slide');
+  item(`<div class="L sub" style="font-size:52px;color:#fff">Class 12 <span style="color:var(--y)">Maths Crash Course</span></div>`, (e, t) => S_(e, { o: fade(t, cue('twelve')), x: 860, y: 230 }));
+  item(`<div class="L stamp" style="font-size:120px">₹99</div>`, (e, t) => S_(e, { o: fade(t, cue('sirf')), x: 860, y: 330, r: -4, s: pop(t, cue('sirf'), .35) })); ev(cue('sirf'), 'hit');
+  item(`<div class="L link" style="font-size:40px">🔗 momentixstudy.com/class12/maths</div>`, (e, t) => S_(e, { o: fade(t, cue('link')), x: 860, y: 540, s: pop(t, cue('link')) })); ev(cue('link'), 'boxpop');
+  item(`<div class="L card" style="width:880px">💬 Kaunsa sawaal sabse <b>mushkil</b> laga? Comment karo!</div>`, (e, t) => S_(e, { o: fade(t, cue('kaunsa')), x: 860, y: 720, s: pop(t, cue('kaunsa')) })); ev(cue('kaunsa'), 'pop');
+}
+await document.fonts.ready;
+for (const it of items) { const e = it.e; const d = e.style.display; e.style.display = ''; e._w = e.offsetWidth; e.style.display = d }
+const vids = [...document.querySelectorAll('video')]; await Promise.all(vids.map(v => new Promise(r => { if (v.readyState >= 1) { v._ok = 1; r() } else { v.onloadedmetadata = () => { v._ok = 1; r() }; v.onerror = () => r() } })));
+const imgs = [...document.querySelectorAll('img'), ...(window._FR || [])]; await Promise.all(imgs.map(i => i.complete ? 0 : new Promise(r => { i.onload = r; i.onerror = r })));
+if (wipeOn) ev(OUT, 'wipe');
+window.renderAt = async t => { for (const it of items) it.upd(it.e, t);
+  document.getElementById('wipe').style.transform = `translateX(${100 - 100 * eo(lin(t, OUT, OUT + .4))}%)`;
+  for (const v of vids) if (v._ok && v.style.display !== 'none') await new Promise(r => { if (v.seeking) v.onseeked = () => r(); else r(); setTimeout(r, 300) }) };
+window.MISS = MISS; await renderAt(0); window.READY = true;
+})();
+</script></body></html>
