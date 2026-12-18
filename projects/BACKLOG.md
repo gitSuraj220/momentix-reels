@@ -19,3 +19,9 @@
 - MAKE too (IG): https://www.instagram.com/reel/DfpIgvHydC7/
 - Idea/ref (Notion): "CBSE 2027 – Your AI Study Planner" https://app.notion.com/p/CBSE-2027-Your-AI-Study-Planner-4167d3dc68928053963bda7191fe3895
 - Suraj photo (IG post, gaming setup) received 28 Nov — purpose not stated yet.
+
+## Next long video candidates (18 Dec 2026, after C10 Maths 2026 paper)
+- A. Class 10 Maths SAMPLE PAPER 2026-27 (official CBSE SQP) full solution, marks from CBSE's own marking scheme. Search: "Class 10 Maths Sample Paper 2026–27 Solution" 286K (Mandeep Sir, 2 mo), pre-boards live. Reuses scene engine.
+- B. Class 10 Science 2026 board paper solved (sells Science ₹99 pack).
+- C. Class 12 Maths 2026 board paper solved (sells PCM bundle ₹148/₹197).
+- D. Class 10 Maths 10-year PYQ analysis: which questions repeat (own data, like Chem 70/70).
