@@ -1,0 +1,100 @@
+CODEX PROMPT — Class 12 Maths 2026 paper video (YouTube + Facebook)
+Copy everything below the line into Codex.
+----------------------------------------------------------------------------
+
+Task: schedule one long video on YouTube and on the Facebook Page "Momentix Tech & Money". Do NOT publish now; schedule only. Never type passwords; if a login is needed, stop and ask me.
+
+FILE
+~/Downloads/CBSE_2026_C12_Maths/C12_Maths_2026_Paper.mp4  (23:20, 1920x1080, 16:9 — a normal long video, NOT a Short/Reel)
+If I already uploaded it as a draft on YouTube Studio, use that draft instead of uploading again.
+Thumbnail: if ~/Downloads/CBSE_2026_C12_Maths/thumbnail.jpg exists, set it on both platforms; otherwise skip and tell me.
+
+======================== 1) YOUTUBE (YouTube Studio) ========================
+SCHEDULE: Sunday 20 December 2026, 5:00 PM IST (Asia/Kolkata). Visibility: Schedule (not Public now).
+
+TITLE (exactly):
+Class 12 Maths Question Paper 2026 Solved: Full CBSE Paper 65/1/1 with Step Marks for 80/80
+
+DESCRIPTION (exactly, keep line breaks):
+Class 12 Maths Question Paper 2026 Solved — CBSE ka official Class 12 Mathematics board paper (Set 1, Q.P. Code 65/1/1, 9 March 2026) poora solve kiya hai, step by step. Har step ke marks CBSE marking scheme ke hisaab se, aur har sawaal ka trap — kahan students marks gawa dete hain. Board Exam 2027 aur Pre-Boards ke liye best PYQ practice.
+
+📘 Class 12 Maths Crash Course — sirf ₹99
+13 chapters · formula sheet + board tricks · solved board questions (step marks) · 171 CBSE PYQs (2022–2026) · 3 full solved papers (Board 2026, Board 2025, SQP 2026-27) · last-10-minute revision sheet
+👉 https://momentixstudy.com/class12/maths
+📦 Physics + Chemistry + Maths: koi 2 = ₹148 · teeno = ₹197 → https://momentixstudy.com/class12
+
+⏱️ Chapters
+0:00 Class 12 Maths 2026 Paper (65/1/1)
+0:19 Paper Pattern: 38 Questions, 80 Marks
+0:46 Section A: Q1–Q20 MCQ + Assertion-Reason
+3:23 Q9 Odd Function Trick
+5:55 Q17 LPP Graph
+7:19 Class 12 Maths Crash Course
+8:24 Section B: Q21 Continuity
+9:33 Q22 Rate of Change (Inverted Cone)
+11:49 Section C: Q26 x tan⁻¹x (By Parts)
+13:47 Q29 Differential Equations
+14:55 Q30 LPP (Minimise)
+15:30 Q31 Probability
+16:28 Section D: Q32 Equivalence Relation
+17:36 Q33 Matrix Inverse (Aᵀ Trap)
+18:51 Q34 Second Derivative Proof
+19:43 Q35 Lines in 3D
+20:28 Section E: Q36 Case Study (Revenue Maximum)
+21:14 Q37 Case Study (Jackpot Probability)
+22:04 Q38 Case Study (Roundabout Area)
+22:47 Topper ki 3 Baatein
+
+Is video mein:
+✅ Har sawaal pehle asli paper se, phir step-by-step solution
+✅ Step marks CBSE 2026 marking scheme ke hisaab se (+½, +1, +1½…)
+✅ OR wale sawaal: dono options solved
+✅ 4 tricky sawaalon pe "pause karo, khud try karo"
+✅ 3 case studies
+
+Paper: CBSE Class 12 Mathematics (041), Series 1PQRS, Set 65/1/1, 9 March 2026, 80 marks, 38 questions.
+
+Comment karo: kaunsa sawaal sabse mushkil laga? 👇
+
+#Class12Maths #CBSE #BoardExam2027
+
+TAGS (paste as comma-separated):
+class 12 maths question paper 2026 solved, class 12 maths question paper 2026, class 12 maths paper 2026 solution, cbse class 12 maths paper 2026, class 12 maths 65/1/1, 65/1/1 maths 2026, class 12 maths board paper 2026, class 12 maths answer key 2026, class 12 maths marking scheme 2026, class 12 maths pyq, class 12 maths previous year question paper, class 12 maths board exam 2027, class 12 maths pre board, how to score 80/80 in class 12 maths, class 12 maths case study questions, momentix
+
+OTHER SETTINGS:
+- Audience: "No, it's not made for kids".
+- Category: Education. Video language: Hindi. Title & description language: English.
+- Automatic chapters: ON (chapters are in the description).
+- Altered or synthetic content: YES (intro and case-study pictures are AI-generated; no people). Paid promotion: NO.
+- Playlist: add to "Class 12 Maths" (create it if missing, public).
+- Comments: ON, sort by Top. Allow embedding: ON.
+- End screen (last 15 s, from 23:05): 1 "Best for viewer" video + Subscribe element.
+- Card at 7:19: link to the playlist "Class 12 Maths" (or to video https://youtu.be/4UWqdwiQ8iw if the playlist is empty), teaser "Class 10 wala paper bhi solved".
+- Test & Compare (if available on this channel): title A = the title above; title B = "Class 12 Maths 2026 Board Paper Solution (65/1/1) | CBSE Marking Scheme Step Marks | Board 2027 PYQ".
+
+PINNED COMMENT (post it from the channel right after scheduling; pin it):
+📘 Poora 2026 paper + 171 PYQs, step marks ke saath — Class 12 Maths Crash Course (₹99): https://momentixstudy.com/class12/maths
+👇 Kaunsa sawaal sabse mushkil laga? Question number comment karo.
+(If Studio doesn't allow comments before the premiere time, schedule a reminder and post+pin it at 5:05 PM IST on 20 Dec.)
+
+======================== 2) FACEBOOK PAGE (Meta Business Suite) ========================
+Page: Momentix Tech & Money. Post as a VIDEO (not Reel), same file.
+SCHEDULE: Sunday 20 December 2026, 6:00 PM IST.
+
+TITLE:
+Class 12 Maths Question Paper 2026 Solved | Full CBSE Paper 65/1/1, Step Marks for 80/80
+
+DESCRIPTION:
+CBSE Class 12 Maths 2026 ka official board paper (Set 65/1/1) poora solve kiya — har step ke marks CBSE marking scheme ke saath 📝
+OR wale sawaal dono options ke saath, 3 case studies, aur har sawaal ka trap.
+Board 2027 aur Pre-Boards ke liye best PYQ practice. Video save karo aur 12th wale friends ko bhejo 🙌
+
+📘 Class 12 Maths Crash Course (₹99): https://momentixstudy.com/class12/maths
+📦 Physics + Chemistry + Maths: koi 2 = ₹148 · teeno = ₹197 → https://momentixstudy.com/class12
+
+#Class12Maths #CBSE #BoardExam2027 #Class12 #Maths
+
+Settings: Tags/topics: Education. Allow comments ON. Do not cross-post to Instagram (IG gets a separate short cut later).
+
+======================== 3) REPORT BACK TO ME ========================
+Reply with: YouTube video ID + scheduled time, Studio check status (copyright/ad-suitability), Facebook post ID + scheduled time, whether the thumbnail and pinned comment were set, and anything you could not do.
