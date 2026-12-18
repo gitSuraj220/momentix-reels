@@ -89,9 +89,23 @@
 
 ---
 
-## MID PITCH — after Section A
-**VO:** Section A ho gaya, bees mein se bees. Ek minute. Yeh jo poora 2026 ka paper hum solve kar rahe hain, yeh Class 12 Maths Crash Course mein page 92 se 101 tak fully solved hai, CBSE marking scheme se match karke. Saath mein har chapter ki formula sheet, tricks, aur 2022 se 2026 tak ke board PYQs, step marks ke saath. Physics aur Chemistry bhi lena hai, toh koi bhi do course 148 rupaye mein, teeno 197 mein. Link description mein hai, ya momentix study dot com pe jao. Chalo, Section B.
-**Screen:** Crash Course cover → contents → page 92 header "CBSE Board Paper 2026 · Q.P. Code 65/1/1" side by side with real paper → bundle card ₹148 / ₹197 → link bar.
+## CRASH COURSE INTRO — after Section A (≈ 40 s)
+All facts below are from the course PDF itself (cover, contents, chapter pages).
+
+| VO | Screen |
+|---|---|
+| Section A ho gaya, bees mein se bees. Ab ek cheez jo aapki 2027 ki tayyari aadhi kar degi. | Score counter 20/80 → light sweep → Crash Course cover flies in (3D tilt) |
+| Ye hai Momentix ka Class 12 Maths Crash Course. Poora syllabus, terah ke terah chapter, ek hi PDF mein. | Cover → contents page, 13 chapter tiles pop in one by one (Relations … Probability) |
+| Har chapter ek hi flow mein chalta hai: pehle formula sheet, phir board tricks, phir solved board questions step marks ke saath, phir MCQ, Assertion-Reason aur case study, aur aakhir mein practice sheet answer key ke saath. | Ch 7 Integrals pages flip: Formula Sheet → Board Tricks → Solved Qs (mark chips glow) → Practice + Key; chip row lights up step by step |
+| 2022 se 2026 tak ke asli CBSE board sawaal, saal ke tag ke saath, chapter-wise. Ek sau ikhattar sawaal. | "PYQ Corner" strip with year tags 2022 · 2023 · 2024 · 2025 · 2026; big counter 0 → 171 |
+| Teen poore solved papers: Board 2026, yahi paper jo hum abhi kar rahe hain, Board 2025, aur Sample Paper 2026-27. Har answer CBSE ki official marking scheme se match kiya hua. | Three paper cards fan out; card 1 zooms to p.92 "CBSE Board Paper 2026 · 65/1/1" beside the real question paper; ✓ "marking scheme matched" stamp |
+| Aur exam ke din ke liye last ten minute revision sheet. | Revision sheet slides up, ★ badge |
+| Physics aur Chemistry ke crash course bhi hain: koi do 148 rupaye mein, teeno 197 mein. Link description aur pinned comment mein hai. Chalo, Section B. | Three covers side by side → price card ₹148 / ₹197 → link bar "momentixstudy.com/class12" → whoosh into Section B card |
+
+## SHORT REMINDERS (no long pitch again)
+- **Corner card during solutions** (like Class 10): "📘 Maths Crash Course · p.N" only while that solution plays.
+- **After Q22 and Q33(A) traps (one line each):** "Aise traps har chapter ke Board Tricks page mein hain."
+- **Outro:** a 10-second recap of the pitch (see Outro).
 
 ---
 
