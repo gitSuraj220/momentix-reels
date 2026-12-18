@@ -1,0 +1,119 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+@font-face{font-family:K;src:url(fonts/kalam-lat-700.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#070d1f;font-family:P}
+*{box-sizing:border-box}
+:root{--y:#ffd23f;--gn:#3ee07a;--rd:#ff5a52;--bl:#6cb6ff;--ink:#f4f1e8}
+#cam{position:absolute;inset:0;transform-origin:540px 960px}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 45%,#17284e 0,#0b1530 60%,#070d1f 100%)}
+#grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:60px 60px}
+.L{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.big{font:400 118px/1 A;color:#fff;white-space:nowrap;text-shadow:0 10px 40px rgba(0,0,0,.7)}
+.stamp{font:400 60px/1 A;color:#1b2333;background:var(--y);border-radius:18px;padding:16px 30px 10px;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.chalk{font:700 64px/1.1 K;color:var(--ink);white-space:nowrap}
+.chip{width:170px;height:104px;border-radius:20px;background:rgba(255,255,255,.07);border:4px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font:700 56px K;color:var(--ink)}
+.chip.hi{border-color:var(--y);background:rgba(255,210,63,.22);color:var(--y)}
+.ans{font:700 96px/1 K;color:var(--y);border:7px solid var(--y);border-radius:28px;padding:22px 44px 12px;white-space:nowrap;background:rgba(255,210,63,.1)}
+.odo{font:400 54px/1 A;color:#fff;background:rgba(5,10,24,.85);border:4px solid var(--bl);border-radius:18px;padding:14px 26px 8px;white-space:nowrap}
+.odo b{color:var(--y);font-weight:400}
+.cta{font:800 54px P;color:#1b2333;background:var(--y);border-radius:24px;padding:26px 40px;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.sub{font:700 40px P;color:#cfd8ee;white-space:nowrap}
+.hl{position:absolute;background:rgba(255,210,63,.45);mix-blend-mode:multiply;transform-origin:0 50%}
+#wipe{position:absolute;inset:0;background:#070d1f;transform:translateY(100%);z-index:9}
+</style></head><body>
+<div id="cam"><div id="bg"></div><div id="grid"></div><div id="stage"></div></div><div id="wipe"></div>
+<script>
+(async () => {
+await Promise.all(['700 64px K', '700 40px P', '800 40px P', '400 60px A'].map(f => document.fonts.load(f, 'Aa0')));
+const Q = new URLSearchParams(location.search).get('q') || 'ig';
+const W = await (await fetch(`scenes/${Q}.json`)).json(); const MISS = [];
+const END = W.end, OUT = END - .35, WD = W.words;
+const cue = c => { const m = /^([^:+\-]+)(?::(\d+))?([+-][\d.]+)?$/.exec(c); const w = m[1].toLowerCase(), n = +(m[2] || 1), off = +(m[3] || 0); let k = 0; for (const x of WD) if (x.w === w && ++k === n) return x.s + off; MISS.push(c); return 0 };
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = q => 1 - Math.pow(1 - q, 3), eio = q => q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2, mix = (a, b, q) => a + (b - a) * q;
+const back = q => { const c = 2.2; return 1 + (c + 1) * Math.pow(q - 1, 3) + c * Math.pow(q - 1, 2) }, pop = (t, a, d = .3) => back(lin(t, a, a + d));
+const win = (t, a, b, f = .2) => Math.min(lin(t, a, a + f), 1 - lin(t, b, b + f));
+const stage = document.getElementById('stage'), items = [], EV = []; window.EV = EV; const ev = (t, k) => EV.push([+t.toFixed(3), k]);
+function item(html, upd) { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; stage.appendChild(e); items.push({ e, upd }); return e }
+function S_(e, o) { e.style.opacity = o.o; e.style.display = o.o <= .001 ? 'none' : ''; if (o.o <= .001) return; e.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.r || 0}deg) scale(${o.s === undefined ? 1 : o.s})` }
+const C = { kya: cue('kya'), ek: cue('ek'), har: cue('har'), toh: cue('toh'), p1: cue('pehla:2'), five3: cue('five:2'), ten: cue('ten:2'), dos: cue('doosra'), six: cue('sixteen'),
+  hb: cue('har:3'), jab: cue('jab'), ap: cue('ap'), d: cue('d'), aak: cue('aakhri'), sixty: cue('sixty'), sum: cue('sum'), toh2: cue('toh:3'), fv: cue('five:4'), teen: cue('teen'), answer: cue('answer'), poora: cue('poora') };
+// ---------- HOOK: Higgsfield potato ----------
+const FR = Array.from({ length: 150 }, (_, i) => { const im = new Image(); im.src = `assets/potato/f${String(i + 1).padStart(3, '0')}.jpg`; return im });
+const HE = C.kya - .55;
+item(`<canvas class="L" width="1080" height="1920" style="transform-origin:0 0"></canvas>`, (e, t) => { const k = Math.min(FR.length - 1, Math.floor(t * 30)); if (FR[k].naturalWidth) e.getContext('2d').drawImage(FR[k], 0, 0, 1080, 1920); e.style.opacity = 1 - lin(t, HE, HE + .4); e.style.display = t > HE + .45 ? 'none' : '' });
+item(`<div class="L stamp">CBSE BOARD 2026</div>`, (e, t) => S_(e, { o: win(t, .15, HE), x: 540 - e._w / 2, y: 230, r: -3, s: pop(t, .15) }));
+item(`<div class="L big" style="font-size:104px">POTATO WALA<br>QUESTION 🥔</div>`, (e, t) => S_(e, { o: win(t, .05, HE), x: 540 - e._w / 2, y: 1340, s: mix(1.12, 1, eo(lin(t, .05, .5))) }));
+item(`<div class="L big" style="font-size:84px;color:var(--y)">Solve kar paoge? 🤔</div>`, (e, t) => S_(e, { o: win(t, C.kya, C.ek + 1.5), x: 540 - e._w / 2, y: 1240, s: pop(t, C.kya) }));
+ev(.05, 'boxpop'); ev(.15, 'pop'); ev(C.kya, 'pop');
+// ---------- real paper Q36 ----------
+const PA = HE, PB = C.ek + 1.5;
+item(`<div class="L" style="width:1000px"><div style="position:relative;border-radius:18px;overflow:hidden;border:5px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.7);background:#fff"><img src="assets/q36full.png" style="display:block;width:1000px"><div class="hl" style="left:20px;top:20px;width:960px;height:130px"></div></div></div>`,
+  (e, t) => { S_(e, { o: win(t, PA, PB, .25), x: 40, y: 640, r: -1.5, s: mix(.92, 1, eo(lin(t, PA, PA + .4))) }); e.querySelector('.hl').style.transform = `scaleX(${eo(lin(t, PA + .3, PA + .8))})` });
+item(`<div class="L stamp" style="font-size:46px">CBSE 2026 · Q36 · Case Study</div>`, (e, t) => S_(e, { o: win(t, PA + .2, PB), x: 540 - e._w / 2, y: 440, r: -2, s: pop(t, PA + .2) }));
+ev(PA, 'flip'); ev(PA + .3, 'draw');
+// ---------- diagram ----------
+const BX = 70, PX = m => BX + 50 + m * 27.5, DY = 760; const POS = Array.from({ length: 10 }, (_, i) => 5 + 3 * i);
+const DA = C.ek + 1.4, DOUT = C.sum - .2;
+item(`<svg class="L" width="1080" height="420" style="overflow:visible">
+  <line x1="40" y1="300" x2="1040" y2="300" stroke="#9fb0d6" stroke-width="5"/>
+  <g><path d="M${BX - 10} 170 L${BX + 110} 170 L${BX + 95} 300 L${BX + 5} 300 Z" fill="#6cb6ff" stroke="#cfe6ff" stroke-width="4"/><ellipse cx="${BX + 50}" cy="170" rx="60" ry="14" fill="#3a6fb0" stroke="#cfe6ff" stroke-width="4"/></g>
+  ${POS.map((m, i) => `<g class="pt" data-i="${i}"><ellipse cx="${PX(m)}" cy="280" rx="27" ry="20" fill="#c98b3d" stroke="#ffd9a0" stroke-width="3"/><circle cx="${PX(m) - 6}" cy="276" r="2.5" fill="#7a4c17"/><circle cx="${PX(m) + 7}" cy="283" r="2" fill="#7a4c17"/></g>`).join('')}
+  <g class="lab5"><line x1="${PX(0)}" y1="340" x2="${PX(5)}" y2="340" stroke="#ffd23f" stroke-width="4"/><text x="${(PX(0) + PX(5)) / 2}" y="390" fill="#ffd23f" font-family="K" font-size="40" text-anchor="middle">5 m</text></g>
+  <g class="lab3"><line x1="${PX(5)}" y1="340" x2="${PX(8)}" y2="340" stroke="#3ee07a" stroke-width="4"/><text x="${(PX(5) + PX(8)) / 2}" y="390" fill="#3ee07a" font-family="K" font-size="30" text-anchor="middle">3 m</text><line x1="${PX(8)}" y1="340" x2="${PX(11)}" y2="340" stroke="#3ee07a" stroke-width="4"/><text x="${(PX(8) + PX(11)) / 2}" y="390" fill="#3ee07a" font-family="K" font-size="30" text-anchor="middle">3 m</text></g>
+  <text class="lab10" x="${PX(32)}" y="240" fill="#fff" font-family="A" font-size="40" text-anchor="middle">10</text>
+  <circle class="run" cx="${PX(0)}" cy="250" r="28" fill="#ff5a52" stroke="#fff" stroke-width="5"/>
+</svg>`, (e, t) => {
+  S_(e, { o: win(t, DA, DOUT, .3), x: 0, y: DY, s: 1 });
+  e.querySelectorAll('.pt').forEach((g, i) => { const a = DA + .3 + i * .12; g.style.opacity = lin(t, a, a + .15); g.style.transformOrigin = `${PX(POS[i])}px 280px`; g.style.transform = `scale(${pop(t, a, .25)})`; g.style.display = t > C.p1 + 1.4 && i === 0 && t < C.ten + .2 ? 'none' : (t > C.dos + 1.2 && i === 1 && t < C.six + .2 ? 'none' : '') });
+  e.querySelector('.lab5').style.opacity = lin(t, cue('five') , cue('five') + .2);
+  e.querySelector('.lab3').style.opacity = lin(t, cue('three'), cue('three') + .2);
+  e.querySelector('.lab10').style.opacity = lin(t, cue('total'), cue('total') + .2);
+  // runner: trip 1 (p1 -> ten), trip 2 (dos -> six)
+  const trip = (a, b, m) => { const q = lin(t, a, b); return q <= 0 || q >= 1 ? null : (q < .5 ? eio(q * 2) * m : (1 - eio((q - .5) * 2)) * m) };
+  let m = trip(C.p1 + .1, C.ten + .1, 5); if (m === null) m = trip(C.dos + .1, C.six + .1, 8); if (m === null) m = 0;
+  const r = e.querySelector('.run'); r.setAttribute('cx', PX(m)); r.setAttribute('cy', 250 - 10 * Math.abs(Math.sin(t * 14)) * (m > 0 ? 1 : 0)); r.style.opacity = lin(t, C.toh - .2, C.toh);
+});
+ev(DA, 'whoosh'); for (let i = 0; i < 10; i++) ev(DA + .3 + i * .12, 'chip'); ev(cue('five'), 'draw'); ev(cue('three'), 'draw');
+for (const [a, b] of [[C.p1 + .1, C.ten + .1], [C.dos + .1, C.six + .1]]) for (let s = a; s < b; s += .22) ev(s, 'step');
+item(`<div class="L big" style="font-size:96px">🪣 1 BUCKET + 10 🥔</div>`, (e, t) => S_(e, { o: win(t, DA, C.har + 1.2), x: 540 - e._w / 2, y: 430, s: pop(t, DA) })); ev(DA, 'pop');
+item(`<div class="L big" style="font-size:80px;color:var(--y)">Har potato → bucket mein</div>`, (e, t) => S_(e, { o: win(t, C.har + 1.2, C.toh - .05), x: 540 - e._w / 2, y: 450, s: pop(t, C.har + 1.2) })); ev(C.har + 1.2, 'pop');
+// question mark + odometer
+item(`<div class="L big" style="font-size:150px;color:var(--y)">? m</div>`, (e, t) => S_(e, { o: win(t, C.toh, C.p1), x: 540 - e._w / 2, y: 470, s: pop(t, C.toh, .35) })); ev(C.toh, 'boxpop');
+const odo = t => { let v = 0; const leg = (a, b, base, add) => { const q = lin(t, a, b); return base + add * eio(q) }; if (t >= C.p1 + .1) v = leg(C.p1 + .1, C.ten + .1, 0, 10); if (t >= C.dos + .1) v = leg(C.dos + .1, C.six + .1, 0, 16); return Math.round(v) };
+item(`<div class="L odo">🏃 DISTANCE: <b>0 m</b></div>`, (e, t) => { e.querySelector('b').textContent = odo(t) + ' m'; S_(e, { o: win(t, C.p1, C.hb), x: 540 - e._w / 2, y: 470, s: pop(t, C.p1) }) });
+for (let s = C.p1 + .1; s < C.ten + .1; s += .3) ev(s, 'tick'); for (let s = C.dos + .1; s < C.six + .1; s += .3) ev(s, 'tick');
+item(`<div class="L big" style="font-size:120px;color:var(--gn)">10 m</div>`, (e, t) => S_(e, { o: win(t, C.ten, C.dos), x: 540 - e._w / 2, y: 1250, s: pop(t, C.ten) })); ev(C.ten, 'ding');
+item(`<div class="L big" style="font-size:120px;color:var(--gn)">16 m</div>`, (e, t) => S_(e, { o: win(t, C.six, C.hb), x: 540 - e._w / 2, y: 1250, s: pop(t, C.six) })); ev(C.six, 'ding');
+// ---------- AP chips ----------
+const VALS = POS.map(m => 2 * m), CA = C.hb, COUT = C.sum - .2;
+VALS.forEach((v, i) => { const a = CA + i * .14, cx = 60 + (i % 5) * 196, cy = 1300 + Math.floor(i / 5) * 140;
+  item(`<div class="L chip">${v}</div>`, (e, t) => { const hi = (i === 9 && t > C.aak) || (i === 0 && t > C.toh2 + .3); e.classList.toggle('hi', hi); S_(e, { o: win(t, a, COUT), x: cx, y: cy, s: pop(t, a, .25) * (hi && i === 9 ? 1 + .12 * Math.sin(Math.min(1, (t - C.aak) / .35) * Math.PI) : 1) }) }); ev(a, 'chip') });
+item(`<div class="L" style="width:1080px"><svg width="1080" height="60">${[0, 1, 2, 3].map(i => `<text x="${60 + i * 196 + 183}" y="40" fill="#3ee07a" font-family="A" font-size="34" text-anchor="middle">+6</text>`).join('')}</svg></div>`, (e, t) => S_(e, { o: win(t, CA + .8, COUT), x: 0, y: 1236 }));
+item(`<div class="L stamp" style="font-size:72px">AP · d = 6</div>`, (e, t) => S_(e, { o: win(t, C.ap, COUT), x: 540 - e._w / 2, y: 1610, r: -3, s: pop(t, C.ap, .35) })); ev(C.ap, 'boxpop');
+item(`<div class="L sub" style="font-size:44px;color:#fff">Arithmetic Progression</div>`, (e, t) => S_(e, { o: win(t, C.ap + .6, COUT), x: 540 - e._w / 2, y: 1750 }));
+// ---------- formula ----------
+const FA = C.sum;
+item(`<div class="L chalk" style="font-size:80px;color:var(--bl)">S<sub>n</sub> = <span style="display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.75em;line-height:1"><span>n</span><i style="font-style:normal;border-top:4px solid currentColor">2</i></span> (a + ℓ)</div>`, (e, t) => S_(e, { o: win(t, FA, OUT), x: 540 - e._w / 2, y: 620 }));
+item(`<div class="L sub" style="font-size:38px">a = pehla, ℓ = aakhri</div>`, (e, t) => S_(e, { o: win(t, FA + .5, OUT), x: 540 - e._w / 2, y: 760 }));
+item(`<div class="L chalk">= ${'<span style="font-size:.75em">10/2</span>'} × (10 + 64)</div>`, (e, t) => { e.style.clipPath = `inset(-30px ${100 - 100 * eo(lin(t, C.toh2, C.toh2 + 1))}% -30px -30px)`; S_(e, { o: win(t, C.toh2, OUT, .05), x: 540 - e._w / 2, y: 880 }) });
+item(`<div class="L chalk">= 5 × 74</div>`, (e, t) => { e.style.clipPath = `inset(-30px ${100 - 100 * eo(lin(t, C.fv, C.fv + .6))}% -30px -30px)`; S_(e, { o: win(t, C.fv, OUT, .05), x: 540 - e._w / 2, y: 1000 }) });
+item(`<div class="L ans">= 370 m</div>`, (e, t) => S_(e, { o: win(t, C.teen, OUT), x: 540 - e._w / 2, y: 1130, s: pop(t, C.teen, .35) }));
+ev(FA, 'flip'); ev(C.toh2, 'write'); ev(C.fv, 'write'); ev(C.teen, 'hit');
+item(`<div class="L big" style="font-size:96px;color:var(--gn)">ANSWER: 370 m ✓</div>`, (e, t) => S_(e, { o: win(t, C.answer, C.poora - .1), x: 540 - e._w / 2, y: 1340, s: pop(t, C.answer, .3) })); ev(C.answer, 'ding');
+// ---------- CTA ----------
+item(`<img class="L" src="assets/p-01.png" style="width:300px;border-radius:12px;border:5px solid var(--y);box-shadow:0 20px 50px rgba(0,0,0,.6)">`, (e, t) => S_(e, { o: win(t, C.poora, OUT), x: 720 + (1 - eo(lin(t, C.poora, C.poora + .4))) * 400, y: 1330, r: 4 })); ev(C.poora, 'slide');
+item(`<div class="L sub" style="font-size:44px;color:#fff;white-space:normal;width:620px">Poora <b style="color:var(--y)">2026 Maths paper</b> solved, har step ke saath</div>`, (e, t) => S_(e, { o: win(t, C.poora + .2, OUT), x: 60, y: 1360 }));
+const CT = Q === 'ig' ? cue('comment') : cue('related');
+item(`<div class="L cta">${Q === 'ig' ? '💬 Comment "MATHS"' : '👇 Related video pe click karo'}</div>`, (e, t) => S_(e, { o: win(t, CT, OUT), x: 60, y: 1560, r: -2, s: pop(t, CT, .35) })); ev(CT, 'boxpop');
+// ---------- camera ----------
+const camAt = t => { let s = 1, x = 0, y = 0; s *= 1 + .06 * eio(lin(t, FA, FA + .6)) - .06 * eio(lin(t, C.teen + 1.2, C.teen + 1.8)); const sh = lin(t, C.teen, C.teen + .35); if (sh > 0 && sh < 1) { x = Math.sin(t * 90) * 14 * (1 - sh); y = Math.cos(t * 77) * 10 * (1 - sh) } return `translate(${x}px,${y}px) scale(${s})` };
+await document.fonts.ready;
+for (const it of items) { const e = it.e; const d = e.style.display; e.style.display = ''; e._w = e.getBoundingClientRect ? e.offsetWidth || e.getBoundingClientRect().width : 0; e.style.display = d }
+await Promise.all([...document.querySelectorAll('img'), ...FR].map(i => i.complete ? 0 : new Promise(r => { i.onload = r; i.onerror = r })));
+ev(OUT, 'wipe');
+window.renderAt = t => { for (const it of items) it.upd(it.e, t); document.getElementById('cam').style.transform = camAt(t); document.getElementById('wipe').style.transform = `translateY(${100 - 100 * eo(lin(t, OUT, OUT + .35))}%)` };
+window.MISS = MISS; renderAt(0); window.READY = true;
+})();
+</script></body></html>
