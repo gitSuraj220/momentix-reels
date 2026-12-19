@@ -1,0 +1,302 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#050b1c;font-family:P}
+*{box-sizing:border-box}
+:root{--y:#ffd23f;--gn:#3ee07a;--rd:#ff4d6d;--bl:#4da3ff;--cy:#3ff0ff;--ink:#eef4ff}
+#cam{position:absolute;inset:0;transform-origin:540px 960px}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 90% 60% at 50% 48%,#12264f 0,#0a1734 58%,#050b1c 100%)}
+#grid{position:absolute;inset:-60px;background-image:linear-gradient(rgba(63,240,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(63,240,255,.05) 2px,transparent 2px);background-size:90px 90px}
+.L{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.big{font:400 120px/1 A;color:#fff;white-space:nowrap;text-shadow:0 0 30px rgba(63,240,255,.35),0 12px 40px rgba(0,0,0,.8);letter-spacing:1px}
+.big.y{color:var(--y);text-shadow:0 0 30px rgba(255,210,63,.45),0 12px 40px rgba(0,0,0,.8)}
+.big.r{color:var(--rd);text-shadow:0 0 30px rgba(255,77,109,.5),0 12px 40px rgba(0,0,0,.8)}
+.big.g{color:var(--gn);text-shadow:0 0 30px rgba(62,224,122,.45),0 12px 40px rgba(0,0,0,.8)}
+.stamp{font:400 62px/1 A;color:#0b1430;background:var(--y);border-radius:18px;padding:18px 32px 12px;white-space:nowrap;box-shadow:0 0 40px rgba(255,210,63,.35),0 20px 50px rgba(0,0,0,.55)}
+.stamp.r{background:var(--rd);color:#fff;box-shadow:0 0 40px rgba(255,77,109,.45),0 20px 50px rgba(0,0,0,.55)}
+.num{font:400 300px/1 A;color:transparent;-webkit-text-stroke:6px var(--cy);text-shadow:0 0 40px rgba(63,240,255,.6);white-space:nowrap}
+.num.gold{-webkit-text-stroke:6px var(--y);text-shadow:0 0 60px rgba(255,210,63,.8)}
+.ttl{font:400 108px/1 A;color:#fff;white-space:nowrap;text-shadow:0 0 24px rgba(63,240,255,.4)}
+.lab{font:800 40px/1 P;color:#fff;background:rgba(5,11,28,.88);border:4px solid var(--cy);border-radius:16px;padding:14px 22px 12px;white-space:nowrap;box-shadow:0 0 22px rgba(63,240,255,.45)}
+.lab.b{border-color:var(--bl);box-shadow:0 0 22px rgba(77,163,255,.5)}
+.lab.r{border-color:var(--rd);box-shadow:0 0 22px rgba(255,77,109,.5)}
+.sub{font:700 40px P;color:#cfe0ff;white-space:nowrap}
+.cta{font:800 60px P;color:#0b1430;background:var(--y);border-radius:26px;padding:28px 44px;white-space:nowrap;box-shadow:0 0 50px rgba(255,210,63,.5),0 20px 50px rgba(0,0,0,.55)}
+.card{width:440px;border-radius:24px;background:rgba(8,18,44,.92);border:4px solid var(--cy);padding:18px 20px;box-shadow:0 0 28px rgba(63,240,255,.35)}
+.card h3{margin:0 0 6px;font:400 54px A;color:var(--y);letter-spacing:1px}
+.card p{margin:6px 0 0;font:700 30px P;color:#cfe0ff}
+.dot{width:118px;height:84px;border-radius:18px;border:4px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font:400 52px A;color:rgba(255,255,255,.45)}
+.dot.on{border-color:var(--cy);color:#fff;background:rgba(63,240,255,.18);box-shadow:0 0 24px rgba(63,240,255,.6)}
+.dot.done{border-color:rgba(62,224,122,.7);color:var(--gn)}
+.dot.lock{border-color:var(--y);color:var(--y);background:rgba(255,210,63,.12)}
+svg .d{fill:none;}
+.num,.ttl,.big,.stamp,.lab,.dot,.cta,.card,.zt{z-index:5}
+svg .d{stroke-linecap:round;stroke-linejoin:round}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:8;pointer-events:none}
+#wipe{position:absolute;inset:0;background:#050b1c;transform:translateY(100%);z-index:9}
+#sweep{position:absolute;left:-200px;top:0;width:180px;height:1920px;z-index:7;background:linear-gradient(90deg,transparent,rgba(63,240,255,.0) 20%,rgba(63,240,255,.85) 50%,rgba(63,240,255,0) 80%,transparent);filter:blur(6px);opacity:0}
+</style></head><body>
+<div id="cam"><div id="bg"></div><div id="grid"></div><div id="stage"></div></div><div id="sweep"></div><div id="flash"></div><div id="wipe"></div>
+<script>
+(async () => {
+await Promise.all(['700 40px P', '800 40px P', '400 60px A'].map(f => document.fonts.load(f, 'Aa0')));
+const Q = new URLSearchParams(location.search).get('q') || 'ig';
+const W = await (await fetch(`scenes/${Q}.json`)).json(); const MISS = [];
+const END = W.end, OUT = END - .35, WD = W.words;
+const cue = c => { const m = /^([^:+\-]+)(?::(\d+))?([+-][\d.]+)?$/.exec(c); const w = m[1].toLowerCase(), n = +(m[2] || 1), off = +(m[3] || 0); let k = 0; for (const x of WD) if (x.w === w && ++k === n) return x.s + off; MISS.push(c); return 0 };
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = q => 1 - Math.pow(1 - q, 3), eio = q => q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2, mix = (a, b, q) => a + (b - a) * q;
+const back = q => { const c = 2.2; return 1 + (c + 1) * Math.pow(q - 1, 3) + c * Math.pow(q - 1, 2) }, pop = (t, a, d = .3) => back(lin(t, a, a + d));
+const win = (t, a, b, f = .2) => Math.min(lin(t, a, a + f), 1 - lin(t, b, b + f));
+const slam = (t, a) => t < a ? 2.2 : mix(2.2, 1, eo(lin(t, a, a + .18)));
+const stage = document.getElementById('stage'), items = [], EV = []; window.EV = EV; const ev = (t, k) => EV.push([+t.toFixed(3), k]);
+function item(html, upd) { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; stage.appendChild(e); items.push({ e, upd }); return e }
+function S_(e, o) { e.style.opacity = o.o; e.style.display = o.o <= .001 ? 'none' : ''; if (o.o <= .001) return; e.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.r || 0}deg) scale(${o.s === undefined ? 1 : o.s})` }
+const draw = (el, q) => { el.style.strokeDasharray = '1 1'; el.style.strokeDashoffset = 1 - q };
+const PUNCH = [], SHAKE = [];
+// section starts
+const S5 = cue('number:1'), S4 = cue('number:2'), S3 = cue('number:3'), S2 = cue('number:4'), S1 = cue('aur:7') - .02, SC = Q === 'ig' ? cue('all') : cue('save');
+const SECT = [S5, S4, S3, S2, S1, SC];
+// generic label with leader line: (x,y) = pill top-left, (px,py) = target point
+function label(txt, cls, x, y, px, py, a, b) {
+  const e = item(`<div class="L zt" style="width:1080px;height:1920px;pointer-events:none"><svg width="1080" height="1920" style="position:absolute;left:0;top:0;overflow:visible"><line class="d ln" pathLength="1" stroke="${cls === 'r' ? '#ff4d6d' : cls === 'b' ? '#4da3ff' : '#3ff0ff'}" stroke-width="4"/><circle class="tg" r="11" fill="#fff"/></svg><div class="lab ${cls}" style="position:absolute;left:${x}px;top:${y}px">${txt}</div></div>`, (e, t) => {
+    S_(e, { o: win(t, a, b, .15), x: 0, y: 0 }); if (t < a) return;
+    const p = e.querySelector('.lab'), w = p._w || (p._w = p.offsetWidth), h = p._h || (p._h = p.offsetHeight);
+    const ax = Math.max(x, Math.min(x + w, px)), ay = py > y + h ? y + h : (py < y ? y : y + h / 2), axx = py >= y && py <= y + h ? (px > x + w ? x + w : x) : ax;
+    const ln = e.querySelector('.ln'); ln.setAttribute('x1', axx); ln.setAttribute('y1', ay); ln.setAttribute('x2', px); ln.setAttribute('y2', py); draw(ln, eo(lin(t, a, a + .25)));
+    const c = e.querySelector('.tg'); c.setAttribute('cx', px); c.setAttribute('cy', py); c.setAttribute('r', 11 * pop(t, a + .15, .25));
+    p.style.transform = `scale(${pop(t, a, .28)})`; p.style.transformOrigin = '50% 50%' });
+  return e }
+// ---------- countdown tracker (top) ----------
+const DOTS = [5, 4, 3, 2, 1];
+DOTS.forEach((n, i) => item(`<div class="L dot">${n === 1 ? '🔒' : n}</div>`, (e, t) => {
+  const st = SECT[i], nx = SECT[i + 1], on = t >= st && t < nx, done = t >= nx;
+  e.classList.toggle('on', on); e.classList.toggle('done', done && n !== 1); e.classList.toggle('lock', n === 1 && t < S1);
+  if (n === 1) e.textContent = t < S1 ? '🔒' : '1';
+  S_(e, { o: win(t, cue('five') + .1 + i * .08, SC - .1), x: 175 + i * 150, y: 96, s: pop(t, cue('five') + .1 + i * .08, .25) * (on ? 1.12 : 1) }) }));
+for (let i = 0; i < 5; i++) ev(cue('five') + .1 + i * .08, 'chip');
+// ---------- section header (#N + title) ----------
+function header(n, title, a, b, gold) {
+  item(`<div class="L num ${gold ? 'gold' : ''}">#${n}</div>`, (e, t) => {
+    const q = lin(t, a + .9, a + 1.3); // big then shrink to corner
+    S_(e, { o: win(t, a, b, .15), x: mix(540 - e._w / 2, 40, eio(q)), y: mix(560, 200, eio(q)), s: slam(t, a) * mix(1, .42, eio(q)) }); e.style.transformOrigin = '0 0' });
+  item(`<div class="L ttl">${title}</div>`, (e, t) => {
+    const q = lin(t, a + .9, a + 1.3);
+    S_(e, { o: win(t, a + .35, b, .15), x: mix(540 - e._w / 2, 200, eio(q)), y: mix(900, 232, eio(q)), s: pop(t, a + .35, .3) * mix(1, .8, eio(q)) }); e.style.transformOrigin = '0 0' });
+  ev(a - .25, 'whoosh'); ev(a, 'slam'); ev(a + .35, 'pop'); ev(a + .9, 'swish'); PUNCH.push(a);
+}
+// big keyword with punch + shake
+function word(txt, cls, a, b, y, opts = {}) {
+  item(`<div class="L ${opts.stamp ? 'stamp' : 'big'} ${cls}" style="${opts.fs ? `font-size:${opts.fs}px` : ''}">${txt}</div>`, (e, t) => S_(e, { o: win(t, a, b, .12), x: 540 - e._w / 2, y, r: opts.r || 0, s: slam(t, a) }));
+  ev(a, opts.snd || 'hitword'); PUNCH.push(a); if (opts.shake) SHAKE.push(a);
+}
+// ---------- HOOK: beating 3D heart ----------
+const BPM = 86.1, BEAT = 60 / BPM, PH = +(new URLSearchParams(location.search).get('ph') || 0);
+const beatPulse = t => { const ph = (((t - PH) % BEAT) + BEAT) % BEAT; return Math.exp(-ph * 14) + .55 * Math.exp(-Math.max(0, ph - .19) * 16) * (ph > .19 ? 1 : 0) };
+const heartImg = `<img src="assets/heart.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1920px;-webkit-mask-image:radial-gradient(ellipse 58% 44% at 50% 49%,#000 62%,transparent 100%)">`;
+const HE = S5 - .05;
+item(`<div class="L" style="width:1080px;height:1920px;perspective:1600px">${heartImg}</div>`, (e, t) => {
+  const im = e.firstChild, p = beatPulse(t);
+  im.style.transform = `rotateY(${Math.sin(t * 1.1) * 7}deg) rotateX(${Math.cos(t * .8) * 2}deg) scale(${(1.08 - .06 * eo(lin(t, 0, 1.2))) * (1 + .035 * p)})`;
+  im.style.filter = `brightness(${1 + .18 * p}) drop-shadow(0 0 ${30 + 50 * p}px rgba(63,240,255,${.25 + .4 * p}))`;
+  S_(e, { o: 1 - lin(t, HE - .2, HE), x: 0, y: 0 }) });
+for (let b = PH % BEAT; b < HE - .3; b += BEAT) { ev(b, 'lub'); ev(b + .19, 'dub') }
+word('5 DIAGRAMS', '', cue('five'), cue('board') - .05, 1380, { fs: 150 });
+word('= EASY MARKS', 'y', cue('diagrams') + .35, cue('board') - .05, 1550, { fs: 110, snd: 'pop' });
+word('BAAR BAAR AATE HAIN', '', cue('board'), cue('last') - .05, 1440, { fs: 104, snd: 'pop' });
+item(`<div class="L" style="width:420px;height:300px;border-radius:30px;border:6px solid var(--y);background:rgba(10,16,40,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(255,210,63,.5)"><div style="font:400 140px/1 A;color:var(--y)">#1</div><div style="font:400 64px A;color:#fff;margin-top:6px">🔒 ???</div></div>`,
+  (e, t) => { const sh = t > cue('sabse') ? Math.sin(t * 60) * 6 * (1 - lin(t, cue('sabse'), cue('sabse') + .4)) : 0; S_(e, { o: win(t, cue('last'), HE - .15), x: 330 + sh, y: 1300, r: -3, s: pop(t, cue('last'), .35) }) });
+ev(cue('last'), 'boxpop');
+word('SABSE IMPORTANT', 'y', cue('sabse'), HE - .15, 1660, { fs: 96, snd: 'hitword', shake: 1 });
+// ---------- #5 NEURON ----------
+header(5, 'NEURON', S5, S4 - .1);
+const NY = 640;
+item(`<svg class="L" width="1080" height="760" style="overflow:visible;filter:drop-shadow(0 0 10px rgba(63,240,255,.8))">
+ <g stroke="#3ff0ff" stroke-width="9">
+  <path class="d dn" pathLength="1" d="M205 300 L125 220 L75 170 M125 220 L80 255 M190 360 L95 380 L45 360 M95 380 L60 435 M215 420 L160 500 L120 565 M160 500 L95 512 M262 270 L240 170 L200 110 M240 170 L292 118 M300 420 L322 525 L298 600 M322 525 L370 560"/>
+  <circle class="d cb" pathLength="1" cx="262" cy="352" r="84"/>
+ </g>
+ <circle class="nu" cx="262" cy="352" r="30" fill="#ffd23f"/>
+ <path class="d ax" pathLength="1" d="M346 352 L870 352" stroke="#3ff0ff" stroke-width="10"/>
+ <g class="my" fill="rgba(77,163,255,.35)" stroke="#4da3ff" stroke-width="5">${[390, 490, 590, 690, 790].map(x => `<rect x="${x}" y="326" width="80" height="52" rx="26"/>`).join('')}</g>
+ <path class="d ne" pathLength="1" stroke="#3ff0ff" stroke-width="8" d="M870 352 L945 272 L995 242 M945 272 L965 215 M870 352 L965 352 L1015 330 M965 352 L1015 385 M870 352 L935 440 L985 472"/>
+ <g class="kn" fill="#ffd23f">${[[995, 242], [965, 215], [1015, 330], [1015, 385], [985, 472]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13"/>`).join('')}</g>
+ <circle class="imp" r="16" fill="#fff" style="filter:drop-shadow(0 0 16px #fff)"/>
+</svg>`, (e, t) => {
+  const a = S5 + 1.0; S_(e, { o: win(t, a, S4 - .15, .15), x: 0, y: NY, s: 1 });
+  draw(e.querySelector('.cb'), eo(lin(t, a, a + .4))); draw(e.querySelector('.dn'), eo(lin(t, a + .2, a + .7))); draw(e.querySelector('.ax'), eo(lin(t, a + .5, a + .9))); draw(e.querySelector('.ne'), eo(lin(t, a + .8, a + 1.1)));
+  e.querySelector('.nu').setAttribute('r', 30 * pop(t, a + .3, .3)); e.querySelectorAll('.my rect').forEach((r, i) => { r.style.opacity = lin(t, a + .6 + i * .06, a + .7 + i * .06) });
+  e.querySelectorAll('.kn circle').forEach((c, i) => c.setAttribute('r', 13 * pop(t, a + 1.05 + i * .04, .2)));
+  // nerve impulse travels along the axon in a loop
+  const ip = e.querySelector('.imp'), q = ((t - a - 1.2) % 1.4) / 1.4; ip.style.opacity = t > a + 1.2 ? (q < .9 ? 1 : 0) : 0; ip.setAttribute('cx', 262 + q * 700); ip.setAttribute('cy', 352) });
+ev(S5 + 1.0, 'draw'); ev(S5 + 1.5, 'draw2'); ev(S5 + 1.8, 'zip');
+label('Dendrite', '', 40, NY - 30 - 60, 125, NY + 220, cue('dendrite'), S4 - .2);
+label('Cell body', '', 120, NY + 720, 262, NY + 436, cue('cell'), S4 - .2);
+label('Axon', '', 520, NY + 120, 600, NY + 326, cue('axon'), S4 - .2);
+label('Nerve ending', '', 640, NY + 640, 935, NY + 440, cue('nerve'), S4 - .2);
+['dendrite', 'cell', 'axon', 'nerve'].forEach((w, i) => ev(cue(w), 'label'));
+word('4 LABELS', 'y', cue('four'), S4 - .15, 1540, { fs: 100, snd: 'pop' });
+word('NON-NEGOTIABLE ✓', 'g', cue('non'), S4 - .15, 1660, { fs: 92, shake: 1 });
+// ---------- #4 RAY DIAGRAM ----------
+header(4, 'RAY DIAGRAM', S4, S3 - .1);
+const RY = 520, AX = 420; // svg y offset, axis y inside svg
+const LX = 540, FL = 170, OX = 150, OH = 150, IX = 841, IH = 116;
+item(`<svg class="L" width="1080" height="840" style="overflow:visible">
+ <line class="d axl" pathLength="1" x1="30" y1="${AX}" x2="1050" y2="${AX}" stroke="#7d8fb8" stroke-width="4" stroke-dasharray="1 1"/>
+ <path class="lens" d="M${LX} ${AX - 250} Q${LX + 60} ${AX} ${LX} ${AX + 250} Q${LX - 60} ${AX} ${LX} ${AX - 250} Z" fill="rgba(63,240,255,.14)" stroke="#3ff0ff" stroke-width="5" style="filter:drop-shadow(0 0 14px rgba(63,240,255,.8))"/>
+ <g class="fp" font-family="A" font-size="40" fill="#cfe0ff" text-anchor="middle">
+  <circle cx="${LX - FL}" cy="${AX}" r="8" fill="#fff"/><text x="${LX - FL}" y="${AX + 56}">F</text>
+  <circle cx="${LX + FL}" cy="${AX}" r="8" fill="#fff"/><text x="${LX + FL}" y="${AX + 56}">F</text>
+  <circle cx="${LX - 2 * FL}" cy="${AX}" r="8" fill="#fff"/><text x="${LX - 2 * FL}" y="${AX + 56}">2F</text>
+  <circle cx="${LX + 2 * FL}" cy="${AX}" r="8" fill="#fff"/><text x="${LX + 2 * FL}" y="${AX + 56}">2F</text>
+ </g>
+ <g class="obj" stroke="#ffd23f" stroke-width="8" fill="#ffd23f"><line x1="${OX}" y1="${AX}" x2="${OX}" y2="${AX - OH + 14}"/><path d="M${OX - 18} ${AX - OH + 24} L${OX} ${AX - OH} L${OX + 18} ${AX - OH + 24} Z"/></g>
+ <g style="filter:drop-shadow(0 0 10px rgba(255,77,109,.9))">
+  <path class="d r1" pathLength="1" d="M${OX} ${AX - OH} L${LX} ${AX - OH} L${IX} ${AX + IH}" stroke="#ff4d6d" stroke-width="7"/>
+  <path class="d r2" pathLength="1" d="M${OX} ${AX - OH} L${IX} ${AX + IH}" stroke="#3ee07a" stroke-width="7"/>
+ </g>
+ <path class="ah a1" d="M-20 -16 L6 0 L-20 16 Z" fill="#ff4d6d"/>
+ <path class="ah a2" d="M-20 -16 L6 0 L-20 16 Z" fill="#ff4d6d"/>
+ <path class="ah a3" d="M-20 -16 L6 0 L-20 16 Z" fill="#3ee07a"/>
+ <g class="img" stroke="#ffd23f" stroke-width="8" fill="#ffd23f" opacity=".95"><line x1="${IX}" y1="${AX}" x2="${IX}" y2="${AX + IH - 14}"/><path d="M${IX - 18} ${AX + IH - 24} L${IX} ${AX + IH} L${IX + 18} ${AX + IH - 24} Z"/></g>
+ <g class="x" stroke="#ff4d6d" stroke-width="10" stroke-linecap="round"><line x1="-30" y1="-30" x2="30" y2="30"/><line x1="30" y1="-30" x2="-30" y2="30"/></g>
+</svg>`, (e, t) => {
+  const a = S4 + 1.0; S_(e, { o: win(t, a, S3 - .15, .15), x: 0, y: RY });
+  draw(e.querySelector('.axl'), eo(lin(t, a, a + .4))); const L = e.querySelector('.lens'); L.style.transformOrigin = `${LX}px ${AX}px`; L.style.transform = `scaleY(${eo(lin(t, cue('convex'), cue('convex') + .35))})`;
+  e.querySelector('.fp').style.opacity = lin(t, cue('convex') + .3, cue('convex') + .6);
+  const ob = e.querySelector('.obj'); ob.style.transformOrigin = `${OX}px ${AX}px`; ob.style.transform = `scaleY(${pop(t, cue('concave'), .3)})`;
+  const t1 = cue('two'), t2 = cue('rays'); draw(e.querySelector('.r1'), eio(lin(t, t1, t1 + .7))); draw(e.querySelector('.r2'), eio(lin(t, t2, t2 + .6)));
+  const ar = cue('arrow:1'), place = (el, x, y, ang, at) => { const s = pop(t, at, .22); el.setAttribute('transform', `translate(${x},${y}) rotate(${ang}) scale(${s})`); el.style.opacity = t >= at ? 1 : 0 };
+  const ang2 = Math.atan2(IH + OH, IX - LX) * 180 / Math.PI, ang3 = Math.atan2(IH + OH, IX - OX) * 180 / Math.PI;
+  place(e.querySelector('.a1'), (OX + LX) / 2, AX - OH, 0, ar); place(e.querySelector('.a3'), (OX + LX) / 2 - 40, AX - OH + ((OX + LX) / 2 - 40 - OX) * Math.tan(ang3 * Math.PI / 180), ang3, ar + .12);
+  // arrow a2 gets erased when "bhool gaye"
+  const er = cue('bhool'); const a2 = e.querySelector('.a2'); place(a2, LX + 150, AX - OH + 150 * Math.tan(ang2 * Math.PI / 180), ang2, ar + .24); if (t > er) a2.style.opacity = 1 - lin(t, er, er + .25);
+  const im = e.querySelector('.img'); im.style.transformOrigin = `${IX}px ${AX}px`; im.style.transform = `scaleY(${pop(t, t2 + .6, .3)})`;
+  const x = e.querySelector('.x'); x.setAttribute('transform', `translate(${LX + 150},${AX - OH + 150 * Math.tan(ang2 * Math.PI / 180)}) scale(${pop(t, er + .2, .25)})`); x.style.opacity = t > er + .2 ? 1 : 0 });
+ev(S4 + 1.0, 'draw'); ev(cue('convex'), 'lens'); ev(cue('concave'), 'pop'); ev(cue('two'), 'zip'); ev(cue('rays'), 'zip2'); ev(cue('arrow:1'), 'tick'); ev(cue('arrow:1') + .12, 'tick'); ev(cue('arrow:1') + .24, 'tick'); ev(cue('bhool'), 'erase'); ev(cue('bhool') + .2, 'error');
+label('Object', '', 60, RY + 120, OX, RY + AX - OH / 2, cue('concave') + .1, S3 - .2);
+label('Image', '', 820, RY + 640, IX, RY + AX + IH / 2, cue('rays') + .8, S3 - .2);
+word('2 RAYS + ARROWS', '', cue('minimum'), cue('mark') - .05, 1530, { fs: 100, snd: 'pop' });
+word('✗ −1 MARK', '', cue('mark'), S3 - .15, 1500, { stamp: 1, fs: 96, r: -4, shake: 1, snd: 'stamp' }); items[items.length - 1].e.classList.add('r');
+word('NO CAP 🧢', 'y', cue('no'), S3 - .15, 1680, { fs: 100 });
+// ---------- #3 HUMAN EYE ----------
+header(3, 'HUMAN EYE', S3, S2 - .1);
+const EF = Array.from({ length: 150 }, (_, i) => { const im = new Image(); im.src = `assets/eye/f${String(i + 1).padStart(3, '0')}.jpg`; return im });
+const EA = S3 + .9, EB = EA + 1.5; // reversed push: zoomed -> wide
+item(`<canvas class="L" width="1080" height="1920"></canvas>`, (e, t) => { const k = Math.max(0, Math.min(149, Math.round(149 * (1 - eio(lin(t, EA, EB)))))); if (EF[k].naturalWidth) e.getContext('2d').drawImage(EF[k], 0, 0, 1080, 1920); S_(e, { o: Math.min(lin(t, EA - .25, EA), 1 - lin(t, EB, EB + .2)), x: 0, y: 0 }) });
+item(`<div class="L" style="width:1080px;height:1920px;overflow:hidden"><img src="assets/eye.jpg" style="width:1080px;height:1920px"></div>`, (e, t) => { const im = e.firstChild; im.style.transform = `scale(${1 + .03 * lin(t, EB, S2)}) translateY(${-8 * Math.sin(t * 1.3)}px)`; im.style.transformOrigin = '540px 960px'; S_(e, { o: win(t, EB, S2 - .15, .2), x: 0, y: 0 }) });
+ev(EA - .2, 'riser'); ev(EB, 'reveal');
+label('Cornea', '', 30, 640, 125, 960, cue('cornea'), S2 - .2);
+label('Iris', '', 230, 560, 240, 820, cue('iris'), S2 - .2);
+label('Pupil', '', 20, 1230, 262, 970, cue('pupil'), S2 - .2);
+label('Lens', '', 300, 1330, 370, 1080, cue('lens:2'), S2 - .2);
+label('Retina', '', 760, 560, 812, 760, cue('retina'), S2 - .2);
+label('Optic nerve', '', 700, 1290, 960, 1110, cue('optic'), S2 - .2);
+['cornea', 'iris', 'pupil', 'lens:2', 'retina', 'optic'].forEach(w => ev(cue(w), 'label'));
+const eyeMini = (focusX, lensC) => `<svg width="400" height="170" viewBox="0 0 400 170"><circle cx="230" cy="85" r="72" fill="rgba(255,255,255,.06)" stroke="#cfe0ff" stroke-width="4"/><ellipse cx="172" cy="85" rx="12" ry="34" fill="rgba(63,240,255,.3)" stroke="#3ff0ff" stroke-width="3"/>
+ <path d="M10 45 L172 45 L${focusX} 85 M10 125 L172 125 L${focusX} 85" stroke="#ffd23f" stroke-width="4" fill="none"/>${focusX > 302 ? `<path d="M302 70 L${focusX} 85 L302 100" stroke="#ffd23f" stroke-width="3" fill="none" stroke-dasharray="6 6"/>` : ''}
+ <circle cx="${focusX}" cy="85" r="8" fill="#ff4d6d"/><line x1="302" y1="25" x2="302" y2="145" stroke="#ff4d6d" stroke-width="3" opacity=".7"/></svg>`;
+item(`<div class="L card"><h3>MYOPIA</h3>${eyeMini(250)}<p>Image retina se <b style="color:#ffd23f">pehle</b> bani</p></div>`, (e, t) => S_(e, { o: win(t, cue('myopia'), S2 - .15), x: 70 + (1 - eo(lin(t, cue('myopia'), cue('myopia') + .35))) * -500, y: 1450, r: -2 }));
+item(`<div class="L card"><h3>HYPERMETROPIA</h3>${eyeMini(345)}<p>Image retina ke <b style="color:#ffd23f">peeche</b></p></div>`, (e, t) => S_(e, { o: win(t, cue('hypermetropia'), S2 - .15), x: 570 + (1 - eo(lin(t, cue('hypermetropia'), cue('hypermetropia') + .35))) * 500, y: 1450, r: 2 }));
+ev(cue('myopia'), 'slide'); ev(cue('hypermetropia'), 'slide2');
+word('1 DIAGRAM = 3 KAAM', 'y', cue('toh'), S2 - .15, 380, { fs: 96, shake: 1 });
+// ---------- #2 NEPHRON ----------
+header(2, 'NEPHRON', S2, S1 - .1);
+const PY = 520;
+item(`<svg class="L" width="1080" height="940" style="overflow:visible">
+ <g style="filter:drop-shadow(0 0 10px rgba(63,240,255,.8))">
+  <path class="d bc" pathLength="1" d="M300 118 A125 125 0 1 0 392 258 M300 160 A82 82 0 1 0 352 244" stroke="#3ff0ff" stroke-width="9"/>
+  <path class="d pct" pathLength="1" d="M392 258 C450 200 470 330 530 262 S610 200 630 300 S570 385 610 430 L610 800 Q648 870 686 800 L686 470 C700 400 760 490 790 425 S850 360 880 410" stroke="#3ff0ff" stroke-width="9"/>
+  <path class="d cd" pathLength="1" d="M880 70 L880 900" stroke="#4da3ff" stroke-width="22"/>
+ </g>
+ <g style="filter:drop-shadow(0 0 10px rgba(255,77,109,.9))">
+  <path class="d ar" pathLength="1" d="M90 40 L222 182 M140 30 L246 174" stroke="#ff4d6d" stroke-width="8"/>
+  <path class="d gl" pathLength="1" d="M226 196 c40 -30 70 10 40 40 c-30 30 -70 -10 -40 -40 m20 -20 c40 -10 60 40 20 60 c-40 20 -60 -30 -20 -60 m-30 30 c30 -40 80 -10 60 30 c-20 40 -80 10 -60 -30" stroke="#ff4d6d" stroke-width="7"/>
+ </g>
+ <circle class="fl" r="12" fill="#ffd23f" style="filter:drop-shadow(0 0 12px #ffd23f)"/>
+</svg>`, (e, t) => {
+  const a = S2 + 1.0; S_(e, { o: win(t, a, S1 - .15, .15), x: 0, y: PY });
+  draw(e.querySelector('.bc'), eo(lin(t, a, a + .45))); draw(e.querySelector('.ar'), eo(lin(t, a + .3, a + .6))); draw(e.querySelector('.gl'), eio(lin(t, a + .45, a + .95)));
+  const pct = e.querySelector('.pct'); draw(pct, eio(lin(t, a + .7, a + 1.6))); draw(e.querySelector('.cd'), eo(lin(t, a + 1.4, a + 1.8)));
+  // filtrate dot flows along the tubule
+  const f = e.querySelector('.fl'), q = ((t - a - 2) % 2.2) / 2.2; if (t > a + 2) { const L = pct.getTotalLength(), p = pct.getPointAtLength(q * L); f.setAttribute('cx', p.x); f.setAttribute('cy', p.y); f.style.opacity = 1 } else f.style.opacity = 0 });
+ev(S2 + 1.0, 'draw'); ev(S2 + 1.45, 'draw2'); ev(S2 + 1.7, 'zip'); ev(S2 + 2.4, 'draw');
+label("Bowman's capsule", '', 230, PY - 110, 330, PY + 110, cue("bowman's"), S1 - .2);
+label('Glomerulus', 'r', 20, PY + 430, 250, PY + 236, cue('glomerulus'), S1 - .2);
+label('Tubule', '', 330, PY + 640, 610, PY + 650, cue('tubule'), S1 - .2);
+label('Collecting duct', 'b', 560, PY + 960, 880, PY + 880, cue('collecting'), S1 - .2);
+["bowman's", 'glomerulus', 'tubule', 'collecting'].forEach(w => ev(cue(w), 'label'));
+word('4 LABELS = 2 MARKS', 'y', cue('four:3'), S1 - .15, 1600, { stamp: 1, fs: 84, r: -3, snd: 'stamp' });
+word('SIMPLE MATHS 🧮', 'g', cue('simple'), S1 - .15, 1740, { fs: 90 });
+// ---------- #1 HUMAN HEART ----------
+item(`<div class="L" style="width:1080px;height:1920px;background:radial-gradient(circle at 50% 42%,rgba(255,210,63,.55),rgba(255,210,63,0) 60%)"></div>`, (e, t) => S_(e, { o: Math.min(lin(t, S1, S1 + .1), 1 - lin(t, S1 + .2, S1 + 1.2)) * .9, x: 0, y: 0, s: mix(.4, 1.6, eo(lin(t, S1, S1 + 1))) }));
+header(1, 'HUMAN HEART', S1 + .15, SC - .1, 1);
+const HA = S1 + 1.0;
+item(`<div class="L" style="width:1080px;height:1920px;perspective:1600px">${heartImg}</div>`, (e, t) => {
+  const im = e.firstChild, p = beatPulse(t); im.style.transform = `translateY(60px) scale(${.92 * (1 + .025 * p)}) rotateY(${Math.sin(t * .9) * 4}deg)`; im.style.filter = `brightness(${(t > cue('right') - .1 ? .78 : 1) + .12 * p}) drop-shadow(0 0 ${20 + 40 * p}px rgba(255,210,63,${.2 + .3 * p}))`;
+  S_(e, { o: win(t, HA, SC - .15, .3), x: 0, y: 0, s: mix(1.15, 1, eo(lin(t, HA, HA + .6))) }) });
+for (let b = PH % BEAT + Math.ceil((HA - PH % BEAT) / BEAT) * BEAT; b < SC - .3; b += BEAT) { ev(b, 'lub2'); ev(b + .19, 'dub2') }
+// heart image transform: y' = 960 + (y-960)*.92 + 60, x' = 540 + (x-540)*.92
+const hx = x => 540 + (x - 540) * .92, hy = y => 1020 + (y - 960) * .92;
+const HC = cue('chambers');
+label('Right atrium', 'b', 20, hy(760), hx(330), hy(900), HC - .1, SC - .2);
+label('Left atrium', 'r', 760, hy(700), hx(730), hy(880), HC + .1, SC - .2);
+label('Right ventricle', 'b', 20, hy(1450), hx(440), hy(1200), HC + .3, SC - .2);
+label('Left ventricle', 'r', 650, hy(1480), hx(760), hy(1260), HC + .5, SC - .2);
+[-.1, .1, .3, .5].forEach(o => ev(HC + o, 'label'));
+word('DOUBLE CIRCULATION', '', cue('double'), cue('right') - .1, 400, { fs: 96, snd: 'pop' });
+// flow arrows (moving dashes)
+const flowSVG = (cls, col, d) => `<path class="${cls}" d="${d}" stroke="${col}" stroke-width="16" fill="none" stroke-linecap="round" stroke-dasharray="34 26" style="filter:drop-shadow(0 0 12px ${col})" marker-end="url(#m_${col.slice(1)})"/>`;
+const P = pts => 'M' + pts.map(([x, y]) => `${hx(x).toFixed(0)} ${hy(y).toFixed(0)}`).join(' L');
+item(`<svg class="L" width="1080" height="1920" style="overflow:visible;z-index:3"><defs>
+ <marker id="m_4da3ff" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#4da3ff"/></marker>
+ <marker id="m_ff4d6d" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L4 2 L0 4 Z" fill="#ff4d6d"/></marker></defs>
+ <g class="blue">${flowSVG('f1', '#4da3ff', P([[330, 520], [330, 780]]))}${flowSVG('f2', '#4da3ff', P([[350, 960], [430, 1120]]))}${flowSVG('f3', '#4da3ff', P([[520, 1080], [600, 860], [640, 700]]))}</g>
+ <g class="red">${flowSVG('f4', '#ff4d6d', P([[930, 840], [790, 870]]))}${flowSVG('f5', '#ff4d6d', P([[730, 960], [770, 1140]]))}${flowSVG('f6', '#ff4d6d', P([[680, 1180], [560, 900], [500, 600]]))}</g>
+</svg>`, (e, t) => {
+  S_(e, { o: win(t, cue('right'), SC - .15, .15), x: 0, y: 0 });
+  e.querySelectorAll('path[class^=f]').forEach((p, i) => { p.style.strokeDashoffset = -t * 160; p.style.opacity = i < 3 ? lin(t, cue('right') + i * .25, cue('right') + i * .25 + .2) : lin(t, cue('left') + (i - 3) * .25, cue('left') + (i - 3) * .25 + .2) }) });
+[0, .25, .5].forEach(o => { ev(cue('right') + o, 'flow'); ev(cue('left') + o, 'flow') });
+item(`<div class="L lab b" style="font-size:44px">🔵 BINA O₂ (right)</div>`, (e, t) => S_(e, { o: win(t, cue('bina'), SC - .15), x: 30, y: 330, s: pop(t, cue('bina')) }));
+item(`<div class="L lab r" style="font-size:44px">🔴 O₂ WALA (left)</div>`, (e, t) => S_(e, { o: win(t, cue('left') + .3, SC - .15), x: 1050 - e._w, y: 330, s: pop(t, cue('left') + .3) }));
+ev(cue('bina'), 'pop'); ev(cue('left') + .3, 'pop');
+item(`<div class="L sub" style="font-size:36px;color:var(--y)">Tip: heart ka RIGHT = page pe tumhara LEFT</div>`, (e, t) => S_(e, { o: win(t, cue('right') + .6, cue('flow') - .1), x: 540 - e._w / 2, y: 1830 }));
+word('EXAMINER IMPRESSED ✓', 'g', cue('examiner'), SC - .15, 1720, { fs: 92, shake: 1, snd: 'win' });
+// ---------- CTA ----------
+if (Q === 'ig') {
+  const PAGES = ['p46', 'p41', 'p29', 'p25'];
+  PAGES.forEach((pg, i) => item(`<img class="L" src="assets/pack/${pg}.jpg" style="width:420px;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.7)">`, (e, t) => { const a = cue('step') + i * .2, q = eo(lin(t, a, a + .4)); S_(e, { o: win(t, a, OUT, .1), x: 330 + mix(0, (i - 1.5) * 150, q), y: 640 + mix(0, Math.abs(i - 1.5) * 30, q), r: mix(0, (i - 1.5) * 9, q), s: .95 }) }));
+  item(`<img class="L" src="assets/pack/p1.jpg" style="width:520px;border-radius:18px;border:6px solid var(--y);box-shadow:0 0 70px rgba(255,210,63,.45),0 30px 80px rgba(0,0,0,.7)">`, (e, t) => S_(e, { o: win(t, SC, OUT), x: 280, y: 520 + (1 - eo(lin(t, SC, SC + .45))) * 900, r: -3 + Math.sin(t * 1.5) * 1.5, s: 1 }));
+  ev(SC, 'whoosh'); [0, .2, .4, .6].forEach(o => ev(cue('step') + o, 'page'));
+  word('ALL 5 · STEP BY STEP', 'y', cue('step'), OUT, 300, { fs: 92, snd: 'pop' });
+  item(`<div class="L cta">💬 Comment "SCIENCE"</div>`, (e, t) => S_(e, { o: win(t, cue('comment'), OUT), x: 540 - e._w / 2, y: 1500, r: -2, s: pop(t, cue('comment'), .35) * (1 + .04 * Math.sin(t * 9)) })); ev(cue('comment'), 'boxpop');
+} else {
+  item(`<div class="L" style="font-size:300px;line-height:1">🔖</div>`, (e, t) => S_(e, { o: win(t, SC, cue('poora') - .05), x: 390, y: 520, s: pop(t, SC, .4) * (1 + .05 * Math.sin(t * 7)) })); ev(SC, 'boxpop');
+  word('SAVE KAR LO', 'y', SC + .05, cue('poora') - .05, 960, { fs: 150 });
+  word('REVISION MEIN KAAM AAYEGA', '', cue('revision'), cue('poora') - .05, 1140, { fs: 76, snd: 'pop' });
+  item(`<img class="L" src="assets/c10paper_thumb.jpg" style="width:860px;border-radius:20px;border:6px solid var(--cy);box-shadow:0 0 50px rgba(63,240,255,.4)">`, (e, t) => S_(e, { o: win(t, cue('poora'), OUT), x: 110, y: 640 + (1 - eo(lin(t, cue('poora'), cue('poora') + .4))) * 800, r: -2 })); ev(cue('poora'), 'whoosh');
+  word('POORA PAPER SOLVED ✓', 'g', cue('solved'), OUT, 1230, { fs: 88, snd: 'pop' });
+  item(`<div class="L cta">👇 Related video dekho</div>`, (e, t) => S_(e, { o: win(t, cue('related'), OUT), x: 540 - e._w / 2, y: 1500, s: pop(t, cue('related'), .35), r: -2 })); ev(cue('related'), 'boxpop');
+}
+// section sweep + flash on each new diagram
+SECT.slice(0, 5).forEach(s => ev(s - .05, 'sweep'));
+// ---------- camera ----------
+const camAt = t => {
+  let s = 1, x = 0, y = 0;
+  for (const a of PUNCH) { const q = lin(t, a, a + .45); if (q > 0 && q < 1) s += .06 * Math.sin(q * Math.PI) * (1 - q) * 2 }
+  for (const a of SHAKE) { const q = lin(t, a, a + .4); if (q > 0 && q < 1) { x += Math.sin(t * 93) * 16 * (1 - q); y += Math.cos(t * 71) * 12 * (1 - q) } }
+  s += .012 * Math.sin(t * .7); // slow breathe so something always moves
+  return `translate(${x}px,${y}px) scale(${s})` };
+await document.fonts.ready;
+for (const it of items) { const e = it.e; const d = e.style.display; e.style.display = ''; e._w = e.offsetWidth || e.getBoundingClientRect().width; e.style.display = d }
+await Promise.all([...document.querySelectorAll('img'), ...EF].map(i => i.complete ? 0 : new Promise(r => { i.onload = r; i.onerror = r })));
+ev(OUT, 'wipe');
+window.renderAt = t => {
+  for (const it of items) it.upd(it.e, t); document.getElementById('cam').style.transform = camAt(t);
+  document.getElementById('grid').style.transform = `translateY(${(t * 18) % 90}px)`;
+  let sw = 0, sx = -200, fl = 0; for (const s of SECT.slice(0, 5)) { const q = lin(t, s - .15, s + .2); if (q > 0 && q < 1) { sw = 1; sx = -200 + q * 1480 } fl = Math.max(fl, .35 * (1 - lin(t, s, s + .18)) * (t >= s ? 1 : 0)) }
+  const sp = document.getElementById('sweep'); sp.style.opacity = sw; sp.style.left = sx + 'px'; document.getElementById('flash').style.opacity = fl;
+  document.getElementById('wipe').style.transform = `translateY(${100 - 100 * eo(lin(t, OUT, OUT + .35))}%)` };
+window.MISS = MISS; renderAt(0); window.READY = true;
+})();
+</script></body></html>
