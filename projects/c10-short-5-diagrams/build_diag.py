@@ -8,6 +8,7 @@ Q = sys.argv[1]; NW = int(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2].isdi
 J = json.load(open(f'scenes/{Q}.json')); END = J['end']; WD = J['words']
 OUT = f'build/sc/{Q}'; os.makedirs(OUT, exist_ok=True); os.makedirs('final', exist_ok=True)
 ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
+USE_MUSIC = False
 MUSIC = '../maths-65day-plan/music/bed.mp3'; BEATS = json.load(open('build/beats.json'))
 
 def wd(w, n=1):
@@ -69,6 +70,7 @@ def load(path, ss=0, t=None):
 def audio(ev):
     L = int(END * SR); vo = load(f'scenes/{Q}.wav')[:L]; vo = np.pad(vo, (0, L - len(vo))); VREF = rms_db(vo)
     sfx = np.zeros(L + 3 * SR); cnt = {}
+    ev = [x for x in ev if x[1] not in ('lub', 'dub', 'lub2', 'dub2')]  # Suraj 19 Dec: no heartbeat SFX (he places it himself)
     for t, k in ev:
         ids, tg = MAP[k]; c = cnt.get(k, 0); cnt[k] = c + 1; sid = ids[c % len(ids)]
         kw = {}
@@ -88,7 +90,7 @@ def audio(ev):
     tt = np.arange(L) / SR
     for s in SECT: g *= 1 - .6 * np.clip(1 - np.abs(tt - (s - .2)) / .25, 0, 1) * (tt < s)
     g *= np.clip(tt / .4, 0, 1) * np.clip((END - tt) / .8, 0, 1); mu *= g
-    out = vo + .9 * sfx + mu
+    out = vo + .9 * sfx + (mu if USE_MUSIC else 0)  # Suraj 19 Dec: SFX only, no music bed
     np.stack([out, out], 1).astype(np.float32).tofile(f'{OUT}/a.f32')
     subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', f'{OUT}/a.f32', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=9', '-ar', str(SR), f'{OUT}/a.wav'])
 
