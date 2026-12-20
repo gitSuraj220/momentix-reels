@@ -1,0 +1,391 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#081430;font-family:P}
+*{box-sizing:border-box}
+:root{--y:#ffd23f;--g:#3ee07a;--c:#3ff0ff;--b:#5cc8ff;--pk:#ff6fae;--r:#ff5a6e;--m:#8fa3cf;--ink:#eef4ff}
+#cam{position:absolute;inset:0;transform-origin:960px 540px}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 45%,#102657 0,#0b1b42 55%,#060f26 100%)}
+#grid{position:absolute;inset:-90px;background-image:linear-gradient(rgba(63,240,255,.045) 2px,transparent 2px),linear-gradient(90deg,rgba(63,240,255,.045) 2px,transparent 2px);background-size:90px 90px}
+.sym{position:absolute;font:400 64px A;color:rgba(143,163,207,.07);white-space:nowrap}
+#stage{position:absolute;inset:0}
+.L{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.big{font:400 130px/1 A;color:#fff;white-space:nowrap;letter-spacing:1px;text-shadow:0 0 34px rgba(63,240,255,.35),0 10px 40px rgba(0,0,0,.7)}
+.ttl{font:400 92px/1 A;color:#fff;white-space:nowrap;letter-spacing:1px;text-shadow:0 0 26px rgba(63,240,255,.35)}
+.h2{font:800 44px/1.15 P;color:var(--ink);white-space:nowrap}
+.sub{font:700 34px/1.2 P;color:#cfe0ff;white-space:nowrap}
+.y{color:var(--y)!important}.g{color:var(--g)!important}.c{color:var(--c)!important}.pk{color:var(--pk)!important}.r{color:var(--r)!important}.b{color:var(--b)!important}.m{color:var(--m)!important}
+.chip{font:800 34px P;color:#fff;padding:14px 28px 12px;border-radius:40px;border:3px solid var(--c);background:rgba(8,20,48,.85);white-space:nowrap;box-shadow:0 0 22px rgba(63,240,255,.3)}
+.chip.y{border-color:var(--y);box-shadow:0 0 22px rgba(255,210,63,.35)}.chip.g{border-color:var(--g);box-shadow:0 0 22px rgba(62,224,122,.35)}.chip.pk{border-color:var(--pk);box-shadow:0 0 22px rgba(255,111,174,.35)}
+.card{border-radius:26px;border:3px solid rgba(63,240,255,.55);background:rgba(8,20,48,.9);box-shadow:0 0 34px rgba(63,240,255,.18),0 24px 60px rgba(0,0,0,.5);padding:26px 32px}
+.stamp{font:400 84px/1 A;padding:16px 36px 10px;border-radius:20px;border:8px solid currentColor;white-space:nowrap;letter-spacing:2px;background:rgba(8,20,48,.75)}
+.paper{background:#fff;border-radius:14px;box-shadow:0 0 0 4px rgba(63,240,255,.6),0 0 40px rgba(63,240,255,.35),0 24px 60px rgba(0,0,0,.6);overflow:hidden}
+.paper img{display:block;width:100%}
+.tag{font:400 40px/1 A;letter-spacing:1px;color:#0a1430;background:var(--y);padding:10px 18px 6px;border-radius:12px;white-space:nowrap}
+.tag.c{background:var(--c);color:#0a1430!important}.tag.pk{background:var(--pk);color:#0a1430!important}.tag.g{background:var(--g);color:#0a1430!important}
+.trk{display:flex;gap:10px;z-index:30}
+.trk div{font:800 22px P;color:rgba(255,255,255,.45);padding:9px 18px 7px;border-radius:24px;border:2px solid rgba(255,255,255,.18);background:rgba(8,20,48,.7);white-space:nowrap}
+.trk div.on{color:#0a1430;background:var(--c);border-color:var(--c);box-shadow:0 0 20px rgba(63,240,255,.6)}
+.trk div.done{color:var(--g);border-color:rgba(62,224,122,.6)}
+#av{width:330px;height:330px;z-index:40}
+.bub{z-index:41}
+#av .ring{position:absolute;inset:0;border-radius:50%;border:7px solid var(--pk);box-shadow:0 0 40px rgba(255,111,174,.7),inset 0 0 30px rgba(255,111,174,.4);overflow:hidden;background:#0a1734}
+#av img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#av .nm{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font:400 34px A;letter-spacing:2px;color:#0a1430;background:var(--pk);padding:6px 22px 2px;border-radius:12px}
+.bub{font:800 46px/1.2 P;color:#0a1430;background:#fff;border-radius:30px;padding:26px 36px;box-shadow:0 0 40px rgba(255,111,174,.4),0 20px 50px rgba(0,0,0,.5);max-width:1000px;white-space:normal}
+.cell{width:118px;height:76px;border-radius:14px;border:2px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;font:800 40px P;color:var(--g)}
+canvas.clip{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#wipe{position:absolute;inset:0;background:#060f26;opacity:0;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="cam"><div id="bg"></div><div id="grid"></div><div id="syms"></div><div id="stage"></div></div><div id="wipe"></div>
+<script>
+(async () => {
+await Promise.all(['500 30px P','700 30px P','800 30px P','400 60px A'].map(f => document.fonts.load(f, 'Aa0')));
+const W = await (await fetch('words.json')).json(), SG = await (await fetch('vo/segs.json')).json(), MISS = [];
+const SEG = Object.fromEntries(SG.map(s => [s.id, s])), END = SG[SG.length - 1].e + 1.6;
+const c = (seg, w, n = 1, off = 0) => { let k = 0; for (const x of W) if (x.seg === seg && x.w === w && ++k === n) return x.s + off; MISS.push(seg + ':' + w + ':' + n); return SEG[seg].s };
+const ss = id => SEG[id].s, se = id => SEG[id].e;
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = q => 1 - Math.pow(1 - q, 3), eio = q => q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2, mix = (a, b, q) => a + (b - a) * q;
+const back = q => { const k = 2.1; return 1 + (k + 1) * Math.pow(q - 1, 3) + k * Math.pow(q - 1, 2) }, pop = (t, a, d = .32) => back(lin(t, a, a + d));
+const win = (t, a, b, f = .25) => Math.min(lin(t, a, a + f), 1 - lin(t, b, b + f));
+const stage = document.getElementById('stage'), items = [], EV = []; window.EV = EV;
+const ev = (t, k) => EV.push([+t.toFixed(3), k]);
+function item(html, upd) { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; if (e.dataset && e.dataset.el) e.classList.add('L'); stage.appendChild(e); items.push({ e, upd }); return e }
+function S_(e, o) { if (e._disp === undefined) e._disp = e.style.display === 'none' ? '' : e.style.display; e.style.opacity = o.o; e.style.display = o.o <= .002 ? 'none' : e._disp; if (o.o <= .002) return; e.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.r || 0}deg) scale(${o.s === undefined ? 1 : o.s})` }
+const PUNCH = [], SHAKE = [];
+// generic pop-in element at fixed spot, visible a..b
+function el(html, a, b, x, y, opt = {}) {
+  const e = item(html.trim().replace(/^<(\w+)(\s|>)/, (m, tg, sp) => `<${tg} data-el="1"${sp}`), (e, t) => { const w = e._w, h = e._h; const k = opt.slide ? eo(lin(t, a, a + .45)) : 1;
+    S_(e, { o: win(t, a, b, opt.f || .22), x: (opt.cx ? x - w / 2 : x) + (opt.slide ? (1 - k) * opt.slide : 0), y: (opt.cy ? y - h / 2 : y) + (opt.dy ? (1 - k) * opt.dy : 0), r: opt.r || 0, s: opt.nopop ? 1 : pop(t, a, opt.pd || .32) * (opt.s || 1) }) });
+  if (opt.snd) ev(a, opt.snd); if (opt.punch) PUNCH.push(a); if (opt.shake) SHAKE.push(a); return e }
+// ---------- ambient floating symbols ----------
+const SY = ['∫', 'dy/dx', 'π', 'Σ', 'A⁻¹', '∞', 'λ', 'f(x)', '√', 'x²', 'θ', 'P(A|B)'];
+const syms = SY.map((s, i) => { const d = document.createElement('div'); d.className = 'sym'; d.textContent = s; document.getElementById('syms').appendChild(d); return [d, 80 + (i * 157) % 1760, 60 + (i * 271) % 960, .3 + (i % 5) * .12] });
+// ---------- progress tracker ----------
+const PH = [['PAPER PATTERN', ss('m03')], ['WEIGHTAGE', ss('m04')], ['7 SAWAAL', ss('m06')], ['CHAPTERS', ss('m08')], ['EXAM TIPS', ss('m20')]], PHEND = se('m20');
+const trk = item(`<div class="L trk">${PH.map(p => `<div>${p[0]}</div>`).join('')}</div>`, (e, t) => {
+  const kids = [...e.children]; kids.forEach((k, i) => { const on = t >= PH[i][1] && (i === PH.length - 1 ? t < PHEND : t < PH[i + 1][1]); k.classList.toggle('on', on); k.classList.toggle('done', !on && t >= PH[i][1]) });
+  const vis = t > ss('m03') - .2 && t < PHEND + .3 && !(t > ss('m07') && t < se('m07'));
+  S_(e, { o: vis ? Math.min(lin(t, ss('m03') - .2, ss('m03') + .3), 1 - lin(t, PHEND, PHEND + .3)) : 0, x: 960 - e._w / 2, y: 28 }) });
+// ---------- Anika avatar ----------
+const AV = [['f01', 'wow', 'Sir, matlab CBSE bhi sawaal repeat karta hai? 🤯'], ['f02', 'ask', 'Sir, Calculus akela <span style="color:#e0357a">35</span>? 😳'], ['f03', 'happy', 'Sir, 7 pakke sawaal, Calculus pe focus, aur har step likhna. Samajh gayi! 👍']];
+const avE = item(`<div class="L" id="av"><div class="ring">${['ask', 'wow', 'happy'].map(n => `<img src="assets/anika/${n}.png" data-n="${n}">`).join('')}</div><div class="nm">ANIKA</div></div>`, (e, t) => {
+  let cur = null; for (const a of AV) if (t > ss(a[0]) - .45 && t < se(a[0]) + .35) cur = a;
+  if (!cur) { S_(e, { o: 0 }); return }
+  const a = ss(cur[0]) - .45, b = se(cur[0]) + .35, sp = t > ss(cur[0]) && t < se(cur[0]);
+  e.querySelectorAll('img').forEach(im => im.style.opacity = im.dataset.n === cur[1] ? 1 : 0);
+  const bob = sp ? Math.sin(t * 9) * 4 + Math.sin(t * 23) * 2 : 0;
+  e.querySelector('.ring').style.transform = `scale(${1 + (sp ? .025 * Math.abs(Math.sin(t * 11)) : 0)})`;
+  S_(e, { o: win(t, a, b, .25), x: 90, y: 1080 - 330 - 70 + bob, s: pop(t, a, .4), r: Math.sin(t * 2) * 1.5 }) });
+AV.forEach(a => { ev(ss(a[0]) - .45, 'avatar'); item(`<div class="L bub">${a[2]}</div>`, (e, t) => S_(e, { o: win(t, ss(a[0]) - .2, se(a[0]) + .3, .2), x: 470, y: 1080 - 70 - e._h - 40, s: pop(t, ss(a[0]) - .2, .35) })) });
+// ======================================================================
+// HOOK m01: 2024 Q32 vs 2026 Q33
+const H1 = c('m01', 'twenty', 1), H2 = c('m01', 'twenty', 3), HE = se('f01');
+const pap = (src, tag, cls, a, b, x, y, w, from) => item(`<div class="L" style="width:${w}px"><div class="paper"><img src="assets/paper/${src}.png"></div><div class="tag ${cls}" style="position:absolute;left:-18px;top:-26px">${tag}</div></div>`,
+  (e, t) => { const k = eo(lin(t, a, a + .55)); S_(e, { o: win(t, a, b, .25), x: x + (1 - k) * from, y, r: (1 - k) * (from > 0 ? 4 : -4), s: 1 }) });
+pap('q24_32', 'BOARD 2024 · Q32', '', H1, HE, 70, 150, 1020, -1200); ev(H1, 'paper');
+pap('q26_33', 'BOARD 2026 · Q33', 'pk', H2, HE, 70, 560, 1020, -1200); ev(H2, 'paper2');
+const EQ = [['x − 2y = 10', c('m01', 'x', 1)], ['2x − y − z = 8', c('m01', 'two', 2)], ['−2y + z = 7', c('m01', 'minus', 3)]];
+EQ.forEach(([s, a], i) => { el(`<div class="card" style="width:760px;display:flex;justify-content:space-between;align-items:center;padding:22px 30px"><span class="h2" style="font-size:50px">${s}</span><span style="font:800 38px P;white-space:nowrap"><span class="y">2024 ✓</span>&nbsp;&nbsp;<span class="pk">2026 ✓</span></span></div>`, a, HE, 1150, 170 + i * 170, { slide: 300, snd: 'eqpop' }) });
+el(`<div class="stamp g" style="font-size:150px">SAME</div>`, c('m01', 'same'), HE, 1500, 800, { cx: 1, cy: 1, r: -8, snd: 'stamp', punch: 1, shake: 1 });
+// ======================================================================
+// m02: 5 papers analysed, 7 sawaal, ~30 marks, agenda
+{ const A = ss('m02'), B = c('m02', 'aaj') - .1;
+  const P5 = [['2023', c('m02', 'twenty', 1)], ['2024', c('m02', 'twenty', 1) + .25], ['2025', c('m02', 'twenty', 3) - .1], ['2026', c('m02', 'twenty', 3) + .2], ['SAMPLE', c('m02', 'sample')]];
+  P5.forEach(([y, a], i) => { item(`<div class="L" style="width:250px;height:330px;border-radius:16px;background:#f4f6fb;box-shadow:0 0 0 4px rgba(63,240,255,.55),0 20px 50px rgba(0,0,0,.6);overflow:hidden"><div style="height:64px;background:${i === 4 ? '#ff6fae' : '#ffd23f'};font:400 44px/72px A;color:#0a1430;text-align:center">${y}</div>${[...Array(9)].map((_, j) => `<div style="margin:16px 22px 0;height:10px;border-radius:5px;background:#cfd6e6;width:${60 + (j * 37) % 40}%"></div>`).join('')}<div class="scan" style="position:absolute;left:0;right:0;height:8px;background:#3ff0ff;box-shadow:0 0 30px #3ff0ff"></div></div>`,
+    (e, t) => { const k = eo(lin(t, a, a + .5)); const sa = c('m02', 'analyze'); e.querySelector('.scan').style.top = (64 + ((t - sa) * 300 + i * 60) % 270) + 'px'; e.querySelector('.scan').style.opacity = t > sa && t < sa + 1.6 ? 1 : 0;
+      const up = eio(lin(t, c('m02', 'seven', 1) - .2, c('m02', 'seven', 1) + .4));
+      S_(e, { o: win(t, a, B, .25), x: 140 + i * 340, y: mix(330, 120, up) + (1 - k) * 600, r: (i - 2) * 2 * (1 - up), s: mix(1, .62, up) }) }); ev(a, 'card') });
+  ev(c('m02', 'analyze'), 'scan');
+  el(`<div style="display:flex;align-items:center;gap:40px"><div class="big y" style="font-size:300px">7</div><div><div class="ttl">SAWAAL</div><div class="sub" style="font-size:44px">jo <span class="c">paanchon papers</span> mein aaye</div></div></div>`, c('m02', 'seven', 1), B, 960, 640, { cx: 1, cy: 1, snd: 'bigpop', punch: 1 });
+  el(`<div class="chip y" style="font-size:52px;padding:18px 40px">≈ 30 MARKS · har paper</div>`, c('m02', 'thirty'), B, 960, 860, { cx: 1, snd: 'chip' });
+  // agenda checklist
+  const AG = [['Paper kaise aata hai', c('m02', 'paper', 3)], ['Kaunsa chapter, kitne marks', c('m02', 'kaunsa')], ['Wo 7 sawaal', c('m02', 'wo')], ['Har chapter ka most important question', c('m02', 'har', 2)], ['Exam hall tips', c('m02', 'exam')]];
+  el(`<div class="ttl">AAJ KA PLAN</div>`, c('m02', 'aaj'), se('m02') + .3, 160, 150, { slide: -200, nopop: 1 });
+  AG.forEach(([s, a], i) => el(`<div style="display:flex;align-items:center;gap:26px"><div style="width:64px;height:64px;border-radius:16px;border:4px solid var(--c);display:flex;align-items:center;justify-content:center;font:800 44px P;color:var(--g)">✓</div><div class="h2" style="font-size:52px">${s}</div></div>`, a, se('m02') + .3, 170, 290 + i * 120, { slide: -120, snd: 'tick' }));
+  el(`<div class="stamp y" style="font-size:120px">80/80</div>`, c('m02', 'eighty', 1), se('m02') + .3, 1520, 520, { cx: 1, cy: 1, r: 6, snd: 'stamp2', punch: 1 });
+}
+// ======================================================================
+// m03: paper pattern
+{ const A = ss('m03'), B = se('m03') + .3, Z = c('m03', 'section', 1) - .2;
+  el(`<div class="big" style="font-size:220px">100</div>`, c('m03', 'hundred'), Z, 960, 330, { cx: 1, cy: 1, snd: 'bigpop' });
+  el(`<div class="chip pk" style="font-size:46px">20 · INTERNAL</div>`, c('m03', 'twenty', 1), Z, 560, 560, { cx: 1, snd: 'chip' });
+  el(`<div class="chip g" style="font-size:46px">80 · THEORY ✍️</div>`, c('m03', 'eighty', 1), Z, 1360, 560, { cx: 1, snd: 'chip', punch: 1 });
+  el(`<div class="h2" style="font-size:64px"><span class="y">38</span> sawaal · <span class="c">5</span> sections</div>`, c('m03', 'thirty'), Z, 960, 780, { cx: 1, snd: 'pop' });
+  const SEC = [['A', 20, 1, '18 MCQ + 2 A-R', 'a'], ['B', 5, 2, '', 'b'], ['C', 6, 3, '', 'c'], ['D', 4, 5, 'lambe sawaal', 'd'], ['E', 3, 4, 'case study', 'e']];
+  SEC.forEach(([s, n, m, note, w], i) => { const a = c('m03', w, w === 'a' ? 1 : 1) - .15; const y0 = 150 + i * 160;
+    item(`<div class="L" style="width:1700px;height:130px"><div style="position:absolute;left:0;top:10px;width:110px;height:110px;border-radius:22px;background:rgba(63,240,255,.14);border:3px solid var(--c);font:400 76px/116px A;color:#fff;text-align:center">${s}</div>
+      <div class="tiles" style="position:absolute;left:140px;top:28px;display:flex;gap:${n > 10 ? 10 : 16}px">${[...Array(n)].map(() => `<div style="width:${n > 10 ? 44 : 70}px;height:74px;border-radius:10px;background:linear-gradient(180deg,#3ff0ff,#1aa6d6);box-shadow:0 0 14px rgba(63,240,255,.5);font:800 ${n > 10 ? 22 : 30}px/74px P;color:#0a1430;text-align:center">${m}</div>`).join('')}</div>
+      <div class="note sub" style="position:absolute;left:${n > 10 ? 1240 : 140 + n * 90}px;top:42px;font-size:32px">${note}</div>
+      <div class="tot" style="position:absolute;right:0;top:16px;font:400 90px/1 A;color:var(--y)">${n * m}</div></div>`,
+      (e, t) => { const tl = e.querySelectorAll('.tiles div'); tl.forEach((d, j) => { const q = pop(t, a + .25 + j * .03, .25); d.style.transform = `scale(${q})`; d.style.opacity = t > a + .25 + j * .03 ? 1 : 0 });
+        e.querySelector('.tot').style.opacity = lin(t, a + .9, a + 1.1); e.querySelector('.note').style.opacity = lin(t, a + .6, a + .9);
+        const sum = lin(t, c('m03', 'twenty', 5) - .2, c('m03', 'twenty', 5) + .3); e.querySelector('.tot').style.transform = `scale(${1 + .25 * Math.sin(Math.PI * lin(t, c('m03', ['twenty', 'ten', 'eighteen', 'twenty', 'twelve'][i], [5, 2, 3, 6, 2][i]), c('m03', ['twenty', 'ten', 'eighteen', 'twenty', 'twelve'][i], [5, 2, 3, 6, 2][i]) + .35))})`;
+        S_(e, { o: win(t, a, B, .2), x: 110 + (1 - eo(lin(t, a, a + .4))) * -300, y: y0 - 40 * sum, s: 1 }) });
+    ev(a, 'shelf'); ev(a + .3, 'tiles') });
+  el(`<div class="card" style="padding:16px 34px"><span class="big y" style="font-size:96px">= 80</span></div>`, c('m03', 'poore'), B, 1540, 930, { cx: 1, cy: 1, snd: 'stamp2', punch: 1 });
+}
+// ======================================================================
+// m04 weightage bars + f02 + m05
+{ const A = ss('m04'), B = se('m05') + .3;
+  el(`<div class="ttl">UNIT-WISE <span class="y">WEIGHTAGE</span></div>`, A + .1, se('m04') + .2, 120, 120, { slide: -200, nopop: 1 });
+  const U = [['Relations & Functions', 8, c('m04', 'relations'), '#5cc8ff'], ['Matrices + Determinants', 10, c('m04', 'algebra'), '#b18cff'], ['Calculus', 35, c('m04', 'calculus'), '#ffd23f'], ['Vectors + 3D', 14, c('m04', 'vectors'), '#3ee07a'], ['LPP', 5, c('m04', 'linear'), '#ff9a4d'], ['Probability', 8, c('m04', 'probability'), '#ff6fae']];
+  U.forEach(([n, v, a, col], i) => item(`<div class="L" style="width:1600px;height:96px"><div class="h2" style="position:absolute;left:0;top:22px;width:520px;font-size:40px">${n}</div><div class="bar" style="position:absolute;left:540px;top:14px;height:68px;border-radius:14px;background:${col};box-shadow:0 0 26px ${col}88"></div><div class="v" style="position:absolute;top:8px;font:400 76px/1 A;color:${col}"></div></div>`,
+    (e, t) => { const k = eo(lin(t, a, a + .7)); const wpx = 26 * v * k; e.querySelector('.bar').style.width = wpx + 'px'; const vv = e.querySelector('.v'); vv.textContent = Math.round(v * k); vv.style.left = (560 + wpx) + 'px';
+      const glow = i === 2 && t > c('m04', 'calculus') ? .5 + .5 * Math.sin(t * 6) : 0; e.querySelector('.bar').style.filter = `brightness(${1 + glow * .35})`;
+      const out = c('m04', 'andaaza') - .2; S_(e, { o: win(t, a, se('m04') + .2, .2), x: 120, y: 260 + i * 120 - 60 * eio(lin(t, out, out + .5)), s: mix(1, .9, eio(lin(t, out, out + .5))) }) }));
+  U.forEach(u => ev(u[2], 'bar'));
+  [['2025', c('m04', 'twenty', 1)], ['2026', c('m04', 'twenty', 3)], ['SAMPLE', c('m04', 'naya')]].forEach(([y, a], i) => el(`<div class="chip g" style="font-size:40px">${y} ✓ same</div>`, a, se('m04') + .2, 330 + i * 430, 930, { snd: 'tick' }));
+  // donut 35/80 during m05
+  const D0 = ss('f02') - .1;
+  item(`<svg class="L" width="560" height="560" viewBox="0 0 560 560"><circle cx="280" cy="280" r="220" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="64"/><circle class="arc" cx="280" cy="280" r="220" fill="none" stroke="#ffd23f" stroke-width="64" stroke-linecap="butt" transform="rotate(-90 280 280)" pathLength="1" style="filter:drop-shadow(0 0 18px #ffd23f)"/><text x="280" y="270" text-anchor="middle" font-family="A" font-size="140" fill="#fff">35</text><text x="280" y="340" text-anchor="middle" font-family="P" font-weight="800" font-size="40" fill="#8fa3cf">out of 80</text></svg>`,
+    (e, t) => { const k = eo(lin(t, c('m05', 'thirty') - .2, c('m05', 'thirty') + .8)); const arc = e.querySelector('.arc'); arc.style.strokeDasharray = `${35 / 80 * k} 1`; S_(e, { o: win(t, D0, c('m05', 'ek') - .2, .25), x: 170, y: 250, s: pop(t, D0, .4) }) });
+  ev(c('m05', 'thirty'), 'fill');
+  el(`<div class="stamp y" style="font-size:78px">LAGBHAG AADHA PAPER</div>`, c('m05', 'aadha'), c('m05', 'ek') - .2, 800, 240, { r: -3, snd: 'stamp', punch: 1 });
+  const CC = [['Continuity', 'continuity'], ['Application of Derivatives', 'application'], ['Integrals', 'integrals'], ['Application of Integrals', 'application', 2], ['Differential Equations', 'differential']];
+  CC.forEach(([s, w, n], i) => el(`<div class="chip" style="font-size:36px">${s}</div>`, c('m05', w, n || 1), c('m05', 'ek') - .2, 820, 430 + i * 92, { slide: 160, snd: 'chip' }));
+  el(`<div class="chip pk" style="font-size:40px">Calculus kamzor = 80/80 ✗</div>`, c('m05', 'calculus', 2), c('m05', 'ek') - .2, 820, 900, { snd: 'buzz', shake: 1 });
+  // integrals 5 -> 11, unit fixed 35
+  const I0 = c('m05', 'ek') - .1;
+  el(`<div class="h2" style="font-size:54px">Integrals ke marks</div>`, I0, B, 220, 200, { slide: -150, nopop: 1 });
+  [['2025', 5, c('m05', 'five', 3)], ['2026', 11, c('m05', 'eleven')]].forEach(([y, v, a], i) => item(`<div class="L" style="width:300px;height:560px"><div class="col" style="position:absolute;left:60px;bottom:80px;width:180px;border-radius:18px 18px 0 0;background:linear-gradient(180deg,#ffd23f,#d99a00);box-shadow:0 0 30px rgba(255,210,63,.5)"></div><div class="vv" style="position:absolute;left:0;width:300px;text-align:center;font:400 96px/1 A;color:#fff"></div><div style="position:absolute;left:0;bottom:10px;width:300px;text-align:center;font:400 54px A;color:var(--m)">${y}</div></div>`,
+    (e, t) => { const k = eo(lin(t, a, a + .6)); const h = 34 * v * k; e.querySelector('.col').style.height = h + 'px'; const vv = e.querySelector('.vv'); vv.textContent = Math.round(v * k); vv.style.bottom = (90 + h) + 'px'; S_(e, { o: win(t, I0, B, .25), x: 250 + i * 340, y: 330, s: 1 }) }));
+  ev(c('m05', 'five', 3), 'bar'); ev(c('m05', 'eleven'), 'bar2');
+  el(`<div class="card" style="text-align:center;width:640px"><div class="sub">par unit ka total</div><div class="big g" style="font-size:150px">35 FIX</div><div class="sub">poora unit ek saath padho</div></div>`, c('m05', 'total'), B, 1180, 380, { snd: 'stamp2', punch: 1 });
+}
+// ======================================================================
+// m06: Repeat-o-meter
+{ const A = ss('m06'), B = se('m06') + .3;
+  el(`<div class="ttl">REPEAT-O-METER <span class="m" style="font-size:52px">· 5 papers</span></div>`, A + .1, B, 120, 110, { slide: -200, nopop: 1 });
+  const YR = [['2023', c('m06', 'twenty', 1)], ['2024', c('m06', 'twenty', 3)], ['2025', c('m06', 'twenty', 5)], ['2026', c('m06', 'twenty', 7)], ['SQP', c('m06', 'sample')]];
+  YR.forEach(([y, a], j) => el(`<div style="width:118px;text-align:center;font:400 44px A;color:${j === 4 ? '#ff6fae' : '#ffd23f'}">${y}</div>`, a, B, 1110 + j * 134, 220, { snd: 'tick2' }));
+  const RW = [['Matrix inverse + system', 'pehla', [1, 1, 1, 1, 1]], ['3D Geometry long', 'doosra', [1, 1, 1, 1, 1]], ['AOD case study', 'teesra', [1, 1, 1, 1, 1]], ['Area by integration', 'chautha', [1, 1, 1, 1, 1]], ['LPP by graph', 'paanchva', [1, 1, 1, 1, 1]], ['Relation R-S-T check', 'chhatha', [1, 1, 1, 1, 1]], ['Total prob. + Bayes', 'saatva', [0, 1, 1, 1, 1]]];
+  RW.forEach(([n, w, tk], i) => { const a = c('m06', w); const y0 = 290 + i * 96;
+    item(`<div class="L" style="width:1700px;height:86px"><div class="h2" style="position:absolute;left:0;top:14px;font-size:42px"><span class="y" style="font-family:A">${i + 1}</span>&nbsp; ${n}</div>${tk.map((v, j) => `<div class="cell" style="position:absolute;left:${990 + j * 134}px;top:4px">${v ? '✓' : '<span style="color:rgba(255,255,255,.25)">–</span>'}</div>`).join('')}</div>`,
+      (e, t) => { const cells = e.querySelectorAll('.cell'); const tt = a + .9; cells.forEach((d, j) => { const on = t > tt + j * .14; d.style.transform = `scale(${pop(t, tt + j * .14, .22)})`; d.style.opacity = on ? 1 : .0; d.style.background = on && tk[j] ? 'rgba(62,224,122,.16)' : 'rgba(255,255,255,.04)'; d.style.borderColor = on && tk[j] ? 'rgba(62,224,122,.7)' : 'rgba(255,255,255,.14)' });
+        const fin = t > c('m06', 'in') - .2; const hl = !fin && t > a && t < (RW[i + 1] ? c('m06', RW[i + 1][1]) : c('m06', 'in'));
+        e.style.filter = hl ? 'drop-shadow(0 0 16px rgba(63,240,255,.6))' : 'none';
+        S_(e, { o: win(t, a, B, .2), x: 120 + (1 - eo(lin(t, a, a + .4))) * -200, y: y0, s: 1 }) });
+    ev(a, 'row'); tk.forEach((v, j) => v && ev(a + .9 + j * .14, 'cellpop')) });
+  el(`<div class="chip pk" style="font-size:34px">2024 = 2026 · same equations!</div>`, c('m06', 'twenty', 9), c('m06', 'doosra') + 1, 560, 372, { snd: 'chip' });
+  el(`<div class="card" style="padding:20px 40px;display:flex;gap:30px;align-items:center"><span class="big y" style="font-size:110px">≈ 30</span><span class="h2">MARKS<br><span class="m" style="font-size:34px">har paper mein</span></span></div>`, c('m06', 'thirty'), B, 560, 1000, { cx: 1, cy: 1, snd: 'stamp2', punch: 1 });
+  el(`<div class="chip g" style="font-size:40px">NEEV READY ✓</div>`, c('m06', 'neev'), B, 1060, 1000, { cx: 1, cy: 1, snd: 'chip' });
+}
+// ======================================================================
+// m07: pitch with REAL website cover
+{ const A = ss('m07'), B = se('m07') + .3;
+  el(`<div class="h2 c" style="font-size:44px">🎁 SURPRISE</div>`, A + .1, c('m07', 'hamara'), 960, 500, { cx: 1, cy: 1, snd: 'chip' });
+  const PV = ['preview-contents', 'preview-chapter', 'preview-solved', 'preview-paper', 'preview-lastsheet'];
+  const fanA = c('m07', 'chapter', 3);
+  PV.forEach((p, i) => item(`<img class="L" src="assets/site/${p}.jpg" style="width:330px;border-radius:12px;box-shadow:0 0 0 3px rgba(63,240,255,.5),0 20px 50px rgba(0,0,0,.6)">`,
+    (e, t) => { const k = eo(lin(t, fanA + i * .15, fanA + i * .15 + .6)); S_(e, { o: win(t, fanA + i * .15, B, .2), x: 260 + mix(0, (i - 2) * 120, k), y: 300 + mix(0, Math.abs(i - 2) * 26, k), r: mix(0, (i - 2) * 7, k), s: .95 }) }));
+  PV.forEach((p, i) => ev(fanA + i * .15, 'page'));
+  item(`<div class="L" style="width:520px"><img src="assets/site/cover.jpg" style="width:520px;display:block;border-radius:16px;box-shadow:0 0 0 5px #ffd23f,0 0 60px rgba(255,210,63,.45),0 30px 80px rgba(0,0,0,.7)"><div class="tag" style="position:absolute;right:-30px;top:-24px;font-size:46px">₹99</div></div>`,
+    (e, t) => { const a = c('m07', 'hamara'); const k = eo(lin(t, a, a + .7)); S_(e, { o: win(t, a, B, .25), x: 250 + (1 - k) * -700, y: 170, r: -4 * (1 - k) + Math.sin(t * 1.2) * 1.2, s: 1 }) });
+  ev(c('m07', 'hamara'), 'whoosh');
+  const F = [['📚 Poore 13 chapter', c('m07', 'thirteen')], ['🧮 Formula sheet + important Qs', c('m07', 'formula')], ['🗓️ PYQs, saal ke tag ke saath', c('m07', 'pyqs')], ['📝 3 papers solved · 2025 · 2026 · SQP', c('m07', 'three')], ['✅ Step marks · CBSE marking scheme', c('m07', 'step')]];
+  F.forEach(([s, a], i) => el(`<div class="chip ${['', 'y', 'g', 'pk', ''][i]}" style="font-size:38px">${s}</div>`, a, B, 960, 200 + i * 118, { slide: 220, snd: 'chip' }));
+  el(`<div class="chip y" style="font-size:46px;padding:18px 40px">🔗 Link description + pinned comment mein 👇</div>`, c('m07', 'link'), B, 960, 860, { snd: 'bigpop', punch: 1 });
+}
+// ======================================================================
+// m08: chapter map
+{ const A = ss('m08'), B = se('m08') + .2;
+  const CH = ['Relations & Functions', 'Inverse Trig', 'Matrices', 'Determinants', 'Continuity & Diff.', 'Application of Derivatives', 'Integrals', 'Application of Integrals', 'Differential Eq.', 'Vectors', '3D Geometry', 'LPP', 'Probability'];
+  CH.forEach((s, i) => el(`<div class="chip" style="font-size:32px">${s}</div>`, A + .15 + i * .2, B, 120 + (i % 3) * 590, 170 + Math.floor(i / 3) * 170, { snd: i % 3 === 0 ? 'chip' : null }));
+}
+// ======================================================================
+// chapter template helpers
+const chHead = (a, title, marks, endT) => el(`<div style="display:flex;align-items:center;gap:26px"><div class="ttl" style="font-size:80px">${title}</div><div class="tag" style="font-size:44px">${marks}</div></div>`, a, endT, 110, 110, { slide: -200, nopop: 1 });
+const topics = (id, list, endT, x = 110, y0 = 250, gap = 100) => list.forEach(([s, w, n, cls], i) => el(`<div class="chip ${cls || ''}" style="font-size:36px">${s}</div>`, c(id, w, n || 1), endT, x, y0 + i * gap, { slide: -140, snd: 'chip' }));
+const crops = (list, b, x = 1020, y0 = 250, w = 820, gap = 330) => list.forEach(([src, tag, cls, at], i) => { item(`<div class="L" style="width:${w}px"><div class="paper"><img src="assets/paper/${src}.png"></div><div class="tag ${cls}" style="position:absolute;left:-16px;top:-24px">${tag}</div></div>`,
+  (e, t) => { const k = eo(lin(t, at, at + .5)); S_(e, { o: win(t, at, b, .25), x: x + (1 - k) * 900, y: y0 + i * gap, s: 1 }) }); ev(at, i ? 'paper2' : 'paper') });
+const trick = (txt, a, b, x = 1040, y = 800, w = 800) => el(`<div class="card" style="width:${w}px;border-color:var(--y)"><div class="tag" style="display:inline-block;margin-bottom:12px">💡 TRICK</div><div class="h2" style="white-space:normal;font-size:40px">${txt}</div></div>`, a, b, x, y, { snd: 'trick', slide: 160 });
+const CLIPS = [];
+function clip(name, n, a, b, rate = 1, fade = .35) {
+  const cache = {}; const get = k => { k = Math.max(0, Math.min(n - 1, k)); if (!cache[k]) { const im = new Image(); im.src = `assets/clips/${name}/f${String(k + 1).padStart(4, '0')}.jpg`; cache[k] = im } return cache[k] };
+  const cv = item(`<canvas class="clip" width="1920" height="1080"></canvas>`, (e, t) => S_(e, { o: win(t, a, b, fade), x: 0, y: 0 }));
+  cv._clip = { a, b, rate, n, get, cache }; ev(a + .05, 'clipin'); return cv }
+const over = (html, a, b, x, y, snd, o = {}) => el(html, a, b, x, y, Object.assign({ snd: snd || 'pop' }, o));
+const fx = s => `<span style="font-family:'Times New Roman',serif;font-style:italic;font-weight:700">${s}</span>`;
+// ---------------- m09 R&F + ITF
+{ const id = 'm09', E = se(id) + .2, IT = c(id, 'inverse');
+  chHead(ss(id), 'RELATIONS & FUNCTIONS', '5 MARKS', IT - .1);
+  topics(id, [['Reflexive', 'reflexive', 1, 'g'], ['Symmetric', 'symmetric', 1, 'y'], ['Transitive', 'transitive', 1, 'pk'], ['Equivalence relation', 'equivalence'], ['One-one · Onto', 'one', 1]], IT - .1, 110, 240);
+  item(`<svg class="L" width="760" height="620" viewBox="0 0 760 620"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#fff"/></marker></defs>
+   <g font-family="A" font-size="64" fill="#fff" text-anchor="middle">${[[160, 470, 1], [380, 150, 2], [600, 470, 3]].map(([x, y, n]) => `<circle cx="${x}" cy="${y}" r="56" fill="#0d1d44" stroke="#3ff0ff" stroke-width="5"/><text x="${x}" y="${y + 22}">${n}</text>`).join('')}</g>
+   <g class="lp" fill="none" stroke="#3ee07a" stroke-width="6">${[[160, 470], [380, 150], [600, 470]].map(([x, y]) => `<path pathLength="1" d="M${x - 30} ${y - 50} C ${x - 90} ${y - 170}, ${x + 90} ${y - 170}, ${x + 30} ${y - 50}"/>`).join('')}</g>
+   <g class="sy" fill="none" stroke="#ffd23f" stroke-width="6" marker-end="url(#ah)"><path pathLength="1" d="M200 420 Q 250 280 330 195"/><path pathLength="1" d="M350 205 Q 300 330 225 440"/></g>
+   <g class="tr" fill="none" stroke="#ff6fae" stroke-width="6" marker-end="url(#ah)"><path pathLength="1" d="M430 195 Q 520 300 565 415"/><path pathLength="1" d="M220 500 Q 380 580 540 500"/></g></svg>`,
+    (e, t) => { const d = (g, a) => e.querySelectorAll(g + ' path').forEach((p, i) => { p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = 1 - eo(lin(t, a + i * .2, a + i * .2 + .5)) }); d('.lp', c(id, 'reflexive')); d('.sy', c(id, 'symmetric')); d('.tr', c(id, 'transitive'));
+      S_(e, { o: win(t, c(id, 'reflexive') - .3, IT - .1, .25), x: 1060, y: 230, s: 1 }) });
+  ev(c(id, 'reflexive'), 'draw'); ev(c(id, 'symmetric'), 'draw2'); ev(c(id, 'transitive'), 'draw3');
+  over(`<div class="chip y" style="font-size:38px">5 mein se 3 papers · 5 MARKS ka</div>`, c(id, 'ye'), IT - .1, 110, 790, 'chip');
+  chHead(IT, 'INVERSE TRIG', '3 MARKS', E);
+  topics(id, [['Principal value nikalna', 'principal', 1, 'y']], E, 110, 250);
+  [['2023', c(id, 'twenty', 1)], ['2025', c(id, 'twenty', 3)], ['2026', c(id, 'twenty', 5)]].forEach(([y, a], i) => over(`<div class="chip g" style="font-size:36px">${y} ✓ 2 marks</div>`, a, E, 110 + i * 360, 370, 'tick'));
+  // unit circle with sin^-1 / cos^-1 ranges
+  item(`<svg class="L" width="720" height="720" viewBox="-360 -360 720 720"><circle r="250" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="4"/><line x1="-330" y1="0" x2="330" y2="0" stroke="#8fa3cf" stroke-width="3"/><line x1="0" y1="-330" x2="0" y2="330" stroke="#8fa3cf" stroke-width="3"/>
+    <path class="as" pathLength="1" d="M0 250 A250 250 0 0 0 0 -250" fill="none" stroke="#3ee07a" stroke-width="16" stroke-linecap="round" style="filter:drop-shadow(0 0 12px #3ee07a)"/>
+    <path class="ac" pathLength="1" d="M250 0 A250 250 0 0 0 -250 0" fill="none" stroke="#ffd23f" stroke-width="16" stroke-linecap="round" transform="scale(1.12)" style="filter:drop-shadow(0 0 12px #ffd23f)"/>
+    <g font-family="P" font-weight="800" font-size="34"><text class="ts" x="40" y="300" fill="#3ee07a">−π/2</text><text class="ts" x="40" y="-275" fill="#3ee07a">π/2</text><text class="tc" x="300" y="-14" fill="#ffd23f">0</text><text class="tc" x="-340" y="-14" fill="#ffd23f">π</text></g></svg>`,
+    (e, t) => { const a1 = c(id, 'sin'), a2 = c(id, 'cos'); const s = e.querySelector('.as'), k = e.querySelector('.ac'); s.style.strokeDasharray = '1 1'; s.style.strokeDashoffset = 1 - eo(lin(t, a1, a1 + .9)); k.style.strokeDasharray = '1 1'; k.style.strokeDashoffset = 1 - eo(lin(t, a2, a2 + .9));
+      e.querySelectorAll('.ts').forEach(x => x.style.opacity = lin(t, a1 + .6, a1 + .9)); e.querySelectorAll('.tc').forEach(x => x.style.opacity = lin(t, a2 + .6, a2 + .9));
+      S_(e, { o: win(t, c(id, 'trick') - .2, E, .25), x: 1120, y: 230, s: 1 }) });
+  ev(c(id, 'sin'), 'draw'); ev(c(id, 'cos'), 'draw2');
+  over(`<div class="card"><div class="h2 g">sin⁻¹ : [−π/2, π/2]</div><div class="h2 y" style="margin-top:14px">cos⁻¹ : [0, π]</div></div>`, c(id, 'sin'), E, 110, 520, 'pop');
+  over(`<div class="stamp r" style="font-size:70px">RANGE KE BAHAR = GALAT ✗</div>`, c(id, 'bahar'), E, 110, 820, 'buzz', { shake: 1 });
+}
+// ---------------- m10 Matrices + Determinants
+{ const id = 'm10', E = se(id) + .2;
+  chHead(ss(id), 'MATRICES + DETERMINANTS', '10 MARKS', E);
+  topics(id, [['Transpose', 'transpose'], ['Symmetric · Skew symmetric', 'symmetric'], ['→ MCQ mein', 'mcq', 1, 'pk']], c(id, 'par') - .1, 110, 250);
+  const ST = [['1  adj A nikalo', 'adjoint'], ['2  ÷ |A|  →  A⁻¹', 'divide'], ['3  X = A⁻¹B', 'x']];
+  ST.forEach(([s, w], i) => over(`<div class="chip y" style="font-size:42px">${s}</div>`, c(id, w), c(id, 'trick') - .1, 110, 250 + i * 120, 'step'));
+  over(`<div class="h2" style="font-size:50px">Asli marks: <span class="y">A⁻¹</span></div>`, c(id, 'asli'), c(id, 'trick') - .1, 1060, 250, 'pop');
+  crops([['q24_32', '2024 · Q32', '', c(id, 'paanchon')], ['q26_33', '2026 · Q33', 'pk', c(id, 'paanchon') + .35]], c(id, 'trick') - .1, 1020, 380, 820, 300);
+  // A x A^-1 = I check
+  const M = (rows, col, cls) => `<div style="display:inline-grid;grid-template-columns:repeat(3,74px);gap:6px 6px;padding:10px 18px;border-left:5px solid ${col};border-right:5px solid ${col};border-radius:14px;font:800 40px/60px P;color:#fff;text-align:center" class="${cls}">${rows.flat().map(v => `<div>${v}</div>`).join('')}</div>`;
+  const I0 = c(id, 'trick');
+  item(`<div class="L" style="display:flex;align-items:center;gap:28px">${M([[1, -2, 0], [2, -1, -1], [0, -2, 1]], '#5cc8ff', 'mA')}<span class="big" style="font-size:80px">×</span>${M([['−3', '2', '2'], ['−2', '1', '1'], ['−4', '2', '3']], '#ffd23f', 'mB')}<span class="big" style="font-size:80px">=</span>${M([[1, 0, 0], [0, 1, 0], [0, 0, 1]], '#3ee07a', 'mI')}</div>`,
+    (e, t) => { const k = lin(t, c(id, 'identity') - .2, c(id, 'identity') + .3); e.querySelector('.mI').style.opacity = k; e.querySelector('.mI').style.transform = `scale(${pop(t, c(id, 'identity') - .2, .4)})`; e.querySelector('.mI').style.color = '#3ee07a';
+      S_(e, { o: win(t, c(id, 'a', 3) - .2, E, .25), x: 110, y: 470, s: 1 }) });
+  ev(c(id, 'identity') - .2, 'success');
+  over(`<div class="chip g" style="font-size:42px">✓ Identity aaya = A⁻¹ sahi</div>`, c(id, 'sahi'), E, 110, 760, 'chip');
+  over(`<div class="stamp y" style="font-size:66px">30 SEC → 5 MARKS SAFE</div>`, c(id, 'thirty'), E, 1060, 760, 'stamp', { r: -3, punch: 1 });
+}
+// ---------------- m11 Continuity & Diff (Manim CD clip from "repeat")
+{ const id = 'm11', E = se(id) + .2, R = c(id, 'repeat');
+  chHead(ss(id), 'CONTINUITY & DIFFERENTIABILITY', '7–9 MARKS', R - .1);
+  topics(id, [['Continuity check', 'continuity', 2], ['Implicit', 'implicit'], ['Parametric', 'parametric'], ['Logarithmic', 'logarithmic'], ['2nd derivative "prove that"', 'second', 1, 'y']], R - .1, 110, 240);
+  clip('cd', 324, R, E, 1.0);
+  crops([['q24_27', '2024 · 3 MARKS', '', c(id, 'twenty', 1)], ['q25_32', '2025 · 5 MARKS', 'pk', c(id, 'twenty', 3)]], c(id, 'trick') + .2, 1120, 260, 760, 230);
+  over(`<div class="stamp g" style="font-size:72px">SAME SAWAAL</div>`, c(id, 'five', 1), c(id, 'trick') + .2, 1300, 760, 'stamp', { r: -5, punch: 1 });
+  trick(`x = sin A, y = sin B rakho → <span class="y">3 line mein khatam</span>`, c(id, 'trick'), E, 1120, 140, 740);
+}
+// ---------------- m12 AOD
+{ const id = 'm12', E = se(id) + .2, T = c(id, 'trick');
+  chHead(ss(id), 'APPLICATION OF DERIVATIVES', '2025: 15 MARKS', T - .1);
+  topics(id, [['Rate of change', 'rate'], ['Increasing · Decreasing', 'increasing'], ['Maxima · Minima', 'maxima', 1, 'y']], T - .1, 110, 250);
+  over(`<div class="h2" style="font-size:50px">Case study <span class="y">har paper mein</span></div>`, c(id, 'repeat'), T - .1, 1000, 250, 'pop');
+  const CS = [['🛢️ Tank', '2023', 'rate', 'tank'], ['📷 Camera', '2024', 'rate', 'camera'], ['☀️ Solar panel', '2025', 'max', 'solar'], ['🛵 Delivery company', '2026', 'max', 'delivery'], ['🌊 River WQI', 'SQP', 'max', 'delivery']];
+  CS.forEach(([s, y, k, w], i) => over(`<div class="card" style="width:820px;display:flex;justify-content:space-between;padding:16px 28px"><span class="h2" style="font-size:38px">${s}</span><span class="h2 ${k === 'rate' ? 'c' : 'y'}" style="font-size:34px">${y} · ${k === 'rate' ? 'rate of change' : 'max / min'}</span></div>`, i < 4 ? c(id, w) : c(id, w) + .35, T - .1, 1000, 350 + i * 108, 'card'));
+  clip('aod', 357, T - 1.2, E, 1.25);
+}
+// ---------------- m13 Integrals
+{ const id = 'm13', E = se(id) + .2, T = c(id, 'trick');
+  chHead(ss(id), 'INTEGRALS', '5–11 MARKS', T - .1);
+  topics(id, [['Partial fractions', 'partial'], ['By parts', 'by'], ['Definite integral properties', 'definite']], c(id, 'repeat') - .1, 110, 250);
+  over(`<div class="card"><span class="h2" style="font-size:52px">∫ x² / (x²+a²)(x²+b²) dx</span></div>`, c(id, 'repeat'), T - .1, 110, 280, 'pop');
+  crops([['q24_28', '2024 · a²=4, b²=9', '', c(id, 'twenty', 1)], ['q26_27b', '2026 · a²=9, b²=16', 'pk', c(id, 'twenty', 3)]], T - .1, 1000, 260, 860, 300);
+  over(`<div class="stamp g" style="font-size:80px">SAME SAWAAL</div>`, c(id, 'same'), T - .1, 300, 620, 'stamp', { r: -5, punch: 1, shake: 1 });
+  clip('int', 426, T, E, 1.3);
+}
+// ---------------- m14 Application of Integrals
+{ const id = 'm14', E = se(id) + .2, CL = c(id, 'integration');
+  chHead(ss(id), 'APPLICATION OF INTEGRALS', '4–5 MARKS', CL - .1);
+  clip('area', 297, CL, E, .95);
+  [['2023 · parabola + line', 'parabola'], ['2024 · ellipse', 'ellipse'], ['2026 · circle', 'circle'], ['2025 · mod function', 'mod']].forEach(([s, w], i) => over(`<div class="chip" style="font-size:32px">${s}</div>`, c(id, w), c(id, 'trick') - .1, 1240, 420 + i * 96, 'chip'));
+  trick(`Pehle <span class="y">graph banao + shade karo</span>. Graph ke bhi marks!`, c(id, 'trick'), E, 1240, 760, 640);
+}
+// ---------------- m15 Differential Equations (doors)
+{ const id = 'm15', E = se(id) + .2, T = c(id, 'trick');
+  chHead(ss(id), 'DIFFERENTIAL EQUATIONS', '2–5 MARKS', E);
+  topics(id, [['Order · Degree → MCQ', 'order'], ['3-mark particular solution', 'particular', 1, 'y']], T - .1, 110, 250);
+  [['2023', c(id, 'twenty', 1)], ['2024', c(id, 'twenty', 3)], ['2026', c(id, 'twenty', 5)], ['SQP', c(id, 'sample')]].forEach(([y, a], i) => over(`<div class="chip g" style="font-size:34px">${y} ✓</div>`, a, T - .1, 110 + i * 210, 470, 'tick'));
+  const DR = [['LINEAR', 'linear', '#ffd23f'], ['HOMOGENEOUS', 'homogeneous', '#5cc8ff'], ['SEPARABLE', 'variable', '#ff6fae']];
+  DR.forEach(([s, w, col], i) => item(`<div class="L" style="width:380px;height:470px;border-radius:24px 24px 8px 8px;border:5px solid ${col};background:linear-gradient(180deg,${col}22,rgba(8,20,48,.9));box-shadow:0 0 34px ${col}55"><div style="position:absolute;top:30px;width:100%;text-align:center;font:400 46px A;color:${col}">${s}</div><div class="knob" style="position:absolute;right:30px;top:240px;width:30px;height:30px;border-radius:50%;background:${col}"></div><div class="glow" style="position:absolute;inset:0;border-radius:20px;background:${col};opacity:0"></div></div>`,
+    (e, t) => { const lit = i === 0 && t > c(id, 'integrating') - .2; e.querySelector('.glow').style.opacity = lit ? .25 + .15 * Math.sin(t * 8) : 0;
+      S_(e, { o: win(t, c(id, w), E, .25), x: 760 + i * 400, y: 340, s: pop(t, c(id, w), .35) * (lit ? 1.06 : 1) }) }));
+  DR.forEach(d => ev(c(id, d[1]), 'door'));
+  over(`<div class="card" style="border-color:var(--y)"><span class="h2" style="font-size:46px">dy/dx + P·y = Q &nbsp;→&nbsp; <span class="y">I.F. = e<sup>∫P dx</sup></span></span></div>`, c(id, 'dy'), E, 760, 850, 'trick');
+  over(`<div class="stamp g" style="font-size:66px">TYPE SAHI = AADHA SAWAAL ✓</div>`, c(id, 'type', 2), E, 110, 640, 'stamp', { r: -3, punch: 1 });
+}
+// ---------------- m16 Vectors (r3f)
+{ const id = 'm16', E = se(id) + .2, T = c(id, 'trick');
+  chHead(ss(id), 'VECTORS', '6–7 MARKS', T - .1);
+  topics(id, [['Angle', 'angle'], ['Projection', 'projection'], ['Unit vector', 'unit'], ['Parallelogram area', 'parallelogram', 1, 'y']], c(id, 'repeat') - .1, 110, 250);
+  crops([['q25_23', '2025 · Q23', '', c(id, 'twenty', 1)], ['q26_24', '2026 · Q24', 'pk', c(id, 'twenty', 3)]], T - .1, 900, 260, 960, 300);
+  clip('vec', 285, T - .3, E, 1.0);
+  over(`<div class="card"><span class="h2" style="font-size:46px">Sides do: Area = <span class="c">|a × b|</span></span></div>`, c(id, 'sides'), E, 1160, 640, 'pop');
+  over(`<div class="card" style="border-color:var(--y)"><span class="h2" style="font-size:46px">Diagonals do: Area = <span class="y">½ |d₁ × d₂|</span></span></div>`, c(id, 'diagonals', 2), E, 1080, 800, 'trick');
+  over(`<div class="stamp r" style="font-size:60px">½ BHOOLNA MAT!</div>`, c(id, 'half'), E, 1260, 160, 'buzz', { r: 4, shake: 1 });
+}
+// ---------------- m17 3D (r3f)
+{ const id = 'm17', E = se(id) + .2, T = c(id, 'trick');
+  chHead(ss(id), '3D GEOMETRY', '5 MARKS PAKKA', T - .8);
+  topics(id, [['Image of a point in a line', 'image', 1, 'y'], ['Parallel / skew lines + distance', 'parallel']], T - .8, 110, 250, 110);
+  crops([['q24_35', '2024 · image of P', '', c(id, 'twenty', 1)], ['q25_34', '2025 · image of A', 'pk', c(id, 'twenty', 3)]], T - .8, 900, 250, 960, 290);
+  [['2023 · distance', c(id, 'twenty', 5)], ['2026 · parallel?', c(id, 'twenty', 7)]].forEach(([s, a], i) => over(`<div class="chip g" style="font-size:34px">${s} ✓</div>`, a, T - .8, 110 + i * 380, 520, 'tick'));
+  clip('img', 300, T - 1.6, E, 1.0);
+  over(`<div class="card" style="border-color:var(--y)"><span class="h2" style="font-size:42px">Pehle <span class="y">foot M</span> → M = midpoint of A, A′</span></div>`, c(id, 'foot'), E, 110, 880, 'trick');
+}
+// ---------------- m18 LPP
+{ const id = 'm18', E = se(id) + .2, G = c(id, 'graph');
+  chHead(ss(id), 'LINEAR PROGRAMMING', '5 MARKS · SCORING', G - .1);
+  clip('lpp', 323, G, E, 1.05);
+  over(`<div class="chip g" style="font-size:34px">2023 · 2024 · 2025 · 2026 · SQP ✓</div>`, c(id, 'paanchon'), c(id, 'trick') - .1, 1180, 880, 'tick');
+  over(`<div class="stamp r" style="font-size:52px">UNBOUNDED? EXTRA LINE LIKHO</div>`, c(id, 'unbounded'), E, 1020, 930, 'buzz', { r: -2 });
+}
+// ---------------- m19 Probability (tree)
+{ const id = 'm19', E = se(id) + .2, T = c(id, 'trick');
+  chHead(ss(id), 'PROBABILITY', '8 MARKS', E);
+  const SC = [['✈️ Turbulence', '2024', 'turbulence'], ['🏦 Bank loan', '2025', 'bank'], ['🎒 Do bag', '2026', 'do', 1], ['⌚ Smartwatch', 'SQP', 'smartwatch']];
+  SC.forEach(([s, y, w, n], i) => over(`<div class="chip ${i % 2 ? 'pk' : ''}" style="font-size:34px">${s} · ${y}</div>`, c(id, w, n || 1) + (w === 'do' ? 0 : 0), T - .1, 110, 250 + i * 100, 'chip'));
+  over(`<div class="stamp g" style="font-size:66px">SCENE NAYA, SAWAAL SAME</div>`, c(id, 'sawaal', 2), T - .1, 110, 680, 'stamp', { r: -3, punch: 1 });
+  [['Distribution + mean', 'distribution']].forEach(([s, w]) => over(`<div class="chip y" style="font-size:34px">${s} · 2023 · 2025 · 2026</div>`, c(id, w), T - .1, 110, 860, 'chip'));
+  // tree diagram
+  item(`<svg class="L" width="980" height="720" viewBox="0 0 980 720"><g stroke-width="7" fill="none" stroke-linecap="round">
+    <path class="b1" pathLength="1" d="M90 360 L380 160" stroke="#5cc8ff"/><path class="b2" pathLength="1" d="M90 360 L380 560" stroke="#ff6fae"/>
+    <path class="b3" pathLength="1" d="M440 160 L760 80" stroke="#3ee07a"/><path class="b4" pathLength="1" d="M440 160 L760 240" stroke="rgba(255,255,255,.35)"/>
+    <path class="b5" pathLength="1" d="M440 560 L760 480" stroke="#3ee07a"/><path class="b6" pathLength="1" d="M440 560 L760 640" stroke="rgba(255,255,255,.35)"/></g>
+    <g font-family="P" font-weight="800" font-size="34" fill="#fff"><text x="20" y="372" class="n0">●</text><text x="390" y="172" class="n1">Bag I</text><text x="390" y="572" class="n2">Bag II</text><text x="770" y="92" class="n3" fill="#3ee07a">Red</text><text x="770" y="252" class="n4">White</text><text x="770" y="492" class="n5" fill="#3ee07a">Red</text><text x="770" y="652" class="n6">White</text>
+    <text x="170" y="240" fill="#5cc8ff" class="p1">1/3</text><text x="170" y="510" fill="#ff6fae" class="p2">2/3</text><text x="560" y="105" fill="#3ee07a" class="p3">3/7</text><text x="560" y="505" fill="#3ee07a" class="p5">8/14</text></g></svg>`,
+    (e, t) => { const a = c(id, 'tree'); for (let k = 1; k <= 6; k++) { const p = e.querySelector('.b' + k); const st = a + (k <= 2 ? 0 : .5) + (k % 2 ? 0 : .1); p.style.strokeDasharray = '1 1'; p.style.strokeDashoffset = 1 - eo(lin(t, st, st + .5)) }
+      e.querySelectorAll('text').forEach((x, i) => x.style.opacity = lin(t, a + .3 + i * .05, a + .6 + i * .05));
+      const hl = t > c(id, 'tree', 2); ['.b1', '.b3'].forEach(s => e.querySelector(s).style.filter = hl ? 'drop-shadow(0 0 14px #ffd23f)' : 'none');
+      S_(e, { o: win(t, a - .2, E, .25), x: 900, y: 230, s: 1 }) });
+  ev(c(id, 'tree'), 'draw'); ev(c(id, 'tree') + .5, 'draw2');
+  over(`<div class="card" style="border-color:var(--y)"><span class="h2" style="font-size:42px">P(Red) = <span class="c">⅓·³⁄₇</span> + <span class="pk">⅔·⁸⁄₁₄</span> = <span class="y">11/21</span></span></div>`, c(id, 'tree', 2), E, 960, 900, 'trick');
+}
+// ---------------- m20 exam tips
+{ const id = 'm20', E = se(id) + .2;
+  el(`<div class="ttl">EXAM HALL <span class="y">TIPS</span></div>`, ss(id), E, 110, 120, { slide: -200, nopop: 1 });
+  const TP = [['1', 'Har step likho', 'Marks steps ke hain, answer ke nahi. Galat answer pe bhi aadhe marks.', 'pehla', '#3ee07a'], ['2', 'OR: dono padho', '30 second mein decide karo, phir badlo mat.', 'doosra', '#5cc8ff'], ['3', 'Last 15 min → Section A', '20 MCQ + assertion-reason dobara check.', 'teesra', '#ffd23f']];
+  TP.forEach(([n, h, p, w, col], i) => el(`<div class="card" style="width:540px;height:560px;border-color:${col};box-shadow:0 0 40px ${col}44"><div style="font:400 150px/1 A;color:${col}">${n}</div><div class="h2" style="white-space:normal;font-size:50px;margin-top:20px">${h}</div><div class="sub" style="white-space:normal;margin-top:24px;font-size:34px;line-height:1.35">${p}</div></div>`, c(id, w), E, 110 + i * 590, 300, { snd: 'card', dy: 200 }));
+  // ticking clock on tip 3
+  item(`<svg class="L" width="160" height="160" viewBox="-80 -80 160 160"><circle r="70" fill="#0d1d44" stroke="#ffd23f" stroke-width="6"/><line class="hand" x1="0" y1="0" x2="0" y2="-52" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>`,
+    (e, t) => { e.querySelector('.hand').setAttribute('transform', `rotate(${(t * 140) % 360})`); S_(e, { o: win(t, c(id, 'fifteen'), E, .25), x: 1620, y: 320, s: pop(t, c(id, 'fifteen')) }) });
+  ev(c(id, 'fifteen'), 'tick2');
+}
+// ---------------- outro
+{ const a = ss('m21'), E = END - .1;
+  el(`<div class="stamp y" style="font-size:200px">80/80</div>`, c('m21', 'eighty'), E, 1300, 380, { cx: 1, cy: 1, r: -6, snd: 'stamp2', punch: 1 });
+  item(`<img class="L" src="assets/site/cover.jpg" style="width:360px;border-radius:14px;box-shadow:0 0 0 4px #ffd23f,0 0 50px rgba(255,210,63,.4)">`, (e, t) => S_(e, { o: win(t, c('m21', 'crash'), E, .25), x: 1120, y: 560 + (1 - eo(lin(t, c('m21', 'crash'), c('m21', 'crash') + .5))) * 500, r: -3, s: .85 })); ev(c('m21', 'crash'), 'whoosh');
+  el(`<div class="chip y" style="font-size:40px">🔗 Link description mein</div>`, c('m21', 'link'), E, 1140, 940, { snd: 'chip' });
+  el(`<div class="chip pk" style="font-size:40px">📤 Maths wale doston ko bhejo</div>`, c('m21', 'share'), E, 110, 940, { snd: 'chip' });
+}
+// ---------------- camera + render loop
+const camAt = t => { let s = 1, x = 0, y = 0;
+  for (const a of PUNCH) { const q = lin(t, a, a + .5); if (q > 0 && q < 1) s += .045 * Math.sin(q * Math.PI) }
+  for (const a of SHAKE) { const q = lin(t, a, a + .35); if (q > 0 && q < 1) { x += Math.sin(t * 91) * 10 * (1 - q); y += Math.cos(t * 73) * 8 * (1 - q) } }
+  s += .008 * Math.sin(t * .6); return `translate(${x}px,${y}px) scale(${s})` };
+await document.fonts.ready;
+await Promise.all([...document.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = r; i.onerror = r })));
+for (const it of items) { const e = it.e; const d = e.style.display; e._disp = d === 'none' ? '' : d; e.style.display = e._disp; e._w = e.offsetWidth || e.getBoundingClientRect().width; e._h = e.offsetHeight || e.getBoundingClientRect().height; e.style.display = d }
+window.renderAt = async t => {
+  for (const it of items) it.upd(it.e, t);
+  document.getElementById('cam').style.transform = camAt(t);
+  document.getElementById('grid').style.transform = `translate(${(t * 9) % 90}px,${(t * 14) % 90}px)`;
+  for (const [d, x, y, sp] of syms) d.style.transform = `translate(${x + Math.sin(t * sp + x) * 40}px,${y + Math.cos(t * sp * .8 + y) * 30}px) rotate(${Math.sin(t * sp) * 8}deg)`;
+  document.getElementById('wipe').style.opacity = lin(t, END - .6, END - .05);
+  for (const it of items) { const cp = it.e._clip; if (!cp || it.e.style.display === 'none') continue;
+    const k = Math.max(0, Math.min(cp.n - 1, Math.floor((t - cp.a) * 30 * cp.rate))); const im = cp.get(k); for (let j = 1; j < 6; j++) cp.get(k + j);
+    try { await im.decode() } catch (e) {} it.e.getContext('2d').drawImage(im, 0, 0);
+    for (const q of Object.keys(cp.cache)) if (+q < k - 2) delete cp.cache[q] }
+};
+window.END = END; window.MISS = MISS; await renderAt(0); window.READY = true;
+
+})();
+</script></body></html>
