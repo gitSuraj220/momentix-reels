@@ -47,6 +47,7 @@ const W = await (await fetch('words.json')).json(), SG = await (await fetch('vo/
 const SEG = Object.fromEntries(SG.map(s => [s.id, s])), END = SG[SG.length - 1].e + 1.6;
 const c = (seg, w, n = 1, off = 0) => { let k = 0; for (const x of W) if (x.seg === seg && x.w === w && ++k === n) return x.s + off; MISS.push(seg + ':' + w + ':' + n); return SEG[seg].s };
 const ss = id => SEG[id].s, se = id => SEG[id].e;
+const nx = id => { const i = SG.findIndex(q => q.id === id); return SG[i + 1] ? SG[i + 1].s - .03 : END };
 const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = q => 1 - Math.pow(1 - q, 3), eio = q => q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2, mix = (a, b, q) => a + (b - a) * q;
 const back = q => { const k = 2.1; return 1 + (k + 1) * Math.pow(q - 1, 3) + k * Math.pow(q - 1, 2) }, pop = (t, a, d = .32) => back(lin(t, a, a + d));
 const win = (t, a, b, f = .25) => Math.min(lin(t, a, a + f), 1 - lin(t, b, b + f));
@@ -207,10 +208,12 @@ function clip(name, n, a, b, rate = 1, fade = .35) {
   const cache = {}; const get = k => { k = Math.max(0, Math.min(n - 1, k)); if (!cache[k]) { const im = new Image(); im.src = `assets/clips/${name}/f${String(k + 1).padStart(4, '0')}.jpg`; cache[k] = im } return cache[k] };
   const cv = item(`<canvas class="clip" width="1920" height="1080"></canvas>`, (e, t) => S_(e, { o: win(t, a, b, fade), x: 0, y: 0 }));
   cv._clip = { a, b, rate, n, get, cache }; ev(a + .05, 'clipin'); return cv }
+const chIntro = (id, big, small, until) => { const a = ss(id); item(`<div class="L" style="text-align:right"><div style="font:400 210px/1 A;color:transparent;-webkit-text-stroke:5px #3ff0ff;text-shadow:0 0 50px rgba(63,240,255,.45);white-space:nowrap">${big}</div><div class="sub" style="font-size:44px;margin-top:10px">${small}</div></div>`,
+  (e, t) => S_(e, { o: win(t, a + .1, until, .3), x: 1820 - e._w, y: 380 + 30 * (1 - eo(lin(t, a, a + .6))), s: 1 })) };
 const over = (html, a, b, x, y, snd, o = {}) => el(html, a, b, x, y, Object.assign({ snd: snd || 'pop' }, o));
 const fx = s => `<span style="font-family:'Times New Roman',serif;font-style:italic;font-weight:700">${s}</span>`;
 // ---------------- m09 R&F + ITF
-{ const id = 'm09', E = se(id) + .2, IT = c(id, 'inverse');
+{ const id = 'm09', E = nx(id), IT = c(id, 'inverse');
   chHead(ss(id), 'RELATIONS & FUNCTIONS', '5 MARKS', IT - .1);
   topics(id, [['Reflexive', 'reflexive', 1, 'g'], ['Symmetric', 'symmetric', 1, 'y'], ['Transitive', 'transitive', 1, 'pk'], ['Equivalence relation', 'equivalence'], ['One-one · Onto', 'one', 1]], IT - .1, 110, 240);
   item(`<svg class="L" width="760" height="620" viewBox="0 0 760 620"><defs><marker id="ah" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#fff"/></marker></defs>
@@ -238,7 +241,8 @@ const fx = s => `<span style="font-family:'Times New Roman',serif;font-style:ita
   over(`<div class="stamp r" style="font-size:70px">RANGE KE BAHAR = GALAT ✗</div>`, c(id, 'bahar'), E, 110, 820, 'buzz', { shake: 1 });
 }
 // ---------------- m10 Matrices + Determinants
-{ const id = 'm10', E = se(id) + .2;
+{ const id = 'm10', E = nx(id);
+  chIntro(id, '10', 'MARKS · Matrices + Determinants', c(id, 'transpose'));
   chHead(ss(id), 'MATRICES + DETERMINANTS', '10 MARKS', E);
   topics(id, [['Transpose', 'transpose'], ['Symmetric · Skew symmetric', 'symmetric'], ['→ MCQ mein', 'mcq', 1, 'pk']], c(id, 'par') - .1, 110, 250);
   const ST = [['1  adj A nikalo', 'adjoint'], ['2  ÷ |A|  →  A⁻¹', 'divide'], ['3  X = A⁻¹B', 'x']];
@@ -256,16 +260,18 @@ const fx = s => `<span style="font-family:'Times New Roman',serif;font-style:ita
   over(`<div class="stamp y" style="font-size:66px">30 SEC → 5 MARKS SAFE</div>`, c(id, 'thirty'), E, 1060, 760, 'stamp', { r: -3, punch: 1 });
 }
 // ---------------- m11 Continuity & Diff (Manim CD clip from "repeat")
-{ const id = 'm11', E = se(id) + .2, R = c(id, 'repeat');
+{ const id = 'm11', E = nx(id), R = c(id, 'repeat');
+  chIntro(id, '7–9', 'MARKS', c(id, 'continuity', 2));
   chHead(ss(id), 'CONTINUITY & DIFFERENTIABILITY', '7–9 MARKS', R - .1);
   topics(id, [['Continuity check', 'continuity', 2], ['Implicit', 'implicit'], ['Parametric', 'parametric'], ['Logarithmic', 'logarithmic'], ['2nd derivative "prove that"', 'second', 1, 'y']], R - .1, 110, 240);
   clip('cd', 324, R, E, 1.0);
-  crops([['q24_27', '2024 · 3 MARKS', '', c(id, 'twenty', 1)], ['q25_32', '2025 · 5 MARKS', 'pk', c(id, 'twenty', 3)]], c(id, 'trick') + .2, 1120, 260, 760, 230);
-  over(`<div class="stamp g" style="font-size:72px">SAME SAWAAL</div>`, c(id, 'five', 1), c(id, 'trick') + .2, 1300, 760, 'stamp', { r: -5, punch: 1 });
-  trick(`x = sin A, y = sin B rakho → <span class="y">3 line mein khatam</span>`, c(id, 'trick'), E, 1120, 140, 740);
+  crops([['q24_27', '2024 · 3 MARKS', '', c(id, 'twenty', 1)], ['q25_32', '2025 · 5 MARKS', 'pk', c(id, 'twenty', 3)]], c(id, 'trick') + .2, 1330, 300, 560, 200);
+  over(`<div class="stamp g" style="font-size:72px">SAME SAWAAL</div>`, c(id, 'five', 1), c(id, 'trick') + .2, 1380, 740, 'stamp', { r: -5, punch: 1 });
+  trick(`x = sin A, y = sin B rakho → <span class="y">3 line mein khatam</span>`, c(id, 'trick'), E, 1330, 300, 560);
 }
 // ---------------- m12 AOD
-{ const id = 'm12', E = se(id) + .2, T = c(id, 'trick');
+{ const id = 'm12', E = nx(id), T = c(id, 'trick');
+  chIntro(id, '15', 'MARKS · 2025 mein akela', c(id, 'rate'));
   chHead(ss(id), 'APPLICATION OF DERIVATIVES', '2025: 15 MARKS', T - .1);
   topics(id, [['Rate of change', 'rate'], ['Increasing · Decreasing', 'increasing'], ['Maxima · Minima', 'maxima', 1, 'y']], T - .1, 110, 250);
   over(`<div class="h2" style="font-size:50px">Case study <span class="y">har paper mein</span></div>`, c(id, 'repeat'), T - .1, 1000, 250, 'pop');
@@ -274,7 +280,8 @@ const fx = s => `<span style="font-family:'Times New Roman',serif;font-style:ita
   clip('aod', 357, T - 1.2, E, 1.25);
 }
 // ---------------- m13 Integrals
-{ const id = 'm13', E = se(id) + .2, T = c(id, 'trick');
+{ const id = 'm13', E = nx(id), T = c(id, 'trick');
+  chIntro(id, '5–11', 'MARKS · har saal badalta', c(id, 'partial'));
   chHead(ss(id), 'INTEGRALS', '5–11 MARKS', T - .1);
   topics(id, [['Partial fractions', 'partial'], ['By parts', 'by'], ['Definite integral properties', 'definite']], c(id, 'repeat') - .1, 110, 250);
   over(`<div class="card"><span class="h2" style="font-size:52px">∫ x² / (x²+a²)(x²+b²) dx</span></div>`, c(id, 'repeat'), T - .1, 110, 280, 'pop');
@@ -283,14 +290,15 @@ const fx = s => `<span style="font-family:'Times New Roman',serif;font-style:ita
   clip('int', 426, T, E, 1.3);
 }
 // ---------------- m14 Application of Integrals
-{ const id = 'm14', E = se(id) + .2, CL = c(id, 'integration');
+{ const id = 'm14', E = nx(id), CL = c(id, 'integration');
   chHead(ss(id), 'APPLICATION OF INTEGRALS', '4–5 MARKS', CL - .1);
   clip('area', 297, CL, E, .95);
   [['2023 · parabola + line', 'parabola'], ['2024 · ellipse', 'ellipse'], ['2026 · circle', 'circle'], ['2025 · mod function', 'mod']].forEach(([s, w], i) => over(`<div class="chip" style="font-size:32px">${s}</div>`, c(id, w), c(id, 'trick') - .1, 1240, 420 + i * 96, 'chip'));
   trick(`Pehle <span class="y">graph banao + shade karo</span>. Graph ke bhi marks!`, c(id, 'trick'), E, 1240, 760, 640);
 }
 // ---------------- m15 Differential Equations (doors)
-{ const id = 'm15', E = se(id) + .2, T = c(id, 'trick');
+{ const id = 'm15', E = nx(id), T = c(id, 'trick');
+  chIntro(id, '2–5', 'MARKS', c(id, 'order'));
   chHead(ss(id), 'DIFFERENTIAL EQUATIONS', '2–5 MARKS', E);
   topics(id, [['Order · Degree → MCQ', 'order'], ['3-mark particular solution', 'particular', 1, 'y']], T - .1, 110, 250);
   [['2023', c(id, 'twenty', 1)], ['2024', c(id, 'twenty', 3)], ['2026', c(id, 'twenty', 5)], ['SQP', c(id, 'sample')]].forEach(([y, a], i) => over(`<div class="chip g" style="font-size:34px">${y} ✓</div>`, a, T - .1, 110 + i * 210, 470, 'tick'));
@@ -303,17 +311,19 @@ const fx = s => `<span style="font-family:'Times New Roman',serif;font-style:ita
   over(`<div class="stamp g" style="font-size:66px">TYPE SAHI = AADHA SAWAAL ✓</div>`, c(id, 'type', 2), E, 110, 640, 'stamp', { r: -3, punch: 1 });
 }
 // ---------------- m16 Vectors (r3f)
-{ const id = 'm16', E = se(id) + .2, T = c(id, 'trick');
+{ const id = 'm16', E = nx(id), T = c(id, 'trick');
+  chIntro(id, '6–7', 'MARKS · 2-mark sawaal', c(id, 'angle'));
   chHead(ss(id), 'VECTORS', '6–7 MARKS', T - .1);
   topics(id, [['Angle', 'angle'], ['Projection', 'projection'], ['Unit vector', 'unit'], ['Parallelogram area', 'parallelogram', 1, 'y']], c(id, 'repeat') - .1, 110, 250);
   crops([['q25_23', '2025 · Q23', '', c(id, 'twenty', 1)], ['q26_24', '2026 · Q24', 'pk', c(id, 'twenty', 3)]], T - .1, 900, 260, 960, 300);
   clip('vec', 285, T - .3, E, 1.0);
-  over(`<div class="card"><span class="h2" style="font-size:46px">Sides do: Area = <span class="c">|a × b|</span></span></div>`, c(id, 'sides'), E, 1160, 640, 'pop');
-  over(`<div class="card" style="border-color:var(--y)"><span class="h2" style="font-size:46px">Diagonals do: Area = <span class="y">½ |d₁ × d₂|</span></span></div>`, c(id, 'diagonals', 2), E, 1080, 800, 'trick');
-  over(`<div class="stamp r" style="font-size:60px">½ BHOOLNA MAT!</div>`, c(id, 'half'), E, 1260, 160, 'buzz', { r: 4, shake: 1 });
+  over(`<div class="card"><span class="h2" style="font-size:46px">Sides do: Area = <span class="c">|a × b|</span></span></div>`, c(id, 'sides'), E, 60, 700, 'pop');
+  over(`<div class="card" style="border-color:var(--y)"><span class="h2" style="font-size:46px">Diagonals do: Area = <span class="y">½ |d₁ × d₂|</span></span></div>`, c(id, 'diagonals', 2), E, 60, 860, 'trick');
+  over(`<div class="stamp r" style="font-size:60px">½ BHOOLNA MAT!</div>`, c(id, 'half'), E, 60, 560, 'buzz', { r: -3, shake: 1 });
 }
 // ---------------- m17 3D (r3f)
-{ const id = 'm17', E = se(id) + .2, T = c(id, 'trick');
+{ const id = 'm17', E = nx(id), T = c(id, 'trick');
+  chIntro(id, '5', 'MARKS · har paper pakka', c(id, 'image'));
   chHead(ss(id), '3D GEOMETRY', '5 MARKS PAKKA', T - .8);
   topics(id, [['Image of a point in a line', 'image', 1, 'y'], ['Parallel / skew lines + distance', 'parallel']], T - .8, 110, 250, 110);
   crops([['q24_35', '2024 · image of P', '', c(id, 'twenty', 1)], ['q25_34', '2025 · image of A', 'pk', c(id, 'twenty', 3)]], T - .8, 900, 250, 960, 290);
@@ -322,19 +332,22 @@ const fx = s => `<span style="font-family:'Times New Roman',serif;font-style:ita
   over(`<div class="card" style="border-color:var(--y)"><span class="h2" style="font-size:42px">Pehle <span class="y">foot M</span> → M = midpoint of A, A′</span></div>`, c(id, 'foot'), E, 110, 880, 'trick');
 }
 // ---------------- m18 LPP
-{ const id = 'm18', E = se(id) + .2, G = c(id, 'graph');
+{ const id = 'm18', E = nx(id), G = c(id, 'graph');
+  chIntro(id, '5/5', 'sabse scoring chapter', c(id, 'graph'));
   chHead(ss(id), 'LINEAR PROGRAMMING', '5 MARKS · SCORING', G - .1);
   clip('lpp', 323, G, E, 1.05);
   over(`<div class="chip g" style="font-size:34px">2023 · 2024 · 2025 · 2026 · SQP ✓</div>`, c(id, 'paanchon'), c(id, 'trick') - .1, 1180, 880, 'tick');
   over(`<div class="stamp r" style="font-size:52px">UNBOUNDED? EXTRA LINE LIKHO</div>`, c(id, 'unbounded'), E, 1020, 930, 'buzz', { r: -2 });
 }
 // ---------------- m19 Probability (tree)
-{ const id = 'm19', E = se(id) + .2, T = c(id, 'trick');
+{ const id = 'm19', E = nx(id), T = c(id, 'trick');
+  chIntro(id, '8', 'MARKS · Probability', c(id, 'do'));
   chHead(ss(id), 'PROBABILITY', '8 MARKS', E);
-  const SC = [['✈️ Turbulence', '2024', 'turbulence'], ['🏦 Bank loan', '2025', 'bank'], ['🎒 Do bag', '2026', 'do', 1], ['⌚ Smartwatch', 'SQP', 'smartwatch']];
-  SC.forEach(([s, y, w, n], i) => over(`<div class="chip ${i % 2 ? 'pk' : ''}" style="font-size:34px">${s} · ${y}</div>`, c(id, w, n || 1) + (w === 'do' ? 0 : 0), T - .1, 110, 250 + i * 100, 'chip'));
-  over(`<div class="stamp g" style="font-size:66px">SCENE NAYA, SAWAAL SAME</div>`, c(id, 'sawaal', 2), T - .1, 110, 680, 'stamp', { r: -3, punch: 1 });
-  [['Distribution + mean', 'distribution']].forEach(([s, w]) => over(`<div class="chip y" style="font-size:34px">${s} · 2023 · 2025 · 2026</div>`, c(id, w), T - .1, 110, 860, 'chip'));
+  const SC = [['✈️ Turbulence', '2024', 'turbulence'], ['🏦 Bank loan', '2025', 'bank'], ['⌚ Smartwatch', 'SQP', 'smartwatch'], ['🎒 Do bag (red ball)', '2026', 'smartwatch', 1, .45]];
+  over(`<div class="h2" style="font-size:46px">Do bag / do-teen options → <span class="y">Total prob. + Bayes</span></div>`, c(id, 'do'), T - .1, 110, 250, 'pop');
+  SC.forEach(([s, y, w, n, off], i) => over(`<div class="chip ${i % 2 ? 'pk' : ''}" style="font-size:34px">${s} · ${y}</div>`, c(id, w, n || 1) + (off || 0), T - .1, 110, 350 + i * 90, 'chip'));
+  over(`<div class="stamp g" style="font-size:66px">SCENE NAYA, SAWAAL SAME</div>`, c(id, 'sawaal', 2), T - .1, 110, 735, 'stamp', { r: -3, punch: 1 });
+  [['Distribution + mean', 'distribution']].forEach(([s, w]) => over(`<div class="chip y" style="font-size:34px">${s} · 2023 · 2025 · 2026</div>`, c(id, w), T - .1, 110, 905, 'chip'));
   // tree diagram
   item(`<svg class="L" width="980" height="720" viewBox="0 0 980 720"><g stroke-width="7" fill="none" stroke-linecap="round">
     <path class="b1" pathLength="1" d="M90 360 L380 160" stroke="#5cc8ff"/><path class="b2" pathLength="1" d="M90 360 L380 560" stroke="#ff6fae"/>
@@ -350,8 +363,9 @@ const fx = s => `<span style="font-family:'Times New Roman',serif;font-style:ita
   over(`<div class="card" style="border-color:var(--y)"><span class="h2" style="font-size:42px">P(Red) = <span class="c">⅓·³⁄₇</span> + <span class="pk">⅔·⁸⁄₁₄</span> = <span class="y">11/21</span></span></div>`, c(id, 'tree', 2), E, 960, 900, 'trick');
 }
 // ---------------- m20 exam tips
-{ const id = 'm20', E = se(id) + .2;
+{ const id = 'm20', E = nx(id);
   el(`<div class="ttl">EXAM HALL <span class="y">TIPS</span></div>`, ss(id), E, 110, 120, { slide: -200, nopop: 1 });
+  el(`<div class="chip g" style="font-size:40px">free ke marks 🎁 · 3 rules</div>`, ss(id) + .3, c(id, 'pehla'), 110, 260, { nopop: 1, slide: -120 });
   const TP = [['1', 'Har step likho', 'Marks steps ke hain, answer ke nahi. Galat answer pe bhi aadhe marks.', 'pehla', '#3ee07a'], ['2', 'OR: dono padho', '30 second mein decide karo, phir badlo mat.', 'doosra', '#5cc8ff'], ['3', 'Last 15 min → Section A', '20 MCQ + assertion-reason dobara check.', 'teesra', '#ffd23f']];
   TP.forEach(([n, h, p, w, col], i) => el(`<div class="card" style="width:540px;height:560px;border-color:${col};box-shadow:0 0 40px ${col}44"><div style="font:400 150px/1 A;color:${col}">${n}</div><div class="h2" style="white-space:normal;font-size:50px;margin-top:20px">${h}</div><div class="sub" style="white-space:normal;margin-top:24px;font-size:34px;line-height:1.35">${p}</div></div>`, c(id, w), E, 110 + i * 590, 300, { snd: 'card', dy: 200 }));
   // ticking clock on tip 3
