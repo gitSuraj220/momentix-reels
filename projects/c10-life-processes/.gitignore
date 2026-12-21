@@ -1,0 +1,9 @@
+build/
+media/
+assets/clips/*/
+*.mp4
+*.wav
+vo/*.mp3
+__pycache__/
+fonts
+ref/

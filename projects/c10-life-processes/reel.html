@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}
+@font-face{font-family:K;src:url(fonts/kalam-lat-700.woff2)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#071230;font-family:P}
+*{box-sizing:border-box}
+:root{--y:#ffd23f;--g:#3ee07a;--c:#3ff0ff;--b:#5cc8ff;--pk:#ff6fae;--r:#ff5a6e;--o:#ff9a4d;--v:#b18cff;--m:#8fa3cf;--ink:#eef4ff}
+#cam{position:absolute;inset:0;transform-origin:960px 540px}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 50% 45%,#10285a 0,#0a1a40 55%,#050d22 100%)}
+#tint{position:absolute;inset:0;mix-blend-mode:screen;opacity:.0}
+#grid{position:absolute;inset:-90px;background-image:linear-gradient(rgba(63,240,255,.04) 2px,transparent 2px),linear-gradient(90deg,rgba(63,240,255,.04) 2px,transparent 2px);background-size:90px 90px}
+.sym{position:absolute;left:0;top:0}
+#stage{position:absolute;inset:0}
+.L{position:absolute;left:0;top:0;transform-origin:50% 50%}
+.big{font:400 130px/1 A;color:#fff;white-space:nowrap;letter-spacing:1px;text-shadow:0 0 34px rgba(63,240,255,.35),0 10px 40px rgba(0,0,0,.7)}
+.ttl{font:400 92px/1 A;color:#fff;white-space:nowrap;letter-spacing:1px;text-shadow:0 0 26px rgba(63,240,255,.35)}
+.h2{font:800 44px/1.15 P;color:var(--ink);white-space:nowrap}
+.sub{font:700 34px/1.25 P;color:#cfe0ff;white-space:nowrap}
+.y{color:var(--y)!important}.g{color:var(--g)!important}.c{color:var(--c)!important}.pk{color:var(--pk)!important}.r{color:var(--r)!important}.b{color:var(--b)!important}.m{color:var(--m)!important}.o{color:var(--o)!important}.v{color:var(--v)!important}
+.chip{font:800 34px P;color:#fff;padding:14px 28px 12px;border-radius:40px;border:3px solid var(--c);background:rgba(8,20,48,.88);white-space:nowrap;box-shadow:0 0 22px rgba(63,240,255,.3)}
+.chip.y{border-color:var(--y);box-shadow:0 0 22px rgba(255,210,63,.35)}.chip.g{border-color:var(--g);box-shadow:0 0 22px rgba(62,224,122,.35)}.chip.pk{border-color:var(--pk);box-shadow:0 0 22px rgba(255,111,174,.35)}.chip.r{border-color:var(--r);box-shadow:0 0 22px rgba(255,90,110,.35)}.chip.o{border-color:var(--o);box-shadow:0 0 22px rgba(255,154,77,.35)}.chip.v{border-color:var(--v);box-shadow:0 0 22px rgba(177,140,255,.35)}
+.card{border-radius:26px;border:3px solid rgba(63,240,255,.55);background:rgba(8,20,48,.92);box-shadow:0 0 34px rgba(63,240,255,.18),0 24px 60px rgba(0,0,0,.5);padding:26px 32px}
+.stamp{font:400 84px/1 A;padding:16px 36px 10px;border-radius:20px;border:8px solid currentColor;white-space:nowrap;letter-spacing:2px;background:rgba(8,20,48,.78)}
+.tag{font:400 40px/1 A;letter-spacing:1px;color:#0a1430;background:var(--y);padding:10px 18px 6px;border-radius:12px;white-space:nowrap}
+.tag.c{background:var(--c)}.tag.pk{background:var(--pk)}.tag.g{background:var(--g)}.tag.r{background:var(--r)}.tag.o{background:var(--o)}.tag.v{background:var(--v)}.tag.y{background:var(--y)}.tag.c,.tag.pk,.tag.g,.tag.r,.tag.o,.tag.v,.tag.y,.tag.b{color:#0a1430!important}.tag.b{background:var(--b)}
+.lab{font:800 30px P;color:#fff;padding:8px 18px 6px;border-radius:12px;background:rgba(8,20,48,.9);border:2.5px solid var(--c);white-space:nowrap;box-shadow:0 0 16px rgba(63,240,255,.35)}
+.trick{display:flex;align-items:center;gap:22px;border-radius:26px;background:linear-gradient(135deg,rgba(255,210,63,.18),rgba(8,20,48,.95) 60%);border:4px solid var(--y);box-shadow:0 0 40px rgba(255,210,63,.35),0 20px 60px rgba(0,0,0,.6);padding:20px 34px 18px}
+.trick .tt{font:400 40px/1 A;color:#0a1430;background:var(--y);padding:10px 16px 6px;border-radius:12px;letter-spacing:1px}
+.trick .tx{font:700 50px/1.15 K;color:#fff;white-space:nowrap}
+svg.L{overflow:visible}
+.hud{z-index:30}
+.lvl{display:flex;gap:12px}
+.lvl div{font:800 22px P;color:rgba(255,255,255,.45);padding:9px 18px 7px;border-radius:24px;border:2px solid rgba(255,255,255,.16);background:rgba(8,20,48,.75);white-space:nowrap}
+.lvl div.on{color:#0a1430;background:var(--c);border-color:var(--c);box-shadow:0 0 20px rgba(63,240,255,.6)}
+.lvl div.done{color:var(--g);border-color:rgba(62,224,122,.6)}
+#wipe{position:absolute;inset:0;background:#050d22;opacity:0;pointer-events:none;z-index:50}
+</style></head><body>
+<div id="cam"><div id="bg"></div><div id="grid"></div><div id="syms"></div><div id="stage"></div></div><div id="wipe"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="gl2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<radialGradient id="rbc" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ff8a9a"/><stop offset="1" stop-color="#c3102e"/></radialGradient>
+<radialGradient id="o2g" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#e9fdff"/><stop offset=".5" stop-color="#7ff6ff"/><stop offset="1" stop-color="#1aa6d6"/></radialGradient>
+<radialGradient id="rotig" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#ffe2a8"/><stop offset="1" stop-color="#d8913d"/></radialGradient>
+<linearGradient id="leafg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5df08f"/><stop offset="1" stop-color="#139a4e"/></linearGradient>
+</defs></svg>
+<script>
+(async () => {
+await Promise.all(['500 30px P','700 30px P','800 30px P','400 60px A','30px K'].map(f => document.fonts.load(f, 'Aa0')));
+const W = await (await fetch('words.json')).json(), SG = await (await fetch('vo/segs.json')).json(), MISS = [];
+const SEG = Object.fromEntries(SG.map(s => [s.id, s])), END = SG[SG.length - 1].e + 2.2;
+const c = (seg, w, n = 1, off = 0) => { let k = 0; for (const x of W) if (x.seg === seg && x.w === w && ++k === n) return x.s + off; MISS.push(seg + ':' + w + ':' + n); return SEG[seg].s };
+const ce = (seg, w, n = 1) => { let k = 0; for (const x of W) if (x.seg === seg && x.w === w && ++k === n) return x.e; MISS.push(seg + ':' + w + ':' + n + 'e'); return SEG[seg].e };
+const ss = id => SEG[id].s, se = id => SEG[id].e;
+const nx = id => { const i = SG.findIndex(q => q.id === id); return SG[i + 1] ? SG[i + 1].s - .05 : END };
+const cl = x => Math.max(0, Math.min(1, x)), lin = (t, a, b) => cl((t - a) / (b - a)), eo = q => 1 - Math.pow(1 - q, 3), eio = q => q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2, mix = (a, b, q) => a + (b - a) * q;
+const back = q => { const k = 2.1; return 1 + (k + 1) * Math.pow(q - 1, 3) + k * Math.pow(q - 1, 2) }, pop = (t, a, d = .32) => back(lin(t, a, a + d));
+const win = (t, a, b, f = .25) => Math.min(lin(t, a, a + f), 1 - lin(t, b, b + f));
+const stage = document.getElementById('stage'), items = [], EV = []; window.EV = EV;
+const ev = (t, k) => EV.push([+t.toFixed(3), k]);
+function item(html, upd) { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; if (e.dataset && e.dataset.el) e.classList.add('L'); stage.appendChild(e); items.push({ e, upd }); return e }
+function S_(e, o) { if (e._disp === undefined) e._disp = e.style.display === 'none' ? '' : e.style.display; e.style.opacity = o.o; e.style.display = o.o <= .002 ? 'none' : e._disp; if (o.o <= .002) return; e.style.transform = `translate(${o.x}px,${o.y}px) rotate(${o.r || 0}deg) scale(${o.s === undefined ? 1 : o.s})` }
+const PUNCH = [], SHAKE = [], FLASH = [];
+function el(html, a, b, x, y, opt = {}) {
+  const e = item(html.trim().replace(/^<(\w+)(\s|>)/, (m, tg, sp) => `<${tg} data-el="1"${sp}`), (e, t) => { const w = e._w, h = e._h; const k = (opt.slide || opt.dy) ? eo(lin(t, a, a + .45)) : 1;
+    const fl = opt.float ? Math.sin(t * 1.6 + x * .01) * opt.float : 0;
+    S_(e, { o: win(t, a, b, opt.f || .22), x: (opt.cx ? x - w / 2 : x) + (opt.slide ? (1 - k) * opt.slide : 0), y: (opt.cy ? y - h / 2 : y) + (opt.dy ? (1 - k) * opt.dy : 0) + fl, r: opt.r || 0, s: opt.nopop ? (opt.s || 1) : pop(t, a, opt.pd || .32) * (opt.s || 1) }) });
+  if (opt.snd) ev(a, opt.snd); if (opt.punch) PUNCH.push(a); if (opt.shake) SHAKE.push(a); return e }
+// ---- draw-on SVG: elements with class "d" draw at data-t (abs) over data-dur; class "f" fades in at data-t; "p" pops at data-t
+function svgEl(svg, a, b, x, y, opt = {}) {
+  const e = item(svg.trim().replace(/^<svg/, '<svg data-el="1"'), (e, t) => {
+    if (!e._ds) { e._ds = [...e.querySelectorAll('.d')].map(p => { const L = p.getTotalLength ? p.getTotalLength() : 500; p.style.strokeDasharray = L + 1; return [p, L, +p.dataset.t, +(p.dataset.dur || .6)] });
+      e._fs = [...e.querySelectorAll('.f')].map(p => [p, +p.dataset.t, +(p.dataset.dur || .35)]); e._ps = [...e.querySelectorAll('.p')].map(p => { p.style.transformBox = 'fill-box'; p.style.transformOrigin = 'center'; return [p, +p.dataset.t] }) }
+    if (t < a - .3 || t > b + .5) { S_(e, { o: 0 }); return }
+    for (const [p, L, s, d] of e._ds) p.style.strokeDashoffset = L * (1 - eio(lin(t, s, s + d)));
+    for (const [p, s, d] of e._fs) p.style.opacity = lin(t, s, s + d);
+    for (const [p, s] of e._ps) { const q = t < s ? 0 : pop(t, s, .35); p.style.opacity = t < s ? 0 : 1; p.style.transform = `scale(${q})` }
+    if (opt.upd) opt.upd(e, t);
+    const k = opt.slide ? eo(lin(t, a, a + .5)) : 1;
+    S_(e, { o: win(t, a, b, opt.f || .3), x: x + (opt.slide ? (1 - k) * opt.slide : 0), y: y + (opt.dy ? (1 - eo(lin(t, a, a + .5))) * opt.dy : 0), s: (opt.s || 1) * (opt.zoom ? opt.zoom(t) : 1), r: opt.r || 0 }) });
+  if (opt.snd) ev(a, opt.snd); return e }
+// label with leader line: label at (lx,ly), points to (px,py)
+function lab(txt, a, b, lx, ly, px, py, col = 'var(--c)', snd = 'lab') {
+  const dx = px - lx, dy = py - ly, L = Math.hypot(dx, dy);
+  item(`<svg class="L" width="1920" height="1080" style="pointer-events:none"><line x1="${lx}" y1="${ly}" x2="${px}" y2="${py}" stroke="${col}" stroke-width="3" stroke-dasharray="${L}" /><circle cx="${px}" cy="${py}" r="7" fill="${col}"/></svg>`,
+    (e, t) => { if (t < a - .1 || t > b + .4) { S_(e, { o: 0 }); return } e.firstChild.style.strokeDashoffset = L * (1 - eo(lin(t, a, a + .3))); e.lastChild.style.opacity = lin(t, a + .25, a + .35); S_(e, { o: win(t, a, b, .15), x: 0, y: 0 }) });
+  el(`<div class="lab" style="border-color:${col}">${txt}</div>`, a + .15, b, lx, ly, { cx: 1, cy: 1, snd: snd });
+}
+function trick(txt, a, b, x, y, opt = {}) { return el(`<div class="trick"><div class="tt">TRICK</div><div class="tx">${txt}</div></div>`, a, b, x, y, Object.assign({ cx: 1, snd: 'trick', punch: 1, dy: 60 }, opt)) }
+// path follower helper
+const PS = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); PS.setAttribute('width', 0); PS.setAttribute('height', 0); PS.style.position = 'absolute'; document.body.appendChild(PS);
+function pathOf(d) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('d', d); PS.appendChild(p); const L = p.getTotalLength(); return q => { const pt = p.getPointAtLength(cl(q) * L); return [pt.x, pt.y] } }
+// ambient bio symbols
+const SYM = ['<circle r="18" fill="none" stroke="#3ff0ff" stroke-width="3"/><circle r="6" fill="#3ff0ff"/>', '<text font-family="A" font-size="40" fill="#3ff0ff">O₂</text>', '<ellipse rx="24" ry="14" fill="none" stroke="#ff6fae" stroke-width="3"/>', '<text font-family="A" font-size="36" fill="#ffd23f">ATP</text>', '<path d="M-20 0 Q0 -26 20 0 Q0 26 -20 0Z" fill="none" stroke="#3ee07a" stroke-width="3"/>', '<text font-family="A" font-size="36" fill="#b18cff">CO₂</text>', '<circle r="14" fill="none" stroke="#ff5a6e" stroke-width="3"/>', '<text font-family="A" font-size="34" fill="#3ff0ff">H₂O</text>'];
+const syms = [...Array(14)].map((_, i) => { const d = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); d.setAttribute('class', 'sym'); d.setAttribute('width', 80); d.setAttribute('height', 80); d.setAttribute('viewBox', '-40 -40 80 80'); d.style.overflow = 'visible'; d.style.opacity = .1; d.innerHTML = SYM[i % SYM.length]; document.getElementById('syms').appendChild(d); return [d, 60 + (i * 157) % 1800, 60 + (i * 271) % 960, .25 + (i % 5) * .1] });
+
+// ---------- scenes ----------
+for (const f of ['sc_hud.js', 'sc_1.js', 'sc_2.js', 'sc_3.js', 'sc_4.js']) { try { eval(await (await fetch(f)).text()) } catch (err) { console.error('SCENE ERR ' + f + ': ' + err.message + ' ' + (err.stack || '').split('\n')[1]) } }
+
+// ---------- camera + render ----------
+const camAt = t => { let s = 1, x = 0, y = 0;
+  for (const a of PUNCH) { const q = lin(t, a, a + .5); if (q > 0 && q < 1) s += .04 * Math.sin(q * Math.PI) }
+  for (const a of SHAKE) { const q = lin(t, a, a + .35); if (q > 0 && q < 1) { x += Math.sin(t * 91) * 10 * (1 - q); y += Math.cos(t * 73) * 8 * (1 - q) } }
+  s += .008 * Math.sin(t * .6); return `translate(${x}px,${y}px) scale(${s})` };
+await document.fonts.ready;
+await Promise.all([...document.querySelectorAll('img')].map(i => i.complete ? 0 : new Promise(r => { i.onload = r; i.onerror = r })));
+for (const it of items) { const e = it.e; const d = e.style.display; e._disp = d === 'none' ? '' : d; e.style.display = e._disp; e._w = e.offsetWidth || e.getBoundingClientRect().width; e._h = e.offsetHeight || e.getBoundingClientRect().height; e.style.display = d }
+window.renderAt = async t => {
+  for (const it of items) it.upd(it.e, t);
+  document.getElementById('cam').style.transform = camAt(t);
+  document.getElementById('grid').style.transform = `translate(${(t * 9) % 90}px,${(t * 14) % 90}px)`;
+  for (const [d, x, y, sp] of syms) d.style.transform = `translate(${x + Math.sin(t * sp + x) * 40}px,${y + Math.cos(t * sp * .8 + y) * 30}px) rotate(${Math.sin(t * sp) * 20}deg)`;
+  let fl = 0; for (const a of FLASH) { const q = lin(t, a, a + .4); if (q > 0 && q < 1) fl = Math.max(fl, .35 * (1 - q)) }
+  document.getElementById('wipe').style.opacity = Math.max(lin(t, END - .7, END - .05), 0);
+  document.getElementById('bg').style.filter = fl ? `brightness(${1 + fl * 2})` : '';
+};
+window.END = END; window.MISS = MISS; await renderAt(0); window.READY = true;
+})();
+</script></body></html>
