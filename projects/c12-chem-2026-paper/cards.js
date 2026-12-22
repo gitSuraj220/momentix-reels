@@ -32,7 +32,7 @@ CARDS.pitch = ({ c, el, fan, LAST }) => {
   el(`<div class="L big" style="font-size:112px">CHEMISTRY<br><span class="y">CRASH COURSE</span></div>`, P, CH, 120, { x: 110, dx: -200 });
   [['Poora syllabus', c('poora')], ['Last 5 saal ke questions', c('last')], ['3 solved papers', c('fully')], ['Step marks', c('step')]].forEach(([x, a], i) => el(`<div class="L fx" style="font:800 42px P;padding:16px 28px">✓ ${x}</div>`, a, CH, 400 + Math.floor(i / 2) * 112, { x: 110 + (i % 2) * (i > 1 ? 470 : 440), snd: ['bead', 'pop', 'tick', 'snap', 'page'][i] }));
   el(`<div class="L link">🔗 momentixstudy.com/class12/chemistry</div>`, LK, CH, 780, { x: 110, snd: 'boxpop', pulse: 1 }); el(`<div class="L sub">Link description mein ↓</div>`, LK + .4, CH, 905, { x: 114, dx: -60 });
-  el(`<div class="L big" style="font-size:220px">SECTION <span class="y">B</span></div>`, CH, LAST, 300, { cx: 960, slam: 1, snd: 'hit' }); el(`<div class="L sub" style="font-size:60px">5 questions × 2 marks</div>`, CH + .4, LAST, 600, { cx: 960, snd: 'pop' });
+  el(`<div class="L big" style="font-size:220px">SECTION <span class="y">B</span></div>`, CH, LAST, 300, { cx: 960, slam: 1 }); el(`<div class="L sub" style="font-size:60px">5 questions × 2 marks</div>`, CH + .4, LAST, 600, { cx: 960, snd: 'pop' });
 };
 CARDS.end = ({ c, el, item, S, ev, lin, eo, LAST }) => {
   const T = c('teen'), A1 = c('pehli'), A2 = c('doosri'), A3 = c('teesri'), AB = c('ab'), HC = c('aur', 3), CM = c('comment');

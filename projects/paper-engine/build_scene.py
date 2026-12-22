@@ -5,7 +5,7 @@ from multiprocessing import Process
 HERE = os.path.dirname(os.path.realpath(__file__)); sys.path.insert(0, os.path.join(HERE, '../../engine')); from earshot_bank import bank
 ROOT = os.getcwd()
 Q = sys.argv[1]; NW = int(sys.argv[2]) if len(sys.argv) > 2 else 6; FPS = 30
-PAGE = sys.argv[3] if len(sys.argv) > 3 else (f'scene.html?q={Q}' if Q[0] == 'q' and Q[1].isdigit() else f'cards.html?q={Q}')
+PAGE = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != '--audio' else (f'scene.html?q={Q}' if Q[0] == 'q' and Q[1].isdigit() else f'cards.html?q={Q}')
 END = json.load(open(f'scenes/{Q}.json'))['end']; OUT = f'build/sc/{Q}'; os.makedirs(OUT, exist_ok=True); os.makedirs('final/scenes', exist_ok=True)
 ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 class H(http.server.SimpleHTTPRequestHandler):
@@ -32,7 +32,10 @@ def events():
         b = p.chromium.launch(args=ARGS); pg = b.new_page(viewport={'width': 1920, 'height': 1080})
         pg.goto(f'http://127.0.0.1:{srv.server_address[1]}/{PAGE}'); pg.wait_for_function('window.READY', timeout=180000)
         ev, miss = pg.evaluate('window.EV'), pg.evaluate('window.MISS'); b.close()
-    srv.shutdown(); return ev, miss
+    srv.shutdown()
+    # Suraj, 20 Dec: no sound when a new section / question / part opens. Keep only sounds on actions inside it.
+    if Q != 'hook': ev = [e for e in ev if e[0] >= .6 and e[1] != 'swish']
+    return ev, miss
 MAP = {  # cards
  'big': (['cut_hit/punch', 'cut_hit/kick'], -5), 'pen': (['swish/stick', 'swish/cane', 'swish/soft'], -11), 'snap': (['shutter/snap', 'knock/snap', 'shutter/quick'], -8),
  'glow': (['shimmer/m3', 'pro_shimmer/m2'], -10), 'bead': (['drip/plink', 'drip/tiny', 'ui_pop/blip'], -9), 'zip': (['swish/flick', 'swipe/flick', 'swish/zing'], -10), 'page': (['swipe/paper'], -9),  # energetic, varied families (Suraj, 18 Dec): each kind its own sound, repeats rotate through 2-4 takes
@@ -49,10 +52,12 @@ MAP = {  # cards
 if __name__ == '__main__':
     t0 = time.time(); ev, miss = events()
     if miss: print('MISS', Q, miss)
-    n = int(END * FPS); per = -(-n // NW)
-    ps = [Process(target=work, args=(k, k * per, min(n, (k + 1) * per))) for k in range(NW) if k * per < n]; [p.start() for p in ps]; [p.join() for p in ps]
-    open(f'{OUT}/list.txt', 'w').write(''.join(f"file 'seg_{k:02d}.mp4'\n" for k in range(len(ps))))
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/list.txt', '-c', 'copy', f'{OUT}/v.mp4'])
+    if '--audio' in sys.argv: subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', f'final/scenes/{Q}.mov', '-map', '0:v', '-c', 'copy', f'{OUT}/v.mp4'], check=True)
+    n = 0 if '--audio' in sys.argv else int(END * FPS); per = max(1, -(-n // NW))
+    if n:
+        ps = [Process(target=work, args=(k, k * per, min(n, (k + 1) * per))) for k in range(NW) if k * per < n]; [p.start() for p in ps]; [p.join() for p in ps]
+        open(f'{OUT}/list.txt', 'w').write(''.join(f"file 'seg_{k:02d}.mp4'\n" for k in range(len(ps))))
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', f'{OUT}/list.txt', '-c', 'copy', f'{OUT}/v.mp4'])
     SR = 48000; L = int(END * SR)
     vo = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f'scenes/{Q}.wav', '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True).stdout, np.float32).astype(float)[:L]; vo = np.pad(vo, (0, L - len(vo)))
     fr = vo[:L // 2400 * 2400].reshape(-1, 2400); fr = np.sqrt((fr ** 2).mean(1)); VREF = 20 * np.log10(np.sqrt(np.mean(fr[fr > fr.max() * .1] ** 2)))
