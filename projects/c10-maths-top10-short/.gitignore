@@ -1,0 +1,6 @@
+ref/
+build/
+*.mp4
+*.wav
+*.mp3
+fonts
