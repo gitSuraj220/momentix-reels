@@ -1,0 +1,8 @@
+Question one. V equals ten minus fifty x. Electric field kya hai? E equals minus d V by d x. Differentiate karo, minus fifty. Minus ka minus, plus fifty. Toh fifty newton per coulomb, plus x direction mein. Option C.
+Question two. Do charged spheres wire se jude hain. Wire se jude, matlab potential same. Aur E equals V by r. Toh jiska radius chhota, uska field zyada. E A by E B equals r two by r one. Option B.
+Question three. Mota wire, radius a, current I. Axis se a by two door field chahiye. Andar ka formula, B equals mu naught I r by two pi a square. r ki jagah a by two rakho. Mu naught I by four pi a. Option C. Bahar wala formula lagaya, toh galat.
+Question four. Young's double slit mein fringes ka shape. Actual mein hyperbola hote hain, lekin screen bahut door ho, toh lagbhag seedhe dikhte hain. Straight. Option A.
+Question five. EM wave ek medium mein gayi. n equals root of epsilon r into mu r. Three by two into eight by three, four. Root four, two. Frequency kabhi nahi badalti. Wavelength half ho jaati hai. Option C.
+Question six. LCR circuit, teeno pe ten volt. Matlab R, X L aur X C barabar hain, aur source ten volt ka hai. Pause karo, aur khud socho. Capacitor short kiya, toh sirf R aur L bache. Impedance root two R. Current ho gaya one by root two. Toh inductor pe ten by root two, yaani five root two volt. Option B.
+Question seven. Medical diagnosis mein kaunsi wave use hoti hai? X rays. Range, one nanometre se ten to the power minus three nanometre. Option A.
+Question eight. Distance of closest approach d hai. Velocity half kar di. Kinetic energy one fourth ho gayi. Aur distance, energy ke ulta chalta hai. Toh naya distance four d. Option D.

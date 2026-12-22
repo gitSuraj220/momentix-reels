@@ -1,0 +1,26 @@
+hook Intro: 54 out of 80 marks
+map How we counted
+t10 #10 √3 irrational (3 marks)
+q26
+t9 #9 Surface area + volume (4)
+q30
+t8 #8 Probability (5)
+q31
+t7 #7 Arithmetic progression (5)
+q36
+t6 #6 Quadratic word problem (5)
+q33
+pitch Class 10 Maths Pack
+t5 #5 Heights + distances (5)
+q37
+t4 #4 Coordinate geometry (6)
+q27
+t3 #3 Statistics (6)
+q35
+t2 #2 Tangents (7)
+q25
+q29
+t1 #1 Similar triangles + BPT (8)
+q22
+q34
+end What to do now

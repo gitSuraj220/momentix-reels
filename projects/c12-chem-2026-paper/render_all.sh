@@ -1,0 +1,1 @@
+../paper-engine/render_all.sh

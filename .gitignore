@@ -75,3 +75,9 @@ projects/c10-maths-2026-paper/paper/hi/
 projects/c10-maths-2026-paper/scenes/raw/
 projects/c10-short-potato-race/build/
 projects/c10-short-potato-race/assets/potato/
+projects/c12-physics-2026-paper/paper/*.png
+projects/c12-physics-2026-paper/ms/
+projects/*/READY
+projects/*/scenes/raw/
+projects/c12-physics-2026-paper/paper/*.pdf
+projects/c12-chem-2026-paper/paper/*.pdf

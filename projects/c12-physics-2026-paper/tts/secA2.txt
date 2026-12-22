@@ -1,0 +1,8 @@
+Question nine. Concave lens, focal length ten centimetre, do barabar plano concave mein kaata. Ek curved surface gayi, toh power half. Focal length double, twenty centimetre. Option A.
+Question ten. Interference kin waves mein hoga? Frequency same honi chahiye. Second wave ki frequency two omega hai, baaki teeno ki omega. Toh one, three, aur four. Option C.
+Question eleven. Do heaters, power P one aur P two, series mein, V by two volt pe. R equals V square by P. Series mein resistance jodo. Voltage half hai, toh square mein one fourth aayega. Answer, P one P two, by four into P one plus P two. Option D. Four bhoole, toh option C mein phasoge.
+Question twelve. Unbiased p n junction, equilibrium pe. Net current zero hai. Lekin diffusion aur drift, dono chal rahe hain, barabar aur opposite. Option C.
+Question thirteen, assertion reason. Sab atoms ka net magnetic moment hota hai? Nahi. Diamagnetic atoms ka zero hota hai. Aur current loop hamesha magnetic dipole hi hai. Toh dono false. Option D.
+Question fourteen. Fast electrons ko patli slit se bhejo, diffraction dikhta hai. Kyun? Kyunki electron wave ki tarah bhi behave karta hai. Dono true, aur reason sahi hai. Option A.
+Question fifteen. Nucleus ka mass, uske nucleons ke total mass se kam hota hai. Sahi. Reason kehta hai energy absorb hoti hai. Galat, energy release hoti hai. Option C.
+Question sixteen. Bohr model mein energy levels discrete hain. Sahi. Electrostatic force centripetal force deta hai. Ye bhi sahi. Lekin levels discrete isliye hain, kyunki angular momentum quantised hai. Toh reason explanation nahi hai. Option B.

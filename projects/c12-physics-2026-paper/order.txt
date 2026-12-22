@@ -1,0 +1,37 @@
+hook Intro
+structure Paper structure
+q1 Section A: MCQs (Q1–Q16)
+q2
+q3
+q4
+q5
+q6
+q7
+q8
+q9
+q10
+q11
+q12
+q13
+q14
+q15
+q16
+pitch Physics Board Pack
+q17 Section B: Q17–Q21
+q18
+q19
+q20
+q21
+q22 Section C: Q22–Q28
+q23
+q24
+q25
+q26
+q27
+q28
+q29 Section D: case studies
+q30
+q31 Section E: Q31 Electric dipole
+q32 Q32 Lens maker’s formula
+q33 Q33 Electromagnetic induction
+end 3 things to remember

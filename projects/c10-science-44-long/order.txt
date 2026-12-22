@@ -1,0 +1,21 @@
+hook Intro
+map Chapter-wise marks
+t6 #6 Magnetic effects of current (6)
+q37
+q36
+t5 #5 Light (7)
+q33
+q38
+t4 #4 Electricity (7)
+q34
+q39
+t3 #3 Carbon and its compounds (7)
+q29
+pitch Class 10 Science Pack
+t2 #2 Metals and non-metals (8)
+q25
+q28
+t1 #1 How do organisms reproduce (9)
+q12
+q16
+end What to do now
