@@ -4,6 +4,7 @@ This repo holds everything for the Momentix by Suraj Hinglish Shorts/Reels chann
 Suraj gives all orders in one chat. At the start of a session, read these two skills:
 
 - `.claude/skills/momentix-reels/SKILL.md` — channel rules, SEO-first titles/descriptions, upload + scheduling flow.
+- `.claude/skills/momentix-reels/links.md` — current website links for descriptions, captions and DMs.
 - `.claude/skills/video-script/SKILL.md` — ideas + scripts from analytics; its profile is `video-script/profile.md` (use instead of ~/.video-script/profile.md).
 - `.claude/skills/animated-video/SKILL.md` — Remotion animation pipeline (from cstack by Charles Zheng, MIT).
 - `.claude/skills/cinema-skill/SKILL.md` — cinematic 3D shots in Blender from an approved Higgsfield reference frame (use for /cinema-skill or premium 3D b-roll, e.g. the ATM video). Needs a Blender connector; renders run on Suraj's Mac.
