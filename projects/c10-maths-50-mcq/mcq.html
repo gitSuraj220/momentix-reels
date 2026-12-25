@@ -1,0 +1,51 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:P;font-weight:800;src:url(fonts/p800.woff2)}@font-face{font-family:P;font-weight:700;src:url(fonts/p700.woff2)}@font-face{font-family:P;font-weight:500;src:url(fonts/p500.woff2)}
+@font-face{font-family:A;src:url(fonts/anton.woff2)}@font-face{font-family:K;src:url(fonts/kalam-lat-700.woff2)}
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#050b1c;font-family:P}*{box-sizing:border-box}
+:root{--y:#ffd23f;--g:#3ee07a;--r:#ff4d6d;--c:#3ff0ff;--lv:#3ff0ff}
+#bg{position:absolute;inset:0;background:radial-gradient(ellipse 75% 65% at 50% 52%,#13294f 0,#0a1734 60%,#050b1c 100%)}
+.L{position:absolute;left:0;top:0;transform-origin:50% 50%}
+#lv{position:absolute;left:60px;top:38px;display:flex;gap:18px;align-items:center;font:800 28px P;color:#cfe0ff}
+#lv b{font:400 34px/1 A;letter-spacing:1px;color:#07122b;background:var(--lv);border-radius:12px;padding:11px 18px 7px;box-shadow:0 0 26px var(--lv)}
+#lv i{font-style:normal;border:3px solid rgba(255,255,255,.28);border-radius:12px;padding:7px 16px;color:#fff}
+#sc{position:absolute;right:60px;top:28px;font:400 74px/1 A;color:var(--y);text-shadow:0 0 24px rgba(255,210,63,.45)}#sc span{font-size:38px;color:#8fa8dd}
+#dots{position:absolute;left:60px;right:60px;bottom:26px;display:flex;gap:8px}#dots i{flex:1;height:9px;border-radius:5px;background:rgba(255,255,255,.12)}
+.q{width:1800px;text-align:center;font:700 58px/1.3 P;color:#fff}.q em{font-style:normal;color:var(--c)}
+.o{width:432px;height:128px;border-radius:64px;border:4px solid rgba(143,168,221,.55);background:rgba(8,18,44,.92);display:flex;align-items:center;gap:20px;padding:0 30px 0 18px;font:700 46px P;color:#fff;white-space:nowrap}
+.o b{flex:none;width:88px;height:88px;border-radius:50%;border:4px solid currentColor;display:grid;place-items:center;font:400 46px/1 A;padding-top:6px;color:#8fa8dd}
+.o.ok{border-color:var(--g);background:rgba(62,224,122,.2);box-shadow:0 0 50px rgba(62,224,122,.55)}.o.ok b{background:var(--g);color:#04250f;border-color:var(--g)}
+.o.no{border-color:var(--r)}.o.no b{color:var(--r)}
+.st{font:700 66px/1.2 K;color:#fff;white-space:nowrap}.st.y{color:var(--y);text-shadow:0 0 28px rgba(255,210,63,.5)}.st.c{color:var(--c);text-shadow:0 0 28px rgba(63,240,255,.45)}.st.g{color:var(--g)}
+.nt{font:700 36px/1.3 P;color:#fff;border-radius:20px;padding:16px 28px;border:4px solid var(--r);background:rgba(60,10,30,.9);white-space:nowrap}.nt.tip{border-color:var(--c);background:rgba(8,30,56,.94)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.76em;line-height:1.05}.fr u{text-decoration:none;border-top:4px solid currentColor;padding-top:5px;margin-top:3px}
+sup{font-size:.6em;line-height:0}svg{overflow:visible}svg text{font-family:K,P;font-weight:700;fill:#fff}
+</style></head><body><div id="bg"></div><div id="back"></div><div id="lv"></div><div id="sc"></div><div id="stage"></div><div id="dots"></div>
+<script src="mcq.js"></script><script>
+(async()=>{
+await Promise.all(['500 40px P','700 40px P','800 40px P','400 60px A','700 40px K'].map(f=>document.fonts.load(f,'Aa0√θ')));
+const id=new URLSearchParams(location.search).get('q'),sp=QS[id],W=await(await fetch(`scenes/${id}.json`)).json(),END=W.end,MISS=[],EV=[],items=[],stage=document.getElementById('stage');
+const c=(w,n=1,o=0)=>{if(typeof w==='number')return w;const m=/^([a-z0-9']+)(?::(\d+))?([+-][\d.]+)?$/.exec(w);if(m[2])n=+m[2];if(m[3])o=+m[3];let k=0;for(const x of W.words)if(x.w===m[1]&&++k===n)return x.s+o;MISS.push(w);return 1};
+const cl=x=>Math.max(0,Math.min(1,x)),lin=(t,a,b)=>cl((t-a)/(b-a)),eo=q=>1-(1-q)**3,eio=q=>q<.5?4*q*q*q:1-(-2*q+2)**3/2,mix=(a,b,q)=>a+(b-a)*q,pop=(t,a,d=.32)=>{const q=lin(t,a,a+d);return 1+3*(q-1)**3+2*(q-1)**2};
+const ev=(t,k)=>EV.push([+t.toFixed(3),k]);
+const item=(h,u,par=stage)=>{const d=document.createElement('div');d.innerHTML=h.trim();const e=d.firstChild;par.appendChild(e);items.push([e,u]);return e};
+const S=(e,o,x,y,s=1,r=0)=>{e.style.opacity=o;e.style.visibility=o<.002?'hidden':'';e.style.transform=`translate(${x}px,${y}px) rotate(${r}deg) scale(${s})`};
+const LV=[[10,'WARM UP','#3ff0ff'],[22,'FORMULA','#4da3ff'],[37,'FIGURE','#b57bff'],[46,'TRAP','#ff4d6d'],[50,'ASSERTION REASON','#ffd23f']],li=LV.findIndex(l=>sp.n<=l[0]);
+document.documentElement.style.setProperty('--lv',LV[li][2]);
+document.getElementById('lv').innerHTML=`<b>LEVEL ${li+1} · ${LV[li][1]}</b><i>CBSE ${sp.yr}</i><span>${sp.ch}</span>`;
+document.getElementById('sc').innerHTML=`Q${sp.n}<span> / 50</span>`;
+document.getElementById('dots').innerHTML=Array.from({length:50},(_,i)=>{const k=LV[LV.findIndex(l=>i+1<=l[0])][2];return `<i style="${i+1<sp.n?`background:${k}`:i+1===sp.n?`background:#fff;box-shadow:0 0 18px ${k}`:''}"></i>`}).join('');
+// question, big and centred
+const Q=item(`<div class="L q" style="font-size:${sp.fs||58}px">${sp.t}</div>`,(e,t)=>S(e,lin(t,0,.2),60,126+(1-eo(lin(t,0,.4)))*-50));
+const okT=c(sp.ok[1]),OY=868;ev(okT,'correct');
+sp.o.forEach((v,i)=>{const a=.25+i*.09,kill=sp.kill&&sp.kill[i]!==undefined?c(sp.kill[i]):1e9;const e=item(`<div class="L o"><b>${'ABCD'[i]}</b><span>${v}</span></div>`,(e,t)=>{const ok=i===sp.ok[0]&&t>=okT,no=t>=kill;e.classList.toggle('ok',ok);e.classList.toggle('no',no&&!ok);
+ S(e,lin(t,a,a+.15)*(ok?1:mix(1,.3,Math.max(lin(t,okT,okT+.3),lin(t,kill,kill+.3)))),60+i*456,OY+(1-eo(lin(t,a,a+.35)))*90,ok?1+.07*Math.sin(lin(t,okT,okT+.4)*Math.PI):1)});const s=e.lastChild;let f=46;while(s.offsetWidth>272&&f>24){f-=2;s.style.fontSize=f+'px'}ev(a,'pop');if(kill<1e8)ev(kill,'trap')});
+// solution lines
+const RX=sp.rx||0,top=126+Q.offsetHeight+34,ST=(sp.s||[]).map(s=>({...s,e:null}));let H=0;
+for(const s of ST){const a=c(s.at);s.e=item(`<div class="L st ${s.c||''}" ${s.fs?`style="font-size:${s.fs}px"`:''}>${s.h}</div>`,(e,t)=>{const q=eo(lin(t,a,a+Math.min(.9,.25+e._w/1500)));e.style.clipPath=`inset(-40px ${100-100*q}% -40px -40px)`;S(e,t<a?0:1,s.x,s.y)});s.w=s.e._w=s.e.offsetWidth;s.hh=s.e.offsetHeight;H+=s.hh+14;ev(a,'write')}
+{const y0=sp.sy||top+Math.max(0,(OY-30-top-H)/2);let y=y0;for(const s of ST){s.x=RX?RX+(1860-RX-s.w)/2:960-s.w/2;s.y=y;y+=s.hh+14}}
+if(sp.fig)sp.fig({item,S,c,lin,eo,eio,mix,pop,ev,cl,END,top,OY,back:document.getElementById('back')});
+for(const n of sp.nt||[]){const a=c(n.at),e=item(`<div class="L nt ${n.k||''}">${n.h}</div>`,(e,t)=>S(e,lin(t,a,a+.12),n.x!==undefined?n.x:960-e._w/2,n.y||OY-94,pop(t,a)));e._w=e.offsetWidth;ev(a,n.k?'tip':'trap')}
+await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+const fo=item('<div class="L" style="width:1920px;height:1080px;background:#050b1c;z-index:9"></div>',(e,t)=>S(e,Math.max(1-lin(t,0,.12),lin(t,END-.15,END))*.95,0,0));
+window.renderAt=t=>{for(const[e,u]of items)u(e,t);return true};window.EV=EV;window.MISS=MISS;renderAt(0);window.READY=true})();
+</script></body></html>
