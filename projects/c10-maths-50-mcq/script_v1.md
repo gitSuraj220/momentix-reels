@@ -17,7 +17,7 @@ Top 6 chapters = 48 out of 80.
 **Screen:** 80 dots fall in, sort themselves into 14 chapter columns, top 6 columns light up, counter stops at 48/80.
 
 ## RULES
-**VO:** Rule simple hai. Question aaye, toh pause karo aur khud try karo. Phir solution dekho. Sahi hua toh ek point. Shuru mein easy hain, last ke 9 aur Assertion Reason mein asli game hai. Aur haan, ye past papers hain, guarantee nahi. Concept pakdo, sirf answer mat ratna. Chalo.
+**VO:** Rule simple hai. Question aaye, toh pause karo aur khud try karo. Phir solution dekho. Sahi hua toh ek point. Shuru mein easy hain, last ke 13 mein asli game hai. Aur haan, ye past papers hain, guarantee nahi. Concept pakdo, sirf answer mat ratna. Chalo.
 **Screen:** score card 0/50, five level names appear.
 
 ---
@@ -231,7 +231,7 @@ Top 6 chapters = 48 out of 80.
 **Screen:** calendar fills 52 weeks, extra days pop out.
 
 **Q49 · 2024 · Polynomials.** A: If a polynomial's graph touches the x-axis at only one point, it cannot be a quadratic. R: A polynomial of degree n (n > 1) has at most n zeroes. → **(d)**
-**VO:** Graph x axis ko sirf ek point pe chhoota hai, toh quadratic nahi ho sakta? Socho. x minus 1 ka whole square. Quadratic hai, aur ek hi point pe chhoota hai. Toh Assertion galat. Reason, degree n ke zyada se zyada n zeroes. Sahi. Option D. Online ek jagah iska answer A diya hai, isliye khud check karna seekho.
+**VO:** Graph x axis ko sirf ek point pe chhoota hai, toh quadratic nahi ho sakta? Socho. x minus 1 ka whole square. Quadratic hai, aur ek hi point pe chhoota hai. Toh Assertion galat. Reason, degree n ke zyada se zyada n zeroes. Sahi. Option D.
 **Screen:** parabola touches the axis once, assertion card turns red.
 
 **Q50 · 2023 · AP.** A: a, b, c are in AP if and only if 2b = a + c. R: The sum of the first n odd natural numbers is n². → **(b)**
