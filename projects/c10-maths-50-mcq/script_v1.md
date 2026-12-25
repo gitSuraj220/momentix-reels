@@ -194,7 +194,7 @@ Top 6 chapters = 48 out of 80.
 **VO:** 3 comma minus 5, aur x comma minus 5. Distance 15. y same hai, toh line seedhi hai. 3 se 15 right, 18. 3 se 15 left, minus 12. Option B. Option A mein signs ulte hain, dhyaan se tick karna.
 **Screen:** number line, jump 15 both ways from 3.
 
-**Q41 · 2024 · Probability.** From 1, 4, 7, 9, 16, 21, 25 all even numbers are removed. P(prime) = ? (a) 2/3 (b) 1/5 (c) 1/7 (d) 2/7 → **(b)**
+**Q41 · 2024 · Probability.** From 1, 4, 7, 9, 16, 21, 25 all even numbers are removed. P(prime) = ? (a) 2/5 (b) 1/5 (c) 1/7 (d) 2/7 → **(b)**
 **VO:** 1, 4, 7, 9, 16, 21, 25. Pehle even hatao, 4 aur 16 gaye. Bache 5. Ab prime? 1 nahi. 9, 21, 25 bhi nahi. Sirf 7. Toh 1 by 5. Option B. Total 7 le liya toh 1 by 7, wahi trap.
 **Screen:** number tiles, 4 and 16 drop out, total changes 7 → 5.
 
