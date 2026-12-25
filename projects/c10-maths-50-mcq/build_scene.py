@@ -5,7 +5,7 @@ from multiprocessing import Process
 HERE = os.path.dirname(os.path.realpath(__file__)); sys.path.insert(0, os.path.join(HERE, '../../engine')); from earshot_bank import bank
 ROOT = os.getcwd()
 Q = sys.argv[1]; NW = int(sys.argv[2]) if len(sys.argv) > 2 else 6; FPS = 30
-PAGE = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != '--audio' else (f'scene.html?q={Q}' if Q[0] == 'q' and Q[1].isdigit() else f'cards.html?q={Q}')
+PAGE = sys.argv[3] if len(sys.argv) > 3 and sys.argv[3] != '--audio' else (f'mcq.html?q={Q}' if Q[0] == 'q' and Q[1].isdigit() else f'cards.html?q={Q}')
 END = json.load(open(f'scenes/{Q}.json'))['end']; OUT = f'build/sc/{Q}'; os.makedirs(OUT, exist_ok=True); os.makedirs('final/scenes', exist_ok=True)
 ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
 class H(http.server.SimpleHTTPRequestHandler):
@@ -34,7 +34,7 @@ def events():
         ev, miss = pg.evaluate('window.EV'), pg.evaluate('window.MISS'); b.close()
     srv.shutdown()
     # Suraj, 20 Dec: no sound when a new section / question / part opens. Keep only sounds on actions inside it.
-    if Q != 'hook': ev = [e for e in ev if e[0] >= .6 and e[1] != 'swish']
+    if Q != 't1': ev = [e for e in ev if e[0] >= .6 and e[1] != 'swish']
     return ev, miss
 MAP = {  # cards
  'big': (['cut_hit/punch', 'cut_hit/kick'], -5), 'pen': (['swish/stick', 'swish/cane', 'swish/soft'], -11), 'snap': (['shutter/snap', 'knock/snap', 'shutter/quick'], -8),

@@ -1,0 +1,56 @@
+t1 Intro: 80 questions, 48 from 6 chapters
+t2 Rules and 5 levels
+q1 Level 1: Warm Up (Q1-10)
+q2
+q3
+q4
+q5
+q6
+q7
+q8
+q9
+q10
+q11 Level 2: Formula Based (Q11-22)
+q12
+q13
+q14
+q15
+q16
+q17
+q18
+q19
+q20
+q21
+q22
+t3 Class 10 Maths Pack
+q23 Level 3: Figure Based (Q23-37)
+q24
+q25
+q26
+q27
+q28
+q29
+q30
+q31
+q32
+q33
+q34
+q35
+q36
+q37
+t4 Level 4: Trap Questions (Q38-46)
+q38
+q39
+q40
+q41
+q42
+q43
+q44
+q45
+q46
+t5 Level 5: Assertion Reason (Q47-50)
+q47
+q48
+q49
+q50
+t6 Check your score

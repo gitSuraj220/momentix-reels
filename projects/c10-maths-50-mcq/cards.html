@@ -58,6 +58,6 @@ if(!CARDS[Q])throw new Error('no card '+Q);CARDS[Q](H);
 await document.fonts.ready;await Promise.all([...document.images].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
 for(const{e}of items){const d=e.style.display;e.style.display=d==='none'?'':d;e._w=e.offsetWidth||1920}
 const fo=document.createElement('div');fo.style.cssText='position:absolute;inset:0;background:#050b1c;opacity:0';document.body.appendChild(fo);
-window.renderAt=t=>{for(const i of items)i.u(i.e,t);document.getElementById('grid').style.transform=`translateY(${(t*14%90).toFixed(1)}px)`;fo.style.opacity=lin(t,END-.16,END)*.9;return true};
-window.EV=EV;window.MISS=MISS;renderAt(0);window.READY=true})();
+let last='';window.renderAt=async t=>{for(const i of items)i.u(i.e,t);document.getElementById('grid').style.transform=`translateY(${(Math.floor(t*10)*1.4%90).toFixed(1)}px)`;fo.style.opacity=lin(t,END-.16,END)*.9;await Promise.all([...document.images].filter(i=>i.src.includes('/hook/')).map(i=>i.decode().catch(()=>0)));const h=document.body.innerHTML,ch=h!==last;last=h;return ch};
+window.EV=EV;window.MISS=MISS;await renderAt(0);window.READY=true})();
 </script></body></html>
