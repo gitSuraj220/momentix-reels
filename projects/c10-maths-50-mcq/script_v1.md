@@ -13,8 +13,8 @@ Top 6 chapters = 48 out of 80.
 ---
 
 ## HOOK
-**VO:** Board ke paper mein 80 marks mein se 20 marks sirf MCQ se aate hain. Maine 4 saal ke CBSE papers khole, aur aise 80 questions gine. Toh pata chala, 80 mein se 48 questions sirf 6 chapters se aaye. Is video mein unhi papers ke 50 important questions solve karenge, proper solution ke saath. Apna score khud count karna. 50 mein se kitne aate hain, dekhte hain.
-**Screen:** 80 dots fall in, sort themselves into 14 chapter columns, top 6 columns light up, counter stops at 48/80.
+**VO:** Board ke paper mein 80 marks mein se 20 marks sirf MCQ se aate hain. Maine CBSE ke papers khole, aur aise imp questions gine. Toh pata chala, 80 mein se 48 questions sirf 6 chapters se aaye. Is video mein unhi papers ke 50 important questions solve karenge, proper solution ke saath. Apna score khud count karna. 50 mein se kitne aate hain, dekhte hain.
+**Screen:** 80 dots fall in, sort themselves into 14 chapter columns, top 6 columns light up, counter stops at 48/80. Label under the counter: "80 one-mark questions · CBSE 2023–2026".
 
 ## RULES
 **VO:** Rule simple hai. Question aaye, toh pause karo aur khud try karo. Phir solution dekho. Sahi hua toh ek point. Shuru mein easy hain, last ke 13 mein asli game hai. Concept pe dhyan do, sirf answer mat ratna. Chalo.
