@@ -13,11 +13,11 @@ Top 6 chapters = 48 out of 80.
 ---
 
 ## HOOK
-**VO:** Board ke 80 marks mein se 20 marks sirf MCQ type questions ke hote hain. Humne 4 saal ke CBSE papers khole, aur aise 80 questions gine. 80 mein se 48, sirf 6 chapters se aaye. Is video mein unhi papers ke 50 asli questions hain, har ek ka solution ke saath. Apna score khud count karna. 50 mein se kitne aate hain, dekhte hain.
+**VO:** Board ke Maths paper mein 80 marks mein se 20 marks sirf MCQ se aate hain. Toh maine 4 saal ke CBSE papers khole, aur aise 80 questions gine. Pata chala, 80 mein se 48 questions sirf 6 chapters se aaye. Is video mein hum unhi papers ke 50 important questions solve karenge, proper solution ke saath. Apna score khud count karna. Dekhte hain, 50 mein se kitne aate hain.
 **Screen:** 80 dots fall in, sort themselves into 14 chapter columns, top 6 columns light up, counter stops at 48/80.
 
 ## RULES
-**VO:** Rule simple hai. Question aaye, toh pause karo aur khud try karo. Phir solution dekho. Sahi hua toh ek point. Shuru mein easy hain, last ke 13 mein asli game hai. Aur haan, ye past papers hain, guarantee nahi. Concept pakdo, sirf answer mat ratna. Chalo.
+**VO:** Rule simple hai. Question aaye, toh video pause karo aur pehle khud try karo. Phir solution dekho. Sahi hua, toh ek point. Shuru ke questions easy hain, asli game last ke 13 mein hai. Aur sirf answer mat ratna, concept pe dhyan do. Chalo, shuru karte hain.
 **Screen:** score card 0/50, five level names appear.
 
 ---
