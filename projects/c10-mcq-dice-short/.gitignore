@@ -1,0 +1,4 @@
+build/
+assets/hook/
+scenes/*.wav
+__pycache__/
