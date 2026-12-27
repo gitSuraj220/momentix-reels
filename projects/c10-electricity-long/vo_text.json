@@ -1,0 +1,90 @@
+{
+ "hook": [
+  "Thand mein heater on karo. Coil laal ho jaati hai, itni garam ki haath tak jal jaaye. Lekin usi heater ka taar? Bilkul thanda.",
+  "Ab dekho. Dono mein current ek jaisa hai. Same current. Toh ek laal aur ek thanda kyun?",
+  "Ye board ka question hai. Aur iska jawab isi Electricity chapter mein chhupa hai."
+ ],
+ "map": [
+  "Ye hai Circuit City. Abhi poora andhera hai. Hum isi ek road par chalenge, aur har concept ke saath sheher ka ek hissa jalega. Aakhri light jali, matlab poora sheher roshan, aur chapter pura khatam.",
+  "Humne jo twenty twenty six ka paper solve kiya tha, usme is ek chapter se seven marks aaye the. Uska link description mein hai. Toh chalo, dhyaan se."
+ ],
+ "cur": [
+  "Road par ye gold balls dekho. Ye hain charge. Road ke side mein khade ho jao aur gino: ek second mein kitna charge nikla?",
+  "Bas yahi current hai. Charge ke behne ki rate. I equals Q by t.",
+  "Charge ka unit coulomb hota hai. Current ka unit ampere. Toh ek second mein ek coulomb nikla, matlab current ek ampere.",
+  "Aur ek coulomb mein kitne electrons? Lagbhag chhe into ten ki power eighteen. Itne, ki ginte ginte zindagi nikal jaaye.",
+  "Chhota sa question. Charger se two ampere current, five minute tak. Kitna charge gaya? Ruko, trap yahi hai. Time second mein chahiye. five minute matlab three hundred second. Do into teen sau, six hundred coulomb.",
+  "Ek aur cheez jo sab ulta likhte hain. Electron minus se plus ki taraf jaata hai. Lekin current ki direction plus se minus maani jaati hai. Dono ulte.",
+  "Aur current measure karte hain ammeter se. Ye hamesha series mein lagta hai, yaani usi road ke beech mein."
+ ],
+ "volt": [
+  "Ab sawaal. Ye charge chalta kyun hai? Iska jawab paani se samjho. Paani apne aap kab behta hai? Jab ek jagah oonchi ho, aur doosri neechi.",
+  "Charge ka bhi wahi scene hai. Battery ek lift hai. Charge ko upar uthati hai, aur phir wo road par neeche aata hai. Is oonchai ke farak ko bolte hain potential difference. Yaani voltage.",
+  "Iski definition likh lo. Ek coulomb charge ko ek point se doosre point tak le jaane mein jo kaam hota hai, wo hota hai potential difference. V equals W by Q. Unit volt.",
+  "Jaise, nine volt ki battery, three coulomb charge. Kaam kitna? W equals V into Q. Nau into teen, twenty seven joule.",
+  "Ab socho. Chidiya bijli ke taar par aaram se baithi hai. Current kyun nahi lagta? Kyunki uske dono pair ek hi taar par hain. Dono pair ke beech voltage ka farak lagbhag zero. Farak nahi, toh current nahi.",
+  "Lekin tum try mat karna. Tumhare pair zameen par hote hain, aur wahan farak bahut bada hota hai.",
+  "Aur voltage measure karte hain voltmeter se. Ye hamesha parallel mein lagta hai, yaani do points ke across."
+ ],
+ "ohm": [
+  "Ab wapas us lift par. Lift aur oonchi karo, toh charge tez bhaagega. Voltage double, toh current bhi double. Bas temperature same rehna chahiye.",
+  "Ye hai Ohm's law. V directly proportional to I. Aur V equals I R.",
+  "R kya hai? Road ki rukaawat. Resistance. Unit ohm.",
+  "Iske graph mein ek trap hai. V upar aur I neeche ho, toh slope hota hai R. Axis ulat di, toh slope one by R. Isliye pehle axis padho, phir jawab do."
+ ],
+ "rho": [
+  "Ab ye rukaawat badhti kaise hai? Tunnel ko dekho. Tunnel lambi ya patli, toh takkar zyada, resistance zyada. Tunnel chaudi, toh raasta khula, resistance kam. Phir, tunnel kis cheez se bani hai. Aur aakhri, temperature.",
+  "Isi se formula: R equals rho L by A. Rho hai resistivity.",
+  "Resistance aur resistivity ka farak yaad rakhna. Wire kaato, kheencho, mota karo, resistance badlega. Lekin resistivity nahi. Wo material ki apni property hai. Unit, ohm metre.",
+  "Isiliye bijli ke taar copper aur aluminium ke hote hain, resistivity kam. Aur heater ki coil alloy ki, jaise nichrome. Resistivity zyada, aur garam hone par jaldi oxidise nahi hoti, yaani jalti nahi."
+ ],
+ "pull": [
+  "Ab wo question jisme sabse zyada bachche phaste hain. Wire ko kheench ke length double kar di. Resistance kitna? Do guna?",
+  "Nahi. Wire lamba hua toh patla bhi hua. Length double, area aadha. Do guna length se, do guna area se. Resistance chaar guna.",
+  "Ab isi formula par asli board question. Wire ki radius zero point zero one centimetre, length one centimetre, resistance seven ohm. Resistivity nikalo.",
+  "Rho equals R A by L. Area, pi r square. Pehle sab metre mein. Radius ten ki power minus four, length ten ki power minus two.",
+  "Saat, into twenty two by seven, into ten ki power minus eight, divided by ten ki power minus two. Saat se saat cut. Answer, two point two into ten ki power minus five ohm metre."
+ ],
+ "ser": [
+  "Ab tak road par ek hi tunnel thi. Ab ek ke baad ek, teen tunnel. Charge ke paas koi doosra raasta nahi. Isliye current sab mein same. Voltage sab mein bant jaata hai.",
+  "Total resistance? Seedha jod do. R one plus R two plus R three.",
+  "Jaise two, three aur five ohm, battery ten volt. Total ten ohm. Current one ampere. Aur voltage bata kaise? two volt, three volt, five volt. Jodo, wapas ten."
+ ],
+ "par": [
+  "Ab road ko lanes mein baant do. Dono lane ke start aur end same hain, toh voltage same. Is baar current bantta hai. Jis lane mein rukaawat kam, wahan bheed zyada.",
+  "Formula: one by R equals one by R one plus one by R two.",
+  "six aur three ohm, battery six volt. one by six plus one by three, yaani one by two. Ruko! Answer one by two nahi hai. Ulta karo. R equals two ohm. Yahin marks kat te hain.",
+  "Answer check kaise karoge? Parallel ka answer hamesha sabse chhote resistor se bhi chhota hota hai. two, teen se chhota. Sahi hai."
+ ],
+ "mix": [
+  "Dono saath aa jaaye toh? Ek hi rule. Pehle parallel ko ek banao, phir series jodo. four ohm, uske aage six aur three parallel mein. Parallel wala two. Chaar plus do, six ohm. Battery twelve volt, toh current two ampere.",
+  "Ab tumhari baari. Teen resistor, teeno six ohm. Inse nine ohm kaise banaoge? Pause karo.",
+  "Do ko parallel mein lagao, ban gaya three. Teesra series mein. three plus six, nine ohm."
+ ],
+ "home": [
+  "Ab ye socho. Tumhare ghar mein sab parallel mein kyun hai? Ek, har cheez ko poore two hundred twenty volt milte hain. Do, ek bulb fuse hua toh baaki chalte rehte hain. Teen, har appliance apni zaroorat ka current leta hai.",
+  "Isi par board question. eight ohm ke kitne bulb parallel mein lagao ki four volt ki battery se two ampere current aaye?",
+  "Total resistance, V by I, four by two, yaani two ohm. n bulb same hain, toh total hota hai eight by n. eight by n equals two. n equals four bulb."
+ ],
+ "heat": [
+  "Ab wapas apne heater par. Charge jab tunnel se guzarta hai, takraata hai. Uski energy garmi ban jaati hai. Ise bolte hain heating effect.",
+  "Joule's law. H equals I square R t. Current double, toh garmi chaar guna.",
+  "Ab us sawaal ka jawab. Coil aur taar series mein hain, toh current same. Time bhi same. Farak sirf R ka. Coil ka resistance bahut zyada, toh garmi bahut zyada, laal. Taar ka resistance bahut kam, toh garmi na ke barabar. Mystery solved.",
+  "Isi garmi ke do use. Pehla, bulb. Bulb ka filament tungsten ka, kyunki melting point bahut high. Andar argon ya nitrogen, taaki filament jaldi kharaab na ho.",
+  "Doosra, fuse. Ye series mein lagta hai. Current limit se zyada hua, toh fuse ka taar pighla, circuit toota, ghar bacha. Khud mar gaya, sabko bacha gaya. Real hero."
+ ],
+ "pow": [
+  "Garmi samajh li. Ab power. Power matlab, ek second mein kitni energy lagi. P equals V I. Isme V equals I R daalo, toh I square R. Aur I hatao, toh V square by R.",
+  "Teen formule, kaunsa kab? Current same ho, yaani series, toh I square R. Voltage same ho, yaani parallel, toh V square by R.",
+  "Ab trap question. Bulb par likha hai two hundred twenty volt, one hundred watt. Use one hundred ten volt par chalaya. Power kitni? fifty? Galat.",
+  "Bulb ka resistance nahi badla. two hundred twenty ka square by one hundred, four hundred eighty four ohm. Ab one hundred ten ka square by four hundred eighty four, sirf twenty five watt. Voltage aadha, power chauthai.",
+  "Ab yahi power tumhara bill banati hai. Meter jo unit dikhata hai, wo hai kilowatt hour. Ek unit, matlab one thousand watt ki cheez ek ghanta chali. Joule mein, three point six into ten ki power six.",
+  "Maan lo one thousand five hundred watt ka A C, roz eight ghante, thirty din. one point five into eight into thirty, three hundred sixty unit. eight rupaye unit, toh two thousand eight hundred eighty rupaye. Ab samjhe, papa A C band karne ko kyun bolte hain?"
+ ],
+ "end": [
+  "Poora sheher jal gaya. Ab poora chapter, ek hi chakkar mein.",
+  "I equals Q by t. V equals W by Q. V equals I R. R equals rho L by A. Series: current same, seedha jodo. Parallel: voltage same, ulta jodo, phir ulta karo. H equals I square R t. P equals V I. Ek unit, three point six into ten ki power six joule.",
+  "Aur chaar trap yaad rakhna. Time second mein. Wire kheench ke double kiya, resistance chaar guna. Parallel mein aakhir mein ulta karna. Aur voltage aadha, power chauthai.",
+  "Ab tumhara test. Comment mein batao, five ohm ke do resistor parallel mein. Total kitna? Dekhte hain kitne log ulta karna bhoolte hain."
+ ]
+}

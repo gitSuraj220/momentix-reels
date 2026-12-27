@@ -18,3 +18,10 @@ Measured: 176 s, about 11 shots, average 16 s a shot, camera drifting all the ti
 
 Where we do better: 1080x1920, bigger equation text, faster first 3 s, brighter contrast, our SFX rules, real PYQ source on screen.
 Tools: react-three-fiber/three.js for the world, HTML layer for chips and cards (see c10-mcq-dice-short/dice.js).
+
+## Built with this: Class 10 Electricity (27 Dec 2026), projects/c10-electricity-long
+Suraj approved this look ("okay this is great"). Reuse it for chapter one-shots.
+- film/mkcore.py (city, materials, lens) -> core.js; engine.js (camera keys, sets that rise from the plaza, flows, dials, bulbs, glass cards, rich maths text); a/b/c.js = scenes timed to words; audio.py = voice + SFX.
+- Order: make_vo.py -> ElevenLabs clone -> align.py (timeline.json) -> film/b.sh -> film/snap.py (stills) -> audio.py -> GPU render.
+- GPU render on Suraj's Mac: open example.com in Chrome, add a file input, upload build/gpu (film.js, gpu.js, small.json, fuse.mp4; 3.8 MB limit per call), GO(files), SHEET([...]) to look, RENDER(0,F.END,name). 9:42 at 1080p takes about 5 min (this workspace alone: about 12 h). Chrome asks once to allow the download. Then ffmpeg in device_bash joins video + mix.m4a without re-encoding.
+- Lessons: clamp pow(1-d) and keep the NaN guard (black boxes); whites must stay under the bloom level; show a card only when its first line starts; use the script l (ℓ) for length; keep copper noise low or it looks burning.
