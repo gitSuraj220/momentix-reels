@@ -41,3 +41,4 @@ STATUS (26 Dec): YouTube https://youtube.com/shorts/uEelgsNv8rg scheduled Sun 27
 LIVE 27 Dec 4:00 PM: Instagram https://www.instagram.com/reel/Dhct2v3jarh/ · Facebook https://www.facebook.com/reel/1186205880810457/
 MCQ auto-DM: Instagram 6b2fbb6371e64f0007150403 (tied to this reel), Facebook 6b30ebbdf702cf0007ab3e8c. Link https://yt.openinapp.co/21dhs
 TITLE CHANGE 27 Dec: broad title set by Suraj; tags and first description line changed to match (class 10 maths mcq group).
+AI label ON for Instagram and Facebook reels (27 Dec, checked). Instagram cover: only changeable in the Instagram phone app, pending with Suraj. For next reels: set the IG cover while creating the reel in Meta.
