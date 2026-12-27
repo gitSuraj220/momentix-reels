@@ -20,6 +20,7 @@ Suraj gives all orders in one chat. At the start of a session, read these two sk
 - Money content: "Sirf jaankari ke liye" in description + caption. No real-person caricatures, no trademark logos.
 - IG captions never name Suraj or the YouTube channel.
 - YouTube title: proper English (Suraj, 4 Nov 2026) — starts with the exact English search phrase, then an English hook. Description/caption can stay Hinglish (matches the voice).
+- Broad titles for Shorts (Suraj, 27 Dec 2026): title the Short by the big search topic, not the single question or chapter inside it. Pattern: "Class 10 Maths Most Important MCQ for Board Exam 2027: <hook>", not "Probability Class 10 Dice Questions".
 - Suraj uploads videos himself; Claude fills details and schedules (6 PM IST default). Never type passwords.
 - YouTube monetization guard (inauthentic content, Jul 2026): every video needs original input (own data/twist), unique hook + metadata; AI voice is fine but never present it or any character as an expert/advisor; no realistic AI humans on finance/health; no fear-bait. Details: momentix-reels SKILL.md §8a.
 - SFX variety (Suraj, 9 Dec 2026): never reuse one sound for every cue. Give each kind of moment its own sound (page fan, stamp, chip pop, draw-on, typing, zoom, reveal), and vary repeats of the same kind (2-4 different takes/pitches from the bank, rotated). Pick from different earshot bank families (ui_pop, knock, mallet, shutter, swish, whoosh_fast, cut_hit, drip, glitch) instead of one pop/whoosh everywhere.
