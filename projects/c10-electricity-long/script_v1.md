@@ -1,5 +1,5 @@
 # Class 10 Electricity ONE SHOT: script v1
-Voice: Suraj only (cloned). Voice + SFX, no music. No dates. No sound when a section changes.
+Voice: Suraj only (cloned). Voice + SFX, no music. No dates. No sound when a section changes. About 10 minutes (1,435 spoken words); times are approximate.
 Working title: Class 10 Science Electricity One Shot: Full Chapter in 3D Animation (check on YouTube before upload)
 
 ## THE WORLD (one 3D place for the whole video)
@@ -18,13 +18,13 @@ VO: Ab twist suno. Dono mein current ek jaisa hai. Same current. Toh ek laal, au
 VO: Ye board ka question bhi hai. Aur iska jawab poore Electricity chapter mein chhupa hai.
 [3D: extreme close-up of a coil going dark red → bright orange, heat shimmer. Camera slides down onto its cord: cool blue. Gold balls run through both at the same speed. "SAME CURRENT" on both. Freeze. "KYUN?"]
 
-## 0:25 CITY MAP
+## 0:20 CITY MAP
 VO: Ye hai Circuit City. Abhi poora andhera hai. Hum isi ek road par chalenge, aur har concept ke saath sheher ki ek light jalegi. Aakhri light jali, matlab chapter khatam.
 VO: Jo 2026 ka paper humne solve kiya tha, usme is ek chapter se 7 marks aaye the. Toh dhyaan se.
 [Fly-over of the dark city. Six dark areas: CURRENT, VOLTAGE, RESISTANCE, SERIES + PARALLEL, HEAT, POWER. Small progress "0/6 lights".]
 
 ---
-## 0:50 LIGHT 1: CURRENT
+## 0:35 LIGHT 1: CURRENT
 VO: Road par ye gold balls dekho. Ye hain charge. Ab road ke side mein khade ho jao aur gino: ek second mein kitna charge nikla?
 VO: Bas yahi current hai. Charge ke behne ki rate. I equals Q by t.
 VO: Charge ka unit coulomb. Current ka unit ampere. Ek second mein ek coulomb nikla, toh current ek ampere.
@@ -37,7 +37,7 @@ VO: Aur current naapta hai ammeter. Hamesha series mein, yaani usi road ke beech
 [Blue-white electrons go one way, big gold arrow goes the other. An ammeter drops INTO the road. Area 1 lights up.]
 
 ---
-## 2:15 LIGHT 2: VOLTAGE
+## 1:35 LIGHT 2: VOLTAGE
 VO: Ab sawaal. Ye charge chalta hi kyun hai? Paani apne aap kab behta hai? Jab ek jagah oonchi ho, aur doosri neechi.
 VO: Charge ka bhi wahi scene hai. Battery ek lift hai. Charge ko upar uthati hai, aur phir wo road par neeche aata hai. Is oonchai ke farak ko bolte hain potential difference. Yaani voltage.
 [The power tower lift raises gold balls to a blue height. The whole road tilts. The height is marked "V".]
@@ -51,7 +51,7 @@ VO: Voltage naapta hai voltmeter. Hamesha parallel mein, yaani do points ke acro
 [Voltmeter clips across a bulb. Side by side: ammeter IN the road, voltmeter ACROSS. Area 2 lights up.]
 
 ---
-## 3:50 LIGHT 3: RESISTANCE
+## 2:40 LIGHT 3: RESISTANCE
 ### Ohm's law
 VO: Lift aur oonchi karo, toh charge tez bhaagega. Voltage double, toh current bhi double. Bas temperature same rehna chahiye.
 VO: Ye hai Ohm's law. V directly proportional to I. Aur V equals I R.
@@ -79,7 +79,7 @@ VO: Saat, into 22 by 7, into ten ki power minus 8, divided by ten ki power minus
 [Question on a card with "CBSE 2026 · 2 marks". The wire floats beside it with its sizes. Working line by line. Area 3 lights up.]
 
 ---
-## 6:40 LIGHT 4: SERIES AUR PARALLEL
+## 4:40 LIGHT 4: SERIES AUR PARALLEL
 ### Series
 VO: Ek road, ek ke baad ek teen tunnel. Charge ke paas koi doosra raasta nahi. Isliye current sab mein same. Voltage sab mein bant jaata hai.
 VO: Total resistance? Seedha jod do. R1 plus R2 plus R3.
@@ -112,7 +112,7 @@ VO: Total resistance, V by I, 4 by 2, yaani 2 ohm. n bulb same hain, toh total h
 [Bulbs drop into lanes one by one, ammeter climbs 0.5, 1, 1.5, 2 A. "CBSE 2026". Area 4 lights up.]
 
 ---
-## 10:10 LIGHT 5: HEAT (hook ka jawab)
+## 7:05 LIGHT 5: HEAT (hook ka jawab)
 VO: Ab wapas heater par. Charge jab tunnel se guzarta hai, takraata hai. Uski energy garmi ban jaati hai. Ise bolte hain heating effect.
 VO: Joule's law. H equals I square R t. Current double, toh garmi chaar guna.
 VO: Ab jawab. Coil aur taar series mein hain, toh current same. Time bhi same. Farak sirf R ka. Coil ka resistance bahut zyada, toh garmi bahut zyada, laal. Taar ka resistance bahut kam, toh garmi na ke barabar. Mystery solved.
@@ -122,7 +122,7 @@ VO: Aur fuse. Series mein lagta hai. Current limit se zyada hua, toh fuse ka taa
 [Macro inside a bulb: filament glows. Then the fuse: current surge, wire melts in slow motion, gap opens, house safe. Area 5 lights up.]
 
 ---
-## 11:45 LIGHT 6: POWER AUR BIJLI KA BILL
+## 8:15 LIGHT 6: POWER AUR BIJLI KA BILL
 VO: Power matlab, ek second mein kitni energy lagi. P equals V I. Isme V equals I R daalo, toh I square R. Aur I hatao, toh V square by R.
 VO: Teen formule, kaunsa kab? Current same ho, yaani series, toh I square R. Voltage same ho, yaani parallel, toh V square by R.
 [One orange block splits into three. Series road goes to I²R, parallel road to V²/R.]
@@ -134,13 +134,13 @@ VO: 1500 watt ka AC, roz 8 ghante, 30 din. 1.5 into 8 into 30, 360 unit. Maan lo
 [House meter spins, the bill prints out of it: 360 × ₹8 = ₹2880. Area 6 lights up. The whole city is lit.]
 
 ---
-## 13:20 ONE MINUTE RECAP
+## 9:20 ONE MINUTE RECAP
 VO: Poora sheher jal gaya. Ab ek minute, poora chapter, ek hi chakkar mein.
 VO: I equals Q by t. V equals W by Q. V equals I R. R equals rho l by A. Series: current same, seedha jodo. Parallel: voltage same, ulta jodo, phir ulta karo. H equals I square R t. P equals V I. Ek unit, 3.6 into ten ki power 6 joule.
 VO: Aur char trap. Time second mein. Wire double kheencha, resistance chaar guna. Parallel mein aakhir mein ulta karna. Aur voltage aadha, power chauthai.
 [Fast flight over the lit city in one shot; each formula rises from its own place. Ends on one full formula card with screenshot corners, held 4 s.]
 
-## 14:10 END
+## 9:55 END
 VO: Screenshot le lo. Exam se pehle bas yahi card dekhna.
 VO: Ab comment mein batao: 5 ohm ke do resistor parallel mein. Total kitna? Dekhte hain kitne log ulta karna bhoolte hain.
 [Question floats over the glowing city. Next-video space on the right.]
