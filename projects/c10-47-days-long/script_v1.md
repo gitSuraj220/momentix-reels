@@ -17,9 +17,9 @@ English, Hindi aur SST ke pehle 3 se 4 din ka gap milega. Wo gap hi unka final r
 
 ## 3 MARKS KA GAME
 Ab asli baat. Humne 2026 ke board papers uthaye aur marks gine.
-Maths, 80 marks ka paper. 54 marks sirf 10 chapters se aaye.
+Maths, 80 marks ka paper. 54 marks sirf 10 topics se aaye.
 Science, 80 marks ka paper. 44 marks sirf 6 chapters se.
-Dono jodo. 160 mein se 98 marks, sirf 16 chapters se.
+Dono jodo. 160 mein se 98 marks, sirf in 16 se.
 Matlab ye nahi ki baaki chhod do. Matlab ye hai ki pehle kya padhna hai, wo ab guess nahi, count se decide hoga.
 Aur ye ek set ka data hai, guarantee nahi. Isliye poora syllabus bhi isi plan mein hai.
 
@@ -30,12 +30,12 @@ Aur Slot 4 kabhi skip mat karna. Padha hua yaad tab rehta hai jab bina dekhe lik
 
 ## 5 PHASE 1: 1 SE 20 JANUARY
 Phase 1. 20 din. Sirf wo chapters jahan sabse zyada marks hain.
-Maths mein 10 chapters, har ek ko 2 din. Order ye rakho.
-Triangles, 8 marks. Circles, 7. Statistics, 6. Coordinate Geometry, 6. Phir 5-5 marks wale 4 chapters: Heights and Distances, Quadratic Equations, AP aur Probability. Phir Surface Area and Volume, 4. Aur Real Numbers, 3.
+Maths ke 10 topics, har ek ko 2 din. Order ye rakho.
+Triangles, 8 marks. Circles, 7. Statistics, 6. Coordinate Geometry, 6. Phir 5-5 marks wale 4: Heights and Distances, Quadratic Equations, AP aur Probability. Phir Surface Area and Volume, 4. Aur Real Numbers, 3.
 Pehla din, concept aur NCERT ke examples. Doosra din, NCERT ke sawaal aur 5 PYQs. Bas. Teesra din nahi milega.
 Science mein 6 chapters, har ek ko 3 din. How do Organisms Reproduce, 9 marks. Metals and Non-metals, 8. Carbon, Electricity aur Light, 7-7. Magnetic Effects, 6.
 Pehla din padho, doosra din diagram aur reactions likho, teesra din PYQs. 6 chapters, 18 din. Bache 2 din, jo chhoot gaya uske liye.
-20 January ki raat ko tumhare paas wo 16 chapters ready honge, jinse 2026 mein 98 marks aaye the.
+20 January ki raat ko tumhare paas wo 16 topics ready honge, jinse 2026 mein 98 marks aaye the.
 
 ## 6 PHASE 2: 21 JANUARY SE 3 FEBRUARY
 Phase 2. 14 din. Ab syllabus band karna hai.
