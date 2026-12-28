@@ -25,3 +25,8 @@ Suraj approved this look ("okay this is great"). Reuse it for chapter one-shots.
 - Order: make_vo.py -> ElevenLabs clone -> align.py (timeline.json) -> film/b.sh -> film/snap.py (stills) -> audio.py -> GPU render.
 - GPU render on Suraj's Mac: open example.com in Chrome, add a file input, upload build/gpu (film.js, gpu.js, small.json, fuse.mp4; 3.8 MB limit per call), GO(files), SHEET([...]) to look, RENDER(0,F.END,name). 9:42 at 1080p takes about 5 min (this workspace alone: about 12 h). Chrome asks once to allow the download. Then ffmpeg in device_bash joins video + mix.m4a without re-encoding.
 - Lessons: clamp pow(1-d) and keep the NaN guard (black boxes); whites must stay under the bloom level; show a card only when its first line starts; use the script l (ℓ) for length; keep copper noise low or it looks burning.
+
+## Vertical version for Shorts (29 Dec 2026): projects/c10-electricity-traps-short
+- film/mk.py makes vertical copies of the long film's core.js/engine.js; main.js has hard-cut shots (`shot(time, station, from, to)`), 3D letters (T3), GALAT stamp, comment box. 34 s, 30 shots, new shot about every 1.2 s.
+- Same main cut for YouTube and Instagram, only the ending changes (window.VER yt/ig). GPU render about 14 s each.
+- Keep big text at y 330-620, extra text at y 1250-1400 (Shorts buttons cover the rest). Aim the camera above the object so it sits below the text.
