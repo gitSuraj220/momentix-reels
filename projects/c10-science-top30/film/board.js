@@ -8,7 +8,7 @@ export const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lin=(t,a,b)=>cl((t-a)/(b-
 export const w3=(px,py,z=0)=>new THREE.Vector3(px/U-BW/U/2,BH/U/2-py/U,z);
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 export const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
-export const COL={w:'#ffffff',y:'#ffe27a',r:'#ff7f72',b:'#9fd8ff',g:'#a8f0a0'};
+export const COL={w:'#ffffff',y:'#ffe27a',r:'#ff7f72',b:'#9fd8ff',g:'#a8f0a0',o:'#ffab4a'};
 const F='K',font=z=>`700 ${z}px ${F}, "DejaVu Sans"`;
 const [mc,mx]=cv(8,8);export const tw=(s,z)=>{mx.font=font(z);return mx.measureText(s).width};
 // ---------- chalk
@@ -59,3 +59,7 @@ export async function stage(){
  const moveChalk=(t,tip)=>{if(!gaps){gaps=EL.map(e=>[e.t0,e.t1,e]).sort((a,b)=>a[0]-b[0])}let P,col='#fbfaf3',lift=0;if(tip){P=tip.p;col=tip.e.col}else{let a=null,b=null;for(const g of gaps){if(g[1]<=t)if(!a||g[1]>a[1])a=g;if(g[0]>t&&!b)b=g}const pa=a&&at(a[2],1,t),pb=b&&at(b[2],0,b[0]),rest=[2600,1950];const ga=a?t-a[1]:9,gb=b?b[0]-t:9;if(a&&b&&b[0]-a[1]<1.1){const u=eio((t-a[1])/(b[0]-a[1]));P=[mix(pa[0],pb[0],u),mix(pa[1],pb[1],u)];lift=.5*Math.sin(Math.PI*u);col=u<.5?a[2].col:b[2].col}else if(gb<.45){const u=eio(1-gb/.45);P=[mix(rest[0],pb[0],u),mix(rest[1],pb[1],u)];lift=1.6*(1-u);col=b[2].col}else if(ga<.5){const u=eio(ga/.5);P=[mix(pa[0],rest[0],u),mix(pa[1],rest[1],u)];lift=1.6*u;col=a[2].col}else{ck.visible=false;dp.visible=false;return}}
   ck.visible=true;const v=w3(P[0],P[1],.03+lift);ck.position.copy(v);cm.color.set(col);dp.visible=!!tip;if(tip){const a=dg.attributes.position,r=mul(5);for(let i=0;i<60;i++){const f=(t*1.7+r())%1;a.setXYZ(i,v.x+(r()-.5)*.22+(r()-.5)*f*.25,v.y-f*f*1.1,.05+r()*.2+f*.1)}a.needsUpdate=true;dm.color.set(col)}};
  return{THREE,re,sc,cam,root,std,mesh,chalk,moveChalk,sun,wood:wh}}
+
+// nothing may leave the board, or the screen while it is being written (Suraj, 29 Dec 2026)
+export const bounds=e=>e.k==='t'?[e.x,e.y-e.z*.8,e.x+e.w,e.y+e.z*.3]:[Math.min(...e.P.map(p=>p[0])),Math.min(...e.P.map(p=>p[1])),Math.max(...e.P.map(p=>p[0])),Math.max(...e.P.map(p=>p[1]))];
+export const check=(cam,render,M=60)=>{const bad=[];for(const e of EL){const b=bounds(e),n=(e.k==='t'?e.s:'line')+' @'+e.t0.toFixed(1);if(b[0]<M||b[1]<M||b[2]>BW-M||b[3]>BH-M)bad.push('BOARD '+n+' '+b.map(Math.round));for(const t of[e.t1,e.t1+.5]){render(t);for(const[X,Y]of[[b[0],b[1]],[b[2],b[3]]]){const q=w3(X,Y).project(cam);if(Math.abs(q.x)>.97||Math.abs(q.y)>.97){bad.push('SCREEN '+n+' '+q.x.toFixed(2)+','+q.y.toFixed(2));break}}}}return[...new Set(bad)]};

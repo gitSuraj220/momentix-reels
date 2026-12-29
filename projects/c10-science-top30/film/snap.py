@@ -10,6 +10,9 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']); g=b.new_page(viewport={'width':1920,'height':1080})
     g.on('pageerror',lambda e:print('ERR',str(e)[:700])); g.on('console',lambda m:print(m.text[:700]) if m.type=='error' else None); g.add_init_script(f'window.SS={os.environ.get("SS","1")}')
     g.goto(f'http://127.0.0.1:{srv.server_address[1]}/build/{sub}.html'); g.wait_for_function('window.READY||window.ERR',timeout=240000); print(g.evaluate('window.ERR||""')); END=g.evaluate('F.END'); json.dump({'ev':g.evaluate('F.EV'),'el':g.evaluate('F.EL'),'end':END},open(f'build/ev_{sub}.json','w')); print('end',END)
+    if os.environ.get('TESTM'): print('test',g.evaluate('F.CAMCHECK(200)'))
+    bad=g.evaluate('F.CAMCHECK()'); print('CHECK',bad or 'all text inside board and screen')
+    if bad and A and A[0]=='RENDER' and os.environ.get('FORCE')!='1': sys.exit('STOP: text outside')
     if A and A[0]=='RENDER':
         a,b_=int(A[1]),min(int(A[2]),int(END*30)); ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','image2pipe','-r','30','-c:v','mjpeg','-i','-','-c:v','libx264','-crf','17','-preset','fast','-pix_fmt','yuv420p',A[3]],stdin=subprocess.PIPE); t0=time.time()
         import base64

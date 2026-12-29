@@ -1,4 +1,4 @@
-import {THREE,RoundedBoxGeometry,stage,EL,EV,ev,txt,ln,eq,box,arrow,COL,w3,cv,tw,cl,lin,mix,eo,eio,back,BW,BH,U,W,H} from './board.js';
+import {THREE,RoundedBoxGeometry,stage,EL,EV,ev,txt,ln,eq,box,arrow,COL,w3,cv,tw,cl,lin,mix,eo,eio,back,BW,BH,U,W,H,check} from './board.js';
 import TL from '../timeline_q14.json';import KF from './kalam-latin-700-normal.woff2';import P5 from './poppins-latin-500-normal.woff2';import P7 from './poppins-latin-700-normal.woff2';import AN from './anton-latin-400-normal.woff2';
 (async()=>{for(const[n,u,w]of[['K',KF,'700'],['P',P5,'500'],['P',P7,'700'],['A',AN,'400']]){const f=new FontFace(n,`url(${u})`,{weight:w});await f.load();document.fonts.add(f)}
 const L=TL.L,s=i=>L[i].s,e=i=>L[i].e,wd=(i,k)=>L[i].w[k][1],END=TL.end+2.75,GL=TL.end+.25;
@@ -21,10 +21,10 @@ txt('10 cm',X(-5)-108,OY+240,84,COL.b,wd(2,2),e(2)+.1);
 txt('4 cm',2058,OY-34,66,COL.w,wd(0,1),e(0));
 // ---------- solution
 const Z=128;
-eq(190,890,Z,COL.w,wd(5,0)-.05,e(5)-.1,[['1','v'],'=',['1','f'],'+',['1','u']]);
+{const x1=eq(190,890,Z,COL.o,wd(5,0)-.05,e(5)-.3,[['1','v'],'=',['1','f'],'+',['1','u']]);txt('(Lens formula)',x1+46,924,92,COL.w,e(5)-.24,e(5)+.3,0);ev(e(5)-.24,'label')}
 {const a=wd(6,0)-.05,x1=eq(190,1180,Z,COL.w,a,e(6)-.1,[['1','v'],'=',['1','20'],'-',['1','10']]);eq(x1+6,1180,Z,COL.w,s(7),e(7)-.1,['=','-',['1','20']])}
 eq(190,1440,Z*1.08,COL.y,s(8)+.45,e(8)-.05,['v','=','-','20 cm']);
-{const x1=eq(1640,1040,Z,COL.w,wd(9,1),e(9)-.05,['m','=',['v','u']])+4;const x2=eq(x1,1040,Z,COL.w,s(10),wd(10,5)+.1,['=',['-20','-10']]);eq(x2+4,1040,Z,COL.y,wd(10,6)-.05,e(10)-.05,['=','+','2'])}
+{const x1=eq(1640,1040,Z,COL.o,wd(9,1),e(9)-.05,['m','=',['v','u']])+4;const x2=eq(x1,1040,Z,COL.w,s(10),wd(10,5)+.1,['=',['-20','-10']]);eq(x2+4,1040,Z,COL.y,wd(10,6)-.05,e(10)-.05,['=','+','2']);txt('(Magnification)',2600,1066,68,COL.w,e(9)-.02,e(9)+.45,0);ev(e(9),'label2')}
 txt('Image = 2 × 4 = 8 cm',1640,1318,134,COL.g,s(11)-.05,e(11)-.2);box(1600,1190,1450,178,COL.g,e(11)-.15,e(11)+.35,10);ev(e(11),'ding');
 // red chalk warning
 const ga=s(12);box(1600,1424,1450,316,COL.r,ga-.05,ga+.7,13);
@@ -47,14 +47,15 @@ const r0=s(6)+.05,tp=V(-10,4,Zz),l1=V(0,4,Zz),l2=V(0,0,Zz);ray(tp,l1,r0,r0+.55);
 const b0=s(7)+.1;ray(l1,V(-20,8,Zz),b0,b0+1.1,'#cfe9ff',{dash:1});ray(tp,V(-20,8,Zz),b0+.5,b0+1.2,'#cfe9ff',{dash:1});ev(b0,'draw');
 const iT=wd(8,1)-.05;ev(iT,'reveal');
 ln([[X(-20)-95,OY-2],[X(-20)-95,Y(8)]],7,COL.g,wd(11,1)-.1,wd(11,1)+.3);txt('8 cm',X(-20)-322,Y(4)+20,92,COL.g,wd(11,1)+.05,e(11)-.1,0);
-const cT=wd(0,0),lT=wd(1,0)-.05;ev(cT,'pop');ev(cT+.3,'match');ev(lT,'glass');
+const cT=wd(0,0),lT=wd(1,0)-.05;ev(cT+.22,'place');ev(cT+.32,'match');ev(lT,'spin');ev(lT+.42,'glass');
+ev(.42,'pin');ev(wd(1,3),'dot');ev(wd(1,3)+.4,'dot2');ev(e(1)+.2,'num');ev(wd(2,1)+.02,'arrow');ev(e(2)+.08,'num2');ev(r0+.35,'ray2');ev(r0+.55,'hit');ev(e(8)-.06,'res');ev(wd(10,6)+.1,'plus');ev(e(11)+.32,'boxd');ev(ga+.02,'wrong');ev(ga+.95,'stamp');ev(e(14)-.1,'ok');ev(e(15)-.22,'ok2');
 // ---------- camera: [t, look px, look py, width in board px]
-const C=[[0,1500,850,3500],[.3,1150,640,2500],[s(1)-.35,1150,640,2500],[s(1)+.5,2330,640,1950],[e(3)-.1,2330,640,1950],[s(4)+.5,1500,860,3350],[s(5)+.1,1500,860,3350],[s(5)+1.1,1230,820,2780],[s(6)+.0,1230,820,2780],[s(6)+1.0,1560,840,3150],[s(8)-.1,1560,840,3150],[s(8)+.5,1560,900,3150],[s(9)-.15,1560,900,3150],[s(9)+.6,2240,860,2300],[e(10),2240,860,2300],[s(11)+.2,2120,800,2350],[e(11)+.4,2120,800,2350],[s(12)+.5,2300,1400,1850],[e(15),2300,1400,1850],[e(15)+.7,1600,920,3550],[END,1600,900,3650]];
+const C=[[0,1500,850,3500],[.3,1150,640,2500],[s(1)-.35,1150,640,2500],[s(1)+.5,2330,640,1950],[e(3)-.1,2330,640,1950],[s(4)+.5,1500,860,3350],[s(5)+.1,1500,860,3350],[s(5)+1.1,1230,820,2780],[s(6)+.0,1230,820,2780],[s(6)+1.0,1620,870,3300],[s(8)-.1,1620,870,3300],[s(8)+.5,1620,900,3300],[s(9)-.15,1620,900,3300],[s(9)+.6,2240,860,2300],[e(10),2240,860,2300],[s(11)+.2,2120,800,2350],[e(11)+.4,2120,800,2350],[s(12)+.5,2300,1400,1850],[e(15),2300,1400,1850],[e(15)+.7,1600,920,3550],[END,1600,900,3650]];
 const camAt=t=>{let i=0;while(i<C.length-2&&C[i+1][0]<=t)i++;const a=C[i],b=C[i+1],u=eio(lin(t,a[0],b[0]));return[1,2,3].map(k=>mix(a[k],b[k],u))};
 // final answer glow, 2 s at the end
 const glow=(()=>{const gw=1650,gh=378,[c,g]=cv(gw,gh);const dr=()=>{g.font='700 134px K';g.fillText('Image = 2 × 4 = 8 cm',140,228);g.beginPath();g.roundRect(100,100,1450,178,8);g.stroke()};g.fillStyle=g.strokeStyle='#8dff7a';g.lineWidth=12;g.shadowColor='#7dff66';for(const b of[70,34,14]){g.shadowBlur=b;dr()}g.shadowBlur=0;g.fillStyle=g.strokeStyle='#f3ffe9';g.lineWidth=7;dr();const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const m=new THREE.Mesh(new THREE.PlaneGeometry(gw/U,gh/U),new THREE.MeshBasicMaterial({map:t,transparent:true,opacity:0,depthWrite:false,toneMapped:false}));m.position.copy(w3(1500+gw/2,1090+gh/2,.012));root.add(m);return m})();ev(GL,'glow');
-window.F={END,EV,EL:EL.map(e=>[e.k==='t'?e.s.replace(/ /g,'').length:0,+e.t0.toFixed(3),+e.t1.toFixed(3),(e.x??e.P[0][0])/BW]),render(t){const tip=S.chalk(t);S.moveChalk(t,tip);
- const[cx,cy,cw]=camAt(t),d=cw/U/2/(Math.tan(17*Math.PI/180)*W/H),p=w3(cx,cy);const dx=.5*Math.sin(t*.32),dy=.16*Math.sin(t*.45+1);cam.position.set(p.x+dx*(d/12)+.35,p.y+dy+.2,d);cam.lookAt(p.x,p.y,0);
+window.F={pose(t){ const[cx,cy,cw]=camAt(t),d=cw/U/2/(Math.tan(17*Math.PI/180)*W/H),p=w3(cx,cy);const dx=.5*Math.sin(t*.32),dy=.16*Math.sin(t*.45+1);cam.position.set(p.x+dx*(d/12)+.35,p.y+dy+.2,d);cam.lookAt(p.x,p.y,0);cam.updateMatrixWorld()},CAMCHECK:m=>check(cam,t=>window.F.pose(t),m),END,EV,EL:EL.map(e=>[e.k==='t'?e.s.replace(/ /g,'').length:0,+e.t0.toFixed(3),+e.t1.toFixed(3),(e.x??e.P[0][0])/BW]),render(t){const tip=S.chalk(t);S.moveChalk(t,tip);
+ F.pose(t);
  {const u=back(cl(lin(t,.12,.5)));paper.visible=t>.05;paper.scale.setScalar(mix(1.5,1,u));paper.position.z=.03+3*(1-eo(lin(t,.05,.42)));paper.rotation.z=.012+.10*(1-eo(lin(t,.05,.6)))}
  const fk=1+.07*Math.sin(t*17)+.05*Math.sin(t*29.3);
  {const u=lin(t,cT,cT+.4);ob.g.visible=t>=cT;const h=.85/.86;ob.g.position.copy(V(-10,0,Zz));ob.g.position.z+=1.5*(1-eo(u));ob.g.scale.set(1.35*back(u),h*back(u),1.35*back(u));const on=back(lin(t,cT+.3,cT+.55));ob.fl.scale.set(.15*on*(2-fk),.27*on*fk,1);ob.gl.material.opacity=.5*on*fk;pl.position.copy(V(-10,4.2,Zz+.3));pl.intensity=1.6*on*fk*(t>=cT?1:0)}

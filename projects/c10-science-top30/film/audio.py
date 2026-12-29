@@ -20,12 +20,19 @@ ns=0
 soft=['tap/soft','pro_tap/finger','knock/desk']; last=-9
 for t,k in sorted(D['ev']):
     if not(k.startswith('chalk') or k=='stroke') or t-last<.9: continue
-    last=t; q=np.asarray(bank(soft[ns%3]),float)[:int(.25*SR)]; q=sosfilt(butter(2,2600,'low',fs=SR,output='sos'),q); put(q/(np.sqrt((q[:2400]**2).mean())+1e-9),t,db(-20),0); ns+=1
-R={'paper':(['swipe/paper','knock/desk'],-9),'pop':(['tap/soft'],-9),'match':(['swish/flick'],-15),'glass':(['tap/glass','mallet/glock'],-15),'ray':(['pro_zip/up'],-15),'draw':(['swipe/velvet'],-15),'reveal':(['notify/mid_tine'],-13),'ding':(['mallet/celesta'],-12),'glow':(['pluck/kalimba_soft'],-13)}
-for t,k in D['ev']:
+    last=t; q=np.asarray(bank(soft[ns%3]),float)[:int(.25*SR)]; q=sosfilt(butter(2,2600,'low',fs=SR,output='sos'),q); put(q/(np.sqrt((q[:2400]**2).mean())+1e-9),t,db(-16),0); ns+=1
+def flame():
+    n=int(.55*SR); k=np.arange(n)/SR; x=sosfilt(butter(2,[180,1500],'band',fs=SR,output='sos'),r.normal(size=n)); return x*np.minimum(1,k/.05)*np.exp(-k*7)
+# one sound per kind of action; level = dB against the voice (loudest 50 ms)
+R={'paper':(['swipe/paper'],-7),'pin':(['toggle/latch'],-8),'place':(['knock/wood'],-7),'match':([flame],-9),'spin':(['swish/soft'],-12),'glass':(['tap/glass','mallet/glock'],-10),'dot':(['ui_pop/step'],-9),'dot2':(['ui_pop/blip'],-9),'num':(['pop/2'],-9),'arrow':(['pro_zip/up'],-12),'num2':(['ui_pop/boop'],-9),
+'label':(['pro_pop_in/round','pluck/kalimba_soft'],-8),'label2':(['pro_pop_in/airy','mallet/pluck'],-8),'ray':(['swish/bright'],-10),'ray2':(['swish/zing'],-12),'hit':(['mallet/celesta'],-12),'draw':(['mallet/flourish'],-12),'reveal':(['pro_shimmer/m3'],-9),'res':(['notify/mid_wood'],-8),'plus':(['mallet/marimba'],-8),
+'ding':(['mallet/up4'],-6),'boxd':(['fit/key/thock'],-9),'wrong':(['glitch/mid'],-10),'stamp':(['knock/double'],-7),'ok':(['ui_pop/soft'],-9),'ok2':(['ui_pop/fall'],-9),'glow':(['pro_shimmer/m1','pluck/kalimba'],-9)}
+for t,k in sorted(D['ev']):
     if k not in R: continue
-    for j,i in enumerate(R[k][0]):
-        s=np.asarray(bank(i),float)[:int(1.6*SR)]; q=max(np.sqrt((s[z:z+2400]**2).mean()) for z in range(0,max(1,len(s)-2400),1200)); put(s/q,t+j*.12,db(R[k][1]),.2)
+    for z_,i in enumerate(R[k][0]):
+        s=(i() if callable(i) else np.asarray(bank(i),float))[:int(2.2*SR)]; q=max(np.sqrt((s[z:z+2400]**2).mean()) for z in range(0,max(1,len(s)-2400),1200)); s=s.copy(); h=min(4800,len(s)//3); s[-h:]*=np.linspace(1,0,h)
+        put(s/q,t+z_*.05,db(R[k][1]-z_*3),.35 if k in('glass','ray','ray2','hit','reveal','num','arrow','num2','ding') else -.2); print(round(t,2),k,end=' | ')
+print()
 o=m[:L]+vo[:,None]; o[-int(.3*SR):]*=np.linspace(1,0,int(.3*SR))[:,None]; o/=max(1,np.abs(o).max()/.95)
 F=['ffmpeg','-y','-v','error']; wav=f'/tmp/mx_{sub}.wav'; subprocess.run(F+['-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','acompressor=threshold=-18dB:ratio=2:attack=6:release=110:makeup=2dB,alimiter=limit=0.88',wav],input=o.astype(np.float32).tobytes())
 j=subprocess.run(['ffmpeg','-hide_banner','-i',wav,'-af','loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json','-f','null','-'],capture_output=True,text=True).stderr; j=json.loads(j[j.rindex('{'):j.rindex('}')+1])
