@@ -16,14 +16,12 @@ def tap():
     n=int(.05*SR); k=np.arange(n)/SR; f=r.uniform(850,1300); x=np.sin(2*np.pi*f*k)*np.exp(-k*170)+.7*np.sin(2*np.pi*f*2.37*k)*np.exp(-k*260)+.5*r.normal(size=n)*np.exp(-k*600); return x/np.abs(x).max()
 db=lambda d:V*10**(d/20)
 ns=0
-for c,a,b,x in D['el']:
-    p=(x-.5)*.9
-    if c:
-        w=(b-a)/c
-        for i in range(c):
-            t=a+i*w; d=max(.03,w*r.uniform(.55,.8)); put(tap(),t,db(-9+r.uniform(-3,2)),p); put(scrape(d),t+.006,db(-21+r.uniform(-3,2)),p); ns+=1
-    else: put(tap(),a,db(-9),p); put(scrape(max(.04,b-a)),a+.005,db(-20+r.uniform(-2,1)),p); ns+=1
-R={'paper':(['swipe/paper','knock/desk'],-9),'pop':(['tap/soft'],-9),'match':(['swish/flick'],-15),'glass':(['tap/glass','mallet/glock'],-15),'ray':(['pro_zip/up'],-15),'draw':(['swipe/velvet'],-15),'reveal':(['notify/mid_tine'],-13),'ding':(['mallet/celesta'],-12)}
+# no scratching sound (Suraj, 29 Dec 2026: irritating). One quiet, soft tap when a new line of writing starts.
+soft=['tap/soft','pro_tap/finger','knock/desk']; last=-9
+for t,k in sorted(D['ev']):
+    if not(k.startswith('chalk') or k=='stroke') or t-last<.9: continue
+    last=t; q=np.asarray(bank(soft[ns%3]),float)[:int(.25*SR)]; q=sosfilt(butter(2,2600,'low',fs=SR,output='sos'),q); put(q/(np.sqrt((q[:2400]**2).mean())+1e-9),t,db(-20),0); ns+=1
+R={'paper':(['swipe/paper','knock/desk'],-9),'pop':(['tap/soft'],-9),'match':(['swish/flick'],-15),'glass':(['tap/glass','mallet/glock'],-15),'ray':(['pro_zip/up'],-15),'draw':(['swipe/velvet'],-15),'reveal':(['notify/mid_tine'],-13),'ding':(['mallet/celesta'],-12),'glow':(['pluck/kalimba_soft'],-13)}
 for t,k in D['ev']:
     if k not in R: continue
     for j,i in enumerate(R[k][0]):

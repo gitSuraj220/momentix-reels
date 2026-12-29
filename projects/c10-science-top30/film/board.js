@@ -8,7 +8,7 @@ export const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lin=(t,a,b)=>cl((t-a)/(b-
 export const w3=(px,py,z=0)=>new THREE.Vector3(px/U-BW/U/2,BH/U/2-py/U,z);
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 export const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
-export const COL={w:'#f6f4ea',y:'#ffe27a',r:'#ff7f72',b:'#9fd8ff',g:'#a8f0a0'};
+export const COL={w:'#ffffff',y:'#ffe27a',r:'#ff7f72',b:'#9fd8ff',g:'#a8f0a0'};
 const F='K',font=z=>`700 ${z}px ${F}, "DejaVu Sans"`;
 const [mc,mx]=cv(8,8);export const tw=(s,z)=>{mx.font=font(z);return mx.measureText(s).width};
 // ---------- chalk
@@ -30,7 +30,7 @@ export async function stage(){
  // noise
  const [nc,nx]=cv(1024,1024);{const id=nx.createImageData(1024,1024),r=mul(3);for(let i=0;i<id.data.length;i+=4){const v=r();id.data[i]=id.data[i+1]=id.data[i+2]=0;id.data[i+3]=v>.62?(v-.62)*560:0}nx.putImageData(id,0,0)}
  // board base: green slate with old dust, duster sweeps
- const [bc,bg]=cv(BW,BH);{const r=mul(11),g=bg.createLinearGradient(0,0,BW,BH);g.addColorStop(0,'#224e3e');g.addColorStop(.5,'#1d4536');g.addColorStop(1,'#1a3f31');bg.fillStyle=g;bg.fillRect(0,0,BW,BH);bg.filter='blur(26px)';for(let i=0;i<70;i++){bg.strokeStyle=`rgba(225,238,228,${.012+r()*.03})`;bg.lineWidth=60+r()*130;bg.beginPath();const x=r()*BW,y=r()*BH,a=(r()-.5)*.9;bg.moveTo(x,y);bg.quadraticCurveTo(x+300,y+a*200-60,x+500+r()*600,y+a*500);bg.stroke()}bg.filter='blur(3px)';for(let i=0;i<26;i++){bg.strokeStyle=`rgba(235,245,238,${.012+r()*.022})`;bg.lineWidth=5+r()*8;bg.beginPath();const x=r()*BW,y=r()*BH;bg.moveTo(x,y);bg.bezierCurveTo(x+60,y-70,x+130,y+70,x+190+r()*90,y-20);bg.stroke()}bg.filter='none';bg.globalAlpha=.1;bg.fillStyle=bg.createPattern(nc,'repeat');bg.fillRect(0,0,BW,BH);bg.globalAlpha=1}
+ const [bc,bg]=cv(BW,BH);{const r=mul(11),g=bg.createLinearGradient(0,0,BW,BH);g.addColorStop(0,'#15362a');g.addColorStop(.5,'#122f25');g.addColorStop(1,'#0f2a21');bg.fillStyle=g;bg.fillRect(0,0,BW,BH);bg.filter='blur(26px)';for(let i=0;i<70;i++){bg.strokeStyle=`rgba(225,238,228,${.006+r()*.014})`;bg.lineWidth=60+r()*130;bg.beginPath();const x=r()*BW,y=r()*BH,a=(r()-.5)*.9;bg.moveTo(x,y);bg.quadraticCurveTo(x+300,y+a*200-60,x+500+r()*600,y+a*500);bg.stroke()}bg.filter='blur(3px)';for(let i=0;i<26;i++){bg.strokeStyle=`rgba(235,245,238,${.008+r()*.012})`;bg.lineWidth=5+r()*8;bg.beginPath();const x=r()*BW,y=r()*BH;bg.moveTo(x,y);bg.bezierCurveTo(x+60,y-70,x+130,y+70,x+190+r()*90,y-20);bg.stroke()}bg.filter='none';bg.globalAlpha=.1;bg.fillStyle=bg.createPattern(nc,'repeat');bg.fillRect(0,0,BW,BH);bg.globalAlpha=1}
  const [lc,lx]=cv(BW,BH),[oc,ox]=cv(BW,BH),tex=new THREE.CanvasTexture(oc);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
  const root=new THREE.Group();sc.add(root);const bd=mesh(root,new THREE.PlaneGeometry(BW/U,BH/U),std('#ffffff',.93,0,{map:tex}),0,0,0,0);
  // wood frame
