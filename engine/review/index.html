@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Video edit desk</title>
-<meta name="claude:search" content="A video review desk for vertical reels. Play a reel, pause on any second, tap the spot on the picture and write the edit you want. Every edit is saved with its exact time, shown as a mark on the timeline, and can be marked fixed. Dark editing-room look with a phone-shaped player, similar to Frame.io.">
+<meta name="claude:search" content="A video review desk for vertical reels. Play a reel, pause on any second, tap the spot on the picture and write the edit you want. Every edit is saved with its exact time, shown as a mark on the timeline, and can be marked fixed; one button sends the edits to Claude, and questions about an edit are answered on that edit. Dark editing-room look with a phone-shaped player, similar to Frame.io.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -61,6 +61,7 @@ textarea{width:100%;min-height:84px;padding:12px;border-radius:8px;border:1px so
 #list .jump{align-self:start;min-width:74px}
 #list li.fixed p.w{color:var(--dim)}.tag{font-size:14px;font-weight:700}.fixed .tag{color:var(--ok)}
 #list .x button{min-height:44px;background:none;padding:0 10px 0 0;color:var(--dim);text-decoration:underline}
+#list .q{background:var(--pan);border-radius:10px;padding:12px;margin-top:8px;display:grid;gap:8px}#list .q textarea{min-height:52px}#list .q b{font-weight:700}
 #empty{padding:22px 0;border-top:1px solid var(--line)}
 #done{background:var(--pan);border-radius:14px;padding:16px;display:grid;gap:10px}
 </style>
@@ -71,12 +72,12 @@ textarea{width:100%;min-height:84px;padding:12px;border-radius:8px;border:1px so
 <div class="row"><button class="go" id="add">Add edit</button><button type="button" id="cancel" hidden>Cancel</button><span id="spot" class="dim">Tap the picture to mark the exact spot.</span></div></form>
 <div><div class="row" style="justify-content:space-between;padding-bottom:10px"><h2 id="cnt">Edits</h2><div class="row"><button class="chip" id="openonly" aria-pressed="false">Hide fixed</button><button id="undo" hidden>Undo delete</button></div></div>
 <ul id="list"></ul><div id="empty" class="dim">No edits yet for this video. Play it, pause, and add the first one.</div></div>
-<div id="done"><h2 id="state">Finished watching?</h2><div class="row"><button class="go" id="send">Send edits</button><button id="ok">Approve video</button><button id="copy">Copy edits as text</button></div><span id="msg" class="dim" role="status">After sending, write "edits done" in the Claude chat.</span></div>
+<div id="done"><h2 id="state">Finished watching?</h2><div class="row"><button class="go" id="send">Send edits</button><button id="ok">Approve video</button><button id="copy">Copy edits as text</button></div><span id="msg" class="dim" role="status">Add your edits, then press Send edits.</span></div>
 </section></main>
 <script>{
 const $=i=>document.getElementById(i),v=$('v'),KIND=['Text','Visual','Sound','Voice','Timing','Remove'];
 const fmt=t=>{t=Math.max(0,t||0);const d=Math.round(t*10);return Math.floor(d/600)+':'+String(Math.floor(d%600/10)).padStart(2,'0')+'.'+d%10};
-let vids=[],cur=null,notes=[],revs={},db=null,ready=false,kind='',at=0,pin=null,edit=null,gone=null,hide=false,url='',tok=0;
+let vids=[],cur=null,notes=[],revs={},db=null,ready=false,kind='',at=0,pin=null,edit=null,gone=null,hide=false,com=null,ansD={},url='',tok=0;
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
 const mine=()=>notes.filter(n=>n.video===cur?.id).sort((a,b)=>a.t-b.t);
 KIND.forEach(k=>{const b=el('button','chip',k);b.type='button';b.id='k-'+k;b.setAttribute('aria-pressed','false');b.onclick=()=>{kind=kind===k?'':k;chips();keep()};$('kinds').append(b)});
@@ -88,16 +89,18 @@ const KEY='edit-desk-draft';
 const state=()=>({id:cur?.id,t:v.currentTime||0,txt:$('txt').value,kind,at,pin,edit});
 const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}window.claude?.hot?.snapshot?.(state)};
 const reset=()=>{edit=null;kind='';pin=null;$('txt').value='';$('ft').firstChild.textContent='New edit at ';$('add').textContent='Add edit';$('cancel').hidden=true;chips();showPin(null);spot();setAt(v.currentTime);keep()};
-function draw(){const L=mine(),o=L.filter(n=>n.status!=='fixed').length,S=hide?L.filter(n=>n.status!=='fixed'):L;
+function draw(){const foc=document.activeElement?.id?.startsWith('ans-')?document.activeElement.id:'';const L=mine(),o=L.filter(n=>n.status!=='fixed').length,S=hide?L.filter(n=>n.status!=='fixed'):L;
  $('cnt').textContent=L.length?`${o} open, ${L.length-o} fixed`:'Edits';$('empty').hidden=!!S.length;$('empty').textContent=L.length&&!S.length?'Every edit on this video is fixed.':'No edits yet for this video. Play it, pause, and add the first one.';
  $('list').replaceChildren(...S.map(n=>{const li=el('li',n.status==='fixed'?'fixed':''),j=el('button','jump t',fmt(n.t));j.onclick=()=>{v.pause();v.currentTime=n.t;pin=null;showPin(n.x!=null?{x:n.x,y:n.y}:null)};
   const b=el('div');b.append(el('span','tag',(n.kind||'Edit')+(n.status==='fixed'?' · Fixed':'')),el('p','w',n.text));if(n.reply)b.append(el('p','dim','Claude: '+n.reply));
+  if(n.ask&&n.answer)b.append(el('p','dim','Claude asked: '+n.ask+'\nYou: '+n.answer));
+  if(n.ask&&!n.answer){const q=el('div','q'),i=el('textarea'),g=el('button','go','Save answer');q.append(el('p','','Claude asks: '+n.ask),i,g);i.id='ans-'+n.id;i.setAttribute('aria-label','Your answer');i.placeholder='Your answer';i.value=ansD[n.id]||'';i.oninput=()=>ansD[n.id]=i.value;g.onclick=async()=>{const a=i.value.trim();if(!a)return i.focus();if(await write(()=>db.doc('notes/'+n.id).update({answer:a}))){delete ansD[n.id];$('msg').textContent=mine().some(m=>m.id!==n.id&&m.ask&&!m.answer)?'Saved. There is one more question.':'Saved. Press Send edits so Claude can continue.'}};b.append(q)}
   const x=el('div','x'),e=el('button','','Edit'),d=el('button','','Delete'),r=el('button','',n.status==='fixed'?'Not fixed yet':'Mark fixed');
   e.onclick=()=>{edit=n.id;kind=n.kind||'';pin=n.x!=null?{x:n.x,y:n.y}:null;$('txt').value=n.text;v.pause();v.currentTime=n.t;setAt(n.t);$('ft').firstChild.textContent='Change edit at ';$('add').textContent='Save change';$('cancel').hidden=false;chips();showPin(pin);spot();$('txt').focus();keep()};
   d.onclick=()=>{gone=n;$('undo').hidden=false;write(()=>db.doc('notes/'+n.id).delete())};r.onclick=()=>write(()=>db.doc('notes/'+n.id).update({status:n.status==='fixed'?'open':'fixed'}));
-  x.append(e,d,r);li.append(j,b,x);return li}));
+  x.append(e,d,r);li.append(j,b,x);return li}));if(foc){const i=$(foc);if(i){i.focus();i.selectionStart=i.value.length}}
  const D=v.duration||cur?.dur||1;$('marks').replaceChildren(...L.map(n=>{const m=el('button',n.status==='fixed'?'fixed':'');m.style.left=Math.min(100,n.t/D*100)+'%';m.setAttribute('aria-label','Edit at '+fmt(n.t));m.title=n.text;m.onpointerdown=e=>e.stopPropagation();m.onclick=e=>{e.stopPropagation();v.pause();v.currentTime=n.t;pin=null;showPin(n.x!=null?{x:n.x,y:n.y}:null)};return m}));
- const s=revs[cur?.id]?.state;$('state').textContent=s==='approved'?'You approved this video':s==='sent'?'Edits sent to Claude':'Finished watching?';$('ok').textContent=s==='approved'?'Remove approval':'Approve video';$('send').disabled=!o||!ready;$('ok').disabled=!ready;$('add').disabled=!ready}
+ const s=revs[cur?.id]?.state;$('state').textContent=s==='approved'?'You approved this video':s==='sent'?'Edits sent to Claude':s==='working'?'Claude is working on your edits':s==='asking'?'Claude has a question for you':s==='ready'?'Edits are fixed. Choose the new version at the top.':'Finished watching?';$('ok').textContent=s==='approved'?'Remove approval':'Approve video';$('send').disabled=!o||!ready;$('ok').disabled=!ready;$('add').disabled=!ready}
 async function write(fn){if(!ready){$('save').textContent='Not connected, so nothing was saved';return false}$('save').textContent='Saving…';try{await fn();$('save').textContent='Saved';return true}catch(e){$('save').textContent='Could not save. Check the internet and try again.';return false}}
 function tick(){const D=v.duration||cur?.dur||1,t=v.currentTime;$('fill').style.width=t/D*100+'%';$('now').textContent=fmt(t);$('line').setAttribute('aria-valuemax',D.toFixed(1));$('line').setAttribute('aria-valuenow',t.toFixed(1));$('line').setAttribute('aria-valuetext',fmt(t));
  const l=cur?.lines?.find(l=>t>=l[0]-.05&&t<l[1]+.12);$('say').textContent=l?l[2]:'';if(!edit&&!$('txt').value)setAt(t);if(!v.paused)requestAnimationFrame(tick)}
@@ -119,8 +122,15 @@ $('f').onsubmit=async e=>{e.preventDefault();const text=$('txt').value.trim();if
  const ok=edit?await write(()=>db.doc('notes/'+edit).update(d)):await write(()=>db.doc('notes/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({...d,status:'open',reply:'',at:new Date().toISOString()}));$('add').disabled=false;if(ok)reset()};
 $('undo').onclick=async()=>{if(!gone)return;const{id,...d}=gone;if(await write(()=>db.doc('notes/'+id).set(d))){gone=null;$('undo').hidden=true}};
 $('openonly').onclick=()=>{hide=!hide;$('openonly').setAttribute('aria-pressed',String(hide));draw()};
-const mark=s=>write(()=>db.doc('reviews/'+cur.id).set({state:s,at:new Date().toISOString()}));
-$('send').onclick=async()=>{if(await mark('sent'))$('msg').textContent='Sent. Now write "edits done" in the Claude chat and I will start.'};
+const mark=(s,x={})=>write(()=>db.doc('reviews/'+cur.id).set({...(revs[cur.id]||{}),state:s,at:new Date().toISOString(),...x}));
+const BACK='Edits are saved. Claude could not be started from here, so write "edits done" in the chat.';
+$('send').onclick=async()=>{const c=cur,o=mine().filter(n=>n.status!=='fixed');if(o.some(n=>n.ask&&!n.answer)){$('msg').textContent='Please answer the question on your edit first.';return}
+ $('send').disabled=true;$('msg').textContent='Sending…';if(!await mark('sent')){$('msg').textContent='';draw();return}
+ const text=`Edits sent for "${c.title}" (video id ${c.id}): ${o.length} open. Please read them in the notes collection of this page, fix them all and add the next version here. If anything is unclear, ask on that edit. If you are not the chat that produced this video, change nothing and just reply that the edits wait in the notes.`;
+ let why='off';try{why=com?await com.canSendToClaude():'off';if(why==='available'){const th=revs[c.id]?.thread;let r;try{if(!th)throw 0;r=await com.sendToClaude({threadId:th,text})}catch(e){if(e&&e.code&&e.code!=='not_found'&&e.code!=='reply_limit')throw e;r=await com.sendToClaude({anchor:await com.anchorFor($('done')),text})}
+  $('msg').textContent='Sent to Claude. The status here changes when work starts.';if(r?.threadId&&r.threadId!==th)await write(()=>db.doc('reviews/'+c.id).update({thread:r.threadId}))}else $('msg').textContent=BACK}
+ catch(e){$('msg').textContent=e?.code==='consent_required'?'You did not allow the page to message Claude. Press Send edits again and allow it, or write "edits done" in the chat.':BACK}
+ $('msg').dataset.why=why;draw()};
 $('ok').onclick=async()=>{const a=revs[cur.id]?.state==='approved';if(await mark(a?'watching':'approved'))$('msg').textContent=a?'Approval removed.':'Approved. Write "approved" in the Claude chat.'};
 $('copy').onclick=async()=>{const s=cur.title+'\n'+mine().filter(n=>n.status!=='fixed').map((n,i)=>`${i+1}. ${fmt(n.t)} [${n.kind||'Edit'}] ${n.text}${n.x!=null?` (spot ${n.x}%, ${n.y}%)`:''}`).join('\n');try{await navigator.clipboard.writeText(s);$('msg').textContent='Copied. You can paste it in the chat.'}catch{$('msg').textContent='Copy was blocked by the browser.'}};
 $('pick').onchange=()=>{reset();open($('pick').value);keep()};
@@ -129,7 +139,7 @@ async function boot(h){let d=h&&h.id?h:null;try{d=d||JSON.parse(localStorage.get
  $('pick').replaceChildren(...vids.map(x=>{const o=el('option','',x.title);o.value=x.id;return o}));
  const has=d&&vids.some(x=>x.id===d.id);if(has){$('txt').value=d.txt||'';kind=d.kind||'';pin=d.pin||null;edit=d.edit||null;setAt(d.at||0);if(edit){$('ft').firstChild.textContent='Change edit at ';$('add').textContent='Save change';$('cancel').hidden=false}chips();showPin(pin);spot()}open(has?d.id:vids[0].id,has?d.t:0);
  const slow=setTimeout(()=>{if(!ready)$('save').textContent='Still connecting. Notes cannot be saved yet.'},10000);
- db=window.claude?.use?await claude.use('db'):null;if(!db){clearTimeout(slow);$('save').textContent='Saving is not available here. Open the page while signed in to Claude.';return}
+ window.claude?.use?.('comments').then(async c=>{com=c;const w=c?await c.canSendToClaude().catch(e=>e?.code||'error'):'off';$('msg').dataset.why=w;$('msg').textContent=w==='available'?'Press Send edits and Claude starts by itself.':'Send edits saves everything. Then write "edits done" in the chat to start Claude now.'},()=>{});db=window.claude?.use?await claude.use('db'):null;if(!db){clearTimeout(slow);$('save').textContent='Saving is not available here. Open the page while signed in to Claude.';return}
  const bad=()=>{$('save').textContent='Could not read saved edits. Reload the page.'};
  db.collection('notes').onSnapshot(s=>{notes=s.docs.map(d=>({...d.data(),id:d.id}));clearTimeout(slow);if(!ready){ready=true;$('save').textContent='Edits save by themselves'}draw()},bad);
  db.collection('reviews').onSnapshot(s=>{revs=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));draw()},bad)}
