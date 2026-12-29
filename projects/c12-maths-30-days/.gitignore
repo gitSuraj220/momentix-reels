@@ -1,0 +1,5 @@
+build/
+vo/
+__pycache__/
+*.png
+*.gen.js
