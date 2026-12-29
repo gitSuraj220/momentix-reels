@@ -1,11 +1,12 @@
 // question kit: paper, rows, answer, Galti box, camera, 3D toolbox. All times are local to the question.
 import {THREE,RoundedBoxGeometry,stage,use,ev,txt,ln,eq,ft,box,arrow,COL,w3,cv,tw,cl,lin,mix,eo,eio,back,BW,BH,U,W,H,check,bounds} from './board.js';
-import TLJ from '../TL.json';import KF from './kalam-latin-700-normal.woff2';import P5 from './poppins-latin-500-normal.woff2';import P7 from './poppins-latin-700-normal.woff2';import AN from './anton-latin-400-normal.woff2';
+import TLJ from '../TL.json';import KF from './kalam-latin-700-normal.woff2';import P5 from './poppins-latin-500-normal.woff2';import P7 from './poppins-latin-700-normal.woff2';import AN from './anton-latin-400-normal.woff2';import I1 from './img/p1.jpg';import I2 from './img/p2.jpg';import I3 from './img/p3.jpg';
+export const PG=[];
 export * from './board.js';export const TJ=TLJ;const Q90=Math.PI/2,V=(x,y,z=0)=>new THREE.Vector3(x,y,z);export{V,Q90};
 export const DEF=[];export const def=(id,m,b)=>DEF.push({id,m,b});
 export let S,M;
 export const init=async()=>{for(const[n,u,w]of[['K',KF,'700'],['P',P5,'500'],['P',P7,'700'],['A',AN,'400']]){const f=new FontFace(n,`url(${u})`,{weight:w});await f.load();document.fonts.add(f)}
- S=await stage();const s=S.std,g=(c,o,e={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.06,metalness:0,transparent:true,opacity:o,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:2.2,side:THREE.DoubleSide,depthWrite:false,...e});
+ for(const u of[I1,I2,I3])PG.push(await page(u));S=await stage();const s=S.std,g=(c,o,e={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.06,metalness:0,transparent:true,opacity:o,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:2.2,side:THREE.DoubleSide,depthWrite:false,...e});
  M={iron:s('#8d939c',.38,.85),dark:s('#2a2f38',.55,.3),copper:s('#b0571f',.34,.8),brass:s('#d9a441',.3,.8),silver:s('#e6eaf0',.2,.95),alu:s('#c9d0d8',.3,.9),red:s('#d9362c',.4,.05),blue:s('#2f6fe0',.4,.05),green:s('#2fa35a',.45,.05),white:s('#f4f3ee',.5),black:s('#1a1d23',.5),wood:s('#9a6a3a',.6),pink:s('#e98a98',.5),skin:s('#c98a62',.6),yellow:s('#ffcf33',.42),orange:s('#ff8a2a',.45),grey:s('#6b737e',.5),cream:s('#f0e2c4',.6),glass:g('#bfe4ff',.24),gl2:g('#a9dcff',.42,{emissive:'#3f9bd8',emissiveIntensity:.12}),blueW:g('#2f7fe8',.72,{emissive:'#1e6fe0',emissiveIntensity:.5,envMapIntensity:.8}),clearW:g('#bcdcee',.35),kero:g('#e9b94a',.6,{emissive:'#c98a10',emissiveIntensity:.4,envMapIntensity:.8}),gW:g,s};return S};
 // ---------- 3D toolbox
 const sg=new THREE.SphereGeometry(1,32,20);
@@ -42,6 +43,7 @@ export const make=d=>{const T=TLJ.Q[d.id],L=T.L,q={id:d.id,m:d.m,EL:[],EV:[],UP:
  lab(s,x,y,z,k,t0,t1,snd){const w=tw(s,z);txt(s,OX+x*U-w/2,OY-y*U+z*.32,z,COL[k],t0,t1??t0+.45,0);if(snd!==0)ev(t0,snd||'num')},
  line(p,k,t0,t1,lw=8,o={}){ln(p.map(([x,y])=>[OX+x*U,OY-y*U]),lw,COL[k],t0,t1,{snd:0,...o})},
  arw(a,b,k,t0,t1,lw=8){arrow([OX+a[0]*U,OY-a[1]*U],[OX+b[0]*U,OY-b[1]*U],lw,COL[k],t0,t1)},
+ wipe(t){q.EL.forEach(e=>e.off=t);q.EL.off=t;q.EL.wx=0;ev(t,'wipe')},
  ap(o,t0,k={}){const b=o.scale.clone(),p=o.position.clone(),d=k.d||.45,f=k.from||[0,0,1.1];if(k.snd!==0)ev(t0+(k.snd==='place'?.2:.02),k.snd||'pop');q.UP.push(t=>{const u=lin(t,t0,t0+d);o.visible=t>=t0&&(k.till===undefined||t<k.till+.3);if(!o.visible)return;const e=eo(u),x=k.till!==undefined?1-lin(t,k.till,k.till+.3):1;o.scale.copy(b).multiplyScalar(Math.max(.001,back(u)*x));if(!k.fix)o.position.set(p.x+f[0]*(1-e),p.y+f[1]*(1-e),p.z+f[2]*(1-e))})},
  dots(cv3,n,m,r,t0,sp,o={}){const D=Array.from({length:n},()=>sph(o.g||O,r,m,0,0,0,0));q.UP.push(t=>{D.forEach((d,i)=>{let u=((t-t0)*sp+i/n)%1;if(u<0)u+=1;d.visible=t>=t0&&(!o.t1||t<o.t1);if(d.visible)d.position.copy(cv3.getPointAt(o.rev?1-u:u))})});return D}};
  q.c=c;q.CAM.push([-1,CV.W]);if(!d.m.free)q.CAM.push([.1,CV.P]);d.b(c);if(!d.m.nowide)q.CAM.push([L[L.length-1].e-.05,CV.W]);q.CAM.sort((a,b)=>a[0]-b[0]);
@@ -61,10 +63,15 @@ export const play=()=>{const QS=DEF.map(make),pA=mkPaper(),pB=mkPaper(),tot=TLJ.
  let last=-1;const F=window.F={QS,END:tot,ids:QS.map(q=>[q.id,q.t0,q.end]),CHECK:m=>QS.flatMap(q=>check(S.cam,t=>pose(q,t),q.EL,m).map(s=>q.id+' '+s)),
  EV:QS.flatMap(q=>q.EV.map(([t,k])=>[+(t+q.t0).toFixed(3),k])),EL:QS.flatMap(q=>q.EL.map(e=>[e.k==='t'?1:0,e.t0+q.t0])),
  render(T){let i=0;while(i<QS.length-1&&QS[i+1].t0<=T+1e-6)i++;const q=QS[i],p=QS[i-1],t=T-q.t0;pose(q,t);const wx=p?(lin(t,.0,.5)*1.12-.04)*BW:BW+1,wip=p&&t<.5;
-  const tip=S.chalk(t,q.EL,wip?p.EL:null,wx);S.moveChalk(t,tip,q.EL);
+  const mw=q.EL.off!==undefined&&t>=q.EL.off&&t<q.EL.off+.5;if(mw)q.EL.wx=(lin(t,q.EL.off,q.EL.off+.5)*1.12-.04)*BW;const tip=S.chalk(t,q.EL,wip?p.EL:null,wx);S.moveChalk(t,tip,q.EL);
   QS.forEach((k,j)=>{k.G.visible=j===i||(j===i-1&&t<.32)});if(wip&&t<.32){const s=1-eo(lin(t,0,.3));p.O.scale.setScalar(Math.max(.001,s));p.UP.forEach(f=>f(p.end))}else if(p)p.O.scale.setScalar(1);q.O.scale.setScalar(1);q.UP.forEach(f=>f(t));
-  du.position.copy(d0);du.rotation.copy(r0);if(wip){const u=lin(t,0,.5);du.position.set(wx/U-8,2.6*Math.sin(u*Math.PI*5),.28);du.rotation.set(Q90,0,Q90);du.scale.setScalar(2.1)}else du.scale.setScalar(1);
+  du.position.copy(d0);du.rotation.copy(r0);if(wip||mw){const u=wip?lin(t,0,.5):lin(t,q.EL.off,q.EL.off+.5),wx_=wip?wx:q.EL.wx;du.position.set(wx_/U-8,2.6*Math.sin(u*Math.PI*5),.28);du.rotation.set(Q90,0,Q90);du.scale.setScalar(2.1)}else du.scale.setScalar(1);
   const inn=(g,a,b,o)=>{const u=back(lin(t,.12,.5));g.scale.setScalar(mix(1.5,1,u));g.position.z=.03+3*(1-eo(lin(t,.05,.42)));g.rotation.z=.012+.10*(1-eo(lin(t,.05,.6)))};
   pA.visible=!!q.pp&&t>.05;if(q.pp){pA.setT(q.pp);inn(pA)}pB.visible=!!(p&&p.pp&&t<.3);if(pB.visible){pB.setT(p.pp);const u=lin(t,0,.3);pB.position.copy(w3(790,430,.03+u*2));pB.position.y+=u*u*7;pB.rotation.z=.012+u*.5}
   for(const k of QS)if(k.glow){k.glow.visible=false}if(q.glow){const a=lin(t,q.TG,q.TG+.3)*(1-lin(t,q.TG+1.75,q.TG+2.02));q.glow.visible=a>0;q.glow.material.opacity=a*(.86+.14*Math.sin((t-q.TG)*7))}
   S.re.render(S.sc,S.cam)}};return F};
+
+// printed plate / tag and a real paper page, both pinned on the board
+export const plate=(g,s,w,h,bg,fg,x,y,z,o={})=>{const K=200,[c,q]=cv(w*K,h*K);q.fillStyle=bg;q.fillRect(0,0,c.width,c.height);if(o.rim){q.strokeStyle=o.rim;q.lineWidth=12;q.beginPath();q.roundRect(22,22,c.width-44,c.height-44,26);q.stroke()}q.fillStyle=fg;q.textAlign='center';q.textBaseline='middle';let f=h*K*(o.f||.62);q.font=`400 ${f}px A`;const mw=c.width-(o.rim?120:60),W0=q.measureText(s).width;if(W0>mw){f*=mw/W0;q.font=`400 ${f}px A`}q.fillText(s,c.width/2,c.height/2+f*.06);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const G=grp(g,x,y,z);bx3(G,w,h,.12,S.std(bg,.4,.1),0,0,0,.06);const m=S.mesh(G,new THREE.PlaneGeometry(w-.1,h-.1),new THREE.MeshBasicMaterial({map:t,toneMapped:false}),0,0,.064,0);return G};
+export const page=async(url)=>{const i=new Image();i.src=url;await i.decode();const t=new THREE.Texture(i);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.needsUpdate=true;t.k=i.height/i.width;return t};
+export const sheet=(g,tx,w,x,y,z,rz)=>{const h=w*tx.k,geo=new THREE.PlaneGeometry(w,h,20,24),p=geo.attributes.position;for(let i=0;i<p.count;i++){const X=p.getX(i)/w*2,Y=p.getY(i)/h*2;p.setZ(i,.02+.16*Math.pow(Math.max(0,-Y),2)*(.5+.5*X*X))}geo.computeVertexNormals();const G=grp(g,x,y,z);G.rotation.z=rz;S.mesh(G,geo,S.std('#d9d5cb',.95,0,{map:tx,envMapIntensity:.25,side:THREE.DoubleSide}));const rm=S.std('#d8231c',.28,.05);S.mesh(G,new THREE.SphereGeometry(.12,24,16),rm,0,h/2-.14,.2);return G};

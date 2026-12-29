@@ -1,4 +1,4 @@
-"""python3 film/audio_full.py -> build/mix_top30.m4a : voice + one sound per action, rotated takes, no scratching, no sound on question change"""
+"""python3 film/audio_full.py -> build/mix_top30.m4a : voice + one sound per action, rotated takes, no scratching, small paper slide + soft tap when a new question comes (Suraj, 30 Dec 2026)"""
 import json,sys,os,subprocess,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt
 sys.path.insert(0,'../../engine'); from earshot_bank import bank
@@ -22,7 +22,7 @@ R={'paper':([['swipe/paper']],-8),'paper2':([['swipe/cloth']],-9),'pin':([['togg
 'glass':([['tap/glass','mallet/glock'],['pro_tap/glass','mallet/celesta']],-11),'glass2':([['pro_tap/glass','mallet/glock']],-11),'dot':([['ui_pop/step'],['ui_pop/soft'],['pop/1']],-11),'dot2':([['ui_pop/blip'],['pop/3'],['ui_pop/boop']],-11),'pop':([['pro_pop_in/round'],['fit/pop/lip_pop'],['pop/2']],-9),'pop2':([['pro_pop_in/airy'],['fit/pop/mouth_plop'],['pop/4']],-9),
 'num':([['pop/0'],['pro_pop/boop'],['ui_pop/wide']],-11),'num2':([['pro_pop/thup'],['ui_pop/fall'],['pro_pop/bloop']],-11),'stroke':([],0),'zip':([['pro_zip/up'],['swipe/flick'],['pro_zip/arc']],-13),'ray':([['swish/bright'],['swish/zing']],-12),'draw':([['mallet/flourish']],-13),'reveal':([['pro_shimmer/m3'],['pro_shimmer/m1'],['logo_sting/spark']],-11),'flip':([['swish/flick'],['swish/stick']],-10),'flip2':([['swish/cane'],['swipe/glide']],-11),
 'label':([['pro_pop_in/round','pluck/kalimba_soft'],['pro_pop/double','mallet/pluck'],['pro_pop_in/knock','pluck/kalimba']],-10),'res':([['notify/mid_wood'],['mallet/marimba']],-10),'ding':([['mallet/up4'],['notify/mid_tine','mallet/celesta'],['mallet/flourish'],['fit/bell/small_bell']],-8),'ding2':([['mallet/up4','pro_shimmer/m1']],-8),
-'wrong':([['glitch/mid'],['drip/bloop']],-12),'wrong2':([['drip/bloop']],-10),'stamp':([['knock/double'],['knock/snap'],['shutter/quick']],-9),'stamp2':([['knock/plastic']],-9),'ok':([['ui_pop/soft'],['pro_tap/finger'],['fit/tick/domino']],-11),'ok2':([['ui_pop/fall'],['tap/finger'],['toggle/micro']],-11),'glow':([['pro_shimmer/m1','pluck/kalimba'],['pro_shimmer/m3','pluck/kalimba_ring'],['logo_sting/soft_bloom']],-12)}
+'wrong':([['glitch/mid'],['drip/bloop']],-12),'wrong2':([['drip/bloop']],-10),'stamp':([['knock/double'],['knock/snap'],['shutter/quick']],-9),'stamp2':([['knock/plastic']],-9),'ok':([['ui_pop/soft'],['pro_tap/finger'],['fit/tick/domino']],-11),'ok2':([['ui_pop/fall'],['tap/finger'],['toggle/micro']],-11),'wipe':([['swipe/cloth']],-12),'pause':([['toggle/on','ui_pop/soft']],-8),'glow':([['pro_shimmer/m1','pluck/kalimba'],['pro_shimmer/m3','pluck/kalimba_ring'],['logo_sting/soft_bloom']],-12)}
 soft=['tap/soft','pro_tap/finger','knock/desk']; sc={}
 def snd(i,n=2.2):
     if callable(i): s=i()
@@ -38,6 +38,9 @@ for t,k in sorted(D['ev']):
     if t-lt.get(k,-9)<.05: continue
     lt[k]=t; tk,lv=R[k]; n=cnt.get(k,0); cnt[k]=n+1
     for z,i in enumerate(tk[n%len(tk)]): put(snd(i),t+z*.05,db(lv-z*3+[0,-1.2,.6][n%3]),[.3,-.2,.15,-.3][n%4])
+NX=[['swipe/paper','ui_pop/soft'],['swipe/glide','pro_tap/finger'],['swipe/cloth','ui_pop/step'],['swish/cane','fit/land.light/finger_wood'],['swipe/paper','pop/1']]
+for i in range(1,31):
+    t=T['Q'][f'q{i}']['t0']; x,y=NX[(i-1)%5]; put(snd(x,.6),t+.03,db(-11),-.15); put(snd(y,.5),t+.42,db(-12),.1)
 print('sounds',sum(cnt.values()),'taps',ns,'missing kinds',miss,'kinds',len(cnt))
 o=m[:L]+vo[:,None]; o/=max(1,np.abs(o).max()/.95); wav='/tmp/mx.wav'; F=['ffmpeg','-y','-v','error']
 subprocess.run(F+['-f','f32le','-ar',str(SR),'-ac','2','-i','-','-af','acompressor=threshold=-18dB:ratio=2:attack=6:release=110:makeup=2dB,alimiter=limit=0.88',wav],input=o.astype(np.float32).tobytes())

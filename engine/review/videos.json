@@ -1,9 +1,9 @@
 [
 {
-"id": "c10top30-p1-v1",
-"title": "Class 10 Science Top 30, Part 1 (Questions 1-10), version 1",
-"src": "v/c10top30-p1-v1.mp4",
-"size": 14941952,
+"id": "c10top30-p1-v2",
+"title": "Class 10 Science Top 30, Part 1 (Questions 1-10), version 2",
+"src": "v/c10top30-p1-v2.mp4",
+"size": 15608529,
 "dur": 249.1,
 "lines": [
 [
@@ -514,10 +514,10 @@
 ]
 },
 {
-"id": "c10top30-p2-v1",
-"title": "Class 10 Science Top 30, Part 2 (Questions 11-20), version 1",
-"src": "v/c10top30-p2-v1.mp4",
-"size": 14272800,
+"id": "c10top30-p2-v2",
+"title": "Class 10 Science Top 30, Part 2 (Questions 11-20), version 2",
+"src": "v/c10top30-p2-v2.mp4",
+"size": 14295050,
 "dur": 239.7,
 "lines": [
 [
@@ -1033,10 +1033,10 @@
 ]
 },
 {
-"id": "c10top30-p3-v1",
-"title": "Class 10 Science Top 30, Part 3 (Questions 21-30), version 1",
-"src": "v/c10top30-p3-v1.mp4",
-"size": 11848884,
+"id": "c10top30-p3-v2",
+"title": "Class 10 Science Top 30, Part 3 (Questions 21-30), version 2",
+"src": "v/c10top30-p3-v2.mp4",
+"size": 11844877,
 "dur": 207.57,
 "lines": [
 [
@@ -1403,6 +1403,520 @@
 189.98,
 193.48,
 "Q30: Isme vas deferens ko block karte hain, toh sperm bahar nahi aata."
+]
+]
+},
+{
+"id": "c10top30-p1-v1",
+"title": "Class 10 Science Top 30, Part 1 (Questions 1-10), version 1",
+"src": "v/c10top30-p1-v1.mp4",
+"size": 14941952,
+"dur": 249.1,
+"lines": [
+[
+0.35,
+6.55,
+"C B S E ke papers analyze karne ke baad, ye hain Class ten Science ke sabse important chapters ke thirty sawaal."
+],
+[
+6.69,
+9.83,
+"Inko solve kiye bina, aapko exam center nahi jaana hai."
+],
+[
+9.97,
+13.15,
+"Har sawaal board paper, ya C B S E sample paper se hai."
+],
+[
+13.29,
+17.37,
+"Har sawaal ka poora solution, aur wo jagah bhi, jahan silly mistakes hoti hain."
+],
+[
+17.51,
+18.55,
+"Copy pen nikaal lo."
+],
+[
+18.69,
+22.13,
+"Question aate hi video pause karna, aur pehle khud solve karna."
+],
+[
+23.02,
+26.44,
+"Q1: Appliance one thousand watt ka hai, two fifty volt par chal raha hai."
+],
+[
+26.58,
+27.36,
+"Q1: Current kitna?"
+],
+[
+28.16,
+30.1,
+"Q1: Power equals V into I."
+],
+[
+30.24,
+31.92,
+"Q1: Toh I equals P by V."
+],
+[
+32.06,
+34.0,
+"Q1: One thousand by two fifty."
+],
+[
+34.14,
+35.56,
+"Q1: Answer, four ampere."
+],
+[
+38.02,
+38.58,
+"Q2: Do lamp."
+],
+[
+38.72,
+40.34,
+"Q2: A, fifty watt."
+],
+[
+40.48,
+41.86,
+"Q2: B, twenty five watt."
+],
+[
+42.0,
+43.46,
+"Q2: Dono two twenty volt ke."
+],
+[
+44.26,
+46.14,
+"Q2: Resistance ka ratio, A is to B?"
+],
+[
+46.28,
+49.8,
+"Q2: Voltage same hai, toh formula lo, R equals V square by P."
+],
+[
+49.94,
+52.0,
+"Q2: Matlab power zyada, resistance kam."
+],
+[
+52.14,
+53.46,
+"Q2: Ratio ulta ho jaayega."
+],
+[
+53.6,
+55.06,
+"Q2: Twenty five is to fifty."
+],
+[
+55.2,
+56.84,
+"Q2: Answer, one is to two."
+],
+[
+57.18,
+58.48,
+"Q2: Galti yahan hoti hai."
+],
+[
+58.62,
+60.48,
+"Q2: Seedha two is to one likh dena."
+],
+[
+62.92,
+66.74,
+"Q3: Four ohm ke resistor mein, har second four hundred joule heat ban rahi hai."
+],
+[
+66.88,
+68.18,
+"Q3: Potential difference nikaalo."
+],
+[
+68.98,
+72.38,
+"Q3: Har second four hundred joule, matlab power four hundred watt."
+],
+[
+72.52,
+74.4,
+"Q3: P equals V square by R."
+],
+[
+74.54,
+78.06,
+"Q3: V square equals four hundred into four, yaani sixteen hundred."
+],
+[
+78.2,
+79.58,
+"Q3: Answer, forty volt."
+],
+[
+79.92,
+81.02,
+"Q3: Galti kya hoti hai?"
+],
+[
+81.16,
+83.9,
+"Q3: Four hundred joule per second ko, power na samajhna."
+],
+[
+86.35,
+88.25,
+"Q4: Current aur voltage ki readings di hain."
+],
+[
+88.39,
+90.25,
+"Q4: Graph banao, aur resistance nikaalo."
+],
+[
+91.05,
+93.03,
+"Q4: V ko upar lo, I ko neeche."
+],
+[
+93.17,
+95.61,
+"Q4: Points lagao, origin se seedhi line banegi."
+],
+[
+95.95,
+96.81,
+"Q4: Ab slope."
+],
+[
+96.95,
+98.05,
+"Q4: Six by two."
+],
+[
+98.19,
+99.33,
+"Q4: Answer, three ohm."
+],
+[
+99.67,
+100.79,
+"Q4: Galti kahan hoti hai?"
+],
+[
+100.93,
+102.39,
+"Q4: Axis par unit na likhna."
+],
+[
+102.53,
+104.43,
+"Q4: Volt aur ampere, dono likho."
+],
+[
+106.88,
+110.18,
+"Q5: Copper wire ka diameter, zero point eight millimetre."
+],
+[
+110.32,
+111.62,
+"Q5: Resistivity di hui hai."
+],
+[
+111.76,
+114.22,
+"Q5: Zero point one two ohm ka resistor banana hai."
+],
+[
+114.36,
+115.76,
+"Q5: Area aur length nikaalo."
+],
+[
+116.56,
+117.58,
+"Q5: Pehle radius."
+],
+[
+117.72,
+120.34,
+"Q5: Diameter ka aadha, zero point four millimetre."
+],
+[
+120.48,
+123.38,
+"Q5: Metre mein, four into ten ki power minus four."
+],
+[
+123.52,
+125.0,
+"Q5: Area, pi r square."
+],
+[
+125.14,
+128.62,
+"Q5: Lagbhag five into ten ki power minus seven metre square."
+],
+[
+128.96,
+131.12,
+"Q5: Ab l equals R A by rho."
+],
+[
+131.26,
+134.42,
+"Q5: Answer, lagbhag three point three five metre."
+],
+[
+134.76,
+135.74,
+"Q5: Galti kya hoti hai?"
+],
+[
+135.88,
+137.76,
+"Q5: Diameter ko hi radius maan lena."
+],
+[
+140.22,
+143.5,
+"Q6: Do magnetic field lines, kabhi ek doosre ko kyun nahi kaat ti?"
+],
+[
+144.3,
+148.52,
+"Q6: Agar kaatengi, toh us ek point par, compass ki needle do direction dikhayegi."
+],
+[
+148.66,
+149.9,
+"Q6: Aur ye possible nahi hai."
+],
+[
+150.04,
+151.44,
+"Q6: Bas, yahi likhna hai."
+],
+[
+153.88,
+155.56,
+"Q7: Current ki direction ulti kar di."
+],
+[
+155.7,
+157.72,
+"Q7: Aur saath mein, magnetic field ki bhi."
+],
+[
+158.06,
+159.34,
+"Q7: Ab force ki direction?"
+],
+[
+160.14,
+161.84,
+"Q7: Ek ulta karo, toh force ulta."
+],
+[
+161.98,
+164.1,
+"Q7: Dono ulte karo, toh force wapas wahi."
+],
+[
+164.24,
+166.18,
+"Q7: Answer, direction same rahegi."
+],
+[
+168.62,
+170.0,
+"Q8: Right hand thumb rule batao."
+],
+[
+170.14,
+172.48,
+"Q8: Aur isse field ki direction kaise pata chalti hai?"
+],
+[
+173.28,
+174.72,
+"Q8: Wire ko right hand se pakdo."
+],
+[
+174.86,
+176.24,
+"Q8: Thumb, current ki taraf."
+],
+[
+176.38,
+178.42,
+"Q8: Mudi hui fingers, field ki direction."
+],
+[
+178.56,
+182.52,
+"Q8: Current upar jaa raha hai, toh upar se dekhne par, field anticlockwise."
+],
+[
+182.86,
+183.88,
+"Q8: Galti kya hoti hai?"
+],
+[
+184.02,
+185.12,
+"Q8: Left hand laga dena."
+],
+[
+185.26,
+186.78,
+"Q8: Left hand force ke liye hai."
+],
+[
+186.92,
+188.42,
+"Q8: Right hand, field ke liye."
+],
+[
+190.88,
+193.46,
+"Q9: School ke darwaze mein electromagnet wala lock hai."
+],
+[
+193.6,
+197.48,
+"Q9: Solenoid mein current aata hai, iron bolt khinchta hai, aur lock khulta hai."
+],
+[
+198.28,
+199.04,
+"Q9: Part one."
+],
+[
+199.18,
+201.04,
+"Q9: Solenoid ke andar iron core kyun?"
+],
+[
+201.18,
+204.64,
+"Q9: Kyunki iron magnetise hokar, field ko bahut strong bana deta hai."
+],
+[
+204.98,
+205.72,
+"Q9: Part two."
+],
+[
+205.86,
+207.1,
+"Q9: Poles kaise pata karoge?"
+],
+[
+207.24,
+208.34,
+"Q9: Compass paas lao."
+],
+[
+208.48,
+211.66,
+"Q9: Jo end needle ke north ko door bhagaye, wo north pole."
+],
+[
+212.0,
+212.76,
+"Q9: Part three."
+],
+[
+212.9,
+214.88,
+"Q9: Current one se two ampere kiya toh?"
+],
+[
+215.02,
+216.14,
+"Q9: Field strong."
+],
+[
+216.28,
+219.22,
+"Q9: Bolt zyada zor se khinchega, lock aasani se khulega."
+],
+[
+219.36,
+221.04,
+"Q9: Aur current badal nahi sakte toh?"
+],
+[
+221.18,
+222.08,
+"Q9: Turns badha do."
+],
+[
+224.55,
+226.23,
+"Q10: Ghar ki supply, two twenty volt."
+],
+[
+226.37,
+228.33,
+"Q10: Ek one kilowatt ki press lagani hai."
+],
+[
+229.13,
+230.37,
+"Q10: Do line wires ke colour?"
+],
+[
+230.51,
+233.95,
+"Q10: N C E R T ke hisaab se, live red, neutral black."
+],
+[
+234.09,
+235.13,
+"Q10: Current rating kitni?"
+],
+[
+235.27,
+236.73,
+"Q10: One thousand by two twenty."
+],
+[
+236.87,
+238.49,
+"Q10: Lagbhag four point five ampere."
+],
+[
+238.63,
+240.15,
+"Q10: Toh five ampere ki rating chahiye."
+],
+[
+240.29,
+241.47,
+"Q10: Earth wire kyun?"
+],
+[
+241.61,
+245.61,
+"Q10: Press ki metal body mein current aa gaya, toh wo earth wire se zameen mein chala jaata hai."
+],
+[
+245.75,
+247.01,
+"Q10: Tumhe shock nahi lagta."
 ]
 ]
 },
