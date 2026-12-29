@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Video edit desk</title>
+<meta name="claude:search" content="A video review desk for vertical reels. Play a reel, pause on any second, tap the spot on the picture and write the edit you want. Every edit is saved with its exact time, shown as a mark on the timeline, and can be marked fixed. Dark editing-room look with a phone-shaped player, similar to Frame.io.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#161514;--pan:#211f1d;--lift:#2e2b28;--line:#47423d;--ink:#f7f3ee;--dim:#b9b0a6;--red:#ff5140;--ok:#58cf8b;--on:#1b0704}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+button,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:0;border-radius:8px;background:var(--lift);cursor:pointer;font-weight:500}
+button:hover{background:var(--line)}button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--red);color:var(--on);font-weight:700}button.go:hover{background:#ff7467}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h1{font-size:22px;line-height:1.15;font-weight:800;margin:0}h2{font-size:17px;margin:0;font-weight:700}
+.dim{color:var(--dim);font-size:14px}.t{font-variant-numeric:tabular-nums;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+header select{min-height:44px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--pan);max-width:100%;flex:1 1 240px}
+#save{margin-left:auto}
+</style>
+<header><h1>Video edit desk</h1><select id="pick" aria-label="Choose a video"></select><span id="save" class="dim" role="status">Connecting…</span></header>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding:16px;max-width:1180px;margin:auto}
+@media(min-width:640px){main{grid-template-columns:minmax(250px,42%) minmax(0,1fr)}#left{position:sticky;top:12px;align-self:start}}
+#left{display:grid;gap:10px;justify-items:center}
+#stage{position:relative;width:min(100%,calc((100vh - 250px)*9/16));min-width:200px;aspect-ratio:9/16;background:#000;border-radius:14px;overflow:hidden;cursor:crosshair;touch-action:manipulation}
+@media(max-width:639px){#stage{width:min(76vw,calc(56vh*9/16))}}
+#stage video{width:100%;height:100%;display:block}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;background:#000;padding:20px}
+#load i{display:block;height:6px;width:160px;background:var(--lift);border-radius:3px;overflow:hidden}#load b{display:block;height:100%;width:0;background:var(--red)}
+.pin{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid var(--red);border-radius:50%;box-shadow:0 0 0 2px #000a;pointer-events:none}
+.pin::after{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--red)}
+#line{position:relative;width:100%;height:44px;cursor:pointer;touch-action:none}
+#line::before{content:"";position:absolute;inset:19px 0;background:var(--lift);border-radius:3px}
+#fill{position:absolute;left:0;top:19px;height:6px;background:var(--ink);border-radius:3px;pointer-events:none}
+#line button{position:absolute;top:0;width:24px;min-height:44px;margin-left:-12px;padding:0;background:none}
+#line button::after{content:"";display:block;width:8px;height:24px;margin:auto;border-radius:4px;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
+#line button.fixed::after{background:var(--ok)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.keys button{padding:0 11px}
+#say{min-height:42px;text-align:center;max-width:44ch}
+</style>
+<main><section id="left" aria-label="Player">
+<div id="stage"><video id="v" playsinline preload="auto"></video><div id="load"><span id="loadt">Loading the video…</span><i><b id="bar"></b></i></div><div id="pin" class="pin" hidden></div></div>
+<div id="line" role="slider" tabindex="0" aria-label="Video position" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div id="fill"></div><span id="marks"></span></div>
+<div class="keys"><button id="b1">−1 s</button><button id="bf" aria-label="Back one frame">‹ Frame</button><button id="play" class="go">Play</button><button id="ff" aria-label="Forward one frame">Frame ›</button><button id="f1">+1 s</button><button id="spd">1×</button></div>
+<div><span id="now" class="t">0:00.0</span> <span id="dur" class="dim"></span></div><div id="say" class="dim"></div>
+</section>
+<style>
+#right{display:grid;gap:18px;align-content:start}
+form{background:var(--pan);border-radius:14px;padding:16px;display:grid;gap:12px}
+textarea{width:100%;min-height:84px;padding:12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip[aria-pressed=true]{background:var(--ink);color:#161514;font-weight:700}
+#list{list-style:none;margin:0;padding:0;display:grid}
+#list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}
+#list p{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}#list .x{grid-column:2}
+#list .jump{align-self:start;min-width:74px}
+#list li.fixed p.w{color:var(--dim)}.tag{font-size:14px;font-weight:700}.fixed .tag{color:var(--ok)}
+#list .x button{min-height:44px;background:none;padding:0 10px 0 0;color:var(--dim);text-decoration:underline}
+#empty{padding:22px 0;border-top:1px solid var(--line)}
+#done{background:var(--pan);border-radius:14px;padding:16px;display:grid;gap:10px}
+</style>
+<section id="right"><form id="f">
+<div class="row"><h2 id="ft">New edit at <span id="at" class="t">0:00.0</span></h2><button type="button" id="here">Use current time</button></div>
+<div class="row" id="kinds" role="group" aria-label="What is this about"></div>
+<textarea id="txt" aria-label="Your edit" placeholder="Pause where something is wrong, then write what to change. Hinglish is fine."></textarea>
+<div class="row"><button class="go" id="add">Add edit</button><button type="button" id="cancel" hidden>Cancel</button><span id="spot" class="dim">Tap the picture to mark the exact spot.</span></div></form>
+<div><div class="row" style="justify-content:space-between;padding-bottom:10px"><h2 id="cnt">Edits</h2><div class="row"><button class="chip" id="openonly" aria-pressed="false">Hide fixed</button><button id="undo" hidden>Undo delete</button></div></div>
+<ul id="list"></ul><div id="empty" class="dim">No edits yet for this video. Play it, pause, and add the first one.</div></div>
+<div id="done"><h2 id="state">Finished watching?</h2><div class="row"><button class="go" id="send">Send edits</button><button id="ok">Approve video</button><button id="copy">Copy edits as text</button></div><span id="msg" class="dim" role="status">After sending, write "edits done" in the Claude chat.</span></div>
+</section></main>
+<script>{
+const $=i=>document.getElementById(i),v=$('v'),KIND=['Text','Visual','Sound','Voice','Timing','Remove'];
+const fmt=t=>{t=Math.max(0,t||0);const d=Math.round(t*10);return Math.floor(d/600)+':'+String(Math.floor(d%600/10)).padStart(2,'0')+'.'+d%10};
+let vids=[],cur=null,notes=[],revs={},db=null,ready=false,kind='',at=0,pin=null,edit=null,gone=null,hide=false,url='',tok=0;
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+const mine=()=>notes.filter(n=>n.video===cur?.id).sort((a,b)=>a.t-b.t);
+KIND.forEach(k=>{const b=el('button','chip',k);b.type='button';b.id='k-'+k;b.setAttribute('aria-pressed','false');b.onclick=()=>{kind=kind===k?'':k;chips();keep()};$('kinds').append(b)});
+const chips=()=>KIND.forEach(k=>$('k-'+k).setAttribute('aria-pressed',String(k===kind)));
+const setAt=t=>{at=t;$('at').textContent=fmt(t)};
+const showPin=p=>{$('pin').hidden=!p;if(p){$('pin').style.left=p.x+'%';$('pin').style.top=p.y+'%'}};
+const spot=()=>{$('spot').textContent=pin?'Spot marked on the picture.':'Tap the picture to mark the exact spot.'};
+const KEY='edit-desk-draft';
+const state=()=>({id:cur?.id,t:v.currentTime||0,txt:$('txt').value,kind,at,pin,edit});
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}window.claude?.hot?.snapshot?.(state)};
+const reset=()=>{edit=null;kind='';pin=null;$('txt').value='';$('ft').firstChild.textContent='New edit at ';$('add').textContent='Add edit';$('cancel').hidden=true;chips();showPin(null);spot();setAt(v.currentTime);keep()};
+function draw(){const L=mine(),o=L.filter(n=>n.status!=='fixed').length,S=hide?L.filter(n=>n.status!=='fixed'):L;
+ $('cnt').textContent=L.length?`${o} open, ${L.length-o} fixed`:'Edits';$('empty').hidden=!!S.length;$('empty').textContent=L.length&&!S.length?'Every edit on this video is fixed.':'No edits yet for this video. Play it, pause, and add the first one.';
+ $('list').replaceChildren(...S.map(n=>{const li=el('li',n.status==='fixed'?'fixed':''),j=el('button','jump t',fmt(n.t));j.onclick=()=>{v.pause();v.currentTime=n.t;pin=null;showPin(n.x!=null?{x:n.x,y:n.y}:null)};
+  const b=el('div');b.append(el('span','tag',(n.kind||'Edit')+(n.status==='fixed'?' · Fixed':'')),el('p','w',n.text));if(n.reply)b.append(el('p','dim','Claude: '+n.reply));
+  const x=el('div','x'),e=el('button','','Edit'),d=el('button','','Delete'),r=el('button','',n.status==='fixed'?'Not fixed yet':'Mark fixed');
+  e.onclick=()=>{edit=n.id;kind=n.kind||'';pin=n.x!=null?{x:n.x,y:n.y}:null;$('txt').value=n.text;v.pause();v.currentTime=n.t;setAt(n.t);$('ft').firstChild.textContent='Change edit at ';$('add').textContent='Save change';$('cancel').hidden=false;chips();showPin(pin);spot();$('txt').focus();keep()};
+  d.onclick=()=>{gone=n;$('undo').hidden=false;write(()=>db.doc('notes/'+n.id).delete())};r.onclick=()=>write(()=>db.doc('notes/'+n.id).update({status:n.status==='fixed'?'open':'fixed'}));
+  x.append(e,d,r);li.append(j,b,x);return li}));
+ const D=v.duration||cur?.dur||1;$('marks').replaceChildren(...L.map(n=>{const m=el('button',n.status==='fixed'?'fixed':'');m.style.left=Math.min(100,n.t/D*100)+'%';m.setAttribute('aria-label','Edit at '+fmt(n.t));m.title=n.text;m.onpointerdown=e=>e.stopPropagation();m.onclick=e=>{e.stopPropagation();v.pause();v.currentTime=n.t;pin=null;showPin(n.x!=null?{x:n.x,y:n.y}:null)};return m}));
+ const s=revs[cur?.id]?.state;$('state').textContent=s==='approved'?'You approved this video':s==='sent'?'Edits sent to Claude':'Finished watching?';$('ok').textContent=s==='approved'?'Remove approval':'Approve video';$('send').disabled=!o||!ready;$('ok').disabled=!ready;$('add').disabled=!ready}
+async function write(fn){if(!ready){$('save').textContent='Not connected, so nothing was saved';return false}$('save').textContent='Saving…';try{await fn();$('save').textContent='Saved';return true}catch(e){$('save').textContent='Could not save. Check the internet and try again.';return false}}
+function tick(){const D=v.duration||cur?.dur||1,t=v.currentTime;$('fill').style.width=t/D*100+'%';$('now').textContent=fmt(t);$('line').setAttribute('aria-valuemax',D.toFixed(1));$('line').setAttribute('aria-valuenow',t.toFixed(1));$('line').setAttribute('aria-valuetext',fmt(t));
+ const l=cur?.lines?.find(l=>t>=l[0]-.05&&t<l[1]+.12);$('say').textContent=l?l[2]:'';if(!edit&&!$('txt').value)setAt(t);if(!v.paused)requestAnimationFrame(tick)}
+async function open(id,t=0){const my=++tok;cur=vids.find(x=>x.id===id)||vids[0];$('pick').value=cur.id;v.pause();v.removeAttribute('src');v.load();if(url)URL.revokeObjectURL(url);url='';$('load').hidden=false;$('loadt').textContent='Loading the video…';$('bar').style.width='0';$('dur').textContent='of '+fmt(cur.dur);draw();
+ try{const r=await fetch(cur.src);if(!r.ok)throw 0;const rd=r.body.getReader(),p=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;if(my!==tok)return rd.cancel();p.push(value);n+=value.length;$('bar').style.width=Math.min(100,n/cur.size*100)+'%';$('loadt').textContent=`Loading ${(n/1e6).toFixed(0)} of ${(cur.size/1e6).toFixed(0)} MB`}
+  url=URL.createObjectURL(new Blob(p,{type:'video/mp4'}));v.src=url;v.onloadeddata=()=>{if(my!==tok)return;v.currentTime=t||.05;$('load').hidden=true;draw();tick()}}catch{if(my===tok)$('loadt').textContent='The video did not load. Choose it again from the list.'}}
+const step=d=>{v.pause();v.currentTime=Math.min(v.duration||0,Math.max(0,v.currentTime+d))},toggle=()=>v.paused?v.play().catch(()=>{}):v.pause();
+$('play').onclick=toggle;$('b1').onclick=()=>step(-1);$('f1').onclick=()=>step(1);$('bf').onclick=()=>step(-1/30);$('ff').onclick=()=>step(1/30);
+$('spd').onclick=()=>{const s=[1,.5,.25,1.5];v.playbackRate=s[(s.indexOf(v.playbackRate)+1)%4];$('spd').textContent=v.playbackRate+'×'};
+v.onplay=()=>{$('play').textContent='Pause';if(!pin)showPin(null);tick()};v.onpause=()=>{$('play').textContent='Play';tick()};v.onseeked=tick;
+$('stage').onclick=e=>{if(!$('load').hidden)return;const r=$('stage').getBoundingClientRect();v.pause();pin={x:+((e.clientX-r.left)/r.width*100).toFixed(1),y:+((e.clientY-r.top)/r.height*100).toFixed(1)};setAt(v.currentTime);showPin(pin);spot();keep()};
+const scrub=e=>{const r=$('line').getBoundingClientRect();v.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*(v.duration||0);tick()};
+$('line').onpointerdown=e=>{v.pause();$('line').setPointerCapture(e.pointerId);scrub(e);$('line').onpointermove=scrub};$('line').onpointerup=$('line').onpointercancel=()=>$('line').onpointermove=null;
+addEventListener('keydown',e=>{if(/TEXTAREA|SELECT|INPUT/.test(e.target.tagName))return;const k=e.key;if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}else if(k==='ArrowLeft'){e.preventDefault();step(e.shiftKey?-1/30:-1)}else if(k==='ArrowRight'){e.preventDefault();step(e.shiftKey?1/30:1)}else if(k==='n'){e.preventDefault();v.pause();$('txt').focus()}});
+$('txt').onfocus=()=>{v.pause();if(!edit&&!$('txt').value)setAt(v.currentTime)};$('txt').oninput=keep;$('txt').onkeydown=e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('f').requestSubmit()}};
+$('here').onclick=()=>{setAt(v.currentTime);keep()};$('cancel').onclick=reset;
+$('f').onsubmit=async e=>{e.preventDefault();const text=$('txt').value.trim();if(!text){$('txt').focus();$('save').textContent='Write the edit first';return}
+ const d={video:cur.id,t:+at.toFixed(2),kind,text,x:pin?.x??null,y:pin?.y??null};$('add').disabled=true;
+ const ok=edit?await write(()=>db.doc('notes/'+edit).update(d)):await write(()=>db.doc('notes/'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({...d,status:'open',reply:'',at:new Date().toISOString()}));$('add').disabled=false;if(ok)reset()};
+$('undo').onclick=async()=>{if(!gone)return;const{id,...d}=gone;if(await write(()=>db.doc('notes/'+id).set(d))){gone=null;$('undo').hidden=true}};
+$('openonly').onclick=()=>{hide=!hide;$('openonly').setAttribute('aria-pressed',String(hide));draw()};
+const mark=s=>write(()=>db.doc('reviews/'+cur.id).set({state:s,at:new Date().toISOString()}));
+$('send').onclick=async()=>{if(await mark('sent'))$('msg').textContent='Sent. Now write "edits done" in the Claude chat and I will start.'};
+$('ok').onclick=async()=>{const a=revs[cur.id]?.state==='approved';if(await mark(a?'watching':'approved'))$('msg').textContent=a?'Approval removed.':'Approved. Write "approved" in the Claude chat.'};
+$('copy').onclick=async()=>{const s=cur.title+'\n'+mine().filter(n=>n.status!=='fixed').map((n,i)=>`${i+1}. ${fmt(n.t)} [${n.kind||'Edit'}] ${n.text}${n.x!=null?` (spot ${n.x}%, ${n.y}%)`:''}`).join('\n');try{await navigator.clipboard.writeText(s);$('msg').textContent='Copied. You can paste it in the chat.'}catch{$('msg').textContent='Copy was blocked by the browser.'}};
+$('pick').onchange=()=>{reset();open($('pick').value);keep()};
+async function boot(h){let d=h&&h.id?h:null;try{d=d||JSON.parse(localStorage.getItem(KEY)||'null')}catch{}
+ try{vids=await (await fetch('videos.json')).json()}catch{$('loadt').textContent='The video list did not load. Reload the page.';return}
+ $('pick').replaceChildren(...vids.map(x=>{const o=el('option','',x.title);o.value=x.id;return o}));
+ const has=d&&vids.some(x=>x.id===d.id);if(has){$('txt').value=d.txt||'';kind=d.kind||'';pin=d.pin||null;edit=d.edit||null;setAt(d.at||0);if(edit){$('ft').firstChild.textContent='Change edit at ';$('add').textContent='Save change';$('cancel').hidden=false}chips();showPin(pin);spot()}open(has?d.id:vids[0].id,has?d.t:0);
+ const slow=setTimeout(()=>{if(!ready)$('save').textContent='Still connecting. Notes cannot be saved yet.'},10000);
+ db=window.claude?.use?await claude.use('db'):null;if(!db){clearTimeout(slow);$('save').textContent='Saving is not available here. Open the page while signed in to Claude.';return}
+ const bad=()=>{$('save').textContent='Could not read saved edits. Reload the page.'};
+ db.collection('notes').onSnapshot(s=>{notes=s.docs.map(d=>({...d.data(),id:d.id}));clearTimeout(slow);if(!ready){ready=true;$('save').textContent='Edits save by themselves'}draw()},bad);
+ db.collection('reviews').onSnapshot(s=>{revs=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));draw()},bad)}
+window.claude?.hot?.ready?claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}</script></body></html>
