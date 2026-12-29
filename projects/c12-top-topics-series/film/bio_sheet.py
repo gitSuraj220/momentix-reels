@@ -1,0 +1,21 @@
+import json,base64,os,subprocess
+from playwright.sync_api import sync_playwright
+U='/mnt/user-data/uploads/Downloads/c12_bio_stills_';A=json.load(open(U+'a.json'));B=json.load(open(U+'b.json'));L=A+[B[0],B[1],B[2],B[3],B[4],B[5],B[6]]
+L=L[:3]+[L[3+1],L[3]]+L[5:]; os.makedirs('build/sheets',exist_ok=True)
+C='#b3203f'
+D=[('1','Biotechnology','12 marks',[7,6],['Restriction enzyme (EcoRI): GAATTC ko G aur A ke beech kaat-ta hai.','Gel: chhota DNA tukda zyada door jaata hai (− se + ki taraf).']),
+('2','Health & Disease','11 marks',[2,9],['Malaria: mosquito, liver, RBC, gametocytes, phir mosquito.','Antibody: H<sub>2</sub>L<sub>2</sub>, 2 heavy aur 2 light chains.']),
+('3','Genetics','10 marks',[3,4],['Monohybrid F<sub>2</sub>: 3 : 1 (phenotype), 1 : 2 : 1 (genotype).','Normal parents, affected child = recessive.']),
+('4','Plant Reproduction','9 marks',[0],['Embryo sac: 7 cells, 8 nuclei.','Micropyle ki taraf: 1 egg + 2 synergids. Upar: 3 antipodals.']),
+('5','Human Reproduction','7 marks',[1],['Fertilisation: ampulla (fallopian tube) mein.','Implantation blastocyst stage par.']),
+('6','DNA','5 marks',[5],['Antiparallel strands. A = T, G ≡ C.','Ek turn 3.4 nm, lagbhag 10 base pairs.']),
+('7','Evolution','5 marks',[8],['p² + 2pq + q² = 1 aur p + q = 1.','Badalne wale: gene flow, drift, mutation, recombination, selection.'])]
+def card(n,t,m,im,pts,cl=''): return f'<div class="c {cl}"><div class="h"><b>{n}</b><span>{t}</span><i>{m}</i></div><div class="im n{len(im)}">'+''.join(f'<img src="{L[i]}">' for i in im)+'</div>'+''.join(f'<p>{p}</p>' for p in pts)+'</div>'
+h=f'''<!doctype html><meta charset="utf-8"><title>Class 12 Biology Diagram Sheet</title><style>@page{{size:A4;margin:0}}*{{box-sizing:border-box}}body{{margin:0;width:210mm;height:297mm;padding:8mm 9mm 6mm;font-family:Poppins,sans-serif;color:#141821;display:flex;flex-direction:column}}header{{background:{C};color:#fff;border-radius:4mm;padding:3mm 6mm;display:flex;justify-content:space-between;align-items:center;margin-bottom:3mm}}h1{{margin:0;font:400 22pt Anton}}h1 small{{display:block;font:500 10.5pt Poppins}}header div:last-child{{text-align:right;font-weight:600;font-size:10.5pt}}
+main{{flex:1;min-height:0;display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:77mm 77mm 82mm;gap:3mm}}.c{{border:.35mm solid {C}55;border-radius:2.6mm;padding:2mm 2.4mm;display:flex;flex-direction:column;min-height:0}}.h{{display:flex;align-items:center;gap:2mm;margin-bottom:1.4mm}}.h b{{background:{C};color:#fff;border-radius:1.4mm;min-width:6mm;text-align:center;font-size:10pt}}.h span{{font-weight:700;font-size:11pt;flex:1}}.h i{{font-style:normal;font-weight:600;font-size:9pt;color:{C}}}.im{{flex:1;min-height:0;display:flex;gap:1.5mm}}.im img{{flex:1;min-width:0;height:100%;object-fit:contain;border-radius:1.6mm;background:#8e1f3a}}p{{margin:1mm 0 0;font-size:9.6pt;line-height:1.32}}
+.a{{grid-column:span 6}}.b{{grid-column:span 4}}.d{{grid-column:span 3}}footer{{margin-top:2.5mm;font-size:9.5pt;border-top:.3mm solid #cbd3e2;padding-top:1.6mm;display:flex;justify-content:space-between}}footer b{{color:{C}}}</style><header><h1>7 Topics Diagram Sheet<small>Class 12 Biology · CBSE</small></h1><div>59 of 70 marks in CBSE 2026 (Set 57/1/1)</div></header><main>{card(*D[0],'a')}{card(*D[1],'a')}{card(*D[2],'a')}{card(*D[3],'a')}{card(*D[4],'b')}{card(*D[5],'b')}{card(*D[6],'b')}</main><footer><span>One set of one year, not a prediction. Baaki chapters bhi padho.</span><b>momentixstudy.com/class12/biology</b></footer>'''
+open('build/sheets/biology.html','w').write(h)
+with sync_playwright() as p:
+    b=p.chromium.launch(); g=b.new_page(viewport={'width':794,'height':1123}); g.goto('file://'+os.path.abspath('build/sheets/biology.html')); g.wait_for_timeout(400); print(g.evaluate("[...document.querySelectorAll('.c')].map(e=>e.scrollHeight-e.clientHeight)"))
+    g.pdf(path='final/C12_Biology_Free_Sheet.pdf',width='210mm',height='297mm',print_background=True)
+subprocess.run(['pdftoppm','-r','110','-png','-singlefile','final/C12_Biology_Free_Sheet.pdf','build/im/sheet_biology'],stderr=subprocess.DEVNULL); print(subprocess.run('pdfinfo final/C12_Biology_Free_Sheet.pdf | grep Pages; ls -la final',shell=True,capture_output=True,text=True).stdout)
