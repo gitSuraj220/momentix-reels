@@ -1,5 +1,1412 @@
 [
 {
+"id": "c10top30-p1-v1",
+"title": "Class 10 Science Top 30, Part 1 (Questions 1-10), version 1",
+"src": "v/c10top30-p1-v1.mp4",
+"size": 14941952,
+"dur": 249.1,
+"lines": [
+[
+0.35,
+6.55,
+"C B S E ke papers analyze karne ke baad, ye hain Class ten Science ke sabse important chapters ke thirty sawaal."
+],
+[
+6.69,
+9.83,
+"Inko solve kiye bina, aapko exam center nahi jaana hai."
+],
+[
+9.97,
+13.15,
+"Har sawaal board paper, ya C B S E sample paper se hai."
+],
+[
+13.29,
+17.37,
+"Har sawaal ka poora solution, aur wo jagah bhi, jahan silly mistakes hoti hain."
+],
+[
+17.51,
+18.55,
+"Copy pen nikaal lo."
+],
+[
+18.69,
+22.13,
+"Question aate hi video pause karna, aur pehle khud solve karna."
+],
+[
+23.02,
+26.44,
+"Q1: Appliance one thousand watt ka hai, two fifty volt par chal raha hai."
+],
+[
+26.58,
+27.36,
+"Q1: Current kitna?"
+],
+[
+28.16,
+30.1,
+"Q1: Power equals V into I."
+],
+[
+30.24,
+31.92,
+"Q1: Toh I equals P by V."
+],
+[
+32.06,
+34.0,
+"Q1: One thousand by two fifty."
+],
+[
+34.14,
+35.56,
+"Q1: Answer, four ampere."
+],
+[
+38.02,
+38.58,
+"Q2: Do lamp."
+],
+[
+38.72,
+40.34,
+"Q2: A, fifty watt."
+],
+[
+40.48,
+41.86,
+"Q2: B, twenty five watt."
+],
+[
+42.0,
+43.46,
+"Q2: Dono two twenty volt ke."
+],
+[
+44.26,
+46.14,
+"Q2: Resistance ka ratio, A is to B?"
+],
+[
+46.28,
+49.8,
+"Q2: Voltage same hai, toh formula lo, R equals V square by P."
+],
+[
+49.94,
+52.0,
+"Q2: Matlab power zyada, resistance kam."
+],
+[
+52.14,
+53.46,
+"Q2: Ratio ulta ho jaayega."
+],
+[
+53.6,
+55.06,
+"Q2: Twenty five is to fifty."
+],
+[
+55.2,
+56.84,
+"Q2: Answer, one is to two."
+],
+[
+57.18,
+58.48,
+"Q2: Galti yahan hoti hai."
+],
+[
+58.62,
+60.48,
+"Q2: Seedha two is to one likh dena."
+],
+[
+62.92,
+66.74,
+"Q3: Four ohm ke resistor mein, har second four hundred joule heat ban rahi hai."
+],
+[
+66.88,
+68.18,
+"Q3: Potential difference nikaalo."
+],
+[
+68.98,
+72.38,
+"Q3: Har second four hundred joule, matlab power four hundred watt."
+],
+[
+72.52,
+74.4,
+"Q3: P equals V square by R."
+],
+[
+74.54,
+78.06,
+"Q3: V square equals four hundred into four, yaani sixteen hundred."
+],
+[
+78.2,
+79.58,
+"Q3: Answer, forty volt."
+],
+[
+79.92,
+81.02,
+"Q3: Galti kya hoti hai?"
+],
+[
+81.16,
+83.9,
+"Q3: Four hundred joule per second ko, power na samajhna."
+],
+[
+86.35,
+88.25,
+"Q4: Current aur voltage ki readings di hain."
+],
+[
+88.39,
+90.25,
+"Q4: Graph banao, aur resistance nikaalo."
+],
+[
+91.05,
+93.03,
+"Q4: V ko upar lo, I ko neeche."
+],
+[
+93.17,
+95.61,
+"Q4: Points lagao, origin se seedhi line banegi."
+],
+[
+95.95,
+96.81,
+"Q4: Ab slope."
+],
+[
+96.95,
+98.05,
+"Q4: Six by two."
+],
+[
+98.19,
+99.33,
+"Q4: Answer, three ohm."
+],
+[
+99.67,
+100.79,
+"Q4: Galti kahan hoti hai?"
+],
+[
+100.93,
+102.39,
+"Q4: Axis par unit na likhna."
+],
+[
+102.53,
+104.43,
+"Q4: Volt aur ampere, dono likho."
+],
+[
+106.88,
+110.18,
+"Q5: Copper wire ka diameter, zero point eight millimetre."
+],
+[
+110.32,
+111.62,
+"Q5: Resistivity di hui hai."
+],
+[
+111.76,
+114.22,
+"Q5: Zero point one two ohm ka resistor banana hai."
+],
+[
+114.36,
+115.76,
+"Q5: Area aur length nikaalo."
+],
+[
+116.56,
+117.58,
+"Q5: Pehle radius."
+],
+[
+117.72,
+120.34,
+"Q5: Diameter ka aadha, zero point four millimetre."
+],
+[
+120.48,
+123.38,
+"Q5: Metre mein, four into ten ki power minus four."
+],
+[
+123.52,
+125.0,
+"Q5: Area, pi r square."
+],
+[
+125.14,
+128.62,
+"Q5: Lagbhag five into ten ki power minus seven metre square."
+],
+[
+128.96,
+131.12,
+"Q5: Ab l equals R A by rho."
+],
+[
+131.26,
+134.42,
+"Q5: Answer, lagbhag three point three five metre."
+],
+[
+134.76,
+135.74,
+"Q5: Galti kya hoti hai?"
+],
+[
+135.88,
+137.76,
+"Q5: Diameter ko hi radius maan lena."
+],
+[
+140.22,
+143.5,
+"Q6: Do magnetic field lines, kabhi ek doosre ko kyun nahi kaat ti?"
+],
+[
+144.3,
+148.52,
+"Q6: Agar kaatengi, toh us ek point par, compass ki needle do direction dikhayegi."
+],
+[
+148.66,
+149.9,
+"Q6: Aur ye possible nahi hai."
+],
+[
+150.04,
+151.44,
+"Q6: Bas, yahi likhna hai."
+],
+[
+153.88,
+155.56,
+"Q7: Current ki direction ulti kar di."
+],
+[
+155.7,
+157.72,
+"Q7: Aur saath mein, magnetic field ki bhi."
+],
+[
+158.06,
+159.34,
+"Q7: Ab force ki direction?"
+],
+[
+160.14,
+161.84,
+"Q7: Ek ulta karo, toh force ulta."
+],
+[
+161.98,
+164.1,
+"Q7: Dono ulte karo, toh force wapas wahi."
+],
+[
+164.24,
+166.18,
+"Q7: Answer, direction same rahegi."
+],
+[
+168.62,
+170.0,
+"Q8: Right hand thumb rule batao."
+],
+[
+170.14,
+172.48,
+"Q8: Aur isse field ki direction kaise pata chalti hai?"
+],
+[
+173.28,
+174.72,
+"Q8: Wire ko right hand se pakdo."
+],
+[
+174.86,
+176.24,
+"Q8: Thumb, current ki taraf."
+],
+[
+176.38,
+178.42,
+"Q8: Mudi hui fingers, field ki direction."
+],
+[
+178.56,
+182.52,
+"Q8: Current upar jaa raha hai, toh upar se dekhne par, field anticlockwise."
+],
+[
+182.86,
+183.88,
+"Q8: Galti kya hoti hai?"
+],
+[
+184.02,
+185.12,
+"Q8: Left hand laga dena."
+],
+[
+185.26,
+186.78,
+"Q8: Left hand force ke liye hai."
+],
+[
+186.92,
+188.42,
+"Q8: Right hand, field ke liye."
+],
+[
+190.88,
+193.46,
+"Q9: School ke darwaze mein electromagnet wala lock hai."
+],
+[
+193.6,
+197.48,
+"Q9: Solenoid mein current aata hai, iron bolt khinchta hai, aur lock khulta hai."
+],
+[
+198.28,
+199.04,
+"Q9: Part one."
+],
+[
+199.18,
+201.04,
+"Q9: Solenoid ke andar iron core kyun?"
+],
+[
+201.18,
+204.64,
+"Q9: Kyunki iron magnetise hokar, field ko bahut strong bana deta hai."
+],
+[
+204.98,
+205.72,
+"Q9: Part two."
+],
+[
+205.86,
+207.1,
+"Q9: Poles kaise pata karoge?"
+],
+[
+207.24,
+208.34,
+"Q9: Compass paas lao."
+],
+[
+208.48,
+211.66,
+"Q9: Jo end needle ke north ko door bhagaye, wo north pole."
+],
+[
+212.0,
+212.76,
+"Q9: Part three."
+],
+[
+212.9,
+214.88,
+"Q9: Current one se two ampere kiya toh?"
+],
+[
+215.02,
+216.14,
+"Q9: Field strong."
+],
+[
+216.28,
+219.22,
+"Q9: Bolt zyada zor se khinchega, lock aasani se khulega."
+],
+[
+219.36,
+221.04,
+"Q9: Aur current badal nahi sakte toh?"
+],
+[
+221.18,
+222.08,
+"Q9: Turns badha do."
+],
+[
+224.55,
+226.23,
+"Q10: Ghar ki supply, two twenty volt."
+],
+[
+226.37,
+228.33,
+"Q10: Ek one kilowatt ki press lagani hai."
+],
+[
+229.13,
+230.37,
+"Q10: Do line wires ke colour?"
+],
+[
+230.51,
+233.95,
+"Q10: N C E R T ke hisaab se, live red, neutral black."
+],
+[
+234.09,
+235.13,
+"Q10: Current rating kitni?"
+],
+[
+235.27,
+236.73,
+"Q10: One thousand by two twenty."
+],
+[
+236.87,
+238.49,
+"Q10: Lagbhag four point five ampere."
+],
+[
+238.63,
+240.15,
+"Q10: Toh five ampere ki rating chahiye."
+],
+[
+240.29,
+241.47,
+"Q10: Earth wire kyun?"
+],
+[
+241.61,
+245.61,
+"Q10: Press ki metal body mein current aa gaya, toh wo earth wire se zameen mein chala jaata hai."
+],
+[
+245.75,
+247.01,
+"Q10: Tumhe shock nahi lagta."
+]
+]
+},
+{
+"id": "c10top30-p2-v1",
+"title": "Class 10 Science Top 30, Part 2 (Questions 11-20), version 1",
+"src": "v/c10top30-p2-v1.mp4",
+"size": 14272800,
+"dur": 239.7,
+"lines": [
+[
+0.35,
+4.07,
+"Q11: Light ki speed hawa mein, three into ten ki power eight."
+],
+[
+4.21,
+7.65,
+"Q11: Ek medium mein, two point two five into ten ki power eight."
+],
+[
+7.79,
+8.77,
+"Q11: Refractive index?"
+],
+[
+9.57,
+10.95,
+"Q11: n equals c by v."
+],
+[
+11.09,
+12.99,
+"Q11: Three by two point two five."
+],
+[
+13.13,
+14.53,
+"Q11: Answer, four by three."
+],
+[
+14.67,
+15.33,
+"Q11: Check karo."
+],
+[
+15.47,
+17.85,
+"Q11: Ye answer hamesha one se bada hi aayega."
+],
+[
+20.28,
+23.14,
+"Q12: Concave mirror, focal length fifteen centimetre."
+],
+[
+23.28,
+24.96,
+"Q12: Object ten centimetre door."
+],
+[
+25.1,
+26.12,
+"Q12: Image kahan banegi?"
+],
+[
+26.92,
+27.64,
+"Q12: Sign pehle."
+],
+[
+27.78,
+29.88,
+"Q12: u minus ten, f minus fifteen."
+],
+[
+30.02,
+33.06,
+"Q12: One by v equals one by f, minus one by u."
+],
+[
+33.2,
+35.62,
+"Q12: Minus one by fifteen, plus one by ten."
+],
+[
+35.76,
+37.08,
+"Q12: Yaani one by thirty."
+],
+[
+37.22,
+39.2,
+"Q12: v, plus thirty centimetre."
+],
+[
+39.34,
+41.12,
+"Q12: Plus matlab, mirror ke peeche."
+],
+[
+41.26,
+42.96,
+"Q12: Virtual aur seedhi image."
+],
+[
+43.3,
+44.32,
+"Q12: Galti kya hoti hai?"
+],
+[
+44.46,
+45.3,
+"Q12: Sign bhool jaana."
+],
+[
+45.44,
+46.84,
+"Q12: Poora answer badal jaata hai."
+],
+[
+49.28,
+51.9,
+"Q13: Lens ki power, minus two point five dioptre."
+],
+[
+52.04,
+55.34,
+"Q13: Kaunsa lens, focal length kitni, aur kis defect mein lagta hai?"
+],
+[
+56.14,
+58.26,
+"Q13: Power minus, toh concave lens."
+],
+[
+58.4,
+59.84,
+"Q13: f equals one by P."
+],
+[
+59.98,
+63.38,
+"Q13: Minus zero point four metre, yaani minus forty centimetre."
+],
+[
+63.52,
+64.86,
+"Q13: Defect, myopia."
+],
+[
+67.32,
+68.9,
+"Q14: Object four centimetre ka."
+],
+[
+69.04,
+71.28,
+"Q14: Convex lens, focal length twenty."
+],
+[
+71.42,
+73.1,
+"Q14: Object ten centimetre par."
+],
+[
+73.24,
+74.18,
+"Q14: Image ka size?"
+],
+[
+74.98,
+76.04,
+"Q14: Lens formula lagao."
+],
+[
+76.18,
+79.8,
+"Q14: One by v, equals one by f, plus one by u."
+],
+[
+79.94,
+82.16,
+"Q14: One by twenty, minus one by ten."
+],
+[
+82.3,
+84.04,
+"Q14: Yaani minus one by twenty."
+],
+[
+84.18,
+85.78,
+"Q14: Toh v, minus twenty."
+],
+[
+86.12,
+88.18,
+"Q14: Ab magnification, v by u."
+],
+[
+88.32,
+90.78,
+"Q14: Minus twenty by minus ten, plus two."
+],
+[
+90.92,
+92.56,
+"Q14: Image, eight centimetre!"
+],
+[
+92.9,
+94.0,
+"Q14: Galti kahan hoti hai?"
+],
+[
+94.14,
+96.06,
+"Q14: Mirror ka formula lens mein laga dena."
+],
+[
+96.2,
+97.58,
+"Q14: Lens mein v by u."
+],
+[
+97.72,
+99.52,
+"Q14: Mirror mein, minus v by u."
+],
+[
+101.98,
+103.0,
+"Q15: Concave lens."
+],
+[
+103.14,
+104.96,
+"Q15: Object twenty four centimetre door."
+],
+[
+105.1,
+107.08,
+"Q15: Image, object ki ek tihaai."
+],
+[
+107.22,
+108.44,
+"Q15: v aur f nikaalo."
+],
+[
+109.24,
+113.12,
+"Q15: Concave lens ki image seedhi hoti hai, toh m, plus one by three."
+],
+[
+113.26,
+114.78,
+"Q15: v equals u by three."
+],
+[
+114.92,
+116.42,
+"Q15: Minus eight centimetre."
+],
+[
+116.56,
+119.5,
+"Q15: One by f equals one by v, minus one by u."
+],
+[
+119.64,
+122.16,
+"Q15: Minus one by eight, plus one by twenty four."
+],
+[
+122.3,
+124.3,
+"Q15: Yaani minus one by twelve."
+],
+[
+124.44,
+126.1,
+"Q15: f, minus twelve centimetre."
+],
+[
+126.44,
+127.86,
+"Q15: Fifteen sawaal ho gaye."
+],
+[
+128.0,
+129.1,
+"Q15: Aadha raasta paar."
+],
+[
+129.44,
+130.44,
+"Q15: Ab tak kitne sahi?"
+],
+[
+132.88,
+135.22,
+"Q16: Aluminium ke wire jaldi kharab kyun nahi hote?"
+],
+[
+135.36,
+136.74,
+"Q16: Aluminium toh reactive hai."
+],
+[
+137.54,
+141.88,
+"Q16: Hawa lagte hi, us par aluminium oxide ki patli, mazboot layer ban jaati hai."
+],
+[
+142.02,
+144.34,
+"Q16: Wahi layer, andar ke metal ko bachati hai."
+],
+[
+146.78,
+147.86,
+"Q17: Lohe ki keel."
+],
+[
+148.0,
+150.62,
+"Q17: Ek copper sulphate mein, ek silver nitrate mein."
+],
+[
+150.76,
+151.4,
+"Q17: Kya hoga?"
+],
+[
+152.2,
+155.24,
+"Q17: Iron, copper aur silver, dono se zyada reactive hai."
+],
+[
+155.38,
+156.78,
+"Q17: Toh dono mein reaction hogi."
+],
+[
+156.92,
+158.98,
+"Q17: Pehli mein, brown copper ki layer."
+],
+[
+159.12,
+160.8,
+"Q17: Doosri mein, silver ki layer."
+],
+[
+163.25,
+164.89,
+"Q18: Magnesium aur oxygen."
+],
+[
+165.03,
+166.29,
+"Q18: Electron transfer dikhao."
+],
+[
+167.09,
+169.19,
+"Q18: Magnesium, two, eight, two."
+],
+[
+169.33,
+171.51,
+"Q18: Do electron dega, M g two plus."
+],
+[
+171.65,
+173.17,
+"Q18: Oxygen, two, six."
+],
+[
+173.31,
+175.21,
+"Q18: Wahi do lega, O two minus."
+],
+[
+175.35,
+176.83,
+"Q18: Compound, M g O."
+],
+[
+177.17,
+178.25,
+"Q18: Galti kya hoti hai?"
+],
+[
+178.39,
+180.19,
+"Q18: Charge aur bracket na lagana."
+],
+[
+182.65,
+184.93,
+"Q19: Element X, kerosene mein rakha jaata hai."
+],
+[
+185.07,
+187.89,
+"Q19: Aur uske oxide ko carbon se reduce nahi kar sakte."
+],
+[
+188.03,
+188.65,
+"Q19: X kaun?"
+],
+[
+188.79,
+189.95,
+"Q19: Paani mein rakh sakte hain?"
+],
+[
+190.09,
+191.21,
+"Q19: Aur nikalega kaise?"
+],
+[
+192.01,
+193.13,
+"Q19: X hai sodium."
+],
+[
+193.27,
+194.57,
+"Q19: Paani mein bilkul nahi."
+],
+[
+194.71,
+198.01,
+"Q19: Tez reaction, hydrogen nikalti hai, aur aag lag sakti hai."
+],
+[
+198.15,
+201.59,
+"Q19: Nikalta hai electrolysis se, pighle hue sodium chloride se."
+],
+[
+201.73,
+204.29,
+"Q19: Cathode par sodium, anode par chlorine."
+],
+[
+204.63,
+205.67,
+"Q19: Galti kya hoti hai?"
+],
+[
+205.81,
+207.79,
+"Q19: Sodium chloride ka solution likh dena."
+],
+[
+207.93,
+209.51,
+"Q19: Molten likhna zaroori hai."
+],
+[
+211.95,
+215.71,
+"Q20: Beech wale metals nikaalne mein, displacement reaction ke do example do."
+],
+[
+215.85,
+219.17,
+"Q20: Aur sodium jaise metals ke oxide, carbon se kyun nahi toot te?"
+],
+[
+219.97,
+221.05,
+"Q20: Example ek."
+],
+[
+221.19,
+223.03,
+"Q20: Iron oxide plus aluminium."
+],
+[
+223.17,
+225.23,
+"Q20: Iron, plus aluminium oxide."
+],
+[
+225.57,
+226.45,
+"Q20: Example do."
+],
+[
+226.59,
+228.85,
+"Q20: Manganese dioxide plus aluminium."
+],
+[
+228.99,
+231.27,
+"Q20: Manganese, plus aluminium oxide."
+],
+[
+231.41,
+232.21,
+"Q20: Aur sodium?"
+],
+[
+232.35,
+235.49,
+"Q20: Uski oxygen se pakad, carbon se zyada mazboot hai."
+],
+[
+235.63,
+237.61,
+"Q20: Carbon oxygen cheen hi nahi paata."
+]
+]
+},
+{
+"id": "c10top30-p3-v1",
+"title": "Class 10 Science Top 30, Part 3 (Questions 21-30), version 1",
+"src": "v/c10top30-p3-v1.mp4",
+"size": 11848884,
+"dur": 207.57,
+"lines": [
+[
+0.35,
+4.05,
+"Q21: Hard water mein sabun jhaag kyun nahi banata, aur detergent bana leta hai?"
+],
+[
+4.85,
+7.35,
+"Q21: Hard water mein calcium aur magnesium hote hain."
+],
+[
+7.49,
+9.67,
+"Q21: Sabun unse milkar scum bana deta hai."
+],
+[
+9.81,
+12.89,
+"Q21: Detergent scum nahi banata, isliye jhaag aata hai."
+],
+[
+15.35,
+18.83,
+"Q22: Carbon, C four plus, ya C four minus kyun nahi banata?"
+],
+[
+19.63,
+22.49,
+"Q22: Four electron nikaalne mein, bahut zyada energy lagegi."
+],
+[
+22.63,
+26.79,
+"Q22: Aur four electron le liye, toh six proton ko ten electron sambhaalne padenge."
+],
+[
+26.93,
+27.67,
+"Q22: Mushkil hai."
+],
+[
+27.81,
+29.63,
+"Q22: Isliye carbon share karta hai."
+],
+[
+29.77,
+30.75,
+"Q22: Covalent bond."
+],
+[
+33.22,
+35.04,
+"Q23: Carbon ke laakhon compounds hain."
+],
+[
+35.18,
+36.18,
+"Q23: Silicon ke kam."
+],
+[
+36.32,
+36.8,
+"Q23: Kyun?"
+],
+[
+37.6,
+38.76,
+"Q23: Carbon chhota hai."
+],
+[
+38.9,
+42.98,
+"Q23: Isliye carbon carbon ka bond bahut mazboot, aur lambi chain ban jaati hai."
+],
+[
+43.12,
+44.72,
+"Q23: Ise kehte hain, catenation."
+],
+[
+44.86,
+46.02,
+"Q23: Silicon bada hai."
+],
+[
+46.16,
+48.94,
+"Q23: Uska bond kamzor, chain jaldi toot jaati hai."
+],
+[
+51.38,
+55.62,
+"Q24: Ethanol ko concentrated sulphuric acid ke saath, one seventy degree par garam kiya."
+],
+[
+55.76,
+56.3,
+"Q24: Mila A."
+],
+[
+56.44,
+58.88,
+"Q24: A mein nickel ke saath hydrogen daali."
+],
+[
+59.02,
+59.72,
+"Q24: Mila B."
+],
+[
+59.86,
+61.08,
+"Q24: A aur B kya hain?"
+],
+[
+61.88,
+63.46,
+"Q24: Acid paani nikaal leta hai."
+],
+[
+63.6,
+65.32,
+"Q24: Ethanol se ethene."
+],
+[
+65.46,
+66.5,
+"Q24: A hai ethene."
+],
+[
+66.64,
+68.68,
+"Q24: Usme hydrogen judi, toh ethane."
+],
+[
+68.82,
+70.16,
+"Q24: B hai ethane."
+],
+[
+70.5,
+71.58,
+"Q24: Galti kya hoti hai?"
+],
+[
+71.72,
+75.06,
+"Q24: Reaction mein acid, temperature aur nickel na likhna."
+],
+[
+75.2,
+76.66,
+"Q24: Condition ke bhi marks hote hain."
+],
+[
+79.12,
+84.14,
+"Q25: Two C x H y, plus nine O two, deta hai six C O two, plus six H two O."
+],
+[
+84.28,
+86.54,
+"Q25: x aur y nikaalo, aur compound pehchaano."
+],
+[
+87.34,
+88.16,
+"Q25: Carbon gino."
+],
+[
+88.3,
+89.6,
+"Q25: Two x equals six."
+],
+[
+89.74,
+91.06,
+"Q25: x equals three."
+],
+[
+91.2,
+92.08,
+"Q25: Hydrogen gino."
+],
+[
+92.22,
+94.02,
+"Q25: Two y equals twelve."
+],
+[
+94.16,
+95.2,
+"Q25: y equals six."
+],
+[
+95.34,
+97.28,
+"Q25: Compound, C three H six."
+],
+[
+97.42,
+98.66,
+"Q25: Naam, propene."
+],
+[
+98.8,
+101.66,
+"Q25: Dot structure mein, do carbon ke beech double bond dikhana."
+],
+[
+101.8,
+103.04,
+"Q25: Kis alcohol se banega?"
+],
+[
+103.18,
+106.4,
+"Q25: Propanol, concentrated sulphuric acid ke saath garam karke."
+],
+[
+106.54,
+109.28,
+"Q25: Aur nickel ke saath hydrogen daali, toh propane."
+],
+[
+111.75,
+115.67,
+"Q26: Sarson ke phool se anther hata diye, aur kali ko bag se dhak diya."
+],
+[
+115.81,
+116.47,
+"Q26: Kya hoga?"
+],
+[
+117.27,
+119.13,
+"Q26: Anther nahi, toh apna pollen nahi."
+],
+[
+119.27,
+121.39,
+"Q26: Bag laga hai, toh bahar ka pollen bhi nahi."
+],
+[
+121.53,
+122.61,
+"Q26: Fertilisation nahi."
+],
+[
+122.75,
+124.89,
+"Q26: Answer, na seed, na fruit."
+],
+[
+127.35,
+130.35,
+"Q27: Har generation mein chromosome double kyun nahi ho jaate?"
+],
+[
+131.15,
+133.13,
+"Q27: Humare cell mein forty six chromosome."
+],
+[
+133.27,
+135.81,
+"Q27: Gamete bante waqt aadhe, twenty three."
+],
+[
+135.95,
+139.41,
+"Q27: Fertilisation mein twenty three plus twenty three, wapas forty six."
+],
+[
+141.85,
+144.05,
+"Q28: Ovary, fallopian tube aur uterus."
+],
+[
+144.19,
+144.95,
+"Q28: Kaam batao."
+],
+[
+145.75,
+148.45,
+"Q28: Ovary, egg banati hai, aur hormone banati hai."
+],
+[
+148.59,
+151.03,
+"Q28: Fallopian tube, yahan fertilisation hota hai."
+],
+[
+151.17,
+153.19,
+"Q28: Uterus, yahan baby grow karta hai."
+],
+[
+153.53,
+154.57,
+"Q28: Galti kya hoti hai?"
+],
+[
+154.71,
+156.69,
+"Q28: Fertilisation ko uterus mein likh dena."
+],
+[
+159.15,
+161.91,
+"Q29: Implantation ke baad, uterus mein kya badalta hai?"
+],
+[
+162.71,
+165.79,
+"Q29: Lining moti hoti hai, aur khoon ki supply badh jaati hai."
+],
+[
+165.93,
+167.37,
+"Q29: Phir placenta banta hai."
+],
+[
+167.51,
+171.63,
+"Q29: Isi se embryo ko glucose aur oxygen milte hain, aur waste bahar jaata hai."
+],
+[
+174.08,
+176.58,
+"Q30: Males ke liye, do contraceptive methods likho."
+],
+[
+176.72,
+177.34,
+"Q30: Dhyaan do."
+],
+[
+178.14,
+182.78,
+"Q30: Contraception twenty twenty five mein bhi aaya, twenty twenty six mein bhi, aur sample paper mein bhi."
+],
+[
+182.92,
+184.14,
+"Q30: Pehla, condom."
+],
+[
+184.28,
+188.12,
+"Q30: Ye sperm ko egg tak nahi pahunchne deta, aur infection se bhi bachata hai."
+],
+[
+188.46,
+189.84,
+"Q30: Doosra, vasectomy."
+],
+[
+189.98,
+193.48,
+"Q30: Isme vas deferens ko block karte hain, toh sperm bahar nahi aata."
+]
+]
+},
+{
 "id": "c10top30-q14-v3",
 "title": "Class 10 Science Top 30, sample Question 14, version 3",
 "src": "v/c10top30-q14-v3.mp4",
