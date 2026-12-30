@@ -32,27 +32,24 @@ def pour(t,d,sp):
         if q-last<.026: continue
         last=q; s=PL[int(r.integers(len(PL)))]; c=r.uniform(.86,1.18); s=np.interp(np.arange(0,len(s)-1,c),np.arange(len(s)),s); put(s,t+q,db(-15+r.uniform(-3,2)),r.uniform(-.35,.35))
     n=int((d+.75)*SR); a=int(r.integers(0,max(1,len(wa)-n))); s=wa[a:a+n]; s=s*np.interp(np.arange(len(s)),[0,.3*SR,d*SR,len(s)],[0,1,1,0]); put(s,t+.12,db(-15.5),.05)
-# --- pen: real strokes, as long as the pen moves
-PEN=[bp(ff(f'../quality-v3/vo/v3_pen{i}.mp3','anull'),140,9000) for i in(1,2)]; HH=480; used=[]
-def piece(d):
-    best=None
-    for j,x in enumerate(PEN):
-        e=np.sqrt((x[:len(x)//HH*HH].reshape(-1,HH)**2).mean(1)); n=int(np.ceil(d*100)); hi=np.percentile(e,70)
-        for q in range(30,len(e)-n-60):
-            if e[q]>hi and e[q-1]<.6*e[q] and not any(j==J and q<Q+M and Q<q+n for J,Q,M in used):
-                w=e[q:q+n]; c=(np.minimum(w,hi*3)>hi*.5).mean()+.3*np.median(w)/hi-.02*w.max()/hi
-                if best is None or c>best[0]: best=(c,j,q,n)
-    if best is None: used.clear(); return piece(d)
-    _,j,q,n=best; used.append((j,q,n)); y=PEN[j][q*HH-200:q*HH+int(d*SR)+900].copy(); e=np.sqrt(np.convolve(y**2,np.ones(960)/960,'same')); y/=np.maximum(e,np.percentile(e,75))**.6; y[:150]*=np.linspace(0,1,150); y[-900:]*=np.linspace(1,0,900); return y/(np.sqrt(np.sort(y**2)[-int(.6*len(y)):].mean())+1e-9)
+CL=[b(i,.25) for i in('tap/glass','click/tink','pro_tap/glass','pro_click/glass')]
+# --- pen (Suraj, 30 Dec: no scratchy sound): one smooth, airy glide per word, no grain; as long as the pen moves
+def glide(d,c):
+    n=max(1,round(d/.34)); y=np.zeros(int((d+.12)*SR)); L=d/n
+    for i in range(n):
+        m=int((L+.10)*SR); k=np.linspace(0,1,m); q=r.normal(size=m); f=c*[1.,1.16,.9,1.08][i%4]; q=sosfilt(butter(2,[f*.55,f*1.6],'band',fs=SR,output='sos'),q); q/=np.sqrt((q**2).mean()); a=int(i*L*SR); e=np.sin(np.pi*k**.8)**2*[1,.8,.92,.75][i%4]; y[a:a+m]+=(q*e)[:len(y)-a]
+    return y
 R={'marks':(['mallet/celesta','low'],-10,0),'quarter':(['ui_pop/soft'],-9,-.1),'ask':(['drip/plink'],-9,0),'dim1':(['swipe/glide'],-13,-.1),'dim2':(['swipe/flick'],-13,.2),'dim3':(['swish/stick'],-13,.1),'glass':(['tap/glass'],-12,0),'strike':(['swish/flick'],-9,0),'strike2':(['swish/stick'],-9,.2),'hundred':(['mallet/glock','low'],-6,0),'warn':(['knock/desk'],-7,0),'slash':(['swish/flick','cut'],-6,-.15),'slash2':(['swish/stick','cut'],-6,.2),'paper0':(['swipe/paper'],-9,-.3),'paper1':(['swipe/cloth'],-9,.3),'paper2':(['swipe/paper','low'],-8,0),'free':(['ui_pop/soft'],-12,.1),'send':(['pop/2'],-8,.2)}
 for i in range(5): R[f'key{i}']=([['typing_key/light','typing_key/laptop','typing_key/crisp'][i%3]],-13,.1*i-.2)
 for t,k in T['ev']:
-    if k.startswith('w|'): _,c,d=k.split('|'); y=piece(float(d)); put(sosfilt(butter(1,3800 if c=='red' else 6500,'low',fs=SR,output='sos'),y),t-200/SR,db(-11 if c=='red' else -8),.1); continue
+    if k.startswith('w|'): _,c,d=k.split('|'); put(glide(float(d),760 if c=='red' else 980),t-.03,db(-19),.1); continue
     if k.startswith('pour|'): _,d,sp=k.split('|'); pour(t,float(d),float(sp)); continue
     if k.startswith('melt|'):
         d=float(k.split('|')[1])
         for j in range(26): s=PL[int(r.integers(len(PL)))]; put(s,t+d*j/26,db(-19+r.uniform(-2,2)),.35)
         continue
+    if k=='clink':
+        s=CL[int(r.integers(len(CL)))]; c=r.uniform(.82,1.25); s=np.interp(np.arange(0,len(s)-1,c),np.arange(len(s)),s); put(s,t,db(-19+r.uniform(-3,2)),.35+r.uniform(-.2,.2)); continue
     ids,g,p=R[k]
     for s in ids:
         try: y=thump(48,.6) if s=='cut' else thump(66,.35)*.7 if s=='low' else b(s)
