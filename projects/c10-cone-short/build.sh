@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; NODE_PATH=../tool-tests/node_modules ../tool-tests/node_modules/.bin/esbuild film/cone.js --bundle --minify --loader:.woff2=dataurl --loader:.jpg=dataurl --loader:.bin=binary --outfile=build/cone.js --log-level=error && ls -la build/cone.js | awk '{print $5}'
