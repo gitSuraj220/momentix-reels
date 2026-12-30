@@ -1,5 +1,21 @@
 [
 {
+"id": "v3-desk-v1",
+"title": "New quality sample (28 sec), version 1",
+"src": "v/v3-desk-v1.mp4",
+"size": 8162245,
+"dur": 28.12,
+"lines": []
+},
+{
+"id": "v3-voice-v1",
+"title": "Voice test: 4 options, pick one number",
+"src": "v/v3-voice-v1.mp4",
+"size": 2933989,
+"dur": 110.5,
+"lines": []
+},
+{
 "id": "c10top30-p1-v2",
 "title": "Class 10 Science Top 30, Part 1 (Questions 1-10), version 2",
 "src": "v/c10top30-p1-v2.mp4",

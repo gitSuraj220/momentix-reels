@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; NODE_PATH=../tool-tests/node_modules ../tool-tests/node_modules/.bin/esbuild film/desk.js --bundle --minify --loader:.woff2=dataurl --loader:.jpg=dataurl --outfile=build/desk.js --log-level=error && ls -la build/desk.js | awk '{print $5}'
