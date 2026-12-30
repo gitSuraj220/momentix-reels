@@ -85,21 +85,20 @@ export async function init(){
  const nb=G(sc,14,0,40),np=ct(4.4,5.8,300);const nd=t=>{const g=np.g,w=np.c.width,h=np.c.height;g.fillStyle='#fdfbf4';g.fillRect(0,0,w,h);g.fillStyle='rgba(70,110,190,.32)';for(let y=170;y<h;y+=80)g.fillRect(0,y,w,3);g.fillStyle='rgba(210,60,70,.5)';g.fillRect(190,0,4,h);const u=lin(t,T.shuru-.05,T.shuru+.4);if(u>0)hand(g,'Q1.',50,330,120,u,INK);np.t.needsUpdate=true};M(nb,new RoundedBoxGeometry(9.1,.16,6.0,4,.06),std('#20356e',.55),0,.08,0);for(const s of[-1,1]){M(nb,new RoundedBoxGeometry(4.42,.2,5.82,3,.04),std('#efe9da',.9),s*2.24,.18,0);const p=sheet(nb,4.4,5.8,s>0?np.t:np.t,s*2.24,0,0,.05,2);p.position.y=.285;if(s<0)p.m.material=std('#f3eee0',.92)}const pn=pen('#1f3fae','#1f3fae');sc.add(pn);ev(T.pen+.1,'penup');
  // ---------- camera
  const SH=[ // t0, from[pos,tgt], to[pos,tgt], fov, aperture, ease
-  [0,[[-.16,4.75,.75],[-.08,0,-.62]],[[.1,4.35,.55],[.02,0,-.68]],34,.012,x=>x],
-  [T.obj-.12,[[-11.4,1.2,5.0],[-13.8,1.2,0]],[[-13.0,1.4,5.6],[-14.2,1.15,0]],30,.075,x=>x],
-  [T.img-.04,[[-11.9,1.75,.75],[-15.6,1.45,0]],[[-12.6,1.6,.35],[-15.7,1.5,0]],34,.05,eo],
-  [T.ban+.1,[[AX-.12,5.3,.95],[AX-.08,0,-.95]],[[AX-.04,5.0,.8],[AX-.06,0,-.95]],34,.014,x=>x],
-  [T.marks-.05,[[AX-.04,5.0,.8],[AX-.06,0,-.95]],[[AX+.08,4.8,.75],[AX+.04,0,-.92]],34,.012,eo],
-  [T.form-.1,[[AX+.12,4.6,.5],[AX,0,-1.0]],[[AX+.04,4.35,.35],[AX,0,-1.02]],34,.014,x=>x],
-  [T.galti-.02,[[AX+.04,4.7,.5],[AX,0,-1.0]],[[AX+.06,3.95,-1.0],[AX+.05,0,-1.95]],34,.012,eio],
-  [T.aur2-.08,[[1.6,5.2,24.6],[0,0,20.1]],[[-.9,4.3,24.0],[0,0,20]],36,.025,x=>x],
-  [T.toh-.02,[[0,2.4,46.8],[0,0,41.6]],[[-.5,9.4,47.4],[0,0,41.7]],40,.025,eo],
-  [T.har-.05,[[-2.9,3.3,42.6],[-2.1,0,40.7]],[[2.3,3.5,42.5],[1.9,0,40.4]],36,.025,x=>x],
-  [T.copy-.08,[[15.4,3.4,45.2],[15.0,0,40]],[[14.9,1.5,41.4],[15.1,.25,38.35]],36,.05,eio]];
- const cp=V(),tp=V(),sh=(t,s)=>.55*Math.sin(t*1.7+s)+.3*Math.sin(t*3.1+s*2.3)+.15*Math.sin(t*6.7+s*1.1);
- const camera=(t,k)=>{let i=0;while(i<SH.length-1&&SH[i+1][0]<=t)i++;const s=SH[k??i],e=k??i,n=SH[e+1]?SH[e+1][0]:END,u=s[5](lin(t,s[0],n)),L=(a,b)=>V(mix(a[0],b[0],u),mix(a[1],b[1],u),mix(a[2],b[2],u));cp.copy(L(s[1][0],s[2][0]));tp.copy(L(s[1][1],s[2][1]));const D=cp.distanceTo(tp),h=.0065*D;cp.x+=h*sh(t,1);cp.y+=h*sh(t,4)*.7;tp.x+=h*sh(t,7)*1.3;tp.z+=h*sh(t,9);
-  // hit shake on the red cross
-  const q=t-cross;if(q>0&&q<.5){const d=.06*Math.exp(-q*9)*Math.sin(q*70);tp.x+=d;tp.z+=d*.7}cam.fov=s[3];cam.updateProjectionMatrix();return{i:e,ap:s[4]}};
+  [0,[[-.05,4.75,.72],[-.05,0,-.62]],[[-.05,4.4,.6],[-.05,0,-.66]],34,.012,.35],
+  [T.obj-.12,[[-12.2,1.3,5.6],[-13.95,1.18,0]],[[-12.7,1.3,5.35],[-14.05,1.18,0]],30,.06,.35],
+  [T.img-.04,[[-12.05,1.68,.55],[-15.65,1.48,0]],[[-12.4,1.64,.48],[-15.68,1.49,0]],34,.05,.35],
+  [T.ban+.1,[[AX-.06,5.3,.85],[AX-.06,0,-.94]],[[AX-.06,5.05,.77],[AX-.06,0,-.94]],34,.012,.6],
+  [T.marks-.05,[[AX-.06,5.05,.77],[AX-.06,0,-.94]],[[AX,4.9,.72],[AX,0,-.93]],34,.012,1],
+  [T.form-.1,[[AX,4.9,.72],[AX,0,-.93]],[[AX,4.55,.5],[AX,0,-1.0]],34,.012,1],
+  [T.galti-.02,[[AX,4.55,.5],[AX,0,-1.0]],[[AX+.05,3.95,-.72],[AX+.05,0,-1.9]],34,.012,1],
+  [T.aur2-.08,[[.35,5.1,24.5],[.1,0,20.05]],[[-.15,4.8,24.3],[0,0,20.05]],36,.02,.35],
+  [T.toh-.02,[[-.2,8.7,46.9],[-.05,0,41.5]],[[-.2,9.4,47.4],[-.05,0,41.7]],40,.02,.6],
+  [T.har-.05,[[-1.5,3.6,42.7],[-1.2,0,40.6]],[[1.3,3.6,42.7],[1.2,0,40.6]],36,.02,.35],
+  [T.copy-.08,[[15.15,2.7,43.6],[15.0,0,39.6]],[[15.05,1.9,42.1],[15.0,.15,38.6]],36,.03,.8]];
+ // a = 0 steady drift ... 1 full soft start and stop
+ const glide=(u,a)=>mix(u,u*u*u*(u*(6*u-15)+10),a);const UP0=V(0,1,0),UP1=V(0,0,-1);const cp=V(),tp=V();
+ const camera=(t,k)=>{let i=0;while(i<SH.length-1&&SH[i+1][0]<=t)i++;const s=SH[k??i],e=k??i,n=SH[e+1]?SH[e+1][0]:END,u=glide(lin(t,s[0],n),s[5]),L=(a,b)=>V(mix(a[0],b[0],u),mix(a[1],b[1],u),mix(a[2],b[2],u));cp.copy(L(s[1][0],s[2][0]));tp.copy(L(s[1][1],s[2][1]));cam.fov=s[3];cam.updateProjectionMatrix();return{i:e,ap:s[4],up:[0,3,4,5,6].includes(e)?UP1:UP0}};
  // ---------- render: N samples over the shutter and the lens, HDR, then film look
  const pr=window.SS||1,rw=1920*pr,rh=1080*pr,opt={type:THREE.HalfFloatType,depthBuffer:true};rt=new THREE.WebGLRenderTarget(rw,rh,{...opt,stencilBuffer:true,samples:0});acc=new THREE.WebGLRenderTarget(rw,rh,{type:THREE.FloatType,depthBuffer:false});const bl=[0,1].map(()=>new THREE.WebGLRenderTarget(rw/4,rh/4,opt));quadC=new THREE.OrthographicCamera(-1,1,1,-1,0,1);quadS=new THREE.Scene();const qm=new THREE.Mesh(new THREE.PlaneGeometry(2,2));qm.frustumCulled=false;quadS.add(qm);
  const vs='varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}';addM=new THREE.ShaderMaterial({vertexShader:vs,uniforms:{a:{value:null},w:{value:1}},fragmentShader:'varying vec2 v;uniform sampler2D a;uniform float w;void main(){gl_FragColor=vec4(min(texture2D(a,v).rgb,vec3(30.))*w,w);}',blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneFactor,depthTest:false,depthWrite:false,transparent:true});
@@ -118,8 +117,8 @@ export async function init(){
  const right=V(),up=V(),fw=V();
  const render=(T0,N=window.NS||4)=>{const now=camera(T0);if(now.i===0)qd(T0);if(now.i>=3&&now.i<=6)ad(T0);if(now.i===10)nd(T0);const lx={0:[0,0],1:[-14,0],2:[-14,0],3:[AX,0],4:[AX,0],5:[AX,-.8],6:[AX,-.8],7:[0,20],8:[0,40],9:[0,40],10:[14.6,40]}[now.i];light(...lx);cL.visible=now.i===1||now.i===2;set.visible=cL.visible;as.visible=true;state(T0);
   if(set.visible){set.ml.visible=false;dp.visible=false;can.visible=false;vc.visible=false;re.shadowMap.needsUpdate=true;set.cube.update(re,sc);set.ml.visible=true;dp.visible=true;can.visible=true;vc.visible=true;set.ml.material.envMap=set.cube.renderTarget.texture;set.ml.material.needsUpdate=!cubeDone;cubeDone=1}
-  re.setRenderTarget(acc);re.setClearColor(0,0);re.clear();for(let i=0;i<N;i++){const t=T0+(i+.5)/N/60,c=camera(t,now.i);state(t);const k=Math.sqrt((i+.5)/N)*c.ap,an=i*2.39996+T0*7;fw.copy(tp).sub(cp).normalize();right.crossVectors(fw,V(0,1,0)).normalize();up.crossVectors(right,fw);cam.position.copy(cp).addScaledVector(right,k*Math.cos(an)).addScaledVector(up,k*Math.sin(an));cam.up.set(0,1,0);cam.lookAt(tp);cam.setViewOffset(rw,rh,((i*.7548776)%1)-.5,((i*.5698402)%1)-.5,rw,rh);re.shadowMap.needsUpdate=i===0||i===N>>1;re.autoClear=true;re.setRenderTarget(rt);re.setClearColor('#0a0705',1);re.render(sc,cam);re.autoClear=false;addM.uniforms.a.value=rt.texture;addM.uniforms.w.value=1/N;blit(addM,acc)}cam.clearViewOffset();re.autoClear=true;
+  re.setRenderTarget(acc);re.setClearColor(0,0);re.clear();for(let i=0;i<N;i++){const t=T0+(i+.5)/N/60,c=camera(t,now.i);state(t);const k=Math.sqrt((i+.5)/N)*c.ap,an=i*2.39996;fw.copy(tp).sub(cp).normalize();right.crossVectors(fw,c.up).normalize();up.crossVectors(right,fw);cam.position.copy(cp).addScaledVector(right,k*Math.cos(an)).addScaledVector(up,k*Math.sin(an));cam.up.copy(c.up);cam.lookAt(tp);cam.setViewOffset(rw,rh,((i*.7548776)%1)-.5,((i*.5698402)%1)-.5,rw,rh);re.shadowMap.needsUpdate=i===0||i===N>>1;re.autoClear=true;re.setRenderTarget(rt);re.setClearColor('#0a0705',1);re.render(sc,cam);re.autoClear=false;addM.uniforms.a.value=rt.texture;addM.uniforms.w.value=1/N;blit(addM,acc)}cam.clearViewOffset();re.autoClear=true;
   blM.uniforms.a.value=acc.texture;blM.uniforms.th.value=1.0;blM.uniforms.d.value.set(1.6/480,0);blit(blM,bl[0]);blM.uniforms.a.value=bl[0].texture;blM.uniforms.th.value=0;blM.uniforms.d.value.set(0,1.6/270);blit(blM,bl[1]);outM.uniforms.a.value=acc.texture;outM.uniforms.b.value=bl[1].texture;outM.uniforms.n.value=Math.round(T0*30)%97;re.autoClear=true;blit(outM,null)};
- window.F={END,EV:EV.sort((a,b)=>a[0]-b[0]),EL:[],ids:[['d',0,END]],CHECK:()=>[],render,SH:SH.map(s=>s[0])};
+ window.F={PATH:t=>{const c=camera(t);return[c.i,...cp.toArray(),...tp.toArray()]},END,EV:EV.sort((a,b)=>a[0]-b[0]),EL:[],ids:[['d',0,END]],CHECK:()=>[],render,SH:SH.map(s=>s[0])};
 }
 (async()=>{await init();window.READY=1})().catch(e=>{console.error(e.stack||e);window.ERR=String(e.stack||e)});
