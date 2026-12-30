@@ -1,5 +1,13 @@
 [
 {
+"id": "v3-desk-v2",
+"title": "New quality sample (28 sec), version 2",
+"src": "v/v3-desk-v2.mp4",
+"size": 8327302,
+"dur": 28.12,
+"lines": []
+},
+{
 "id": "v3-desk-v1",
 "title": "New quality sample (28 sec), version 1",
 "src": "v/v3-desk-v1.mp4",
