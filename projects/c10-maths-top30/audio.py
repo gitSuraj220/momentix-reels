@@ -39,7 +39,7 @@ def glide(d,c):
     for i in range(n):
         m=int((L+.10)*SR); k=np.linspace(0,1,m); q=r.normal(size=m); f=c*[1.,1.16,.9,1.08][i%4]; q=sosfilt(butter(2,[f*.55,f*1.6],'band',fs=SR,output='sos'),q); q/=np.sqrt((q**2).mean()); a=int(i*L*SR); e=np.sin(np.pi*k**.8)**2*[1,.8,.92,.75][i%4]; y[a:a+m]+=(q*e)[:len(y)-a]
     return y
-R={'mark':(['swipe/flick'],-14,0),'note':(['swipe/paper','low'],-5,0),'note2':(['swipe/cloth','low'],-6,.1),'lift':(['swish/cane'],-13,.3),'slash':(['swish/flick','cut'],-5,-.15),'slash2':(['swish/stick','cut'],-5,.2),'open':(['swipe/paper'],-7,-.2),'tick':(['ui_pop/soft','mallet/celesta'],-11,.1),'tick2':(['pop/1','mallet/glock'],-11,.2),'thud0':(['swipe/paper','low'],-7,-.3),'thud1':(['swipe/cloth','low'],-7,.25),'thud2':(['swish/cane','low'],-8,0),'thud3':(['swipe/paper','low'],-7,.15)}
+R={'shine':(['mallet/celesta'],-15,-.1),'mark':(['swipe/flick'],-14,0),'note':(['swipe/paper','low'],-5,0),'note2':(['swipe/cloth','low'],-6,.1),'lift':(['swish/cane'],-13,.3),'slash':(['swish/flick','cut'],-5,-.15),'slash2':(['swish/stick','cut'],-5,.2),'open':(['swipe/paper'],-7,-.2),'tick':(['ui_pop/soft','mallet/celesta'],-11,.1),'tick2':(['pop/1','mallet/glock'],-11,.2),'thud0':(['swipe/paper','low'],-7,-.3),'thud1':(['swipe/cloth','low'],-7,.25),'thud2':(['swish/cane','low'],-8,0),'thud3':(['swipe/paper','low'],-7,.15)}
 for i,(a,b_) in enumerate([('swish/flick',-13),('swipe/flick',-13),('swish/stick',-14),('swish/flick',-14)]): R[f'deal{i}']=([a],b_,[-.4,-.1,.2,.45][i])
 for i,a in enumerate(['pop/2','ui_pop/soft','pop/1','knock/snap']): R[f'rc{i}']=([a],-14,[-.35,.1,.35,-.1][i])
 for i,a in enumerate(['knock/desk','knock/snap','shutter/snap']): R[f'stamp{i}']=([a],-10,[-.25,.1,.3][i])
