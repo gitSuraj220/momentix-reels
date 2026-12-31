@@ -1,0 +1,1 @@
+cd "$(dirname "$0")"; mkdir -p build; NODE_PATH=../tool-tests/node_modules ../tool-tests/node_modules/.bin/esbuild film/intro.js --bundle --minify --loader:.woff2=dataurl --loader:.jpg=dataurl --loader:.bin=binary --outfile=build/desk_intro.js --log-level=error && ls -la build/desk_intro.js | awk '{print $5}'

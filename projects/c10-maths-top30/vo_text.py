@@ -1,7 +1,6 @@
 # Class 10 Maths Top 30 (31 Dec 2026). Chosen by repeat count over 33 CBSE Standard papers (18 of 2025, 15 of 2026) and marks.
 # key: (chapter, short question for screen, marks, source, screen, spoken Hinglish)
 HOOK=("Class ten Maths ka ek sawaal, thirty three mein se, thirty two board papers mein aaya. Aur aise hi thirty sawaal hain, jo boards mein sabse zyada repeat hote hain. Ye list humne, C B S E ke past board papers aur sample paper, analyze karke banayi hai. Inke bina, aapko exam center nahi jaana hai. "
-"Aur haan, Science ke bhi thirty most important questions ka link, description mein hai. Use checkout karna mat bhoolna. "
 "Pen paper khol lo. Question aayega, dhyan se samjho. Solution analyze karo. Aur apni boards ki preparation, strong kar lo.")
 Q=[
 ('Mensuration','Cone (height 8, radius 5) is full of water. Lead shots of radius 0.5 cm push out one-fourth. How many shots?',5,'2025, 30/3/1','3D cone, steel balls, beaker',"Pehla sawaal. Cone poora paani se bhara hai. Goliyan daali, toh ek chauthai paani bahar gir gaya. Kitni goliyan daali? Height eight, radius five. Goli ka radius, zero point five. Cone ka volume, one third pi r square h. Two hundred pi by three. Iska ek chauthai, fifty pi by three. Yahi saari goliyon ka volume hai. Ek goli, four third pi r cube. Pi by six. Divide karo. Answer, hundred goliyan. Galti? Ek chauthai lena bhool gaye, toh four hundred aa jaata hai."),
@@ -35,7 +34,7 @@ Q=[
 ('Probability','Two dice are thrown. Find the probability that the difference is 2',3,'2025, 30/1/1. 2026, 30/2/1 mein difference 3','3D dice girte hain, 36 ka grid',"Do dice. Difference two hone ki probability? Total thirty six. One three, two four, three five, four six. Chaar. Aur inka ulta? Chaar aur. Eight by thirty six. Answer, two by nine. Galti? Ulte wale gin na bhool jaana."),
 ('Probability','Three coins are tossed. Find P(exactly two tails), P(at least one head), P(at most two heads)',3,'2025, 30/3/1','3D sikke, 8 outcome',"Aakhri sawaal. Teen coin. Total eight outcome, pehle likh lo. Exactly two tail, three by eight. At least one head? Sirf teen tail wala hatao, seven by eight. At most two head? Sirf teen head wala hatao, seven by eight. Galti? At least aur at most ko ulta padh lena."),
 ]
-END="Ho gaye thirty. Inki free PDF ka link description mein hai. Ab bina dekhe, khud solve karo."
+END="Ho gaye thirty. Inki free PDF ka link description mein hai. Ab bina dekhe, khud solve karo. Aur haan, Science ke bhi thirty most important questions ka link, description mein hai. Use checkout karna mat bhoolna."
 if __name__=='__main__':
     import collections
     assert len(Q)==30
