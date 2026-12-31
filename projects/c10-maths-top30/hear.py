@@ -9,4 +9,4 @@ for f in sys.argv[1:]:
         if c!=p and I.get(int(c),'') not in('<blank>','<pad>','<s>','</s>'): o+=I.get(int(c),'?') if len(I.get(int(c),''))==1 else ' '
         p=c
         if i%50==49: o+=f' [{(i+1)*st/1000:.0f}s] '
-    print(f,'\n ',o[:260])
+    print(f,'\n ',o[:900])

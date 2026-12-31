@@ -1,0 +1,1 @@
+import W from './tl_a.json';import {start} from './qcore.js';import q1 from './q1.js';import q4 from './q4.js';import q6 from './q6.js';import {q2,q3,q5,q7,q8,q9,q10} from './qa.js';start(W,[q1,q2,q3,q4,q5,q6,q7,q8,q9,q10]);

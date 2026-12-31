@@ -2,10 +2,10 @@
 import json,subprocess,sys,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,fftconvolve
 sys.path.insert(0,'../../engine'); from earshot_bank import bank
-SR=48000; r=np.random.default_rng(3); T=json.load(open('build/evq.json')); END=T['end']; N=int(END*SR); BJ=json.load(open('film/balls.json'))
+SR=48000; r=np.random.default_rng(3); NM=sys.argv[1] if len(sys.argv)>1 else 'sample'; T=json.load(open(f'build/evq_{NM}.json')); END=T['end']; N=int(END*SR); BJ=json.load(open('film/balls.json'))
 ff=lambda f,af:np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f,'-af',af,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,np.float32).astype(float)
 bp=lambda x,a,b,o=2:sosfilt(butter(o,[a,b],'band',fs=SR,output='sos'),x)
-x=ff('build/q.wav','highpass=f=75,equalizer=f=220:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1.1:g=2.2,equalizer=f=7200:t=q:w=2.5:g=-2.5,highshelf=f=11000:g=2,acompressor=threshold=-22dB:ratio=2.6:attack=9:release=120:makeup=3')
+x=ff(f'build/{NM}.wav','highpass=f=75,equalizer=f=220:t=q:w=1:g=-1.5,equalizer=f=3200:t=q:w=1.1:g=2.2,equalizer=f=7200:t=q:w=2.5:g=-2.5,highshelf=f=11000:g=2,acompressor=threshold=-22dB:ratio=2.6:attack=9:release=120:makeup=3')
 n=int(.32*SR); k=np.arange(n)/SR; ir=r.normal(size=(n,2))*np.exp(-k*19)[:,None]; ir[:int(.009*SR)]=0; ir=sosfilt(butter(2,[260,5200],'band',fs=SR,output='sos'),ir,axis=0); ir/=np.sqrt((ir**2).sum(0))
 vo=np.stack([fftconvolve(x,ir[:,c]) for c in(0,1)],1)*.08; vo[:len(x)]+=x[:,None]; vo=vo/np.abs(vo).max()*.8; vo=np.pad(vo,((0,max(0,N-len(vo))),(0,0)))[:N]
 rm=np.sqrt((vo[:N//2400*2400,0].reshape(-1,2400)**2).mean(1)); V=np.sqrt((rm[rm>rm.max()*.1]**2).mean()); db=lambda d:V*10**(d/20); m=np.zeros((N+4*SR,2))
@@ -64,13 +64,13 @@ for t,k in T['ev']:
         except Exception as e: print('missing',s,str(e)[-80:]); continue
         put(y,t,db(g-(3 if s in('cut','low') else 0)),p)
 q=sosfilt(butter(1,[55,420],'band',fs=SR,output='sos'),r.normal(size=(N,2)),axis=0); q/=np.sqrt((q**2).mean()); m=m[:N]
-se=[s for s in json.load(open('build/evq.json')).get('sea',[])]
+se=[s for s in json.load(open(f'build/evq_{NM}.json')).get('sea',[])]
 for a_,b_ in se:
     n=int((b_-a_)*SR); z=r.normal(size=(n,2)); z=sosfilt(butter(2,[180,1500],'band',fs=SR,output='sos'),z,axis=0); k=np.arange(n)/SR; z*=(.55+.45*np.sin(2*np.pi*k/3.1-1)[:,None]); z/=np.sqrt((z**2).mean()); z*=np.minimum(1,np.minimum(k,k[::-1])*4)[:,None]; m[int(a_*SR):int(a_*SR)+n]+=z*db(-25)
 o=vo+m+q*db(-44); o[-int(.3*SR):]*=np.linspace(1,0,int(.3*SR))[:,None]; sf.write('build/rawq.wav',o/np.abs(o).max()*.9,SR)
 a='loudnorm=I=-14:TP=-1.5:LRA=9'; j=subprocess.run(['ffmpeg','-hide_banner','-i','build/rawq.wav','-af',a+':print_format=json','-f','null','-'],capture_output=True,text=True).stderr; d=json.loads(j[j.rindex('{'):])
-subprocess.run(['ffmpeg','-y','-v','error','-i','build/rawq.wav','-af',a+f":measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']},aresample=192000,alimiter=limit=0.79:attack=2:release=60:level=false,aresample=48000",'-ar','48000','-c:a','aac','-b:a','256k','build/mixq.m4a'],check=True)
+subprocess.run(['ffmpeg','-y','-v','error','-i','build/rawq.wav','-af',a+f":measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']},aresample=192000,alimiter=limit=0.79:attack=2:release=60:level=false,aresample=48000",'-ar','48000','-c:a','aac','-b:a','256k',f'build/mix_{NM}.m4a'],check=True)
 lv=lambda z,a,b:20*np.log10(np.sqrt((z[int(a*SR):int(b*SR)]**2).mean())/V+1e-9)
 for t,k in T['ev']:
     if t<END-.4: print(f'{t:6.2f} {k:14s} fx {lv(m,t,t+.3):6.1f} voice {lv(vo,t,t+.3):6.1f}')
-print(subprocess.run("ffmpeg -hide_banner -nostats -i build/mixq.m4a -af ebur128=peak=true -f null - 2>&1 | tail -14 | grep -E 'I:|Peak:'",shell=True,capture_output=True,text=True).stdout)
+print(subprocess.run("ffmpeg -hide_banner -nostats -i build/mix_"+NM+".m4a -af ebur128=peak=true -f null - 2>&1 | tail -14 | grep -E 'I:|Peak:'",shell=True,capture_output=True,text=True).stdout)
