@@ -202,7 +202,7 @@ Circles · 3 marks · CBSE 2026, 30/2/1. Yahi baat 30/3/1 mein
 
 Real Numbers · 3 marks · CBSE 2026, 30/1/1. 33 mein se 32 papers mein yahi proof
 
-**Voice:** Is video ka sabse pakka sawaal. Thirty three mein se, thirty two papers mein aaya. Kabhi root two, kabhi three, kabhi five. Proof ek hi. Maan lo, root three rational hai. p by q, dono co-prime. Square karo. p square equals three q square. Toh three, p ko divide karta hai. p ki jagah three a rakho. Ab three, q ko bhi divide karta hai. Par dono toh co-prime the. Contradiction. Proved. Galti? Co-prime likhna bhool gaye, toh contradiction kis baat ka?
+**Voice:** Sabse zyada repeat hone wala sawaal. Thirty three mein se, thirty two papers mein aaya. Kabhi root two, kabhi three, kabhi five. Proof ek hi. Maan lo, root three rational hai. p by q, dono co-prime. Square karo. p square equals three q square. Toh three, p ko divide karta hai. p ki jagah three a rakho. Ab three, q ko bhi divide karta hai. Par dono toh co-prime the. Contradiction. Proved. Galti? Co-prime likhna bhool gaye, toh contradiction kis baat ka?
 
 **Screen:** 33 papers ki deewar, 32 par red circle
 
