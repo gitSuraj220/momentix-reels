@@ -51,9 +51,9 @@ const oval=(cx,cy,rx,ry)=>Array.from({length:50},(_,i)=>{const k=i/49*Math.PI*2.
  const sw=new THREE.PointLight('#fff1cf',0,9,1.6);sc.add(sw);const pB=pen('#1f3fae','#1f3fae'),pR=pen('#c01a1e','#c01a1e'),pG=pen('#157a38','#157a38');sc.add(pB,pR,pG);const hold=(o,p,rx=.6,rz=-.62)=>{o.visible=true;o.position.copy(p);o.rotation.set(rx,0,rz)};
  // ---- 1. the exam paper: gold CBSE letters, the question itself stays hidden under a note
  {const q=ct(5.6,4.4,340),QW=1904,QH=1496,od=oval(952,1165,690,215);U.q=t=>{const g=q.g;g.fillStyle='#f7f3e8';g.fillRect(0,0,QW,QH);g.fillStyle='#0f2a66';g.fillRect(0,0,QW,610);g.fillStyle='#d9a93a';g.fillRect(0,610,QW,16);g.textAlign='center';g.fillStyle='#15151a';g.font='400 150px A';g.fillText('CLASS 10 MATHS',952,820);g.textAlign='left';g.fillStyle='#1b1b20';g.fillRect(170,930,1560,90);g.fillRect(170,1080,1500,90);g.fillRect(170,1230,1120,90);stroke(g,od,lin(t,T.ek-.02,T.ek+.42),20,RED);q.t.needsUpdate=true};
- zone(0,sheet(sc,5.6,4.4,q.t,0,0,.03,.05,2));zone(0,sheet(sc,4.4,5.6,await tex(I2),-1.3,-.2,-.12,0,.2));
+ zone(0,sheet(sc,5.6,4.4,q.t,0,0,0,.05,2));zone(0,sheet(sc,4.4,5.6,await tex(I2),-1.3,-.2,-.12,0,.2));
  const c=ct(3.45,.98,340),g=c.g;g.fillStyle='#ffd43a';g.fillRect(0,0,1173,334);g.font='400 245px A';g.fillStyle='#1a1408';g.fillText('1 SAWAAL',60,258);g.fillStyle='#c8141a';g.font='400 280px A';g.fillText('?',995,268);zone(0,sheet(sc,3.45,.98,c.t,0,1.2,.05,.05,8));
- const fnt=new FontLoader().parse(HELV),gold=std('#dba02c',.26,1,{envMapIntensity:4}),ge=new TextGeometry('CBSE',{font:fnt,size:1.12,depth:.16,curveSegments:24,bevelEnabled:true,bevelThickness:.045,bevelSize:.035,bevelSegments:6});ge.computeBoundingBox();const bb=ge.boundingBox;ge.translate(-(bb.min.x+bb.max.x)/2,-(bb.min.y+bb.max.y)/2,0);ge.rotateX(-Math.PI/2);const lt=zone(0,M(sc,ge,gold,.04,.1,-1.32));lt.rotation.y=.03;ev(T.ek-.02,'w|red|.44');ev(.12,'shine')}
+ const fnt=new FontLoader().parse(HELV),gold=std('#dba02c',.26,1,{envMapIntensity:4}),ge=new TextGeometry('CBSE',{font:fnt,size:.76,depth:.13,curveSegments:24,bevelEnabled:true,bevelThickness:.045,bevelSize:.035,bevelSegments:6});ge.computeBoundingBox();const bb=ge.boundingBox;ge.translate(-(bb.min.x+bb.max.x)/2,-(bb.min.y+bb.max.y)/2,0);ge.rotateX(-Math.PI/2);const lt=zone(0,M(sc,ge,gold,1.1,.1,-1.3));ev(T.ek-.02,'w|red|.44');ev(.12,'shine')}
  // ---- 2. all 33 papers, 32 circled (only 2025 set 30/1/2 has no such proof)
  {const Z=60,gr=zone(1,G(sc,0,0,Z)),sets=[];for(const[y,n]of[[2025,6],[2026,5]])for(let a=1;a<=n;a++)for(let b=1;b<=3;b++)sets.push([y,a,b]);let c0=0;
  sets.forEach(([y,a,b],i)=>{const K=190,c=ct(1.5,1.98,K),g=c.g,wd=c.c.width,h=c.c.height,odd=y===2025&&a===1&&b===2;g.fillStyle='#fbf8ef';g.fillRect(0,0,wd,h);g.fillStyle=y===2025?'#b81f18':'#12307a';g.fillRect(0,0,wd,62);g.fillStyle='#fff';g.font='400 40px A';g.fillText('CBSE '+y,14,46);g.fillStyle='#222';g.font='700 27px P';g.textAlign='right';g.fillText(`30/${a}/${b}`,wd-12,98);g.textAlign='left';g.fillStyle='rgba(30,30,36,.32)';const r=rnd(i*5+2);for(let k=0;k<13;k++){const yy=118+k*18;if(!odd&&k>3&&k<9)continue;g.fillRect(16,yy,(wd-32)*(.55+r()*.45),6)}if(!odd){g.fillStyle='#111';g.font='700 41px P';g.textAlign='center';g.fillText('Wahi',wd/2,222);g.fillText('sawaal ?',wd/2,266);g.textAlign='left'}
@@ -98,7 +98,7 @@ const oval=(cx,cy,rx,ry)=>Array.from({length:50},(_,i)=>{const k=i/49*Math.PI*2.
  // ---------- camera: one slow glide per shot  [t0, from, to, fov, aperture, ease, light x z k, top?]
  const top_=(x,z,h0,h1,d=.12,dx=0)=>[[[x+dx,h0,z+d*h0*.6],[x+dx,0,z]],[[x,h1,z+d*h1*.6],[x,0,z]]];
  const SH=[
-  [0,[[-.45,6.75,1.2],[-.05,0,-.1]],[[.3,6.25,1.1],[.02,0,-.08]],36,.012,.35,[0,0,'a'],1],
+  [0,[[0,6.4,-.08],[0,0,-.08]],[[0,6.4,-.08],[0,0,-.08]],36,.006,.35,[0,0,'a'],1],
   [T.t33-.14,...top_(0,60.3,12.4,15.4,.06),40,.02,.6,[0,60,2],1],
   [T.aur-.12,...top_(0,40,8.6,9.6,.12),42,.02,.6,[0,40,1.45],1],
   [T.jo+.02,[[-1.5,3.7,42.9],[-1.2,0,40.5]],[[1.3,3.7,42.9],[1.1,0,40.5]],38,.02,.35,[0,40,1.45],0],

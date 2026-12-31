@@ -1,5 +1,308 @@
 [
 {
+"id": "m30-sample-v1",
+"title": "Class 10 Maths Top 30, sample: sawaal 1, 4, 6, version 1",
+"src": "v/m30-sample-v1.mp4",
+"size": 16995252,
+"dur": 92.21,
+"lines": [
+[
+0.53,
+1.13,
+"Pehla sawaal"
+],
+[
+1.75,
+3.29,
+"Cone poora paani se bhara hai"
+],
+[
+3.83,
+6.65,
+"Goliyan daali toh ek chauthai paani bahar gir gaya"
+],
+[
+7.21,
+8.05,
+"Kitni goliyan daali"
+],
+[
+8.63,
+10.71,
+"Height eight radius five"
+],
+[
+11.03,
+13.13,
+"Goli ka radius zero point five"
+],
+[
+13.57,
+16.65,
+"Cone ka volume one third pi r square h"
+],
+[
+17.09,
+18.39,
+"Two hundred pi by three"
+],
+[
+18.89,
+21.13,
+"Iska ek chauthai fifty pi by three"
+],
+[
+21.57,
+23.39,
+"Yahi saari goliyon ka volume hai"
+],
+[
+23.85,
+26.03,
+"Ek goli four third pi r cube"
+],
+[
+26.37,
+26.93,
+"Pi by six"
+],
+[
+27.45,
+27.89,
+"Divide karo"
+],
+[
+28.45,
+29.99,
+"Answer hundred goliyan"
+],
+[
+30.49,
+30.75,
+"Galti"
+],
+[
+31.39,
+34.43,
+"Ek chauthai lena bhool gaye toh four hundred aa jaata hai"
+],
+[
+35.9,
+36.7,
+"Trig identity"
+],
+[
+36.74,
+38.22,
+"thirty three mein se"
+],
+[
+38.6,
+39.74,
+"thirty three papers mein aayi"
+],
+[
+40.36,
+41.84,
+"Aur ye wali dono saal"
+],
+[
+42.36,
+43.9,
+"Sab kuch sine aur cos mein likho"
+],
+[
+44.38,
+45.4,
+"LHS ban jaata hai"
+],
+[
+45.78,
+47.54,
+"sine cube minus cos cube"
+],
+[
+47.58,
+50.14,
+"upon sine cos into sine minus cos"
+],
+[
+50.72,
+53.18,
+"Ab a cube minus b cube ka formula lagao"
+],
+[
+53.64,
+55.06,
+"Sine minus cos cancel"
+],
+[
+55.5,
+57.28,
+"Bacha one plus sine cos"
+],
+[
+57.5,
+58.44,
+"upon sine cos"
+],
+[
+58.86,
+60.76,
+"Yaani one plus sec cosec"
+],
+[
+61.08,
+61.56,
+"Proved"
+],
+[
+62.18,
+62.44,
+"Galti"
+],
+[
+63.14,
+65.94,
+"One minus tan ka sign palatna bhool jaana"
+],
+[
+67.49,
+69.83,
+"Lighthouse ke dono taraf ek ek ship"
+],
+[
+70.51,
+73.59,
+"Depression ke angle sixty aur forty five"
+],
+[
+73.63,
+74.55,
+"Height"
+],
+[
+74.63,
+75.17,
+"Height h maano"
+],
+[
+75.71,
+77.43,
+"forty five wali ship h door"
+],
+[
+77.83,
+79.75,
+"Sixty wali h by root three"
+],
+[
+80.23,
+82.87,
+"Dono ko jodo aur di hui doori ke barabar rakho"
+],
+[
+83.49,
+84.89,
+"Answer hundred metre"
+],
+[
+85.33,
+85.57,
+"Galti"
+],
+[
+86.13,
+88.53,
+"Depression ka angle tower ke andar likh dena"
+],
+[
+88.97,
+91.15,
+"Wo upar horizontal line se banta hai"
+]
+]
+},
+{
+"id": "m30-intro-v3",
+"title": "Class 10 Maths Top 30, intro, version 3 (logo ki jagah khaali)",
+"src": "v/m30-intro-v3.mp4",
+"size": 8350871,
+"dur": 28.02,
+"lines": [
+[
+0.1,
+1.94,
+"Class 10 Maths ka ek sawaal"
+],
+[
+2.38,
+3.28,
+"33 mein se"
+],
+[
+3.7,
+5.16,
+"32 board papers mein aaya!"
+],
+[
+5.86,
+7.46,
+"Aur aise hi 30 sawaal hain,"
+],
+[
+7.78,
+10.04,
+"jo boards mein sabse zyada repeat hote hain."
+],
+[
+10.56,
+15.42,
+"Ye list humne CBSE ke past board papers aur sample paper analyze karke banayi hai."
+],
+[
+15.9,
+16.34,
+"Inke bina,"
+],
+[
+16.76,
+18.44,
+"aapko exam center nahi jaana hai."
+],
+[
+18.98,
+19.76,
+"Pen paper khol lo."
+],
+[
+20.2,
+20.78,
+"Question aayega,"
+],
+[
+21.14,
+21.88,
+"dhyan se samjho."
+],
+[
+22.28,
+23.42,
+"Solution analyze karo."
+],
+[
+23.82,
+25.14,
+"Aur apni boards ki preparation"
+],
+[
+25.4,
+27.0,
+"strong kar lo."
+]
+]
+},
+{
 "id": "m30-intro-v2",
 "title": "Class 10 Maths Top 30, intro, version 2",
 "src": "v/m30-intro-v2.mp4",
