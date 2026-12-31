@@ -2,7 +2,7 @@
 import * as THREE from 'three';import BJ from './balls.json';import BB from './balls.bin';import KJ from './beaker.json';import KB from './beaker.bin';import {makeTrace} from './trace.js';
 export default async K=>{const{sc,M,G,V,cv,std,rnd,ev,w,shot,show,UP,book,galti,view,BL,card,cardShot,chip,over,pop,proj,lin,mix,eo,cl,RoundedBoxGeometry,wt,oval,bk,BZ,END,cam,stroke}=K,Q=1,S=K.W.q[1].s,E_=K.W.q[1].e;
  const U=.4,AY=2.2,CR=2,CH=3.2,NB=100,B=new Int16Array(BB.buffer.slice(BB.byteOffset,BB.byteOffset+BB.byteLength)),NF=BJ.nf,QV=4*Math.PI/3*.125*100,BK=new Int16Array(KB.buffer.slice(KB.byteOffset,KB.byteOffset+KB.byteLength)),CX=30,EX=-30;
- const P0=w(Q,'goliyan')-.12,A0=w(Q,'answer')-.1,AS=2.9,D0=w(Q,'yahi')-3.1,tC=w(Q,'kitni')-.2,tB=w(Q,'cone',1)-.2,tE=w(Q,'yahi')-.16,tR=w(Q,'ek',2)-.16,tZ=w(Q,'galti')-.2;
+ const p=i=>K.P(Q,i),e=i=>K.E(Q,i);const P0=w(Q,'goliyan')-.12,A0=p(21)-.1,AS=2.5,D0=p(14)-2.6,tC=p(3)-.2,tB=p(7)-.35,tE=p(14)-.16,tR=p(16)-.2,tZ=p(22)-.2;
  const simT=t=>t<A0-.3?(t-P0)*1.35:(t-A0)*AS;const cnt=s=>{let n=0;for(const h of BJ.hit)if(h<=s)n++;return n},flow=s=>{let n=0;for(const h of BJ.hit)n+=lin(s,h,h+.35);return n/100};
  // background with room lights
  const[c0,g0]=cv(2048,1024),r0=rnd(31);{const k=g0.createLinearGradient(0,0,0,1024);k.addColorStop(0,'#1b1413');k.addColorStop(.3,'#33231a');k.addColorStop(.5,'#22160f');k.addColorStop(1,'#0a0705');g0.fillStyle=k;g0.fillRect(0,0,2048,1024);g0.filter='blur(7px)';for(let i=0;i<150;i++){g0.fillStyle=`rgba(${['120,48,34','46,70,124','160,118,56','56,92,68','130,96,70'][i%5]},.5)`;g0.fillRect(r0()*2048,250+r0()*190,14+r0()*18,70+r0()*70)}g0.filter='blur(5px)';for(let i=0;i<120;i++){const x=r0()*2048,y=150+r0()*330,q=8+r0()*26;g0.fillStyle=`rgba(${['255,190,110','255,150,70','150,185,255','255,225,170'][i%4]},${.10+r0()*.38})`;g0.beginPath();g0.arc(x,y,q,0,7);g0.fill()}}
@@ -23,19 +23,19 @@ export default async K=>{const{sc,M,G,V,cv,std,rnd,ev,w,shot,show,UP,book,galti,
  // ---- question card
  const cd=card(Q,{t:tC,src:'CBSE 2025',set:'30/3/1',marks:'5 marks',z:75,lh:122,y:395,rows:['A vessel is in the form of an inverted cone. Its','height is 8 cm and the radius of its top, which is','open, is 5 cm. It is filled with water up to the brim.','When lead shots, each a sphere of radius 0.5 cm,','are dropped into the vessel, one-fourth of the water','flows out. Find the number of lead shots dropped','in the vessel.'],hl:[[1,'height is ','8 cm',w(Q,'eight')],[2,'open, is ','5 cm',w(Q,'five')],[3,'When lead shots, each a sphere of ','radius 0.5 cm',w(Q,'zero')],[4,'are dropped into the vessel, ','one-fourth',tC+.3]]});
  // ---- board answer
- const T=(k,n=0)=>w(Q,k,n),c3=T('cube'),dv=T('divide'),o={rows:[
-  [0,190,'Cone: h=8 cm, r=5 cm',tB+.12,tB+.75,{z:116}],[0,335,'Lead shot: r=0.5 cm',tB+.78,T('one')-.15,{z:116}],
-  [0,545,'Volume of cone=\\f{1}{3}πr^{2}h',T('one')-.1,T('h')+.2,{z:116}],
-  [0,795,'=\\f{1}{3}×π×5^{2}×8',T('two')-.35,T('two')+.45,{z:116}],[0,795,'=\\f{200π}{3} cm^{3}',T('two')+.5,T('three')+.35,{z:116,x:790}],
-  [0,1050,'Water that flows out',T('iska')-.05,T('chauthai',1)+.35,{z:116}],
-  [0,1290,'=\\f{1}{4}×\\f{200π}{3}=\\f{50π}{3} cm^{3}',T('chauthai',1)+.4,T('three',1)+.3,{z:116}],
-  [1,190,'Volume of 1 lead shot',tR+.1,T('goli',1)+.42,{z:116}],
-  [1,415,'=\\f{4}{3}πr^{3}',T('four')-.1,c3+.1,{z:116}],[1,415,'=\\f{4}{3}×π×(0.5)^{3}',c3+.15,c3+.8,{x:480,z:116}],
-  [1,660,'=\\f{π}{6} cm^{3}',T('six')-.45,T('six')+.35,{z:116}],
-  [1,915,'Number of shots=\\f{50π}{3}÷\\f{π}{6}',dv-.12,dv+.62,{z:116}],[1,1130,'= 100',dv+.66,dv+.86,{z:160,x:480}]],
-  marks:[{i:1,P:oval(120+480+210,1078,260,100),t:tZ+.12,d:.3,p:'g'}]};
- galti(o,1,1250,T('galti'),[['Galti: \\f{1}{4} lena bhool gaye ⇒ 400 ✗',T('ek',3)-.1,T('hundred',2)+.35,92]]);o.boxes[o.boxes.length-1].h=210;
- book(Q,o);
+ const o={rows:[
+  [0,190,'Cone: h=8 cm, r=5 cm',tB+.3,0,{z:116}],[0,335,'Lead shot: r=0.5 cm',tB+.4,0,{z:116}],
+  [0,545,'Volume of cone=\\f{1}{3}πr^{2}h',p(8)-.1,0,{z:116}],
+  [0,795,'=\\f{1}{3}×π×5^{2}×8',p(9)+.2,0,{z:116}],[0,795,'=\\f{200π}{3} cm^{3}',p(11)+.1,0,{z:116,x:790}],
+  [0,1050,'Water that flows out',p(12),0,{z:116}],
+  [0,1290,'=\\f{1}{4}×\\f{200π}{3}=\\f{50π}{3} cm^{3}',e(12)-.2,0,{z:116,id:'L'}],
+  [1,190,'Volume of 1 lead shot',p(16),0,{z:116}],
+  [1,415,'=\\f{4}{3}πr^{3}',p(17)-.05,0,{z:116}],[1,415,'=\\f{4}{3}×π×(0.5)^{3}',p(18),0,{x:480,z:116}],
+  [1,660,'=\\f{π}{6} cm^{3}',p(19)+.15,0,{z:116}],
+  [1,915,'Number of shots=\\f{50π}{3}÷\\f{π}{6}',p(20)+.1,0,{z:116}],[1,1130,'= 100',p(20)+1.2,0,{z:160,x:480,id:'R'}]],
+  marks:[{i:1,P:oval(120+480+210,1078,260,100),t:tZ+.3,p:'g',v:1500}]};
+ galti(o,1,1250,p(22)+.8,[['Galti: \\f{1}{4} lena bhool gaye ⇒ 400 ✗',p(23)-.1,0,92]]);o.boxes[o.boxes.length-1].h=210;
+ book(Q,o);if(o.T.L[1]>tE)console.error('q1 left page late',o.T.L[1]-tE);if(o.T.R[1]>A0)console.error('q1 right page late',o.T.R[1]-A0);
  // ---- shots
  shot(S,[[CX+2.7,6.3,13.2],[CX,3.35,0]],[[CX+1.7,5.6,11.6],[CX,3.1,0]],{show:[cone],light:[CX,0,'c'],bg:BGT,top:0,ap:.06,ease:.4,upd:uC});
  cardShot(tC,cd);
@@ -48,7 +48,7 @@ export default async K=>{const{sc,M,G,V,cv,std,rnd,ev,w,shot,show,UP,book,galti,
  // ---- on-screen words
  over((g,t)=>{if(t<S||t>E_)return;chip(g,'Sawaal 1 / 30',36,74,44,pop(t,S+.1),'rgba(20,16,10,.82)','#ffd43a','l');
   if(t<tC){const a=pop(t,w(Q,'ek')-.05);chip(g,'\\f{1}{4} paani bahar',1420,560,74,a)}
-  if(t>=tE&&t<tR){const a=proj(V(EX-1.55,0,1.4)),b=proj(V(EX+1.55,0,1.4));chip(g,'Bahar gira paani',a[0],a[1]+90,44,pop(t,tE+.15),'rgba(16,40,70,.9)','#9fdcff');chip(g,'Saari goliyan',b[0],b[1]+90,44,pop(t,tE+.35),'rgba(40,40,44,.9)','#fff');chip(g,'Volume barabar',960,190,72,pop(t,w(Q,'volume',1)-.05))}
+  if(t>=tE&&t<tR){const a=proj(V(EX-1.55,0,1.4)),b=proj(V(EX+1.55,0,1.4));chip(g,'Bahar gira paani',a[0],a[1]+90,44,pop(t,tE+.15),'rgba(16,40,70,.9)','#9fdcff');chip(g,'Saari goliyan',b[0],b[1]+90,44,pop(t,tE+.35),'rgba(40,40,44,.9)','#fff');chip(g,'Volume barabar',960,190,72,pop(t,p(15)+.9))}
   if(t>=A0&&t<tZ){const n=cnt(simT(t));chip(g,String(n),1480,430,190,1,'#ffd43a','#b3140f');chip(g,'goliyan',1480,560,60,pop(t,A0+.1),'rgba(20,16,10,.82)','#fff')}});
  // ---- sound
- ev(P0+BJ.hit[0]/1.35,'pour|'+((BJ.hit[99]-BJ.hit[0])/1.35).toFixed(2)+'|1.35');ev(A0+BJ.hit[0]/AS,'pour|'+((BJ.hit[99]-BJ.hit[0])/AS).toFixed(2)+'|'+AS);ev(w(Q,'ek')-.05,'chip0');ev(tE+.15,'chip1');ev(tE+.35,'chip2');ev(w(Q,'volume',1)-.05,'chip3');ev(A0+BJ.hit[99]/AS,'hundred')};
+ ev(P0+BJ.hit[0]/1.35,'pour|'+((BJ.hit[99]-BJ.hit[0])/1.35).toFixed(2)+'|1.35');ev(A0+BJ.hit[0]/AS,'pour|'+((BJ.hit[99]-BJ.hit[0])/AS).toFixed(2)+'|'+AS);ev(w(Q,'ek')-.05,'chip0');ev(tE+.15,'chip1');ev(tE+.35,'chip2');ev(p(15)+.9,'chip3');ev(A0+BJ.hit[99]/AS,'hundred')};

@@ -11,6 +11,7 @@ with sync_playwright() as p:
     g.on('pageerror',lambda e:print('ERR',str(e)[:700])); g.on('console',lambda m:print(m.text[:900]) if m.type=='error' else None); g.add_init_script(f'window.SS={SS};window.NS={os.environ.get("NS","2")};window.VER="{os.environ.get("VER","yt")}"'); t0=time.time()
     g.goto(f'http://127.0.0.1:{srv.server_address[1]}/build/q.html'); g.wait_for_function('window.READY||window.ERR',timeout=300000); er=g.evaluate('window.ERR||""'); print('ready',round(time.time()-t0,1),er[:900])
     if er: sys.exit(1)
+    print('LAG',*(g.evaluate('window.LAG||[]')),sep='\n  ')
     json.dump({'ev':g.evaluate('F.EV'),'end':g.evaluate('F.END'),'sh':g.evaluate('F.SH'),'sea':g.evaluate('F.SEA')},open('build/evq.json','w'))
     P=np.array(g.evaluate('Array.from({length:Math.floor(F.END*30)},(_,f)=>F.PATH(f/30))')); bad=0
     for s in range(int(P[-1,0])+1):

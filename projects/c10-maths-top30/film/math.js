@@ -7,6 +7,7 @@ const FN=(g,f,z)=>g.font=f==='K'?`700 ${z}px K`:f==='P7'?`700 ${z}px P`:`500 ${z
 export const mw=(g,n,z,f='K')=>{if(typeof n==='string')n=parse(n);return n.reduce((a,q)=>a+one(g,q,z,f),0)};
 const one=(g,q,z,f)=>{if(q.k==='t'){FN(g,f,z);return g.measureText(q.s).width}if(q.k==='s')return SP[q.s]*z;if(q.k==='f')return Math.max(mw(g,q.a,z*.84,f),mw(g,q.b,z*.84,f))+z*.24;if(q.k==='^')return mw(g,q.a,z*.62,f)+z*.03;if(q.k==='r')return mw(g,q.a,z,f)+z*.5;return mw(g,q.a,z,f)};
 const ext=(g,n,z)=>{let u=.72*z,d=.2*z;for(const q of n){if(q.k==='f'){const[a,b]=[ext(g,q.a,z*.84),ext(g,q.b,z*.84)];u=Math.max(u,.3*z+.1*z+a[0]+a[1]);d=Math.max(d,-.3*z+.12*z+b[0]+b[1])}else if(q.k==='^'){u=Math.max(u,.42*z+ext(g,q.a,z*.62)[0])}else if(q.k==='r'){const e=ext(g,q.a,z);u=Math.max(u,e[0]+.14*z);d=Math.max(d,e[1])}else if(q.k==='c'){const e=ext(g,q.a,z);u=Math.max(u,e[0]);d=Math.max(d,e[1])}}return[u,d]};
+export const ink=(g,n,z)=>{if(typeof n==='string')n=parse(n);return n.reduce((a,q)=>a+(q.k==='f'?ink(g,q.a,z*.84)+ink(g,q.b,z*.84)+.5*Math.max(mw(g,q.a,z*.84),mw(g,q.b,z*.84)):q.k==='^'?ink(g,q.a,z*.62):q.a?ink(g,q.a,z)+z*.4:one(g,q,z,'K')),0)};
 export const extent=(g,s,z)=>ext(g,parse(s),z);
 const sym=(g,c,x,y,z,b)=>{g.save();g.lineWidth=z*b;g.lineCap=g.lineJoin='round';g.beginPath();const L=(...p)=>{g.moveTo(x+p[0]*z,y-p[1]*z);for(let i=2;i<p.length;i+=2)g.lineTo(x+p[i]*z,y-p[i+1]*z)};
  if(c==='π'){L(.06,.40,.14,.47,.56,.48);L(.22,.46,.20,.18,.12,.02);L(.42,.47,.41,.12,.52,.02)}

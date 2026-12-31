@@ -69,7 +69,7 @@ for a_,b_ in se:
     n=int((b_-a_)*SR); z=r.normal(size=(n,2)); z=sosfilt(butter(2,[180,1500],'band',fs=SR,output='sos'),z,axis=0); k=np.arange(n)/SR; z*=(.55+.45*np.sin(2*np.pi*k/3.1-1)[:,None]); z/=np.sqrt((z**2).mean()); z*=np.minimum(1,np.minimum(k,k[::-1])*4)[:,None]; m[int(a_*SR):int(a_*SR)+n]+=z*db(-25)
 o=vo+m+q*db(-44); o[-int(.3*SR):]*=np.linspace(1,0,int(.3*SR))[:,None]; sf.write('build/rawq.wav',o/np.abs(o).max()*.9,SR)
 a='loudnorm=I=-14:TP=-1.5:LRA=9'; j=subprocess.run(['ffmpeg','-hide_banner','-i','build/rawq.wav','-af',a+':print_format=json','-f','null','-'],capture_output=True,text=True).stderr; d=json.loads(j[j.rindex('{'):])
-subprocess.run(['ffmpeg','-y','-v','error','-i','build/rawq.wav','-af',a+f":measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}",'-ar','48000','-c:a','aac','-b:a','256k','build/mixq.m4a'],check=True)
+subprocess.run(['ffmpeg','-y','-v','error','-i','build/rawq.wav','-af',a+f":measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']},aresample=192000,alimiter=limit=0.79:attack=2:release=60:level=false,aresample=48000",'-ar','48000','-c:a','aac','-b:a','256k','build/mixq.m4a'],check=True)
 lv=lambda z,a,b:20*np.log10(np.sqrt((z[int(a*SR):int(b*SR)]**2).mean())/V+1e-9)
 for t,k in T['ev']:
     if t<END-.4: print(f'{t:6.2f} {k:14s} fx {lv(m,t,t+.3):6.1f} voice {lv(vo,t,t+.3):6.1f}')
