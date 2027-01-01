@@ -9,3 +9,6 @@ Answers of the 30 questions: in the doc, worked out and compared with the 2025 s
 `pdf.py` -> build/Class_10_Maths_30_Important_Questions.pdf (14 pages). Drive: https://drive.google.com/file/d/1IGqZOQyBVgxdRGjymsgHbbCDJF0gcue3/view?usp=drivesdk (anyone with link).
 Corrections against schemes: Q22 distance is 100(1+√3)/√3 m, answer 100 m (the paper text had lost its fraction; the doc said 63.4 m, fixed). Q13 proves AM/MB = AN/ND. Q27 mode 19.64 with class size 2; the CBSE scheme prints 19.95 because it multiplies by 3.
 IG automation (draft, turn on after the 2 Jan Physics reel is live): 6b35133471d36f00076e81bc, keyword MATHS. Cone reel: IG+FB 3 Jan 10:00/10:30, YouTube 5 Jan 4 PM. YouTube related video and PDF link: 4UWqdwiQ8iw.
+
+## Top 30 PDF (2 Jan 2027)
+`pdf_top30.py` -> build/Class_10_Maths_Top_30_Questions.pdf: the same 30 questions and order as the Maths Top 30 video (A6r795qHM4E). Uploaded as a new version of the same Drive file (link unchanged; the 30 Dec version stays in Manage versions for 30 days).
